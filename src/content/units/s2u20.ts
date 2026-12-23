@@ -73,7 +73,7 @@ const unit: UnitContent = {
       { kind: 'choice', prompt: 'How do you say "Happy birthday!"?', choices: ['Všetko najlepšie k narodeninám!', 'Dobrú chuť k narodeninám!', 'Dobrý deň k narodeninám!'], answer: 0 },
       { kind: 'choice', prompt: 'Complete: "Mám narodeniny ___ apríli." (My birthday is in April.)', choices: ['v', 'vo', 'na'], answer: 0 },
       { kind: 'choice', prompt: 'How do you say "in summer"?', choices: ['v lete', 'na leto', 'v leto'], answer: 0 },
-      { kind: 'choice', prompt: 'How do you say "in autumn"?', choices: ['na jeseň', 'v jeseni', 'na jeseni'], answer: 0 },
+      { kind: 'choice', prompt: 'How do you say "in autumn"?', choices: ['na jeseň', 'v jeseň', 'na jeseni'], answer: 0 },
       { kind: 'choice', prompt: '"Narodeniny" is plural. Which is correct?', choices: ['Moje narodeniny sú v júni.', 'Moje narodeniny je v júni.', 'Môj narodeniny sú v júni.'], answer: 0 },
       { kind: 'choice', prompt: 'Which months are summer in Slovakia?', choices: ['jún, júl, august', 'december, január, február', 'marec, apríl, máj'], answer: 0 },
       { kind: 'choice', prompt: 'How do you say "in winter"?', choices: ['v zime', 'na zimu', 'v zima'], answer: 0 },

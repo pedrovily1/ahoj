@@ -89,7 +89,7 @@ const unit: UnitContent = {
       { kind: 'choice', prompt: 'Which sentence means "I opened the window"?', choices: ['Otvoril som okno.', 'Otváral som okno.', 'Otvorím okno.'], answer: 0 },
       { kind: 'choice', prompt: 'Which sentence describes a repeated action?', choices: ['Často sme kupovali ovocie.', 'Kúpili sme ovocie.', 'Kúpime ovocie.'], answer: 0 },
       { kind: 'choice', prompt: 'Complete: "Keď som ___, zavolal brat." (When I was reading, my brother called.)', choices: ['čítal', 'prečítal', 'čítam'], answer: 0 },
-      { kind: 'choice', prompt: 'Complete: "Keď som čítal, ___ brat." (When I was reading, my brother called.)', choices: ['zavolal', 'volal', 'volá'], answer: 0 },
+      { kind: 'choice', prompt: 'Complete: "Keď som čítal, ___ brat." (When I was reading, my brother called.)', choices: ['zavolal', 'zavolať', 'volá'], answer: 0 },
       { kind: 'translate', prompt: 'I finally learned the words. (a man speaking)', from: 'en', answers: ['Konečne som sa naučil slová.', 'Konečne som sa naučil slovíčka.', 'Slová som sa konečne naučil.', 'Slovíčka som sa konečne naučil.'] },
       { kind: 'translate', prompt: 'Celý týždeň sa učila.', from: 'sk', answers: ['She was studying all week.', 'She studied all week.', 'She studied the whole week.', 'She was studying the whole week.', 'She spent the whole week studying.', 'She was learning all week.'] },
       { kind: 'translate', prompt: 'I called home yesterday. (a woman speaking)', from: 'en', answers: ['Včera som zavolala domov.', 'Zavolala som domov včera.', 'Včera som volala domov.', 'Volala som domov včera.'] },

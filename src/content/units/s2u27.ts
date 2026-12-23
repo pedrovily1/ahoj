@@ -35,7 +35,7 @@ const unit: UnitContent = {
     },
     {
       title: 'v → vo and z → zo',
-      text: 'Before words starting with f/v, v becomes vo (vo Francúzsku). Before words starting with s/z, z becomes zo (zo Slovenska).',
+      text: 'Before words starting with f/v, v becomes vo (vo Francúzsku). Before words starting with s, z, š or ž, z becomes zo (zo Slovenska, zo Španielska).',
       examples: [
         { sk: 'Bývajú vo Francúzsku.', en: 'They live in France.' },
         { sk: 'Sme zo Slovenska.', en: 'We are from Slovakia.' },
@@ -71,11 +71,11 @@ const unit: UnitContent = {
       { kind: 'translate', prompt: 'She is from Poland.', from: 'en', answers: ['Je z Poľska.', 'Ona je z Poľska.'] },
       { kind: 'translate', prompt: 'Hungary is in Europe.', from: 'en', answers: ['Maďarsko je v Európe.'] },
       { kind: 'translate', prompt: 'Berlin is in Germany.', from: 'en', answers: ['Berlín je v Nemecku.'] },
-      { kind: 'translate', prompt: 'My aunt lives in Austria.', from: 'en', answers: ['Moja teta býva v Rakúsku.', 'Moja teta žije v Rakúsku.'] },
+      { kind: 'translate', prompt: 'My aunt lives in Austria.', from: 'en', answers: ['Moja teta býva v Rakúsku.', 'Moja teta žije v Rakúsku.', 'Teta býva v Rakúsku.', 'Teta žije v Rakúsku.'] },
     ],
     [
       { kind: 'choice', prompt: 'How do you say "in France"?', choices: ['vo Francúzsku', 'v Francúzsku', 'na Francúzsku'], answer: 0 },
-      { kind: 'choice', prompt: 'How do you say "in Ukraine"?', choices: ['na Ukrajine', 'v Ukrajine', 'v Ukrajinu'], answer: 0 },
+      { kind: 'choice', prompt: 'How do you say "in Ukraine"?', choices: ['na Ukrajine', 'na Ukrajinu', 'z Ukrajiny'], answer: 0 },
       { kind: 'choice', prompt: 'Which word means "country"?', choices: ['krajina', 'mesto', 'dedina'], answer: 0 },
       { kind: 'choice', prompt: 'Which country is "Španielsko"?', choices: ['Spain', 'Sweden', 'Switzerland'], answer: 0 },
       { kind: 'choice', prompt: 'Which country is "Anglicko"?', choices: ['England', 'America', 'Austria'], answer: 0 },
@@ -100,8 +100,8 @@ const unit: UnitContent = {
       { kind: 'translate', prompt: 'He is from Germany.', from: 'en', answers: ['Je z Nemecka.', 'On je z Nemecka.'] },
       { kind: 'translate', prompt: 'Spain is a beautiful country.', from: 'en', answers: ['Španielsko je krásna krajina.', 'Španielsko je pekná krajina.'] },
       { kind: 'translate', prompt: 'She lives in England.', from: 'en', answers: ['Býva v Anglicku.', 'Ona býva v Anglicku.', 'Žije v Anglicku.', 'Ona žije v Anglicku.'] },
-      { kind: 'translate', prompt: 'My friend is from Hungary. (male)', from: 'en', answers: ['Môj kamarát je z Maďarska.'] },
-      { kind: 'translate', prompt: 'They live in Ukraine.', from: 'en', answers: ['Bývajú na Ukrajine.', 'Oni bývajú na Ukrajine.', 'Žijú na Ukrajine.', 'Oni žijú na Ukrajine.'] },
+      { kind: 'translate', prompt: 'My friend is from Hungary. (male)', from: 'en', answers: ['Môj kamarát je z Maďarska.', 'Môj priateľ je z Maďarska.', 'Kamarát je z Maďarska.'] },
+      { kind: 'translate', prompt: 'They live in Ukraine.', from: 'en', answers: ['Bývajú na Ukrajine.', 'Oni bývajú na Ukrajine.', 'Žijú na Ukrajine.', 'Oni žijú na Ukrajine.', 'Bývajú v Ukrajine.', 'Žijú v Ukrajine.'] },
     ],
   ],
 }

@@ -66,7 +66,7 @@ const unit: UnitContent = {
         answers: ['That is a nice city.', "That's a nice city.", 'This is a nice city.', 'It is a nice city.', "It's a nice city.",
           'That is a pretty city.', "That's a pretty city.", 'This is a pretty city.', 'It is a pretty city.', "It's a pretty city.",
           'That is a nice town.', "That's a nice town.", 'This is a nice town.', 'It is a nice town.', "It's a nice town.",
-          'That is a pretty town.', "That's a pretty town.", 'This is a pretty town.'],
+          'That is a pretty town.', "That's a pretty town.", 'This is a pretty town.', 'It is a pretty town.', "It's a pretty town."],
       },
       { kind: 'match', pairs: [['auto', 'car'], ['mesto', 'city'], ['okno', 'window'], ['more', 'sea']] },
       { kind: 'match', pairs: [['dieťa', 'child'], ['dievča', 'girl'], ['šteňa', 'puppy'], ['mačiatko', 'kitten'], ['mláďa', 'young animal']] },

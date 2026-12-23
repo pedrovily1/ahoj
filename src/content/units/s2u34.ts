@@ -15,7 +15,7 @@ const unit: UnitContent = {
   tips: [
     {
       title: 's + people',
-      text: 'After s ("with"), people take the instrumental, just like s mliekom in the last unit. Men take -om, women -ou, and in the plural most nouns take -mi. Say so instead of s before s, z, š, ž: so sestrou.',
+      text: 'After s ("with"), people take the instrumental, just like s mliekom earlier. Men take -om, women -ou, and in the plural most nouns take -mi. Say so instead of s before s, z, š, ž: so sestrou.',
       table: {
         head: ['who', 'with whom'],
         rows: [

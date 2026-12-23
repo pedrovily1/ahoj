@@ -15,7 +15,7 @@ const unit: UnitContent = {
   tips: [
     {
       title: 'Days of the week',
-      text: 'Slovak days are not capitalized. Monday to Tuesday and Thursday to Friday are masculine; streda, sobota and nedeľa are feminine. "Štvrtok" comes from "štvrtý" (fourth) and "piatok" from "piaty" (fifth).',
+      text: 'Slovak days are not capitalized. Monday, Tuesday, Thursday and Friday are masculine; streda, sobota and nedeľa are feminine. "Štvrtok" comes from "štvrtý" (fourth) and "piatok" from "piaty" (fifth).',
       table: {
         head: ['day', 'Slovak', 'gender'],
         rows: [['Monday', 'pondelok', 'masculine'], ['Tuesday', 'utorok', 'masculine'], ['Wednesday', 'streda', 'feminine'], ['Thursday', 'štvrtok', 'masculine'], ['Friday', 'piatok', 'masculine'], ['Saturday', 'sobota', 'feminine'], ['Sunday', 'nedeľa', 'feminine']],

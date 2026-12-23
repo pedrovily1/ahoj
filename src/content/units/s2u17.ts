@@ -15,7 +15,7 @@ const unit: UnitContent = {
   tips: [
     {
       title: 'Where? v or na + a new ending',
-      text: 'To say where something is, use "v" (in) or "na" (on, at) and change the ending of the place. Most places in -a or a hard consonant take -e; places in -ca, -ia or -ie take -i or -í. Learn each place together with its preposition.',
+      text: 'To say where something is, use "v" (in) or "na" (on, at) and change the ending of the place. Most places in -a or a hard consonant take -e; places in -ca, -ia or -ie take -i or -í, and masculine places in -k or -h take -u (park → v parku). Learn each place together with its preposition.',
       table: {
         head: ['place', 'where?'],
         rows: [['škola', 'v škole'], ['banka', 'v banke'], ['mesto', 'v meste'], ['obchod', 'v obchode'], ['pošta', 'na pošte'], ['stanica', 'na stanici'], ['námestie', 'na námestí'], ['park', 'v parku']],

@@ -83,7 +83,7 @@ const unit: UnitContent = {
       { kind: 'choice', prompt: 'A man says "I like strong tea":', choices: ['Mám rád silný čaj.', 'Mám rád silnú čaj.', 'Mám rada silný čaj.'], answer: 0 },
       { kind: 'choice', prompt: '"Ten film je nudný" means…', choices: ['That film is boring.', 'That film is interesting.', 'That film is short.'], answer: 0 },
       { kind: 'choice', prompt: 'Which word means "fresh"?', choices: ['čerstvý', 'chutný', 'kyslý'], answer: 0 },
-      { kind: 'choice', prompt: '"horký" means…', choices: ['bitter', 'hot', 'sweet'], answer: 0 },
+      { kind: 'choice', prompt: '"horký" means…', choices: ['bitter', 'salty', 'sweet'], answer: 0 },
       { kind: 'choice', prompt: 'Fill in: "Jablká sú ___." (sweet)', choices: ['sladké', 'sladký', 'sladká'], answer: 0 },
       { kind: 'translate', prompt: 'Aká je polievka?', from: 'sk', answers: ['What is the soup like?', "What's the soup like?", 'How is the soup?', "How's the soup?"] },
       { kind: 'translate', prompt: 'Polievka je slaná.', from: 'sk', answers: ['The soup is salty.'] },

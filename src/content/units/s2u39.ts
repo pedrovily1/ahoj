@@ -95,7 +95,7 @@ const unit: UnitContent = {
       { kind: 'translate', prompt: 'Is there a lake near here?', from: 'en', answers: ['Je tu blízko jazero?', 'Je tu niekde jazero?', 'Je blízko jazero?'] },
       { kind: 'translate', prompt: 'Na kopci je starý hrad.', from: 'sk', answers: ['There is an old castle on the hill.', 'On the hill there is an old castle.', 'An old castle is on the hill.'] },
       { kind: 'translate', prompt: 'The sun is shining and the sky is blue.', from: 'en', answers: ['Slnko svieti a obloha je modrá.', 'Svieti slnko a obloha je modrá.'] },
-      { kind: 'translate', prompt: 'V zime chodíme do hôr lyžovať.', from: 'sk', answers: ['In winter we go skiing in the mountains.', 'In winter we go to the mountains to ski.', 'We go skiing in the mountains in winter.', 'In winter we go to the mountains skiing.'] },
+      { kind: 'translate', prompt: 'V zime sa chodíme lyžovať do hôr.', from: 'sk', answers: ['In winter we go skiing in the mountains.', 'In winter we go to the mountains to ski.', 'We go skiing in the mountains in winter.', 'In winter we go to the mountains skiing.'] },
       { kind: 'listen', sk: 'Cez víkend ideme do hôr.', answers: ['Cez víkend ideme do hôr.'] },
       { kind: 'listen', sk: 'Bývame pri rieke.', answers: ['Bývame pri rieke.'] },
       { kind: 'listen', sk: 'V lese je ticho.', answers: ['V lese je ticho.'] },

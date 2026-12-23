@@ -97,7 +97,7 @@ const unit: UnitContent = {
       { kind: 'translate', prompt: 'Máte čierne šaty?', from: 'sk', answers: ['Do you have a black dress?', 'Do you have black dresses?', 'Do you have black clothes?', 'Have you got a black dress?', 'Do you have the black dress?', 'Do you have any black dresses?'] },
       { kind: 'translate', prompt: 'Moja sestra má na sebe sukňu.', from: 'sk', answers: ['My sister is wearing a skirt.', 'My sister has a skirt on.', 'My sister has on a skirt.', 'My sister is wearing the skirt.', 'My sister\'s wearing a skirt.'] },
       { kind: 'translate', prompt: 'blue pants', from: 'en', answers: ['modré nohavice'] },
-      { kind: 'translate', prompt: 'I want to put on a dress.', from: 'en', answers: ['Chcem si obliecť šaty.', 'Ja si chcem obliecť šaty.', 'Chcem si dať šaty.', 'Ja si chcem dať šaty.', 'Šaty si chcem obliecť.'] },
+      { kind: 'translate', prompt: 'I want to put on a dress.', from: 'en', answers: ['Chcem si obliecť šaty.', 'Ja si chcem obliecť šaty.', 'Šaty si chcem obliecť.'] },
       { kind: 'translate', prompt: 'My shoes are black.', from: 'en', answers: ['Moje topánky sú čierne.', 'Čierne sú moje topánky.', 'Mám čierne topánky.'] },
       { kind: 'translate', prompt: 'a white dress', from: 'en', answers: ['biele šaty'] },
       { kind: 'translate', prompt: 'I am wearing brown pants.', from: 'en', answers: ['Mám na sebe hnedé nohavice.', 'Na sebe mám hnedé nohavice.', 'Ja mám na sebe hnedé nohavice.', 'Mám oblečené hnedé nohavice.', 'Ja mám oblečené hnedé nohavice.'] },

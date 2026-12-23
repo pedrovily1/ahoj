@@ -100,7 +100,7 @@ const unit: UnitContent = {
       { kind: 'translate', prompt: 'Čo píšeme?', from: 'sk', answers: ['What are we writing?', 'What do we write?'] },
       { kind: 'translate', prompt: 'I work here.', from: 'en', answers: ['Pracujem tu.', 'Tu pracujem.', 'Ja tu pracujem.', 'Ja pracujem tu.', 'Tu pracujem ja.'] },
       { kind: 'translate', prompt: 'We are writing.', from: 'en', answers: ['Píšeme.', 'My píšeme.'] },
-      { kind: 'translate', prompt: 'Can you see me? (informal singular)', from: 'en', answers: ['Vidíš ma?', 'Ty ma vidíš?', 'Vidíš ma ty?', 'Môžeš ma vidieť?', 'Ty ma môžeš vidieť?'] },
+      { kind: 'translate', prompt: 'Can you see me? (informal singular)', from: 'en', answers: ['Vidíš ma?', 'Ty ma vidíš?', 'Vidíš ma ty?'] },
       { kind: 'translate', prompt: 'Where do you work? (formal)', from: 'en', answers: ['Kde pracujete?', 'Kde vy pracujete?', 'Kde pracujete vy?'] },
       { kind: 'translate', prompt: 'They are working.', from: 'en', answers: ['Pracujú.', 'Oni pracujú.', 'Ony pracujú.'] },
       { kind: 'translate', prompt: 'What are you writing? (informal singular)', from: 'en', answers: ['Čo píšeš?', 'Čo ty píšeš?', 'Čo píšeš ty?'] },
