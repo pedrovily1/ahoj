@@ -70,7 +70,7 @@ The app is local-first (no server yet), so everything below runs on the device f
   Achievements preview with "View all".
 
 ### 12. Lessons
-- 8 exercises (10 for a unit trophy), easy to hard: match, choose, read, listen, speak, write. Early lessons of a level
+- 8 exercises (10 for a unit trophy), roughly easy to hard (match, choose, read, listen, speak, write), mixed so the opening varies and the same kind never comes twice in a row. Early lessons of a level
   lean on matching and choosing, later ones on writing Slovak. A mistake comes back once at the end.
 - Slovak plays when it appears, when tapped, and after the answer. A device with no Slovak voice stays silent and
   gets no listening exercises, because another language's voice would teach the wrong sounds.

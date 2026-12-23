@@ -47,6 +47,25 @@ function pick(n: number, first: Exercise[], rest: Exercise[], mix: Group[], rand
 
 const inOrder = (exercises: Exercise[]) => [...exercises].sort((a, b) => ORDER.indexOf(groupOf(a)) - ORDER.indexOf(groupOf(b)))
 
+/** Roughly easy to hard, but opens with a varied easy kind and avoids the same kind twice in a row. */
+export function arrange(exercises: Exercise[], random = Math.random): Exercise[] {
+  const left = exercises
+    .map((exercise) => ({ exercise, group: groupOf(exercise), score: ORDER.indexOf(groupOf(exercise)) + random() * 3 }))
+    .sort((a, b) => a.score - b.score)
+  const opener = shuffle<Group>(['match', 'choice', 'read'], random).find((g) => left.some((x) => x.group === g))
+  const out: typeof left = []
+  while (left.length) {
+    const last = out.at(-1)?.group
+    // A kind that fills more than half of what is left must go now, or it ends up next to itself.
+    const crowded = left.findIndex((x) => x.group !== last && left.filter((y) => y.group === x.group).length * 2 > left.length)
+    const at = !out.length && opener ? left.findIndex((x) => x.group === opener)
+      : crowded >= 0 ? crowded
+      : left.findIndex((x) => x.group !== last)
+    out.push(...left.splice(Math.max(at, 0), 1))
+  }
+  return out.map((x) => x.exercise)
+}
+
 /** Swaps one exercise for a spoken one, made from a sentence the lesson does not use yet. */
 function addSpeaking(chosen: Exercise[], left: Exercise[]): Exercise[] {
   const used = new Set(chosen.flatMap((e) => (e.kind === 'listen' ? [e.sk] : e.kind === 'translate' ? [e.prompt, ...e.answers] : [])))
@@ -81,7 +100,7 @@ export function buildLesson(args: {
     const { chosen, left } = pick(size, first.filter(usable), rest.filter(usable), mix, random)
     const exercises = canSpeak && !chosen.some((e) => e.kind === 'speak') ? addSpeaking(chosen, left) : chosen
     const spare = inOrder(left.filter((e) => e.kind === 'translate' || e.kind === 'choice').slice(0, 4))
-    return { id: slotId, title, exercises: inOrder(exercises), spare, vocab }
+    return { id: slotId, title, exercises: arrange(exercises, random), spare, vocab }
   }
 
   switch (node.kind) {

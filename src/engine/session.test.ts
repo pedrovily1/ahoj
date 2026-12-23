@@ -34,11 +34,25 @@ it('samples eight from the level, the same for the same random function', () => 
   expect(buildLesson({ ...input, random: () => 0.99 })).not.toEqual(lesson)
 })
 
-it('goes from easy to hard, and asks for more Slovak later in the level', () => {
+it('asks for more Slovak later in the level', () => {
   const early = buildLesson({ ...args, node: level }).exercises
   const late = buildLesson({ ...args, node: level, slotId: 'a-6' }).exercises
-  expect(kinds(early)).toEqual(['match', 'match', 'choice', 'choice', 'sk', 'sk', 'listen', 'en'])
-  expect(kinds(late)).toEqual(['match', 'sk', 'sk', 'listen', 'listen', 'en', 'en', 'en'])
+  expect([count(early, 'match'), count(early, 'choice'), count(early, 'en')]).toEqual([2, 2, 1])
+  expect([count(late, 'match'), count(late, 'choice'), count(late, 'en')]).toEqual([1, 0, 3])
+})
+
+it('varies how lessons open and never repeats a kind back to back', () => {
+  const openers = new Set<string>()
+  for (let i = 0; i < 300; i++) {
+    for (const node of [level, { kind: 'trophy', id: 't' } as PathNode]) {
+      const slotId = node.kind === 'level' ? `a-${(i % 6) + 1}` : 't-1'
+      const order = kinds(buildLesson({ ...args, node, slotId, canSpeak: i % 2 === 0, random: Math.random }).exercises)
+      if (slotId === 'a-1') openers.add(order[0])
+      expect(['match', 'choice', 'sk']).toContain(order[0])
+      expect(order.filter((k, n) => k === order[n - 1]), order.join(' ')).toEqual([])
+    }
+  }
+  expect([...openers].sort()).toEqual(['choice', 'match', 'sk'])
 })
 
 it('returns only distinct exercises even when the pool is too small', () => {
