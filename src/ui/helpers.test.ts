@@ -1,0 +1,81 @@
+import { describe, expect, it } from 'vitest'
+import type { CalendarDay, Quest } from '../types'
+import {
+  computeAfterLessonSteps,
+  computeCalendarRows,
+  computeWeeklyChart,
+  formatRemainingTime,
+  isStreakMilestone,
+  milestoneRewardGems,
+} from './helpers'
+
+describe('UI v3 helpers', () => {
+  it('detects streak milestones and calculates reward gems', () => {
+    expect(isStreakMilestone(7)).toBe(true)
+    expect(isStreakMilestone(30)).toBe(true)
+    expect(isStreakMilestone(365)).toBe(true)
+    expect(isStreakMilestone(6)).toBe(false)
+    expect(isStreakMilestone(15)).toBe(false)
+
+    expect(milestoneRewardGems(7)).toBe(4)
+    expect(milestoneRewardGems(14)).toBe(7)
+    expect(milestoneRewardGems(365)).toBe(183)
+  })
+
+  it('formats remaining time and returns null when expired', () => {
+    const now = Date.parse('2026-12-23T10:00:00')
+    expect(formatRemainingTime('2026-12-23T10:14:05', now)).toBe('14:05')
+    expect(formatRemainingTime('2026-12-23T11:30:00', now)).toBe('1h 30m')
+    expect(formatRemainingTime('2026-12-23T09:59:59', now)).toBeNull()
+    expect(formatRemainingTime(null, now)).toBeNull()
+  })
+
+  it('computes after-lesson steps for streak, milestone, and quests', () => {
+    const q1: Quest = { id: 'q1', label: 'Earn 20 XP', progress: 0, goal: 20, reward: 10, claimed: false }
+    const q1After: Quest = { ...q1, progress: 20 }
+
+    expect(
+      computeAfterLessonSteps(
+        { streak: 6, streakStatus: 'at-risk', quests: [q1] },
+        { streak: 7, streakStatus: 'extended', quests: [q1After] },
+      ),
+    ).toEqual(['streak', 'milestone', 'quests'])
+
+    expect(
+      computeAfterLessonSteps(
+        { streak: 7, streakStatus: 'extended', quests: [q1After] },
+        { streak: 7, streakStatus: 'extended', quests: [{ ...q1After, claimed: true }] },
+      ),
+    ).toEqual([])
+  })
+
+  it('computes weekly chart points for the last 7 days', () => {
+    const history = [
+      { day: '2026-12-17', xp: 10 },
+      { day: '2026-12-18', xp: 20 },
+      { day: '2026-12-19', xp: 0 },
+      { day: '2026-12-20', xp: 40 },
+      { day: '2026-12-21', xp: 30 },
+      { day: '2026-12-22', xp: 20 },
+      { day: '2026-12-23', xp: 50 },
+    ]
+    const chart = computeWeeklyChart(history)
+    expect(chart.points).toHaveLength(7)
+    expect(chart.maxXp).toBe(50)
+    expect(chart.points[6].xp).toBe(50)
+    expect(chart.polyline.split(' ')).toHaveLength(7)
+  })
+
+  it('marks perfect streak continuous bar cells in calendar rows', () => {
+    const days: CalendarDay[] = Array.from({ length: 14 }, (_, i) => ({
+      day: `2026-12-${String(i + 1).padStart(2, '0')}`,
+      status: i >= 7 ? 'done' : 'none',
+    }))
+    const rows = computeCalendarRows(days, true)
+    expect(rows).toHaveLength(2)
+    expect(rows[0].every((c) => !c.inPerfectBar)).toBe(true)
+    expect(rows[1].every((c) => c.inPerfectBar)).toBe(true)
+    expect(rows[1][0].perfectStart).toBe(true)
+    expect(rows[1][6].perfectEnd).toBe(true)
+  })
+})

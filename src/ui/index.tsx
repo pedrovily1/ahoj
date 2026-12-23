@@ -2,6 +2,16 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { PathNode, Progress, Section, Unit } from '../types'
 import { GuidebookDialog } from './GuidebookDialog'
+import { formatRemainingTime } from './helpers'
+import {
+  FlameIcon,
+  GemIcon,
+  LearnIcon,
+  LightningIcon,
+  ProfileIcon,
+  QuestsIcon,
+  ShopIcon,
+} from './Icons'
 import { BookIcon, CheckIcon, LockIcon, NodeGlyph, ProgressRing } from './NodeIcons'
 import {
   computeSectionPath,
@@ -10,45 +20,229 @@ import {
   getNodePopoverContent,
   initialSectionIndex,
   nodeLabel,
+  progressRingDashOffset,
   type NodeView,
   type WindingOffset,
 } from './path'
+import { ProfileScreen } from './ProfileScreen'
+import { QuestsScreen } from './QuestsScreen'
 import { SectionPicker } from './SectionPicker'
+import { ShopScreen } from './ShopScreen'
 import { StorkMascot } from './StorkMascot'
+import { StreakPanel } from './StreakPanel'
 
-export function Shell(props: { progress: Progress; children: ReactNode }) {
-  const { progress, children } = props
+export { AfterLesson } from './AfterLesson'
+export { Onboarding } from './Onboarding'
+
+type Tab = 'learn' | 'quests' | 'shop' | 'profile'
+
+const TABS: { id: Tab; label: string; Icon: (p: { className?: string }) => ReactNode }[] = [
+  { id: 'learn', label: 'Learn', Icon: LearnIcon },
+  { id: 'quests', label: 'Quests', Icon: QuestsIcon },
+  { id: 'shop', label: 'Shop', Icon: ShopIcon },
+  { id: 'profile', label: 'Profile', Icon: ProfileIcon },
+]
+
+function DailyGoalRing({ todayXp, dailyGoal }: { todayXp: number; dailyGoal: number }) {
+  const r = 11
+  const c = 2 * Math.PI * r
+  const offset = progressRingDashOffset(todayXp, dailyGoal || 1, c)
+  const done = todayXp >= dailyGoal
 
   return (
-    <div className="min-h-screen bg-slate-50 font-sans text-slate-900">
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-lg items-center justify-between px-4 py-3">
-          <div className="flex items-center gap-2.5">
-            <StorkMascot className="h-9 w-9 shrink-0" />
-            <span className="text-xl font-extrabold tracking-tight text-emerald-700">Ahoj</span>
-          </div>
+    <span
+      className="inline-flex items-center gap-1.5 rounded-2xl border-2 border-slate-200 bg-white px-2.5 py-1 text-xs font-extrabold text-slate-700"
+      aria-label={`Daily goal: ${todayXp} of ${dailyGoal} XP`}
+    >
+      <svg viewBox="0 0 28 28" className="h-5 w-5 -rotate-90" aria-hidden="true">
+        <circle cx="14" cy="14" r={r} fill="none" strokeWidth="3.5" className="stroke-slate-200" />
+        <circle
+          cx="14"
+          cy="14"
+          r={r}
+          fill="none"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+          strokeDasharray={c}
+          strokeDashoffset={offset}
+          className={done ? 'stroke-emerald-500' : 'stroke-sky-500'}
+        />
+      </svg>
+      <span>
+        {todayXp}/{dailyGoal}
+      </span>
+    </span>
+  )
+}
 
-          <div className="flex items-center gap-2">
-            <span
-              className="inline-flex items-center gap-1 rounded-2xl border-b-2 border-amber-300 bg-amber-50 px-3 py-1 text-sm font-bold text-amber-900"
-              aria-label={`Streak: ${progress.streak} days`}
-            >
-              <span aria-hidden="true">🔥</span>
-              <span>{progress.streak}</span>
-            </span>
+export function Shell(props: {
+  progress: Progress
+  sections: Section[]
+  hideNav?: boolean
+  children: ReactNode
+}) {
+  const { progress, hideNav = false, children } = props
+  const [tab, setTab] = useState<Tab>('learn')
+  const [streakOpen, setStreakOpen] = useState(false)
+  const [now, setNow] = useState(() => Date.now())
 
-            <span
-              className="inline-flex items-center gap-1 rounded-2xl border-b-2 border-sky-300 bg-sky-50 px-3 py-1 text-sm font-bold text-sky-900"
-              aria-label={`${progress.xp} experience points`}
-            >
-              <span>{progress.xp}</span>
-              <span className="text-xs font-extrabold uppercase tracking-wide text-sky-700">XP</span>
-            </span>
-          </div>
+  useEffect(() => {
+    if (!progress.boostUntil) return
+    const id = window.setInterval(() => setNow(Date.now()), 1000)
+    return () => window.clearInterval(id)
+  }, [progress.boostUntil])
+
+  const boostRemaining = formatRemainingTime(progress.boostUntil, now)
+  const claimableQuests = progress.quests.filter((q) => q.progress >= q.goal && !q.claimed).length
+  const hasQuestBadge = claimableQuests > 0 || progress.timedChest !== null
+
+  if (hideNav) {
+    return (
+      <div className="min-h-screen bg-slate-50 font-sans text-slate-900">
+        <main className="mx-auto max-w-lg px-4 py-5">{children}</main>
+      </div>
+    )
+  }
+
+  return (
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-900 lg:flex">
+      {/* Desktop left sidebar (>= 1024px) */}
+      <aside
+        aria-label="Primary navigation"
+        className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-60 lg:shrink-0 lg:flex-col lg:border-r-2 lg:border-slate-200 lg:bg-white lg:px-4 lg:py-6"
+      >
+        <div className="mb-8 flex items-center gap-2.5 px-2">
+          <StorkMascot className="h-10 w-10 shrink-0" />
+          <span className="text-2xl font-extrabold tracking-tight text-emerald-700">Ahoj</span>
         </div>
-      </header>
 
-      <main className="mx-auto max-w-lg px-4 pb-20 pt-5">{children}</main>
+        <nav className="flex flex-col gap-2">
+          {TABS.map(({ id, label, Icon }) => {
+            const active = tab === id
+            return (
+              <button
+                key={id}
+                type="button"
+                aria-current={active ? 'page' : undefined}
+                onClick={() => setTab(id)}
+                className={`relative flex items-center gap-3 rounded-2xl border-2 px-4 py-3 text-sm font-extrabold uppercase tracking-wide transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500 ${
+                  active
+                    ? 'border-sky-300 bg-sky-50 text-sky-700'
+                    : 'border-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                }`}
+              >
+                <Icon className="h-6 w-6 shrink-0" />
+                <span>{label}</span>
+                {id === 'quests' && hasQuestBadge && (
+                  <span
+                    aria-label="Rewards ready"
+                    className="ml-auto h-2.5 w-2.5 rounded-full bg-rose-500"
+                  />
+                )}
+              </button>
+            )
+          })}
+        </nav>
+      </aside>
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        {tab === 'learn' && (
+          <header className="sticky top-0 z-20 border-b-2 border-slate-200 bg-white/95 backdrop-blur">
+            <div className="mx-auto flex max-w-lg items-center justify-between gap-2 px-4 py-2.5">
+              <div className="flex items-center gap-2 lg:hidden">
+                <StorkMascot className="h-8 w-8 shrink-0" />
+                <span className="text-lg font-extrabold tracking-tight text-emerald-700">Ahoj</span>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-end gap-2 lg:w-full">
+                <button
+                  type="button"
+                  onClick={() => setStreakOpen(true)}
+                  aria-label={`Streak: ${progress.streak} days. Open streak details`}
+                  className={`inline-flex items-center gap-1 rounded-2xl border-2 px-2.5 py-1 text-sm font-extrabold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500 ${
+                    progress.streakStatus === 'extended'
+                      ? 'border-orange-300 bg-orange-50 text-orange-700 hover:bg-orange-100'
+                      : progress.streakStatus === 'repairable'
+                        ? 'border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100'
+                        : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                  }`}
+                >
+                  <FlameIcon
+                    className={`h-5 w-5 ${
+                      progress.streakStatus === 'none' ? 'text-slate-400' : 'text-orange-500'
+                    }`}
+                    halo={progress.perfect}
+                  />
+                  <span>{progress.streak}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setTab('shop')}
+                  aria-label={`${progress.gems} gems. Open shop`}
+                  className="inline-flex items-center gap-1 rounded-2xl border-2 border-amber-300 bg-amber-50 px-2.5 py-1 text-sm font-extrabold text-amber-900 transition hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500"
+                >
+                  <GemIcon className="h-4 w-4 text-amber-500" />
+                  <span>{progress.gems}</span>
+                </button>
+
+                <DailyGoalRing todayXp={progress.todayXp} dailyGoal={progress.dailyGoal} />
+
+                {boostRemaining && (
+                  <span
+                    className="inline-flex items-center gap-1 rounded-2xl border-2 border-amber-400 bg-amber-100 px-2.5 py-1 text-xs font-extrabold text-amber-950"
+                    aria-label={`Double XP active: ${boostRemaining} remaining`}
+                  >
+                    <LightningIcon className="h-3.5 w-3.5 text-amber-600" />
+                    <span>2× {boostRemaining}</span>
+                  </span>
+                )}
+              </div>
+            </div>
+          </header>
+        )}
+
+        <main className="mx-auto w-full max-w-lg flex-1 px-4 pb-24 pt-5 lg:pb-12">
+          {tab === 'learn' && children}
+          {tab === 'quests' && <QuestsScreen progress={progress} />}
+          {tab === 'shop' && <ShopScreen progress={progress} />}
+          {tab === 'profile' && <ProfileScreen progress={progress} />}
+        </main>
+      </div>
+
+      {/* Mobile bottom tab bar (< 1024px) */}
+      <nav
+        aria-label="Primary navigation"
+        className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-slate-200 bg-white/95 backdrop-blur lg:hidden"
+      >
+        <div className="mx-auto grid max-w-lg grid-cols-4 px-2 py-1.5">
+          {TABS.map(({ id, label, Icon }) => {
+            const active = tab === id
+            return (
+              <button
+                key={id}
+                type="button"
+                aria-current={active ? 'page' : undefined}
+                onClick={() => setTab(id)}
+                className={`relative flex flex-col items-center justify-center gap-0.5 rounded-2xl py-1.5 text-[11px] font-extrabold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500 ${
+                  active ? 'bg-sky-50 text-sky-600' : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                <Icon className="h-6 w-6" />
+                <span>{label}</span>
+                {id === 'quests' && hasQuestBadge && (
+                  <span
+                    aria-label="Rewards ready"
+                    className="absolute right-4 top-1.5 h-2 w-2 rounded-full bg-rose-500"
+                  />
+                )}
+              </button>
+            )
+          })}
+        </div>
+      </nav>
+
+      {streakOpen && <StreakPanel progress={progress} onClose={() => setStreakOpen(false)} />}
     </div>
   )
 }
@@ -258,6 +452,7 @@ export function Home(props: {
         <div className="space-y-8">
           {units.map(({ unit, nodes }, unitIndex) => {
             const unitNumber = unitIndex + 1
+            const nextUnit = units[unitIndex + 1]?.unit
             const headerColors = !unit.ready
               ? 'bg-slate-400 border-slate-500'
               : unitIndex % 2 === 1
@@ -267,7 +462,7 @@ export function Home(props: {
             return (
               <section key={unit.id} aria-labelledby={`unit-heading-${unit.id}`} className="space-y-6">
                 <div
-                  className={`sticky top-[61px] z-10 flex items-center justify-between gap-3 rounded-2xl border-b-4 px-4 py-3.5 text-white shadow-sm ${headerColors}`}
+                  className={`sticky top-[57px] z-10 flex items-center justify-between gap-3 rounded-2xl border-b-4 px-4 py-3.5 text-white shadow-sm ${headerColors}`}
                 >
                   <div className="min-w-0">
                     <p className="text-xs font-extrabold uppercase tracking-wider text-white/90">
@@ -317,6 +512,14 @@ export function Home(props: {
                     />
                   ))}
                 </ol>
+
+                {nextUnit && (
+                  <div className="flex items-center gap-3 pt-2 text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                    <span className="h-0.5 flex-1 rounded-full bg-slate-200" aria-hidden="true" />
+                    <span className="text-center text-slate-500">Next: {nextUnit.title}</span>
+                    <span className="h-0.5 flex-1 rounded-full bg-slate-200" aria-hidden="true" />
+                  </div>
+                )}
               </section>
             )
           })}
