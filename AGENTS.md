@@ -8,7 +8,7 @@ Stack: Vite + React 19 + TypeScript + Tailwind v4 + Vitest. No backend; progress
 |------|--------|-------|
 | Shared contract (types) | `src/types.ts` | Claude (lead) |
 | App wiring, merges, releases | `src/App.tsx`, root config | Claude (lead) |
-| Curriculum (Slovak content) | `src/content/` | Grok |
+| Curriculum (Slovak content) | `src/content/` | Claude worker (Grok when it has credits) |
 | Lesson engine (exercises, answer checking, TTS) | `src/engine/` | Codex |
 | Progress (XP, streak, completion, persistence) | `src/progress/` | Claude worker |
 | UI shell, home/path screen, design system | `src/ui/` | Antigravity (agy) |
