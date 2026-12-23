@@ -96,8 +96,11 @@ export function LessonPlayer(props: { lesson: Lesson; onFinish(r: LessonResult):
   return <section ref={player} className="mx-auto grid w-full max-w-lg gap-5 p-4 wrap-anywhere">
     <div className="flex items-center gap-3">
       <button aria-label="Exit lesson" onClick={onExit} className={button + ' border-slate-200'}>✕</button>
-      <progress aria-label="Lesson progress" className="h-4 min-w-0 flex-1 accent-emerald-500"
-        value={index} max={queue.length || 1} />
+      <div role="progressbar" aria-label="Lesson progress" aria-valuemin={0} aria-valuemax={queue.length}
+        aria-valuenow={index} className="h-4 min-w-0 flex-1 overflow-hidden rounded-full bg-slate-200">
+        <div className="h-full rounded-full bg-emerald-500 transition-[width] motion-reduce:transition-none"
+          style={{ width: `${(index / (queue.length || 1)) * 100}%` }} />
+      </div>
       <span>{index}/{queue.length}</span>
     </div>
     <h1 className="font-bold text-slate-600">{lesson.title}</h1>
