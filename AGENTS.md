@@ -1,0 +1,25 @@
+# Ahoj — team rules (read before touching anything)
+
+Ahoj is a web app for English speakers learning Slovak: bite-sized lessons, XP, streaks.
+Stack: Vite + React 19 + TypeScript + Tailwind v4 + Vitest. No backend; progress lives in localStorage.
+
+## Who owns what
+| Area | Folder | Owner |
+|------|--------|-------|
+| Shared contract (types) | `src/types.ts` | Claude (lead) |
+| App wiring, merges, releases | `src/App.tsx`, root config | Claude (lead) |
+| Curriculum (Slovak content) | `src/content/` | Grok |
+| Lesson engine (exercises, answer checking, TTS) | `src/engine/` | Codex |
+| Progress (XP, streak, completion, persistence) | `src/progress/` | Claude worker |
+| UI shell, home/path screen, design system | `src/ui/` | Antigravity (agy) |
+
+## Rules
+1. Edit only your own folder. Never edit `src/types.ts`, `src/App.tsx`, `package.json` or another agent's folder.
+2. Need a contract change or a new dependency? Write it in `docs/requests/<your-name>.md` and work around it with what exists.
+3. Code against `src/types.ts` exactly. Your module's public exports (in its `index.ts(x)`) must keep the same names and signatures as the stub.
+4. Before you finish: `npm test` and `npm run build` must both pass.
+5. Do not run git commit, push, branch or reset. The lead reviews and commits your work.
+6. Put tests next to the code as `*.test.ts`. Vitest runs in Node (no DOM), so test pure logic.
+7. Slovak text must use correct diacritics (á ä č ď é í ĺ ľ ň ó ô ŕ š ť ú ý ž) and natural, standard Slovak.
+8. Keep it small: no extra libraries, no features outside your brief.
+9. End by writing a short report to `docs/reports/<your-name>.md`: what you built, what you skipped, open questions.
