@@ -1,0 +1,24 @@
+name: Slovak mistake
+description: A wrong word, translation, ending or accent in a lesson
+labels: [slovak]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Section and unit
+      placeholder: Section 1, unit 3
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: What does it say now?
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: What should it say?
+      description: If an answer was marked wrong but is correct, write that answer here.
+    validations:
+      required: true

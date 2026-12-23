@@ -1,5 +1,7 @@
 <img src="docs/github/banner.png" alt="Ahoj: learn Slovak on a journey across Slovakia">
 
+[![CI](https://github.com/pedrovily1/ahoj/actions/workflows/ci.yml/badge.svg)](https://github.com/pedrovily1/ahoj/actions/workflows/ci.yml)
+
 A web app for learning Slovak from English. Short lessons, a streak to keep alive, and a stork who cheers when you get it right.
 
 <img src="docs/github/screens.png" alt="The learning path, a guidebook, a lesson and the lesson complete screen">
@@ -42,4 +44,6 @@ Built with React, TypeScript, Vite and Tailwind.
 
 ## Status
 
-Still in development. The first section is playable, more lessons are on the way, and a mobile app comes after that.
+Still in development. The first section is playable, more lessons are on the way, and a mobile app comes after that. See the [changelog](CHANGELOG.md) and [releases](https://github.com/pedrovily1/ahoj/releases).
+
+Found a mistake in the Slovak? [Tell us](https://github.com/pedrovily1/ahoj/issues/new/choose). To work on the code, read [CONTRIBUTING.md](CONTRIBUTING.md).

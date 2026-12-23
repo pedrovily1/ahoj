@@ -1,0 +1,28 @@
+# Changelog
+
+## 0.1.0 (2026-12-23)
+
+The first release. Section 1 is playable from start to finish.
+
+### Lessons
+- 16 units with multiple choice, translation, matching and listening
+- Slovak read aloud, with a slow button
+- A guidebook for every unit, with key phrases and grammar tips
+- Review and practice along the path
+
+### Rewards
+- XP, daily goals, streaks and streak freezes
+- Daily quests, chests, gems and a shop
+- Profile with weekly XP and achievements
+
+### Look
+- An original stork mascot
+- A Slovak landmark for every unit on the path
+
+### Good to know
+- Sections 2 and 3 are on the path but locked, marked "coming soon"
+- The lessons still need a check by a fluent Slovak speaker
+- Speech uses your device's Slovak voice, so it depends on the device having one
+- Tested in Chrome only
+
+To run the zip, unpack it and serve the folder with any web server, for example `npx serve`.

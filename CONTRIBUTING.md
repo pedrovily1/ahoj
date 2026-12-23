@@ -1,0 +1,32 @@
+# Contributing
+
+Spotted a mistake in the Slovak? That's the most useful help there is. Open an issue with the "Slovak mistake" form.
+
+## Work on the code
+
+You need the Node version in `.nvmrc`.
+
+```bash
+npm install
+npm start
+```
+
+Before you push, run the same checks as CI:
+
+```bash
+npm run lint
+npm test
+npm run build
+```
+
+- Lessons are in `src/content/units/`, one file per unit.
+- Landmark drawings are generated. Edit them in `art/`, then run `npm run art`.
+- [HANDOFF.md](HANDOFF.md) explains how everything fits together.
+
+## Release
+
+1. Add a section for the new version at the top of `CHANGELOG.md`, for example `## 0.2.0 (2027-01-15)`, and commit it.
+2. Run `npm version 0.2.0`. It updates `package.json`, commits and creates the tag.
+3. Run `git push --follow-tags`.
+
+GitHub then runs the checks, builds the app and publishes the release with those notes.
