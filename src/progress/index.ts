@@ -1,17 +1,19 @@
-// Owned by the Claude worker. Stub: replace with the real progress store.
-import { useState } from 'react'
+// Owned by the Claude worker.
+import { useEffect, useState } from 'react'
 import type { LessonResult, Progress } from '../types'
+import { applyResult, currentStreak, load, localDay, save } from './progress'
+
+export { isUnlocked } from './progress'
 
 export function useProgress(): Progress {
-  const [completed, setCompleted] = useState<string[]>([])
-  const [xp, setXp] = useState(0)
+  const [state, setState] = useState(load)
+  useEffect(() => save(state), [state])
   return {
-    xp,
-    streak: 0,
-    completed,
+    xp: state.xp,
+    streak: currentStreak(state, localDay()),
+    completed: state.completed,
     record(r: LessonResult) {
-      setXp((x) => x + 10)
-      setCompleted((c) => (c.includes(r.lessonId) ? c : [...c, r.lessonId]))
+      setState((s) => applyResult(s, r, localDay()))
     },
   }
 }
