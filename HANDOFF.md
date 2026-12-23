@@ -1,6 +1,6 @@
 # Handoff
 
-State on 23 December 2026. Everything is in this folder and on GitHub (`main`), except Section 2's lessons, which wait on the branch `s2/integration`.
+State on 23 December 2026. Everything is in this folder and on GitHub (`main`). Releases are described in `CHANGELOG.md`; how to make one is in `CONTRIBUTING.md`.
 
 ## Where things are
 
@@ -20,8 +20,8 @@ There is no server. Progress is saved in the browser's localStorage, so clearing
 
 ## What works
 
-- Section 1: all 16 units playable, from onboarding through lessons, rewards, streak, quests, shop and profile.
-- Sections 2 and 3: on the path with their landmarks, marked "coming soon".
+- Sections 1 and 2: all 56 units playable, from onboarding through lessons, rewards, streak, quests, shop and profile. Section 2 opens after Section 1.
+- Section 3: on the path with its landmarks, marked "coming soon".
 - All 88 landmarks drawn, named and described.
 
 ## Design
@@ -42,18 +42,17 @@ There is no server. Progress is saved in the browser's localStorage, so clearing
 
 ## Known issues
 
-- **Section 2 lessons need a Slovak proofread.** All 40 units are written and pass the tests on `s2/integration`, but no fluent speaker has read them. The same goes for Section 1.
+- **All lessons need a Slovak proofread.** They pass the tests, but no fluent speaker has read them.
 - Landmark facts come from web research with sources; no historian has checked them.
 - Drawings are simplified: window counts and proportions are approximate.
 - Speech uses the device's own Slovak voice. A device without one may sound wrong or stay silent.
 - Checked in Chrome at 320, 390 and 1280 px wide. Not yet tried on a real phone or in Safari.
-- With Section 2 merged, the build warns that the bundle is large. Load lessons per section when that lands.
+- The build warns that the bundle is large (about 210 kB compressed). Load lessons per section to fix it.
 
 ## Branches
 
 - `main`: the app.
-- `s2/integration`: Section 2 content, waiting for the proofread. It predates the landmarks, so merge `main` into it first.
-- `s2/*`, `s2b2/*`: the pieces already inside `s2/integration`.
+- Tag `archive/s2-integration`: how Section 2 was written, commit by commit. All of it is in `main`.
 - Tags `archive/r3-*`: old Section 1 content, replaced. Safe to ignore.
 
 The original Android project has not been found yet; the owner may send it later. The Figma kit (`*.fig`) in the project folder is git-ignored and exists only on this computer.

@@ -1,8 +1,8 @@
 # To do
 
 ## Next
-1. Have a fluent speaker proofread Section 2 (`s2/integration`), then merge it to `main`.
-2. Have a fluent speaker proofread Section 1.
+1. Have a fluent speaker proofread Section 1.
+2. Have a fluent speaker proofread Section 2.
 3. Try the app on a real iPhone and Android phone, including the Slovak voice.
 
 ## Then

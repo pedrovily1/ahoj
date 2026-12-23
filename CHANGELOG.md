@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0 (2026-12-23)
+
+Section 2 is here, with 40 new units through Orava, Liptov and the Tatras. It opens when you finish Section 1.
+
+- Talk about family, clothing, your home, travel, countries and jobs
+- Numbers, days of the week and months
+- The past tense, modal verbs, and the locative and instrumental cases
+
+The new lessons still need a check by a fluent Slovak speaker. Found a mistake? Please open an issue.
+
 ## 0.1.0 (2026-12-23)
 
 The first release. Section 1 is playable from start to finish.
