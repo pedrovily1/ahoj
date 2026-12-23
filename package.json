@@ -9,7 +9,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run --passWithNoTests",
-    "start": "vite --host --open"
+    "start": "vite --host --open",
+    "art": "node art/build.mjs"
   },
   "dependencies": {
     "@fontsource-variable/baloo-2": "^5.3.1",
