@@ -12,6 +12,38 @@ const unit: UnitContent = {
     { sk: 'Mám hlad. Mám smäd.', en: "I'm hungry. I'm thirsty." },
     { sk: 'Dobrú chuť!', en: 'Enjoy your meal!' },
   ],
+  tips: [
+    {
+      title: 'Verbs: jesť (to eat) and piť (to drink)',
+      text: 'Both verbs are a little irregular, so learn the forms. Put "ne-" in front to say "not": "nejem", "nepijem".',
+      table: {
+        head: ['person', 'jesť', 'piť'],
+        rows: [['ja', 'jem', 'pijem'], ['ty', 'ješ', 'piješ'], ['on / ona', 'je', 'pije'], ['my', 'jeme', 'pijeme'], ['vy', 'jete', 'pijete'], ['oni / ony', 'jedia', 'pijú']],
+      },
+      examples: [
+        { sk: 'Jem chlieb.', en: 'I eat bread.' },
+        { sk: 'Nepijem pivo.', en: "I don't drink beer." },
+      ],
+    },
+    {
+      title: 'Feminine -a becomes -u',
+      text: 'When a feminine noun in -a is the thing you eat, drink or like, it ends in -u. Masculine things and neuter nouns stay the same.',
+      examples: [
+        { sk: 'Pijem kávu.', en: 'I drink coffee. (káva)' },
+        { sk: 'Jem polievku.', en: 'I eat soup. (polievka)' },
+        { sk: 'Pijem čaj a mlieko.', en: 'I drink tea and milk. (no change)' },
+      ],
+    },
+    {
+      title: 'Mám rád / Mám rada (I like)',
+      text: 'To say you like something, use "mám rád" if you are a man and "mám rada" if you are a woman. Hunger and thirst use "mám" too.',
+      examples: [
+        { sk: 'Mám rád čaj.', en: 'I like tea. (a man speaking)' },
+        { sk: 'Nemám rada mäso.', en: "I don't like meat. (a woman speaking)" },
+        { sk: 'Mám hlad.', en: "I'm hungry." },
+      ],
+    },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['chlieb', 'bread'], ['voda', 'water'], ['káva', 'coffee'], ['čaj', 'tea'], ['mlieko', 'milk']] },

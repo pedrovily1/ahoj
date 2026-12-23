@@ -12,6 +12,30 @@ const unit: UnitContent = {
     { sk: 'Jej priezvisko je Nováková.', en: 'Her surname is Nováková.' },
     { sk: 'Volajú sa Ján a Mária.', en: 'Their names are Ján and Mária.' },
   ],
+  tips: [
+    {
+      title: 'Verbs: volať sa (to be called)',
+      text: 'Slovaks say "I call myself" rather than "my name is". The little word "sa" stays the same for every person and usually comes second in the sentence.',
+      table: {
+        head: ['person', 'volať sa'],
+        rows: [['ja', 'volám sa'], ['ty', 'voláš sa'], ['on / ona', 'volá sa'], ['my', 'voláme sa'], ['vy', 'voláte sa'], ['oni / ony', 'volajú sa']],
+      },
+      examples: [
+        { sk: 'Ako sa voláš?', en: 'What is your name? (informal)' },
+        { sk: 'Ako sa volá tvoj brat?', en: "What is your brother's name?" },
+        { sk: 'Ja sa volám Anna.', en: 'My name is Anna.' },
+      ],
+    },
+    {
+      title: 'Women\'s surnames end in -ová',
+      text: 'A woman\'s surname usually adds -ová to the family name (or -á for names ending in -ý). So Mr Novák\'s wife and daughter are both Nováková.',
+      table: { head: ['man', 'woman'], rows: [['Novák', 'Nováková'], ['Horváth', 'Horváthová'], ['Kováč', 'Kováčová']] },
+      examples: [
+        { sk: 'Jeho priezvisko je Kováč.', en: 'His surname is Kováč.' },
+        { sk: 'Jej priezvisko je Kováčová.', en: 'Her surname is Kováčová.' },
+      ],
+    },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['meno', 'name'], ['priezvisko', 'surname'], ['Volám sa…', 'My name is…'], ['Ako sa voláš?', 'What is your name? (informal)']] },

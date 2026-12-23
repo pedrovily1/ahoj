@@ -3,7 +3,7 @@ import type { UnitContent } from '../unitContent'
 const unit: UnitContent = {
   description: 'Say what you see, have, want, look for and wait for, using the accusative of all three genders.',
   guidebook: [
-    { sk: 'Vidím brata.', en: 'I see my brother. (people and animals: -a)' },
+    { sk: 'Vidím brata.', en: 'I see my brother. (masculine people and animals: -a)' },
     { sk: 'Mám sestru.', en: 'I have a sister. (feminine -a → -u)' },
     { sk: 'Chcem auto.', en: 'I want a car. (neuter: no change)' },
     { sk: 'Hľadám kľúč.', en: 'I am looking for a key. (masculine things: no change)' },
@@ -11,6 +11,38 @@ const unit: UnitContent = {
     { sk: 'Čakám na mamu.', en: 'I am waiting for my mum.' },
     { sk: 'Chcem novú knihu.', en: 'I want a new book. (adjectives change too: -ú)' },
     { sk: 'Vidíš toho psa?', en: 'Do you see that dog?' },
+  ],
+  tips: [
+    {
+      title: 'The accusative: the thing you see, have or want',
+      text: 'The object of verbs like vidím, mám, chcem, hľadám changes its ending. Masculine people and animals add -a, feminine -a becomes -u, and masculine things and neuter nouns stay the same.',
+      table: {
+        head: ['', 'word', 'accusative'],
+        rows: [['masculine, people and animals', 'brat, pes', 'brata, psa'], ['masculine, things', 'dom, kľúč', 'dom, kľúč'], ['feminine', 'sestra, kniha', 'sestru, knihu'], ['neuter', 'auto, dievča', 'auto, dievča']],
+      },
+      examples: [
+        { sk: 'Vidím brata.', en: 'I see my brother.' },
+        { sk: 'Hľadám knihu.', en: 'I am looking for a book.' },
+        { sk: 'Chcem auto.', en: 'I want a car.' },
+      ],
+    },
+    {
+      title: 'Adjectives follow the noun',
+      text: 'An adjective in front of the object changes with it: -ého for masculine people and animals, -ú for feminine. The rest keep their usual ending.',
+      table: {
+        head: ['', 'accusative'],
+        rows: [['masculine, people and animals', 'dobrého kamaráta'], ['masculine, things', 'nový dom'], ['feminine', 'novú knihu'], ['neuter', 'nové auto']],
+      },
+    },
+    {
+      title: 'Čakám na… (I am waiting for…)',
+      text: 'Unlike English "wait for", Slovak uses "na" with the same accusative forms.',
+      examples: [
+        { sk: 'Čakám na autobus.', en: 'I am waiting for the bus.' },
+        { sk: 'Čakám na mamu.', en: 'I am waiting for my mum.' },
+        { sk: 'Na koho čakáš?', en: 'Who are you waiting for?' },
+      ],
+    },
   ],
   levels: [
     [
@@ -25,7 +57,7 @@ const unit: UnitContent = {
       { kind: 'choice', prompt: '"Hľadám otca" means…', choices: ['I am looking for my father', 'I am waiting for my father', 'I see my father'], answer: 0 },
       { kind: 'translate', prompt: 'Vidím brata', from: 'sk', answers: ['I see my brother', 'I see a brother', 'I see the brother', 'I can see my brother', 'I can see the brother', 'I can see a brother'] },
       { kind: 'translate', prompt: 'Mám sestru', from: 'sk', answers: ['I have a sister', "I've got a sister", 'I have got a sister'] },
-      { kind: 'translate', prompt: 'Chcem vodu', from: 'sk', answers: ['I want water', 'I want some water', 'I want the water', 'I want a water'] },
+      { kind: 'translate', prompt: 'Chcem vodu', from: 'sk', answers: ['I want water', 'I want some water', 'I want the water'] },
       { kind: 'translate', prompt: 'Hľadám mamu', from: 'sk', answers: ['I am looking for my mum', "I'm looking for my mum", 'I am looking for my mom', "I'm looking for my mom", 'I am looking for mum', "I'm looking for mum", 'I am looking for mom', "I'm looking for mom"] },
       { kind: 'translate', prompt: 'Vidím auto', from: 'sk', answers: ['I see a car', 'I see the car', 'I can see a car', 'I can see the car'] },
       { kind: 'translate', prompt: 'I have a dog', from: 'en', answers: ['Mám psa', 'Ja mám psa'] },

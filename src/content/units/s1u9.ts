@@ -12,6 +12,38 @@ const unit: UnitContent = {
     { sk: 'Domy sú veľké.', en: 'The houses are big.' },
     { sk: 'nové autá', en: 'new cars' },
   ],
+  tips: [
+    {
+      title: 'Verbs: byť (to be) in the plural',
+      text: 'Here are the plural forms of "byť". As with "som" and "si", you can usually drop the pronoun: "Sme kamaráti." "Oni" means "they" for men or a mixed group, "ony" for women only.',
+      table: { head: ['person', 'byť'], rows: [['my', 'sme'], ['vy', 'ste'], ['oni / ony', 'sú']] },
+      examples: [
+        { sk: 'My sme kamaráti.', en: 'We are friends.' },
+        { sk: 'Vy ste bratia?', en: 'Are you brothers?' },
+        { sk: 'To sú moje sestry.', en: 'These are my sisters.' },
+      ],
+    },
+    {
+      title: 'Plural nouns',
+      text: 'Most masculine and feminine nouns add -y or -i, neuter nouns in -o change it to -á. Groups of men usually take -i, and a few words are irregular, so learn them as pairs.',
+      table: {
+        head: ['one', 'many'],
+        rows: [['dom', 'domy'], ['chlapec', 'chlapci'], ['brat', 'bratia'], ['žena', 'ženy'], ['auto', 'autá'], ['dieťa', 'deti']],
+      },
+    },
+    {
+      title: 'Plural adjectives',
+      text: 'In the plural an adjective ends in -é, except with groups of men (or men and women together), where it ends in -í.',
+      table: {
+        head: ['', 'adjective', 'example'],
+        rows: [['men', '-í', 'vysokí muži'], ['everything else', '-é', 'mladé ženy, veľké domy, nové autá']],
+      },
+      examples: [
+        { sk: 'Muži sú vysokí.', en: 'The men are tall.' },
+        { sk: 'Domy sú staré.', en: 'The houses are old.' },
+      ],
+    },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['muži', 'men'], ['ženy', 'women'], ['chlapci', 'boys'], ['dievčatá', 'girls'], ['deti', 'children']] },
