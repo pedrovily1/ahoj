@@ -143,7 +143,7 @@ export function StreakPanel({ progress, onClose }: StreakPanelProps) {
                 <p className="text-xs font-medium text-slate-600">Applied automatically if you miss a day</p>
               </div>
             </div>
-            <span className="rounded-xl bg-white px-3 py-1 text-sm font-extrabold text-sky-700 ring-1 ring-sky-200">
+            <span className="shrink-0 whitespace-nowrap rounded-xl bg-white px-3 py-1 text-sm font-extrabold text-sky-700 ring-1 ring-sky-200">
               {progress.freezes} / 2
             </span>
           </div>
