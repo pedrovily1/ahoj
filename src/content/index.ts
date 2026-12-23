@@ -1,20 +1,8 @@
-// Owned by Grok. Stub: replace with the real curriculum.
 import type { Unit } from '../types'
+import { unit1 } from './unit1'
+import { unit2 } from './unit2'
+import { unit3 } from './unit3'
+import { unit4 } from './unit4'
+import { unit5 } from './unit5'
 
-export const units: Unit[] = [
-  {
-    id: 'u1',
-    title: 'Pozdravy',
-    description: 'Greetings',
-    lessons: [
-      {
-        id: 'u1-l1',
-        title: 'Ahoj!',
-        exercises: [
-          { kind: 'choice', prompt: 'What does "Ahoj" mean?', choices: ['Hello', 'Thanks', 'Goodbye forever'], answer: 0 },
-          { kind: 'translate', prompt: 'Thank you', from: 'en', answers: ['Ďakujem'] },
-        ],
-      },
-    ],
-  },
-]
+export const units: Unit[] = [unit1, unit2, unit3, unit4, unit5]
