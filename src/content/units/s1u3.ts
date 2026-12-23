@@ -14,6 +14,26 @@ const unit: UnitContent = {
     { sk: 'dobrý, nový, veľký, malý', en: 'good, new, big, small (masculine -ý)' },
     { sk: 'Môj otec je dobrý muž.', en: 'My father is a good man.' },
   ],
+  tips: [
+    {
+      title: 'Nouns have a gender',
+      text: 'Every Slovak noun is masculine, feminine or neuter, even for things. Most masculine nouns end in a consonant: brat, otec, dom, stôl, telefón.',
+      examples: [
+        { sk: 'Dom je nový.', en: 'The house is new.' },
+        { sk: 'Stôl je veľký.', en: 'The table is big.' },
+      ],
+    },
+    {
+      title: 'Masculine words: -ý and môj',
+      text: 'Words that describe a masculine noun take the masculine form: adjectives end in -ý, and "my" is môj. This works both before the noun and after je.',
+      table: { head: ['English', 'masculine'], rows: [['my', 'môj'], ['good', 'dobrý'], ['new', 'nový'], ['big', 'veľký'], ['small', 'malý']] },
+      examples: [
+        { sk: 'To je môj brat.', en: 'This is my brother.' },
+        { sk: 'Môj dom je veľký.', en: 'My house is big.' },
+        { sk: 'Môj otec je dobrý muž.', en: 'My father is a good man.' },
+      ],
+    },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'Which word means "brother"?', choices: ['brat', 'otec', 'syn'], answer: 0 },

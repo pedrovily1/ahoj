@@ -12,6 +12,29 @@ const unit: UnitContent = {
     { sk: 'Som smutný. / Som smutná.', en: 'I am sad. (a man / a woman speaking)' },
     { sk: 'Nie je nízky.', en: 'He is not short.' },
   ],
+  tips: [
+    {
+      title: 'Kto je to? — who, not what',
+      text: 'Use kto ("who") for people and čo ("what") for things. The answer works the same way: To je… or Je to…',
+      examples: [
+        { sk: 'Kto je to? To je môj otec.', en: 'Who is it? That is my father.' },
+        { sk: 'Je to moja kamarátka.', en: 'It is my friend.' },
+      ],
+    },
+    {
+      title: 'Describing people',
+      text: 'The adjective matches the person: a man says Som smutný, a woman says Som smutná. Dieťa and dievča are neuter, so they take -é.',
+      table: {
+        head: ['English', 'man', 'woman', 'child / girl'],
+        rows: [['young', 'mladý', 'mladá', 'mladé'], ['tall', 'vysoký', 'vysoká', 'vysoké'], ['nice', 'milý', 'milá', 'milé'], ['happy', 'šťastný', 'šťastná', 'šťastné']],
+      },
+      examples: [
+        { sk: 'Môj brat je vysoký.', en: 'My brother is tall.' },
+        { sk: 'Som šťastná.', en: 'I am happy. (a woman speaking)' },
+        { sk: 'Dievča je šťastné.', en: 'The girl is happy.' },
+      ],
+    },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'What does "Kto je to?" mean?', choices: ['Who is it?', 'What is it?', 'How are you?', 'Where is it?'], answer: 0 },
@@ -69,9 +92,8 @@ const unit: UnitContent = {
       { kind: 'translate', prompt: 'The child is sad.', from: 'en', answers: ['Dieťa je smutné.', 'To dieťa je smutné.'] },
       {
         kind: 'translate', prompt: 'Moja mama je nízka, ale môj otec je vysoký.', from: 'sk',
-        answers: ['My mom is short, but my father is tall.', 'My mom is short but my father is tall.', 'My mother is short, but my father is tall.',
-          'My mother is short but my father is tall.', 'My mom is short, but my dad is tall.', 'My mom is short but my dad is tall.',
-          'My mum is short, but my dad is tall.', 'My mum is short but my father is tall.'],
+        answers: ['mom', 'mum', 'mother'].flatMap((m) => ['father', 'dad'].flatMap((f) =>
+          [`My ${m} is short, but my ${f} is tall.`, `My ${m} is short but my ${f} is tall.`])),
       },
       {
         kind: 'translate', prompt: 'Dedko je starý, ale veľmi milý.', from: 'sk',
@@ -84,7 +106,7 @@ const unit: UnitContent = {
       },
       { kind: 'translate', prompt: 'Je mladá a šťastná.', from: 'sk', answers: ['She is young and happy.', "She's young and happy."] },
       { kind: 'match', pairs: [['babka', 'grandma'], ['dedko', 'grandpa'], ['kamarát', 'friend (a man)'], ['kamarátka', 'friend (a woman)']] },
-      { kind: 'match', pairs: [['šťastný muž', 'happy man'], ['šťastná žena', 'happy woman'], ['šťastné dieťa', 'happy child']] },
+      { kind: 'match', pairs: [['šťastný muž', 'happy man'], ['šťastná žena', 'happy woman'], ['šťastné dieťa', 'happy child'], ['smutný chlapec', 'sad boy']] },
       { kind: 'match', pairs: [['on', 'he'], ['ona', 'she'], ['ono', 'it'], ['ja', 'I']] },
       { kind: 'listen', sk: 'Babka je stará, ale šťastná.', answers: ['Babka je stará, ale šťastná.'] },
       { kind: 'listen', sk: 'Môj kamarát je veľmi milý.', answers: ['Môj kamarát je veľmi milý.'] },

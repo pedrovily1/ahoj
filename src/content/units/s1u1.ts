@@ -16,6 +16,27 @@ const unit: UnitContent = {
     { sk: 'Si dievča.', en: 'You are a girl.' },
     { sk: 'To nie je chlapec.', en: 'That is not a boy.' },
   ],
+  tips: [
+    {
+      title: 'Verbs: byť (to be)',
+      text: 'Slovak has no words for "a" or "the": "To je muž" is simply "That is a man". The verb byť changes with the person, so the pronoun (ja, ty) is usually left out.',
+      table: { head: ['person', 'byť'], rows: [['ja (I)', 'som'], ['ty (you)', 'si'], ['on, ona, to (he, she, it)', 'je']] },
+      examples: [
+        { sk: 'Som chlapec.', en: 'I am a boy.' },
+        { sk: 'Si dievča.', en: 'You are a girl.' },
+        { sk: 'To je žena.', en: 'That is a woman.' },
+      ],
+    },
+    {
+      title: 'Saying "not"',
+      text: 'Put nie in front of the verb. It is written as a separate word: nie som, nie si, nie je.',
+      table: { head: ['yes', 'no'], rows: [['som', 'nie som'], ['si', 'nie si'], ['je', 'nie je']] },
+      examples: [
+        { sk: 'Nie som muž.', en: 'I am not a man.' },
+        { sk: 'To nie je chlapec.', en: 'That is not a boy.' },
+      ],
+    },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'What does "Ahoj" mean?', choices: ['Hi', 'Thank you', 'Please'], answer: 0 },

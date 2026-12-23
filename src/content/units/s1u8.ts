@@ -12,6 +12,30 @@ const unit: UnitContent = {
     { sk: 'Je to tvoje auto?', en: 'Is that your car? (a yes/no question: just raise your voice)' },
     { sk: 'Si zo Slovenska?', en: 'Are you from Slovakia? (informal)' },
   ],
+  tips: [
+    {
+      title: 'Question words',
+      text: 'Put the question word first, then the verb. There is no helper verb like English "do".',
+      table: {
+        head: ['Slovak', 'English'],
+        rows: [['kto', 'who'], ['čo', 'what'], ['kde', 'where'], ['ako', 'how'], ['prečo', 'why'], ['kedy', 'when'], ['odkiaľ', 'where from']],
+      },
+      examples: [
+        { sk: 'Kde je auto?', en: 'Where is the car?' },
+        { sk: 'Odkiaľ si?', en: 'Where are you from?' },
+        { sk: 'Kedy je koncert?', en: 'When is the concert?' },
+      ],
+    },
+    {
+      title: 'Yes/no questions',
+      text: 'To ask a yes/no question, raise your voice at the end. You can keep the word order of the statement or put the verb first: To je tvoje auto? / Je to tvoje auto?',
+      examples: [
+        { sk: 'Je to tvoj brat?', en: 'Is that your brother?' },
+        { sk: 'Si zo Slovenska?', en: 'Are you from Slovakia?' },
+        { sk: 'Je Peter z Bratislavy?', en: 'Is Peter from Bratislava?' },
+      ],
+    },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'What does "kde" mean?', choices: ['where', 'who', 'what', 'how'], answer: 0 },
@@ -46,7 +70,7 @@ const unit: UnitContent = {
       },
       { kind: 'match', pairs: [['kto', 'who'], ['čo', 'what'], ['kde', 'where'], ['ako', 'how']] },
       { kind: 'match', pairs: [['tu', 'here'], ['tam', 'there'], ['áno', 'yes'], ['nie', 'no']] },
-      { kind: 'match', pairs: [['Kde si?', 'Where are you?'], ['Kto si?', 'Who are you?'], ['Ako sa máš?', 'How are you?']] },
+      { kind: 'match', pairs: [['Kde si?', 'Where are you?'], ['Kto si?', 'Who are you?'], ['Ako sa máš?', 'How are you?'], ['Čo je to?', 'What is it?']] },
       { kind: 'listen', sk: 'Kde je auto?', answers: ['Kde je auto?'] },
       { kind: 'listen', sk: 'Je to tvoja kniha?', answers: ['Je to tvoja kniha?'] },
       { kind: 'listen', sk: 'Ako sa máš?', answers: ['Ako sa máš?'] },
@@ -79,8 +103,8 @@ const unit: UnitContent = {
           'Where is your mum now?', "Where's your mum now?"],
       },
       { kind: 'match', pairs: [['prečo', 'why'], ['kedy', 'when'], ['odkiaľ', 'where from'], ['kde', 'where']] },
-      { kind: 'match', pairs: [['dnes', 'today'], ['zajtra', 'tomorrow'], ['teraz', 'now']] },
-      { kind: 'match', pairs: [['Odkiaľ si?', 'Where are you from?'], ['Prečo si smutný?', 'Why are you sad?'], ['Kedy je koncert?', 'When is the concert?']] },
+      { kind: 'match', pairs: [['dnes', 'today'], ['zajtra', 'tomorrow'], ['teraz', 'now'], ['tu', 'here']] },
+      { kind: 'match', pairs: [['Odkiaľ si?', 'Where are you from?'], ['Prečo si smutný?', 'Why are you sad?'], ['Kedy je koncert?', 'When is the concert?'], ['Si šťastný?', 'Are you happy?']] },
       { kind: 'listen', sk: 'Odkiaľ si?', answers: ['Odkiaľ si?'] },
       { kind: 'listen', sk: 'Prečo si smutný?', answers: ['Prečo si smutný?'] },
       { kind: 'listen', sk: 'Kedy je koncert?', answers: ['Kedy je koncert?'] },
