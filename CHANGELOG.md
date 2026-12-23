@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+Section 3 is here, so the whole course of 88 units is playable.
+
+- 32 new units: giving instructions, the future, sports, feelings, directions, transport, restaurants, shopping, the office, the news, everyday idioms and proverbs
+- New grammar: the imperative, the dative, both ways to talk about the future, *ktorý* sentences, *svoj*, and passive forms
+- Sections 1 and 2 proofread: wrong options that were also right are fixed, and more natural answers are accepted
 - Shorter lessons: 8 exercises, or 10 for a unit trophy, going from easy to hard
 - Slovak plays by itself, and when you tap a word, tile, answer or pair
 - Tap a word in a Slovak sentence to see what it means

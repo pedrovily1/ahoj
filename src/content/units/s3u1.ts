@@ -105,7 +105,7 @@ const unit: UnitContent = {
       { kind: 'choice', prompt: 'Complete: "___ ticho, dieťa spí." (Be quiet, informal)', choices: ['Buď', 'Byť', 'Budeš'], answer: 0 },
       { kind: 'choice', prompt: '"Poďme domov!" means…', choices: ["Let's go home!", 'Go home!', 'We went home.'], answer: 0 },
       { kind: 'choice', prompt: 'Which is the natural way to say "Don\'t buy bread!" to a friend?', choices: ['Nekupuj chlieb!', 'Nie kúp chlieb!', 'Nekupovať chlieb!'], answer: 0 },
-      { kind: 'choice', prompt: 'Complete: "Tu ___, prosím." (Don\'t smoke here, formal)', choices: ['nefajčite', 'nefajčiť', 'nefajčíte'], answer: 0 },
+      { kind: 'choice', prompt: 'Complete: "Tu ___, prosím." (Don\'t smoke here, formal)', choices: ['nefajčite', 'nefajči', 'nefajčíte'], answer: 0 },
       { kind: 'choice', prompt: 'Complete: "Deti, ___ opatrné!" (be careful)', choices: ['buďte', 'buď', 'budú'], answer: 0 },
       { kind: 'choice', prompt: 'How do you say "Let\'s start!"?', choices: ['Začnime!', 'Začni!', 'Začnite!'], answer: 0 },
       { kind: 'choice', prompt: 'What does "Nehovor o tom." mean?', choices: ["Don't talk about it.", "He doesn't talk about it.", "Let's not go."], answer: 0 },

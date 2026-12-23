@@ -22,8 +22,7 @@ There is no server. Progress is saved in the browser's localStorage, so clearing
 
 ## What works
 
-- Sections 1 and 2: all 56 units playable, from onboarding through lessons, rewards, streak, quests, shop and profile. Section 2 opens after Section 1.
-- Section 3: on the path with its landmarks, marked "coming soon".
+- Sections 1, 2 and 3: all 88 units playable, from onboarding through lessons, rewards, streak, quests, shop and profile. Each section opens after the one before.
 - All 88 landmarks drawn, named and described.
 
 ## Design
@@ -52,7 +51,7 @@ There is no server. Progress is saved in the browser's localStorage, so clearing
 
 ## Known issues
 
-- **All lessons need a Slovak proofread.** They pass the tests, but no fluent speaker has read them.
+- **All lessons still need a fluent speaker.** Claude proofread all 88 units and ran a Slovak spelling dictionary over them, but no fluent speaker has read them. Short lists of doubts: `docs/reports/s1-s2-proofread.md` and `docs/reports/s3-content.md`.
 - Landmark facts come from web research with sources; no historian has checked them.
 - Drawings are simplified: window counts and proportions are approximate.
 - Speech uses the device's own Slovak voice. A device without one may sound wrong or stay silent.

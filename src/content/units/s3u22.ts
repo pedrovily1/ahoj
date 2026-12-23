@@ -15,14 +15,14 @@ const unit: UnitContent = {
   tips: [
     {
       title: 'Numbers change too',
-      text: 'Like nouns, numbers have case endings. From five up, the pattern is the same for all: -ich, -im, -imi.',
+      text: 'Like nouns, numbers have case endings. The form after bez (without) and o (about) is the same, and it is also used after pre for a group of people: pre dvoch. From five up, the endings are always -ich, -im, -imi.',
       table: {
-        head: ['case', '2', '3', '4', '5'],
+        head: ['number', 'bez, o', 'to', 'with'],
         rows: [
-          ['of, without, for (men)', 'dvoch', 'troch', 'štyroch', 'piatich'],
-          ['to (dative)', 'dvom', 'trom', 'štyrom', 'piatim'],
-          ['about, in (locative)', 'dvoch', 'troch', 'štyroch', 'piatich'],
-          ['with (instrumental)', 'dvoma', 'troma / tromi', 'štyrmi', 'piatimi'],
+          ['2', 'dvoch', 'dvom', 'dvoma'],
+          ['3', 'troch', 'trom', 'tromi'],
+          ['4', 'štyroch', 'štyrom', 'štyrmi'],
+          ['5', 'piatich', 'piatim', 'piatimi'],
         ],
       },
       examples: [

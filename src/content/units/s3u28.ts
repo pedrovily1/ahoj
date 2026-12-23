@@ -20,11 +20,11 @@ const unit: UnitContent = {
       table: {
         head: ['verb', 'English', 'person'],
         rows: [
-          ['maľovať, namaľovať', 'to paint', 'maliar / maliarka'],
-          ['písať, napísať', 'to write', 'spisovateľ / spisovateľka'],
-          ['spievať, zaspievať', 'to sing', 'spevák / speváčka'],
-          ['hrať, zahrať', 'to play, act', 'herec / herečka'],
-          ['fotiť, odfotiť', 'to photograph', 'fotograf / fotografka'],
+          ['namaľovať', 'to paint', 'maliar, maliarka'],
+          ['napísať', 'to write', 'autor, autorka'],
+          ['zaspievať', 'to sing', 'spevák, speváčka'],
+          ['zahrať', 'to play, act', 'herec, herečka'],
+          ['odfotiť', 'to take a photo', 'fotograf, fotografka'],
         ],
       },
       examples: [
