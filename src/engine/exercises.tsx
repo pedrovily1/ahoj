@@ -25,12 +25,23 @@ function tile(selected: boolean) {
 export function Choice({ exercise, selected, pick }: {
   exercise: Kind<'choice'>; selected: number; pick(index: number): void
 }) {
+  // Shuffled display order, so the answer's position in the content is never a tell.
+  const [order] = useState(() => shuffled(exercise.choices.map((_, i) => i)))
   return <>
     <h2 className={heading}>{exercise.prompt}</h2>
-    {exercise.choices.map((choice, i) =>
+    {order.map(i =>
       <button key={i} type="button" className={tile(selected === i)}
-        aria-pressed={selected === i} onClick={() => pick(i)}>{choice}</button>)}
+        aria-pressed={selected === i} onClick={() => pick(i)}>{exercise.choices[i]}</button>)}
   </>
+}
+
+function shuffled<T>(items: T[]): T[] {
+  const a = [...items]
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[a[i], a[j]] = [a[j], a[i]]
+  }
+  return a
 }
 
 function Answer({ value, onChange, lang }: TextProps & { lang: string }) {
@@ -65,14 +76,7 @@ export function Match({ pairs, links, update }: {
   pairs: Kind<'match'>['pairs']; links: number[]; update(links: number[]): void
 }) {
   const [left, select] = useState(-1)
-  const [order] = useState(() => {
-    const indices = pairs.map((_, i) => i)
-    for (let i = indices.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1))
-      ;[indices[i], indices[j]] = [indices[j], indices[i]]
-    }
-    return indices
-  })
+  const [order] = useState(() => shuffled(pairs.map((_, i) => i)))
 
   function pair(right: number) {
     update(links.map((current, i) => i === left ? right : current === right ? -1 : current))
