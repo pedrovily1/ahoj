@@ -30,7 +30,7 @@ export const unit13: Unit = {
         { kind: 'choice', prompt: 'One thing hurts → "bolí", more things → "bolia". "My teeth hurt" is…', choices: ['Bolia ma zuby', 'Bolí ma zuby', 'Bolím zuby'], answer: 0 },
         { kind: 'translate', prompt: 'My head hurts', from: 'en', answers: ['Bolí ma hlava', 'Hlava ma bolí'] },
         { kind: 'listen', sk: 'Bolí ma brucho', answers: ['Bolí ma brucho'] },
-        { kind: 'translate', prompt: 'I am ill (woman speaking)', from: 'en', answers: ['Som chorá'] },
+        { kind: 'translate', prompt: 'I am ill (woman speaking)', from: 'en', answers: ['Som chorá', 'Ja som chorá'] },
         { kind: 'translate', prompt: 'Mám horúčku', from: 'sk', answers: ['I have a fever', 'I have a temperature', "I've got a fever", "I've got a temperature"] },
         { kind: 'choice', prompt: '"Je mi zle" means…', choices: ['I feel sick', 'I am late', 'I am cold'], answer: 0 },
         { kind: 'listen', sk: 'Som chorý', answers: ['Som chorý'] },
