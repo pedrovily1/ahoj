@@ -1,11 +1,10 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
 import { speak } from '../engine'
-import { landmarks } from '../content/landmarks'
 import type { Unit } from '../types'
 import { bigKey } from './colors'
 import { ExerciseList } from './ExerciseList'
 import { CloseIcon, SpeakerIcon } from './Icons'
-import { LandmarkArt } from './Landmark'
+import { LandmarkFigure } from './Landmark'
 
 interface GuidebookDialogProps {
   unit: Unit
@@ -22,7 +21,6 @@ const FOCUSABLE_SELECTOR =
 export function GuidebookDialog({ unit, dev, sectionTitle, unitNumber, colors, onClose }: GuidebookDialogProps) {
   const dialogRef = useRef<HTMLDivElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
-  const landmark = landmarks[unit.id]
 
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null
@@ -92,27 +90,7 @@ export function GuidebookDialog({ unit, dev, sectionTitle, unitNumber, colors, o
           </div>
         </div>
 
-        <figure className="bg-[color-mix(in_srgb,var(--c)_14%,white)] px-5 pb-6 pt-4">
-          <LandmarkArt unitId={unit.id} className="mx-auto w-full max-w-72" />
-          <figcaption className="mt-3">
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => speak(landmark.sk)}
-                aria-label={`Listen to ${landmark.sk}`}
-                className="key grid h-11 w-11 shrink-0 place-items-center rounded-2xl text-white"
-              >
-                <SpeakerIcon />
-              </button>
-              <div className="min-w-0">
-                <h3 lang="sk" className="font-display text-2xl font-extrabold leading-tight">{landmark.sk}</h3>
-                <p className="font-bold leading-snug">{landmark.en}</p>
-              </div>
-            </div>
-            <p className="mt-3 text-base font-medium leading-relaxed">{landmark.fact}</p>
-            <p className="mt-1 text-[15px] font-bold text-soft">{landmark.place}</p>
-          </figcaption>
-        </figure>
+        <LandmarkFigure unitId={unit.id} />
 
         <div className="space-y-8 px-5 py-6">
           <p className="text-lg font-semibold leading-snug">{unit.description}</p>

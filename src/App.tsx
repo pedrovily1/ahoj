@@ -1,7 +1,7 @@
 // Owned by Claude (lead): wires the modules together.
 import { useEffect, useState } from 'react'
 import { loadUnit, sections } from './content'
-import { slotIds, unitPool, unitsBefore } from './course'
+import { slotIds, unitFinishedBy, unitPool, unitsBefore } from './course'
 import { buildLesson, canRecognise, lacksSlovakVoice, LessonPlayer, unlockSpeech } from './engine'
 import { useProgress } from './progress'
 import { useSetting } from './settings'
@@ -12,6 +12,7 @@ interface AfterLessonSnapshot {
   streak: number
   streakStatus: StreakStatus
   quests: Quest[]
+  postcard?: string // the unit this lesson finished
 }
 
 /** How many earlier units a lesson draws on for practice and known words. */
@@ -63,7 +64,7 @@ export default function App() {
       const canListen = !lacksSlovakVoice()
       const lesson = buildLesson({
         slotId, node: full.nodes.find((n) => n.id === node.id) ?? node, unit: full, mistakes: progress.mistakes,
-        earlier: before.flatMap(unitPool), canListen, canSpeak: canListen && canRecognise(),
+        earlier: before.flatMap(unitPool), canListen, canSpeak: canListen && canRecognise() && navigator.onLine,
       })
       setPlaying({ lesson, devNode: devSlot && node.id })
     })
@@ -93,6 +94,7 @@ export default function App() {
         streak: progress.streak,
         streakStatus: progress.streakStatus,
         quests: progress.quests.map((q) => ({ ...q })),
+        postcard: unitFinishedBy(sections, progress.completed, result.lessonId)?.id,
       })
       progress.record(result)
     }

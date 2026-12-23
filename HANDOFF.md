@@ -12,13 +12,15 @@ State on 23 December 2026. Everything is in this folder and on GitHub (`main`). 
 | Landmark drawings | drawn in `art/`, written to `public/landmarks/` by `npm run art` |
 | Lesson engine (exercises, speech, session order) | `src/engine/` |
 | Voice, speech recognition, sounds | `src/engine/speech.ts`, `src/engine/sounds.ts` |
+| Home screen app, offline use | `src/install.ts`, `pwa/sw.js`, `offline()` in `vite.config.ts`, `public/manifest.webmanifest` |
+| Backup and restore, postcards | `src/ui/Backup.tsx`, `src/ui/Postcards.tsx` |
 | Device settings, developer mode | `src/settings.ts`, `src/ui/ExerciseList.tsx` |
 | XP, streak, gems, quests, saved progress | `src/progress/`, rules in `docs/course/app-mechanics.md` |
 | Screens | `src/ui/` (`index.tsx` holds the shell and the path) |
 | Stork, icons, landscapes | `src/ui/Stork.tsx`, `Icons.tsx`, `Scenery.tsx` |
 | Colours, fonts, 3D buttons, animations | `src/index.css`, `src/ui/colors.ts` |
 
-There is no server. Progress is saved in the browser's localStorage, so clearing site data erases it.
+There is no server. Progress is saved in the browser's localStorage, so clearing site data erases it unless the learner saved a backup file (Profile).
 
 ## What works
 
@@ -38,6 +40,10 @@ There is no server. Progress is saved in the browser's localStorage, so clearing
 ## How lessons load
 
 `sections` in `src/content/index.ts` holds only the structure of the course, so the path draws at once. `loadUnit(id)` downloads one unit when a lesson or guidebook opens, and `App.tsx` fetches the current and next unit ahead of time.
+
+## Offline use
+
+Each build writes `dist/sw.js`, which saves every file of that build on the device. Online, the newest page always wins. A new version's files wait until all Ahoj windows are closed, so a running app never loses files. It runs only in a build, not in `npm run dev`; try it with `npm run build` and `npm run preview`.
 
 ## Publish the site
 
@@ -61,7 +67,5 @@ There is no server. Progress is saved in the browser's localStorage, so clearing
 ## Branches
 
 - `main`: the app.
-- Tag `archive/s2-integration`: how Section 2 was written, commit by commit. All of it is in `main`.
-- Tags `archive/r3-*`: old Section 1 content, replaced. Safe to ignore.
 
 Design files (`*.fig`) are git-ignored and are not part of the repository.

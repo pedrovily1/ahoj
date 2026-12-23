@@ -43,6 +43,13 @@ describe('UI v3 helpers', () => {
 
     expect(
       computeAfterLessonSteps(
+        { streak: 7, streakStatus: 'extended', quests: [], postcard: 's1u1' },
+        { streak: 7, streakStatus: 'extended', quests: [] },
+      ),
+    ).toEqual(['postcard'])
+
+    expect(
+      computeAfterLessonSteps(
         { streak: 7, streakStatus: 'extended', quests: [q1After] },
         { streak: 7, streakStatus: 'extended', quests: [{ ...q1After, claimed: true }] },
       ),

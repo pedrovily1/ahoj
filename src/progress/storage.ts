@@ -33,19 +33,18 @@ function valid(s: ProgressState) {
       && [1,2,3].includes(r.lessonsLeft)))
 }
 
-export function load(now: Date, store?: Store): ProgressState {
+/** Saved text (version 2, or the older version 1) as progress, or null when it is damaged or not ours. */
+function parse(text: string, version: 1 | 2, now: Date): ProgressState | null {
   const fresh = freshState(now)
   try {
-    store ??= globalThis.localStorage
-    const raw = store?.getItem(STORAGE_KEY)
-    const { v, ...s } = JSON.parse(raw ?? store?.getItem('ahoj.progress.v1') ?? 'null')
-    if (v !== (raw == null ? 1 : 2) || !count(s.xp) || !count(s.streak) || !strings(s.completed)
-      || !(s.lastDay === null ? !s.streak : day(s.lastDay))) return fresh
+    const { v, ...s } = JSON.parse(text)
+    if (v !== version || !count(s.xp) || !count(s.streak) || !strings(s.completed)
+      || !(s.lastDay === null ? !s.streak : day(s.lastDay))) return null
     if (v === 1) s.mistakes ??= []
-    if (!Array.isArray(s.mistakes) || !s.mistakes.every(exercise)) return fresh
+    if (!Array.isArray(s.mistakes) || !s.mistakes.every(exercise)) return null
     s.completed = [...new Set(s.completed)]
     s.mistakes = s.mistakes.slice(0, MAX_MISTAKES)
-    if (v === 2) return valid(s as ProgressState) ? advance(s as ProgressState, now) : fresh
+    if (v === 2) return valid(s as ProgressState) ? advance(s as ProgressState, now) : null
     const { xp, streak, lastDay, completed, mistakes } = s
     // v1 had consecutive lesson days but no itemized XP history.
     const migrated = { ...fresh, xp, streak, lastDay, completed, mistakes, best: streak }
@@ -55,13 +54,31 @@ export function load(now: Date, store?: Store): ProgressState {
     }
     return advance(migrated, now)
   } catch {
-    return fresh
+    return null
   }
 }
 
+export function load(now: Date, store?: Store): ProgressState {
+  try {
+    store ??= globalThis.localStorage
+    const raw = store?.getItem(STORAGE_KEY)
+    const saved = raw == null ? parse(store?.getItem('ahoj.progress.v1') ?? '', 1, now) : parse(raw, 2, now)
+    if (saved) return saved
+  } catch {
+    // Storage blocked: start fresh.
+  }
+  return freshState(now)
+}
+
+/** The text that is stored on the device, and in a backup file. */
+export const serialize = (state: ProgressState) => JSON.stringify({ ...state, v: 2 })
+
+/** A backup file's text as progress, or null when it is not an Ahoj backup. */
+export const readBackup = (text: string, now: Date) => parse(text, 2, now)
+
 export function save(state: ProgressState, store?: Store) {
   try {
-    (store ?? globalThis.localStorage)?.setItem(STORAGE_KEY, JSON.stringify({ ...state, v: 2 }))
+    (store ?? globalThis.localStorage)?.setItem(STORAGE_KEY, serialize(state))
   } catch {
     // Quota or private mode: keep progress in memory.
   }

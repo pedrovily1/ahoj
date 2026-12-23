@@ -75,6 +75,14 @@ The app is local-first (no server yet), so everything below runs on the device f
 - One speaking exercise per lesson where the browser can recognise Slovak. Checking is lenient, with three tries.
 - "Can't listen now" and "Can't speak now" swap those exercises for silent ones, with no penalty.
 
+### 13. Postcards
+- Finishing a unit collects its landmark as a postcard, shown first in the after-lesson sequence. The album is on the
+  profile; landmarks still to come are shadows. It is worked out from the finished lessons, so nothing extra is saved.
+
+### 14. Backup
+- The learner can save all progress to a file and restore it. Restoring replaces everything, so it first shows what the
+  file and the device hold. A damaged or foreign file is refused. Also offered on the welcome screen, for a new device.
+
 ## Not adopted (and why)
 - **Energy / hearts**: exists to limit free practice and sell a subscription; its rewards are tuned
   by predicted willingness to pay. Ahoj has nothing to sell, so learners can practise without limits.

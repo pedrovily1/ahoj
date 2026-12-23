@@ -3,7 +3,7 @@ import {
   advance, applyChest, applyResult, buy, claimQuest, claimTimedChest, freshState, MAX_MISTAKES,
   isUnlocked, setGoal, snapshot, type ProgressState,
 } from './progress'
-import { load, save, STORAGE_KEY } from './storage'
+import { load, readBackup, save, serialize, STORAGE_KEY } from './storage'
 
 const date = (d: string, time = '10:00') => new Date(d + 'T' + time)
 const now = date('2026-01-10')
@@ -230,4 +230,21 @@ it('keeps saved speaking mistakes', () => {
   const store = memStore()
   save({ ...start(), xp: 5, mistakes }, store)
   expect(load(now, store)).toMatchObject({ xp: 5, mistakes })
+})
+
+describe('backup', () => {
+  const played = applyResult({ ...start(), streakGoal: 7 }, r('a', 5, 5), now)
+  it('restores exactly what was saved', () => {
+    expect(readBackup(serialize(played), now)).toEqual(played)
+  })
+  it('refuses anything else, so a wrong file cannot erase progress', () => {
+    for (const text of ['', 'hello', 'null', '[]', '{}', '{"v":1}', serialize(played).replace('"xp":20', '"xp":-1'), serialize(played).slice(0, -5)]) {
+      expect(readBackup(text, now), text).toBeNull()
+    }
+  })
+  it('counts the days since an old backup as missed', () => {
+    const later = readBackup(serialize({ ...played, freezes: 0 }), date('2026-02-10'))!
+    expect(view(later, date('2026-02-10')).streak).toBe(0)
+    expect(later.xp).toBe(20)
+  })
 })

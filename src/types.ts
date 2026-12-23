@@ -115,6 +115,12 @@ export interface Achievement {
 
 export type ShopItem = 'freeze' | 'boost'
 
+export interface BackupSummary {
+  xp: number
+  lessonsDone: number
+  streak: number
+}
+
 export interface Progress {
   xp: number
   streak: number // length shown to the learner (0 when lost)
@@ -144,4 +150,7 @@ export interface Progress {
   claimQuest(id: string): void
   claimTimedChest(): void
   buy(item: ShopItem): boolean // false when not enough gems or not allowed
+  backup(): string // everything saved, as the text of a backup file
+  checkBackup(text: string): BackupSummary | null // what a backup file holds; null when it is not one
+  restore(text: string): void // replaces all progress with the backup; does nothing when it is not one
 }

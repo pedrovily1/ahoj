@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Progress } from '../types'
+import { RestoreButton } from './Backup'
 import { Bar } from './Bar'
 import { bigKey, face, paint } from './colors'
 import { DAILY_GOALS, STREAK_GOALS } from './helpers'
@@ -70,6 +71,7 @@ export function Onboarding(props: { progress: Progress; onDone(): void }) {
           >
             Get started
           </button>
+          <RestoreButton progress={progress} className="mt-3 w-full py-2 font-display text-lg font-bold text-[#054d2f]">I have a backup</RestoreButton>
         </div>
       </section>
     )

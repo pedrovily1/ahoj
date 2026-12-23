@@ -15,6 +15,9 @@ Section 3 is here, so the whole course of 88 units is playable.
 - Sounds for right and wrong answers, which you can turn off in Profile
 - "Can't listen now" and "Can't speak now" for quiet places
 - Faster first visit: each unit's lessons download when you open them
+- Install Ahoj on your home screen and use it without internet: the whole course is saved on the device
+- Save your progress to a file, and restore it on this or another device
+- Postcard album: finish a unit to collect its landmark
 - Developer mode (Profile, Settings): open any lesson, see every exercise and its answers. Nothing you do there is saved.
 
 ## 0.2.0 (2026-12-23)

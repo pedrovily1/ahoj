@@ -6,7 +6,7 @@ import {
   advance, applyChest, applyResult, buy, claimQuest, claimTimedChest, setGoal,
   snapshot, type ProgressState,
 } from './progress'
-import { load, save } from './storage'
+import { load, readBackup, save, serialize } from './storage'
 
 export { isUnlocked } from './progress'
 
@@ -53,5 +53,15 @@ export function useProgress(): Progress {
     claimQuest(id) { update((s, now) => claimQuest(s, id, now)) },
     claimTimedChest() { update(claimTimedChest) },
     buy(item) { return update((s, now) => buy(s, item, now)) },
+    backup: () => serialize(current.current),
+    checkBackup(text) {
+      const now = new Date()
+      const saved = readBackup(text, now)
+      return saved && { xp: saved.xp, lessonsDone: saved.lessonsDone, streak: snapshot(saved, now, trophies).streak }
+    },
+    restore(text) {
+      const saved = readBackup(text, new Date())
+      if (saved) update(() => saved)
+    },
   }
 }

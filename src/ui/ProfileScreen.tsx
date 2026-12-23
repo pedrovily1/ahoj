@@ -1,10 +1,13 @@
 import { useState, type ReactNode } from 'react'
 import { setSetting, useSetting } from '../settings'
-import type { Achievement, Progress } from '../types'
+import type { Achievement, Progress, Section } from '../types'
+import { BackupCard } from './Backup'
 import { Bar } from './Bar'
 import { paint, type Color } from './colors'
 import { computeWeeklyChart } from './helpers'
 import { BackIcon, CalendarIcon, CapIcon, CrownIcon, FlameIcon, LearnIcon, LightningIcon, MedalIcon, TargetIcon } from './Icons'
+import { InstallCard } from './InstallCard'
+import { PostcardAlbum, PostcardsPreview } from './Postcards'
 import { Tatras } from './Scenery'
 import { Stork } from './Stork'
 import { StreakCalendar } from './StreakCalendar'
@@ -71,21 +74,23 @@ function Switch({ setting, title, detail }: { setting: 'dev' | 'sounds'; title: 
   )
 }
 
-export function ProfileScreen({ progress }: { progress: Progress }) {
-  const [showAll, setShowAll] = useState(false)
+export function ProfileScreen({ progress, sections }: { progress: Progress; sections: Section[] }) {
+  const [page, setPage] = useState<'achievements' | 'postcards' | null>(null)
   const chart = computeWeeklyChart(progress.history)
   const last = chart.points[chart.points.length - 1]
 
-  function show(all: boolean) {
-    setShowAll(all)
+  function show(next: typeof page) {
+    setPage(next)
     window.scrollTo(0, 0)
   }
 
-  if (showAll) {
+  if (page === 'postcards') return <PostcardAlbum sections={sections} completed={progress.completed} onBack={() => show(null)} />
+
+  if (page === 'achievements') {
     return (
       <div className="px-4 py-5">
         <div className="mb-4 flex items-center gap-3">
-          <button type="button" aria-label="Back to profile" onClick={() => show(false)} className="p-1 text-soft">
+          <button type="button" aria-label="Back to profile" onClick={() => show(null)} className="p-1 text-soft">
             <BackIcon className="h-7 w-7" />
           </button>
           <h1 className="text-3xl font-extrabold leading-none">Achievements</h1>
@@ -127,6 +132,8 @@ export function ProfileScreen({ progress }: { progress: Progress }) {
             ))}
           </dl>
         </section>
+
+        <PostcardsPreview sections={sections} completed={progress.completed} onOpen={() => show('postcards')} />
 
         <section aria-labelledby="weekly-xp-heading" className="rounded-3xl border-2 border-line p-4">
           <div className="mb-1 flex items-baseline justify-between">
@@ -176,7 +183,7 @@ export function ProfileScreen({ progress }: { progress: Progress }) {
           <div className="mb-2 flex items-baseline justify-between">
             <h2 id="achievements-heading" className="text-2xl font-extrabold">Achievements</h2>
             {progress.achievements.length > 3 && (
-              <button type="button" onClick={() => show(true)} className="font-display text-lg font-bold text-sky-deep">
+              <button type="button" onClick={() => show('achievements')} className="font-display text-lg font-bold text-sky-deep">
                 View all
               </button>
             )}
@@ -190,6 +197,9 @@ export function ProfileScreen({ progress }: { progress: Progress }) {
           <h2 id="profile-calendar-heading" className="mb-3 text-2xl font-extrabold">Streak calendar</h2>
           <StreakCalendar calendar={progress.calendar} perfect={progress.perfect} />
         </section>
+
+        <InstallCard />
+        <BackupCard progress={progress} />
 
         <section aria-labelledby="settings-heading">
           <h2 id="settings-heading" className="mb-2 text-2xl font-extrabold">Settings</h2>

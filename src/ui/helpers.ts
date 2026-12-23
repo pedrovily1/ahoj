@@ -37,19 +37,20 @@ export function formatRemainingTime(untilIso: string | null, nowMs = Date.now())
   return `${mins}:${String(secs).padStart(2, '0')}`
 }
 
-export type AfterLessonStep = 'streak' | 'milestone' | 'quests'
+export type AfterLessonStep = 'postcard' | 'streak' | 'milestone' | 'quests'
 
 export interface AfterLessonBefore {
   streak: number
   streakStatus: StreakStatus
   quests: Quest[]
+  postcard?: string // the unit this lesson finished
 }
 
 export function computeAfterLessonSteps(
   before: AfterLessonBefore,
   progress: Pick<Progress, 'streak' | 'streakStatus' | 'quests'>,
 ): AfterLessonStep[] {
-  const steps: AfterLessonStep[] = []
+  const steps: AfterLessonStep[] = before.postcard ? ['postcard'] : []
   const streakExtended =
     (before.streakStatus !== 'extended' && progress.streakStatus === 'extended') ||
     progress.streak > before.streak

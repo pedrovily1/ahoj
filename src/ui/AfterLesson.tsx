@@ -3,6 +3,7 @@ import type { Progress, Quest, StreakStatus } from '../types'
 import { bigKey, face, paint } from './colors'
 import { computeAfterLessonSteps, milestoneRewardGems } from './helpers'
 import { CheckIcon, ChestIcon, FlameIcon, FreezeIcon, GemIcon } from './Icons'
+import { LandmarkFigure } from './Landmark'
 import { QuestRow } from './QuestsScreen'
 import { Confetti } from './Scenery'
 import { Stork } from './Stork'
@@ -13,7 +14,7 @@ function weekday(day: string) {
 }
 
 export function AfterLesson(props: {
-  before: { streak: number; streakStatus: StreakStatus; quests: Quest[] }
+  before: { streak: number; streakStatus: StreakStatus; quests: Quest[]; postcard?: string }
   progress: Progress
   onDone(): void
 }) {
@@ -39,6 +40,17 @@ export function AfterLesson(props: {
       className={`relative flex min-h-dvh flex-col px-4 pb-8 pt-10 ${color ? 'text-white' : ''}`}
     >
       {color && <span className="folk absolute inset-0 opacity-10" aria-hidden="true" />}
+
+      {current === 'postcard' && before.postcard && (
+        <div className="relative my-auto text-center" style={paint('sky')}>
+          <Confetti />
+          <h1 className="text-4xl font-extrabold leading-tight">New postcard!</h1>
+          <p className="mb-5 mt-1 text-lg font-bold">You finished the unit. Find it in your album on the Profile tab.</p>
+          <div className="mx-auto max-w-sm animate-pop overflow-hidden rounded-3xl border-4 border-white text-left shadow-[0_6px_24px_rgb(35_54_74/0.25)]">
+            <LandmarkFigure unitId={before.postcard} />
+          </div>
+        </div>
+      )}
 
       {current === 'streak' && (
         <div className="relative my-auto flex flex-col items-center text-center">

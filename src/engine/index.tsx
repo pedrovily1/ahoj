@@ -91,7 +91,7 @@ function Step({ exercise, lesson, dev, keyboard, toggle, cannot, advance }: {
       {exercise.kind === 'speak' && <Speak exercise={exercise} vocab={lesson.vocab} cannot={cannot}
         onDone={right => settle(right ? 'correct' : 'wrong', exercise.sk, right ? undefined : exercise.sk)} />}
     </div></fieldset>
-    <div className={'sticky bottom-0 z-10 px-4 pb-6 pt-4 ' + (look ? look.sheet : selfChecking && !dev ? 'hidden' : 'border-t-2 border-line bg-white')}>
+    <div className={'sticky bottom-0 z-10 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4 ' + (look ? look.sheet : selfChecking && !dev ? 'hidden' : 'border-t-2 border-line bg-white')}>
       {dev && !result && <div className="mb-3 flex items-center justify-between gap-3 text-[15px] font-semibold leading-snug">
         <p className="max-h-24 overflow-y-auto">{solutions(exercise)}</p>
         <button type="button" onClick={() => advance(true)}

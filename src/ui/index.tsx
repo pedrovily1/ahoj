@@ -78,7 +78,7 @@ export function Shell(props: {
   hideNav?: boolean
   children: ReactNode
 }) {
-  const { progress, hideNav = false, children } = props
+  const { progress, sections, hideNav = false, children } = props
   const [tab, setTab] = useState<Tab>('learn')
   const [streakOpen, setStreakOpen] = useState(false)
   const [now, setNow] = useState(() => Date.now())
@@ -167,11 +167,11 @@ export function Shell(props: {
           </header>
         )}
 
-        <main className="mx-auto w-full max-w-lg pb-24 lg:pb-0">
+        <main className="mx-auto w-full max-w-lg pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-0">
           {tab === 'learn' && children}
           {tab === 'quests' && <QuestsScreen progress={progress} />}
           {tab === 'shop' && <ShopScreen progress={progress} />}
-          {tab === 'profile' && <ProfileScreen progress={progress} />}
+          {tab === 'profile' && <ProfileScreen progress={progress} sections={sections} />}
         </main>
       </div>
 

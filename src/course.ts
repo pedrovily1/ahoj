@@ -23,3 +23,14 @@ export function unitsBefore(sections: Section[], unitId: string, count: number):
 export function unitPool(unit: Unit): Exercise[] {
   return unit.nodes.flatMap((n) => (n.kind === 'level' ? n.pool : []))
 }
+
+/** Every stop of the unit is finished, so its postcard is collected. */
+export function unitDone(unit: Unit, completed: string[]): boolean {
+  return unit.nodes.flatMap(slotIds).every((id) => completed.includes(id))
+}
+
+/** The unit that finishing this slot completes, if it was the last one missing. */
+export function unitFinishedBy(sections: Section[], completed: string[], slotId: string): Unit | undefined {
+  const unit = sections.flatMap((s) => s.units).find((u) => u.nodes.flatMap(slotIds).includes(slotId))
+  return unit && !unitDone(unit, completed) && unitDone(unit, [...completed, slotId]) ? unit : undefined
+}

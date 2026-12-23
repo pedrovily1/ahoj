@@ -1,4 +1,6 @@
 import { landmarks } from '../content/landmarks'
+import { speak } from '../engine'
+import { SpeakerIcon } from './Icons'
 
 /** Drawing for a unit. Static file, so 88 drawings never enter the bundle. */
 export function LandmarkArt({ unitId, className = '' }: { unitId: string; className?: string }) {
@@ -11,6 +13,34 @@ export function LandmarkArt({ unitId, className = '' }: { unitId: string; classN
       loading="lazy"
       className={`h-auto ${className}`}
     />
+  )
+}
+
+/** The drawing at full size with its name (spoken), a fact and the place. Takes its colour from --c. */
+export function LandmarkFigure({ unitId }: { unitId: string }) {
+  const { sk, en, fact, place } = landmarks[unitId]
+  return (
+    <figure className="bg-[color-mix(in_srgb,var(--c)_14%,white)] px-5 pb-6 pt-4">
+      <LandmarkArt unitId={unitId} className="mx-auto w-full max-w-72" />
+      <figcaption className="mt-3">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => speak(sk)}
+            aria-label={`Listen to ${sk}`}
+            className="key grid h-11 w-11 shrink-0 place-items-center rounded-2xl text-white"
+          >
+            <SpeakerIcon />
+          </button>
+          <div className="min-w-0">
+            <h3 lang="sk" className="font-display text-2xl font-extrabold leading-tight">{sk}</h3>
+            <p className="font-bold leading-snug">{en}</p>
+          </div>
+        </div>
+        <p className="mt-3 text-base font-medium leading-relaxed">{fact}</p>
+        <p className="mt-1 text-[15px] font-bold text-soft">{place}</p>
+      </figcaption>
+    </figure>
   )
 }
 
