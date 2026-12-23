@@ -1,6 +1,11 @@
 import { expect, it } from 'vitest'
 import { checkAnswer, grade } from './check'
 
+it('requires exact spelling in trophies while accepting normalized alternatives', () => {
+  expect(grade('ano', ['Áno'], true).verdict).toBe('wrong')
+  expect(grade('ÁNO!', ['Hej', 'Áno'], true).verdict).toBe('correct')
+})
+
 it.each([
   [' \t¡"DOBRÝ,   deň!"\n', 'Dobrý deň.'],
   ["¿What's\n that?", 'whats that'],

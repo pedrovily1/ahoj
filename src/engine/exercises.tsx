@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Exercise } from '../types'
+import { shuffle } from './session'
+import { buildTiles } from './tiles'
 
 type Kind<K extends Exercise['kind']> = Extract<Exercise, { kind: K }>
 type TextProps = { value: string; onChange(value: string): void }
@@ -26,22 +28,13 @@ export function Choice({ exercise, selected, pick }: {
   exercise: Kind<'choice'>; selected: number; pick(index: number): void
 }) {
   // Shuffled display order, so the answer's position in the content is never a tell.
-  const [order] = useState(() => shuffled(exercise.choices.map((_, i) => i)))
+  const [order] = useState(() => shuffle(exercise.choices.map((_, i) => i)))
   return <>
     <h2 className={heading}>{exercise.prompt}</h2>
     {order.map(i =>
       <button key={i} type="button" className={tile(selected === i)}
         aria-pressed={selected === i} onClick={() => pick(i)}>{exercise.choices[i]}</button>)}
   </>
-}
-
-function shuffled<T>(items: T[]): T[] {
-  const a = [...items]
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[a[i], a[j]] = [a[j], a[i]]
-  }
-  return a
 }
 
 function Answer({ value, onChange, lang }: TextProps & { lang: string }) {
@@ -51,12 +44,46 @@ function Answer({ value, onChange, lang }: TextProps & { lang: string }) {
     className="w-full rounded-2xl border-2 border-slate-300 p-4 text-lg focus:border-emerald-500" />
 }
 
-export function Translate({ exercise, ...props }: TextProps & { exercise: Kind<'translate'> }) {
+export function Translate({ exercise, exercises, keyboard, toggle, value, onChange }: TextProps & {
+  exercise: Kind<'translate'>; exercises: Exercise[]; keyboard: boolean; toggle(): void
+}) {
   const slovak = exercise.from === 'en'
+  const lang = slovak ? 'sk' : 'en'
+  const [tiles] = useState(() => buildTiles(exercise, exercises))
+  const [chosen, setChosen] = useState<number[]>([])
+  const [draft, setDraft] = useState('')
+
+  function joined(indices: number[]) {
+    return indices.map(i => tiles[i]).join(' ')
+  }
+
+  function word(i: number) {
+    const used = chosen.includes(i)
+    return <button key={i} type="button" className={tile(used)} aria-pressed={used}
+      onClick={() => {
+        const next = used ? chosen.filter(id => id !== i) : [...chosen, i]
+        setChosen(next)
+        onChange(joined(next))
+      }}>{tiles[i]}</button>
+  }
+
   return <>
     <h2 className={heading}>Translate into {slovak ? 'Slovak' : 'English'}</h2>
     <p className="text-xl" lang={exercise.from}>{exercise.prompt}</p>
-    <Answer {...props} lang={slovak ? 'sk' : 'en'} />
+    {keyboard ? <Answer value={value} onChange={onChange} lang={lang} /> : <>
+      <div role="group" aria-label="Your answer" lang={lang}
+        className="flex min-h-16 flex-wrap gap-2 border-b-2 border-slate-200 pb-2">
+        {chosen.map(word)}
+      </div>
+      <div role="group" aria-label="Word bank" lang={lang} className="flex flex-wrap gap-2">
+        {tiles.map((_, i) => !chosen.includes(i) && word(i))}
+      </div>
+    </>}
+    <button type="button" className={button + ' border-slate-200 text-slate-700'} onClick={() => {
+      if (keyboard) setDraft(value)
+      onChange(keyboard ? joined(chosen) : draft)
+      toggle()
+    }}>{keyboard ? 'Use word bank' : 'Use keyboard'}</button>
   </>
 }
 
@@ -76,7 +103,7 @@ export function Match({ pairs, links, update }: {
   pairs: Kind<'match'>['pairs']; links: number[]; update(links: number[]): void
 }) {
   const [left, select] = useState(-1)
-  const [order] = useState(() => shuffled(pairs.map((_, i) => i)))
+  const [order] = useState(() => shuffle(pairs.map((_, i) => i)))
 
   function pair(right: number) {
     update(links.map((current, i) => i === left ? right : current === right ? -1 : current))

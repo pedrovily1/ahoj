@@ -1,6 +1,6 @@
 import type { Verdict } from '../types'
 
-function normalize(text: string) {
+export function normalize(text: string) {
   return text.normalize('NFC').toLowerCase().replace(/[.,!?¿¡"']/g, '').trim().replace(/\s+/g, ' ')
 }
 
@@ -16,7 +16,7 @@ function oneEdit(a: string, b: string) {
   return a.slice(i + Number(a.length >= b.length)) === b.slice(i + Number(b.length >= a.length))
 }
 
-export function grade(input: string, answers: string[]): { verdict: Verdict; answer: string } {
+export function grade(input: string, answers: string[], trophy = false): { verdict: Verdict; answer: string } {
   const value = normalize(input)
   const options = answers.map(normalize)
   const exact = options.indexOf(value)
@@ -26,7 +26,7 @@ export function grade(input: string, answers: string[]): { verdict: Verdict; ans
   let near = options.findIndex(option => stripMarks(option) === plain)
   if (near < 0) near = options.findIndex(option => oneEdit(value, option))
   return near >= 0
-    ? { verdict: 'typo', answer: answers[near] }
+    ? { verdict: trophy ? 'wrong' : 'typo', answer: answers[near] }
     : { verdict: 'wrong', answer: answers[0] }
 }
 

@@ -14,7 +14,9 @@ const feedback = {
   wrong: 'border-rose-500 bg-rose-50 text-rose-950',
 }
 
-function Step({ exercise, advance }: { exercise: Exercise; advance(right: boolean): void }) {
+function Step({ exercise, lesson, keyboard, toggle, advance }: {
+  exercise: Exercise; lesson: Lesson; keyboard: boolean; toggle(): void; advance(right: boolean): void
+}) {
   const [selected, pick] = useState(-1)
   const [text, setText] = useState('')
   const [links, update] = useState(() => exercise.kind === 'match' ? exercise.pairs.map(() => -1) : [])
@@ -37,7 +39,7 @@ function Step({ exercise, advance }: { exercise: Exercise; advance(right: boolea
           answer: exercise.pairs.map(pair => pair.join(' — ')).join('\n'),
         })
       default:
-        setResult(grade(text, exercise.answers))
+        setResult(grade(text, exercise.answers, lesson.title === 'Unit trophy'))
     }
   }
 
@@ -51,7 +53,8 @@ function Step({ exercise, advance }: { exercise: Exercise; advance(right: boolea
   return <>
     <fieldset disabled={!!result} className="grid min-w-0 gap-4">
       {exercise.kind === 'choice' && <Choice exercise={exercise} selected={selected} pick={pick} />}
-      {exercise.kind === 'translate' && <Translate exercise={exercise} value={text} onChange={setText} />}
+      {exercise.kind === 'translate' && <Translate exercise={exercise} exercises={lesson.exercises}
+        keyboard={keyboard} toggle={toggle} value={text} onChange={setText} />}
       {exercise.kind === 'listen' && <Listen sk={exercise.sk} value={text} onChange={setText} />}
       {exercise.kind === 'match' && <Match pairs={exercise.pairs} links={links} update={update} />}
     </fieldset>
@@ -70,18 +73,23 @@ function Step({ exercise, advance }: { exercise: Exercise; advance(right: boolea
 
 export function LessonPlayer(props: { lesson: Lesson; onFinish(r: LessonResult): void; onExit(): void }) {
   const { lesson, onFinish, onExit } = props
+  const [keyboard, setKeyboard] = useState(false)
+  const [started] = useState(() => performance.now())
+  const [seconds, setSeconds] = useState(0)
   const [queue, setQueue] = useState(lesson.exercises)
   const [index, setIndex] = useState(0)
   const [correct, setCorrect] = useState(0)
   const [mistakes, setMistakes] = useState<Exercise[]>([])
   const exercise = queue[index]
+  const total = queue.length
 
   function advance(right: boolean) {
     if (right) setCorrect(correct + 1)
     else {
       if (!mistakes.includes(exercise)) setMistakes([...mistakes, exercise])
-      if (index < lesson.exercises.length) setQueue([...queue, exercise])
     }
+    if (!right && index < lesson.exercises.length) setQueue([...queue, exercise])
+    else if (index + 1 === total) setSeconds(Math.floor((performance.now() - started) / 1000))
     setIndex(index + 1)
   }
 
@@ -109,11 +117,16 @@ export function LessonPlayer(props: { lesson: Lesson; onFinish(r: LessonResult):
       <span>{index}/{queue.length}</span>
     </div>
     <h1 className="font-bold text-slate-600">{lesson.title}</h1>
-    {exercise ? <Step key={index} exercise={exercise} advance={advance} /> : <>
+    {exercise ? <Step key={index} exercise={exercise} lesson={lesson} keyboard={keyboard}
+      toggle={() => setKeyboard(!keyboard)} advance={advance} /> : <>
       <h2 className="text-3xl font-bold">Lesson complete!</h2>
-      <p className="text-xl">{correct}/{queue.length} correct</p>
-      <button data-action className={primary}
-        onClick={() => onFinish({ lessonId: lesson.id, correct, total: queue.length, mistakes })}>Finish</button>
+      <dl className="grid grid-cols-3 gap-2 rounded-2xl bg-emerald-50 py-4 text-center text-emerald-950">
+        <div><dt>XP earned</dt><dd className="text-xl font-bold">{10 + correct + (total && correct === total ? 5 : 0)}</dd></div>
+        <div><dt>Accuracy</dt><dd className="text-xl font-bold">{Math.round(100 * correct / (total || 1))}%</dd></div>
+        <div><dt>Time</dt><dd className="text-xl font-bold">{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')}</dd></div>
+      </dl>
+      <button autoFocus data-action className={primary}
+        onClick={() => onFinish({ lessonId: lesson.id, correct, total, mistakes })}>Finish</button>
     </>}
   </section>
 }
