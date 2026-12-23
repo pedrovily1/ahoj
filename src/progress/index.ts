@@ -1,45 +1,57 @@
-// Owned by the Claude worker.
-import { useEffect, useState } from 'react'
-import type { LessonResult, Progress } from '../types'
-import { applyChest, applyResult, currentStreak, load, localDay, save } from './progress'
+﻿import { useEffect, useRef, useState } from 'react'
+import { sections } from '../content'
+import { slotIds } from '../course'
+import type { Progress } from '../types'
+import {
+  advance, applyChest, applyResult, buy, claimQuest, claimTimedChest, setGoal,
+  snapshot, type ProgressState,
+} from './progress'
+import { load, save } from './storage'
 
 export { isUnlocked } from './progress'
 
+const nodes = sections.flatMap(s => s.units.flatMap(u => u.nodes))
+const trophies = nodes.filter(n => n.kind === 'trophy').flatMap(slotIds)
+const practice = new Set(nodes.filter(n => n.kind === 'review' || n.kind === 'practice').flatMap(slotIds))
+
 export function useProgress(): Progress {
-  const [state, setState] = useState(load)
-  useEffect(() => save(state), [state])
+  const [{ state, asOf }, setState] = useState(() => {
+    const asOf = new Date()
+    return { state: load(asOf), asOf }
+  })
+  // Synchronous purchases must see earlier actions in the same React batch.
+  const current = useRef(state)
+  function update(rule: (s: ProgressState, now: Date) => ProgressState) {
+    const before = current.current
+    const now = new Date()
+    const next = rule(before, now)
+    current.current = next
+    setState({ state: next, asOf: now })
+    return next.gems < before.gems
+  }
+
+  useEffect(() => {
+    save(state)
+    const now = new Date()
+    const boundary = new Date(now)
+    boundary.setHours(now.getHours() < 12 ? 12 : 24, 0, 0, 0)
+    const refresh = () => update(advance)
+    const timer = window.setTimeout(refresh, Math.min(boundary.getTime(), state.boost || Infinity) - now.getTime())
+    window.addEventListener('focus', refresh)
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('focus', refresh)
+    }
+  }, [state])
+
   return {
-    xp: state.xp,
-    streak: currentStreak(state, localDay()),
-    // Interim values until the mechanics in docs/course/app-mechanics.md are implemented.
-    streakStatus: state.lastDay === localDay() ? 'extended' : currentStreak(state, localDay()) > 0 ? 'at-risk' : 'none',
-    calendar: [],
-    perfect: false,
-    earnBack: null,
-    streakGoal: 7,
-    setStreakGoal() {},
-    freezes: 0,
-    gems: 0,
-    dailyGoal: 20,
-    todayXp: 0,
-    quests: [],
-    timedChest: null,
-    boostUntil: null,
-    setDailyGoal() {},
-    claimQuest() {},
-    claimTimedChest() {},
-    buy: () => false,
-    history: [],
-    lessonsDone: 0,
-    perfectLessons: 0,
-    achievements: [],
-    completed: state.completed,
-    mistakes: state.mistakes,
-    record(r: LessonResult) {
-      setState((s) => applyResult(s, r, localDay()))
-    },
-    openChest(slotId: string) {
-      setState((s) => applyChest(s, slotId))
-    },
+    ...snapshot(state, asOf, trophies),
+    record(result) { update((s, now) => applyResult(s, result, now, practice.has(result.lessonId))) },
+    openChest(id) { update((s, now) => applyChest(s, id, now)) },
+    setDailyGoal(xp) { update((s, now) => setGoal(s, 'dailyGoal', xp, now)) },
+    setStreakGoal(days) { update((s, now) => setGoal(s, 'streakGoal', days, now)) },
+    claimQuest(id) { update((s, now) => claimQuest(s, id, now)) },
+    claimTimedChest() { update(claimTimedChest) },
+    buy(item) { return update((s, now) => buy(s, item, now)) },
   }
 }

@@ -1,15 +1,14 @@
-import { describe, expect, it } from 'vitest'
+﻿import { describe, expect, it } from 'vitest'
 import {
-  STORAGE_KEY,
-  applyResult,
-  currentStreak,
-  freshState,
-  isUnlocked,
-  load,
-  save,
-  type ProgressState,
+  advance, applyChest, applyResult, buy, claimQuest, claimTimedChest, freshState, MAX_MISTAKES,
+  isUnlocked, setGoal, snapshot, type ProgressState,
 } from './progress'
+import { load, save, STORAGE_KEY } from './storage'
 
+const date = (d: string, time = '10:00') => new Date(d + 'T' + time)
+const now = date('2026-01-10')
+const start = () => freshState(now)
+const view = (s: ProgressState, when = now) => snapshot(s, when, ['trophy'])
 const r = (lessonId: string, correct: number, total: number) => ({ lessonId, correct, total, mistakes: [] })
 
 const memStore = (init: Record<string, string> = {}) => {
@@ -19,38 +18,39 @@ const memStore = (init: Record<string, string> = {}) => {
 
 describe('xp', () => {
   it('gives 10 + 1 per correct answer', () => {
-    expect(applyResult(freshState(), r('a', 3, 5), '2026-01-10').xp).toBe(13)
+    expect(applyResult(start(), r('a', 3, 5), date('2026-01-10')).xp).toBe(13)
   })
   it('adds +5 for a perfect lesson', () => {
-    expect(applyResult(freshState(), r('a', 5, 5), '2026-01-10').xp).toBe(20)
+    expect(applyResult(start(), r('a', 5, 5), date('2026-01-10')).xp).toBe(20)
   })
   it('accumulates and does not treat an empty lesson as perfect', () => {
-    const s = applyResult(applyResult(freshState(), r('a', 0, 0), '2026-01-10'), r('b', 2, 2), '2026-01-10')
+    const s = applyResult(applyResult(start(), r('a', 0, 0), date('2026-01-10')), r('b', 2, 2), date('2026-01-10'))
     expect(s.xp).toBe(10 + 17)
   })
 })
 
 describe('streak', () => {
-  const at = (lastDay: string, streak: number): ProgressState => ({ ...freshState(), lastDay, streak })
-  it('starts at 1', () => expect(applyResult(freshState(), r('a', 1, 1), '2026-01-10').streak).toBe(1))
-  it('same day does not change it', () => expect(applyResult(at('2026-01-10', 4), r('a', 1, 1), '2026-01-10').streak).toBe(4))
-  it('next day continues it', () => expect(applyResult(at('2026-01-10', 4), r('a', 1, 1), '2026-01-11').streak).toBe(5))
-  it('a gap resets it to 1', () => expect(applyResult(at('2026-01-10', 4), r('a', 1, 1), '2026-01-12').streak).toBe(1))
-  it('continues across month end', () => expect(applyResult(at('2026-02-28', 2), r('a', 1, 1), '2026-03-01').streak).toBe(3))
-  it('continues across leap day', () => expect(applyResult(at('2028-02-29', 2), r('a', 1, 1), '2028-03-01').streak).toBe(3))
-  it('continues across year end', () => expect(applyResult(at('2026-12-31', 7), r('a', 1, 1), '2027-01-01').streak).toBe(8))
-  it('shows 0 on load after a missed day, keeps it otherwise', () => {
-    expect(currentStreak(at('2026-01-10', 4), '2026-01-12')).toBe(0)
-    expect(currentStreak(at('2026-01-10', 4), '2026-01-11')).toBe(4)
-    expect(currentStreak(at('2026-01-10', 4), '2026-01-10')).toBe(4)
-    expect(currentStreak(freshState(), '2026-01-10')).toBe(0)
+  const at = (lastDay: string, streak: number): ProgressState => ({ ...start(), lastDay, streak, freezes: 0 })
+  it('starts at 1', () => expect(applyResult(start(), r('a', 1, 1), date('2026-01-10')).streak).toBe(1))
+  it('same day does not change it', () => expect(applyResult(at('2026-01-10', 4), r('a', 1, 1), date('2026-01-10')).streak).toBe(4))
+  it('next day continues it', () => expect(applyResult(at('2026-01-10', 4), r('a', 1, 1), date('2026-01-11')).streak).toBe(5))
+  it('a gap resets it to 1', () => expect(applyResult(at('2026-01-10', 4), r('a', 1, 1), date('2026-01-12')).streak).toBe(1))
+  it('continues across month end', () => expect(applyResult(at('2026-02-28', 2), r('a', 1, 1), date('2026-03-01')).streak).toBe(3))
+  it('continues across leap day', () => expect(applyResult(at('2028-02-29', 2), r('a', 1, 1), date('2028-03-01')).streak).toBe(3))
+  it('continues across year end', () => expect(applyResult(at('2026-12-31', 7), r('a', 1, 1), date('2027-01-01')).streak).toBe(8))
+  it('shows 0 on loss, keeps it otherwise', () => {
+    const s = at('2026-01-10', 4)
+    expect(view(s, date('2026-01-12')).streak).toBe(0)
+    expect(view(s, date('2026-01-11')).streakStatus).toBe('at-risk')
+    expect(view(s).streakStatus).toBe('extended')
+    expect(view(start()).streakStatus).toBe('none')
   })
 })
 
 describe('completed', () => {
   it('keeps unique ids in completion order', () => {
-    let s = freshState()
-    for (const id of ['a', 'b', 'a', 'c']) s = applyResult(s, r(id, 1, 1), '2026-01-10')
+    let s = start()
+    for (const id of ['a', 'b', 'a', 'c']) s = applyResult(s, r(id, 1, 1), date('2026-01-10'))
     expect(s.completed).toEqual(['a', 'b', 'c'])
   })
 })
@@ -58,22 +58,22 @@ describe('completed', () => {
 describe('persistence', () => {
   it('round-trips', () => {
     const store = memStore()
-    const s = applyResult(freshState(), r('a', 2, 3), '2026-01-10')
+    const s = applyResult(start(), r('a', 2, 3), date('2026-01-10'))
     save(s, store)
-    expect(JSON.parse(store.data[STORAGE_KEY]).v).toBe(1)
-    expect(load(store)).toEqual(s)
+    expect(JSON.parse(store.data[STORAGE_KEY]).v).toBe(2)
+    expect(load(now, store)).toEqual(s)
   })
   it('falls back to fresh on missing, corrupt, wrong-version or malformed data', () => {
     for (const raw of [undefined, '{not json', '{"v":2,"xp":5,"streak":1,"completed":[],"lastDay":null}', '{"v":1,"xp":"5"}', 'null', '42']) {
-      expect(load(memStore(raw === undefined ? {} : { [STORAGE_KEY]: raw }))).toEqual(freshState())
+      expect(load(now, memStore(raw === undefined ? {} : { [STORAGE_KEY]: raw }))).toEqual(start())
     }
   })
   it('survives no storage or throwing storage', () => {
     const broken = { getItem: () => { throw new Error('x') }, setItem: () => { throw new Error('x') } }
-    expect(load(undefined)).toEqual(freshState())
-    expect(load(broken)).toEqual(freshState())
-    expect(() => save(freshState(), broken)).not.toThrow()
-    expect(() => save(freshState())).not.toThrow() // Node: no localStorage
+    expect(load(now, undefined)).toEqual(start())
+    expect(load(now, broken)).toEqual(start())
+    expect(() => save(start(), broken)).not.toThrow()
+    expect(() => save(start())).not.toThrow() // Node: no localStorage
   })
 })
 
@@ -90,18 +90,137 @@ describe('isUnlocked', () => {
 
 describe('mistakes and chests', () => {
   const ex = (prompt: string) => ({ kind: 'choice' as const, prompt, choices: ['a', 'b'], answer: 0 })
-  it('keeps mistakes newest first, unique, capped', async () => {
-    const { applyResult, freshState, MAX_MISTAKES } = await import('./progress')
-    let s = applyResult(freshState(), { lessonId: 'a', correct: 0, total: 2, mistakes: [ex('1'), ex('2')] }, '2026-01-01')
-    s = applyResult(s, { lessonId: 'b', correct: 0, total: 1, mistakes: [ex('2')] }, '2026-01-01')
+  it('keeps mistakes newest first, unique, capped', () => {
+    let s = applyResult(start(), { lessonId: 'a', correct: 0, total: 2, mistakes: [ex('1'), ex('2')] }, date('2026-01-01'))
+    s = applyResult(s, { lessonId: 'b', correct: 0, total: 1, mistakes: [ex('2')] }, date('2026-01-01'))
     expect(s.mistakes.map((e) => (e as { prompt: string }).prompt)).toEqual(['2', '1'])
     const many = Array.from({ length: MAX_MISTAKES + 5 }, (_, i) => ex(String(i)))
-    expect(applyResult(s, { lessonId: 'c', correct: 0, total: 1, mistakes: many }, '2026-01-01').mistakes).toHaveLength(MAX_MISTAKES)
+    expect(applyResult(s, { lessonId: 'c', correct: 0, total: 1, mistakes: many }, date('2026-01-01')).mistakes).toHaveLength(MAX_MISTAKES)
   })
-  it('opens a chest once for CHEST_XP', async () => {
-    const { applyChest, freshState, CHEST_XP } = await import('./progress')
-    const once = applyChest(freshState(), 's1u1-n4-1')
-    expect(once.xp).toBe(CHEST_XP)
-    expect(applyChest(once, 's1u1-n4-1')).toBe(once)
+  it('opens a chest once for deterministic gems', () => {
+    const once = applyChest(start(), 's1u1-n4-1', now)
+    expect(once.xp).toBe(0)
+    expect(once.gems).toBeGreaterThanOrEqual(20)
+    expect(once.gems).toBeLessThanOrEqual(40)
+    expect(applyChest(once, 's1u1-n4-1', now)).toEqual(once)
+    expect(applyChest(start(), 's1u1-n4-1', now)).toEqual(once)
   })
+})
+
+
+const play = (s: ProgressState, when = now) => applyResult(s, r('trophy', 5, 5), when, true)
+const monday = date('2026-01-12')
+const tuesday = date('2026-01-13')
+
+it('persists valid goals and only completes onboarding with a streak goal', () => {
+  const s = setGoal(start(), 'dailyGoal', 50, now)
+  expect(s.streakGoal).toBeNull()
+  expect(setGoal(s, 'streakGoal', 10, now)).toEqual(s)
+  expect(setGoal(s, 'dailyGoal', 14, now)).toEqual(s)
+  const store = memStore()
+  save(setGoal(s, 'streakGoal', 14, now), store)
+  expect(load(now, store)).toMatchObject({ streakGoal: 14, dailyGoal: 50 })
+})
+
+it('spends freezes oldest first on load and never twice', () => {
+  const store = memStore()
+  save(play(start()), store)
+  const s = load(monday, store)
+  expect(view(s, monday)).toMatchObject({ freezes: 0, streak: 1, streakStatus: 'at-risk' })
+  expect(view(s, monday).calendar.at(-2)?.status).toBe('frozen')
+  expect(play(s, monday).streak).toBe(2)
+  expect(play({ ...play(start()), freezes: 2 }, tuesday).streak).toBe(2)
+  const lost = view(play(start()), tuesday)
+  expect(lost.calendar.slice(-3).map(d => d.status)).toEqual(['frozen', 'none', 'none'])
+  expect(lost.streakStatus).toBe('repairable')
+})
+
+it('repairs across two days, freezing only missed days, or expires at midnight', () => {
+  const lost = { ...play(start()), freezes: 0 }
+  const one = play(lost, monday)
+  expect(view(one, monday).earnBack).toEqual({ lessonsLeft: 2, until: '2026-01-14T00:00:00' })
+  const restored = view(play(play(one, tuesday), tuesday), tuesday)
+  expect(restored).toMatchObject({ streak: 3, earnBack: null, streakStatus: 'extended' })
+  expect(restored.calendar.slice(-4).map(d => d.status)).toEqual(['done','frozen','done','done'])
+  const end = date('2026-01-14', '00:00')
+  expect(view(lost, end)).toMatchObject({ streak: 0, earnBack: null, streakStatus: 'none' })
+  expect(play(lost, end).streak).toBe(1)
+})
+
+it.each([7,14,30,50,100,200,365])('rewards milestone %i once', n => {
+  const s = play({ ...start(), streak: n-1, lastDay: '2026-01-09' })
+  expect(view(play(s))).toMatchObject({ gems: Math.ceil(n/2), freezes: 2, perfect: true })
+  expect(view(s, monday).perfect).toBe(false)
+})
+
+it('claims three daily quests once alongside a timed chest, resets at midnight', () => {
+  const initial = view(start()).quests
+  expect(initial.map(q => q.reward)).toEqual([10,15,20])
+  expect(claimQuest(start(), initial[0].id, now).gems).toBe(0)
+  let s = claimTimedChest(play(play(start())), now)
+  for (const q of initial) {
+    s = claimQuest(s, q.id, now)
+    expect(claimQuest(s, q.id, now)).toEqual(s)
+  }
+  expect(s).toMatchObject({ gems: 75, freezes: 2 })
+  const tomorrow = view(s, date('2026-01-11', '00:00'))
+  expect(tomorrow.todayXp).toBe(0)
+  expect(tomorrow.quests.every(q => !q.claimed && !q.progress)).toBe(true)
+  expect(tomorrow.history).toHaveLength(35)
+  expect(tomorrow.calendar).toHaveLength(35)
+  expect(tomorrow.history.at(-2)?.xp).toBe(40)
+})
+
+it.each(['05:59','06:00','11:59','12:00','17:59','18:00','23:59'])('checks chest at %s', time => {
+  const when = date('2026-01-10', time)
+  const kind = time >= '18:00' ? 'night-owl' : time >= '06:00' && time < '12:00' ? 'early-bird' : undefined
+  const s = play(start(), when)
+  expect(view(s, when).timedChest?.kind).toBe(kind)
+  const claimed = claimTimedChest(s, when)
+  expect(claimTimedChest(play(claimed, when), when).gems).toBe(kind ? 30 : 0)
+})
+
+it('expires at noon and midnight and grants both windows independently', () => {
+  const morning = play(start())
+  expect(claimTimedChest(morning, date('2026-01-10','12:00')).gems).toBe(0)
+  const night = date('2026-01-10','18:00')
+  const s = play(claimTimedChest(morning, now), night)
+  expect(claimTimedChest(s, night).gems).toBe(60)
+  expect(claimTimedChest(s, date('2026-01-11','00:00')).gems).toBe(30)
+})
+
+it('refuses unaffordable purchases and caps freezes, stacks boost duration', () => {
+  expect(buy(start(), 'boost', now)).toEqual(start())
+  expect(buy(start(), 'freeze', now)).toEqual(start())
+  const s = buy({ ...start(), gems: 400 }, 'freeze', now)
+  expect(s).toMatchObject({ gems: 200, freezes: 2 })
+  expect(buy(s, 'freeze', now)).toEqual(s)
+  const boosted = buy(buy(s, 'boost', now), 'boost', now)
+  expect(boosted.gems).toBe(0)
+  expect(view(boosted).boostUntil).toBe('2026-01-10T10:30:00.000')
+  expect(play(boosted, date('2026-01-10','10:29')).xp).toBe(40)
+  expect(play(boosted, date('2026-01-10','10:30')).xp).toBe(20)
+})
+
+it('levels all six badges, counting weekends and trophies once', () => {
+  const sunday = date('2026-01-11')
+  let s = play(start())
+  for (let i = 0; i < 8; i++) s = play(s, sunday)
+  s = play(s, monday)
+  expect(view(s, monday).achievements.map(a => a.level)).toEqual([1,1,1,1,1,1])
+  expect(s.weekends).toBe(1)
+  expect(view(advance(s, date('2026-02-28')), date('2026-02-28')).achievements[0].goal).toBe(7)
+})
+
+it('migrates v1, prefers v2 and rejects corrupt nested data', () => {
+  const old = { xp: 123, streak: 2, completed: ['a'], lastDay: '2026-01-10',
+    mistakes: [{ kind: 'listen', sk: 'Ahoj', answers: ['Ahoj'] }] }
+  const store = memStore({ 'ahoj.progress.v1': JSON.stringify({ ...old, v: 1 }) })
+  expect(load(now, store)).toMatchObject(old)
+  save(play(start()), store)
+  expect(load(now, store).xp).toBe(20)
+  for (const bad of [{ mistakes: [null] }, { freezes: 3 }, { today: {} }, { days: { bad: 2 } }]) {
+    store.data[STORAGE_KEY] = JSON.stringify({ ...play(start()), v: 2, ...bad })
+    expect(load(now, store)).toEqual(start())
+  }
 })
