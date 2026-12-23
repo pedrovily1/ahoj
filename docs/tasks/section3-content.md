@@ -8,7 +8,7 @@ Same format and rules as `docs/tasks/section1-content.md` and `section2-content.
 - Politics, news and romance stay neutral and friendly: no parties, real politicians or current events.
 - Report doubts in `docs/reports/s3-content.md`.
 
-Two skills in the reference outline have no direct Slovak match and are adapted: Slovak has no living dual, so "Dual" teaches paired body parts, and "Used to" teaches past habits (*chodieval som*, *kedysi*).
+Two skills in the syllabus have no direct Slovak match and are adapted: Slovak has no living dual, so "Dual" teaches paired body parts, and "Used to" teaches past habits (*chodieval som*, *kedysi*).
 
 | Unit | Skill | Slovak focus |
 |---|---|---|

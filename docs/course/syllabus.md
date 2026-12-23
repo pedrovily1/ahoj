@@ -1,6 +1,6 @@
 # Course syllabus (the bible)
 
-Structure copied 1:1 from the reference course outline (88 units, 3 sections). Content is original Slovak.
+88 units in 3 sections. The structure is fixed. Content is original Slovak.
 Node legend: `L4 Title` = level with 4 lessons, `⚒️2` = personalized practice (2 lessons), `✳️2` = unit review (2 lessons), `📪` = chest, `🏆` = trophy.
 
 ## Section 1 — Start with essential phrases and simple grammar concepts

@@ -27,7 +27,7 @@ There is no server. Progress is saved in the browser's localStorage, so clearing
 
 ## Design
 
-- **Structure follows the reference app, the look is ours.** Same screens and flow; own mascot (a white stork), drawings, colours and type (Baloo 2 for display, Nunito for text).
+- **The look is ours.** Own mascot (a white stork), drawings, colours and type (Baloo 2 for display, Nunito for text).
 - **The course is a journey.** Section 1 is Bratislava and the west, Section 2 the north, the Tatras and the centre, Section 3 the east plus national symbols. The land under each unit changes too: vineyards, high peaks, then rounded hills with a wooden church.
 - **Slovak without the flag.** Identity comes from places, folk pattern and craft. Flags appear only where they belong, such as the three-country border.
 - **One landmark per unit**, beside the first bend of the path. Tapping it opens the guidebook, which shows it large with its Slovak name (spoken), a fact and the place.
@@ -64,4 +64,4 @@ There is no server. Progress is saved in the browser's localStorage, so clearing
 - Tag `archive/s2-integration`: how Section 2 was written, commit by commit. All of it is in `main`.
 - Tags `archive/r3-*`: old Section 1 content, replaced. Safe to ignore.
 
-The original Android project has not been found yet; the owner may send it later. The Figma kit (`*.fig`) in the project folder is git-ignored and exists only on this computer.
+Design files (`*.fig`) are git-ignored and are not part of the repository.

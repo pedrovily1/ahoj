@@ -1,13 +1,11 @@
 # App mechanics (the second bible)
 
-References: the public teardown at github.com/jurat11/duolingo-teardown (findings 02 streaks, 04 rewards economy,
-retention-lessons.md) and the Deconstructor of Fun breakdown at duolingo.deconstructoroffun.com (lesson path, streaks,
-leagues, collectibles, notifications). We copy the *mechanics*; names, numbers marked "ours", look and copy are our own.
+The mechanics are common to language apps. Names, numbers marked "ours", look and copy are our own.
 The app is local-first (no server yet), so everything below runs on the device from `localStorage`.
 
 ## Adopted
 
-### 1. Streak (teardown 2.2, 2.6)
+### 1. Streak
 - "Today" is the device's local date (`YYYY-MM-DD`, no time part). Day boundary = local midnight.
 - States: `none` (no streak), `extended` (a lesson done today), `at-risk` (alive, not extended today: last active day
   was yesterday, or the missed days were covered by freezes), `repairable` (lost within the last 2 days, can still be earned back).
@@ -29,21 +27,21 @@ The app is local-first (no server yet), so everything below runs on the device f
 ### 2. Daily XP goal
 - Learner picks 10 / 20 / 30 / 50 XP a day (Casual / Regular / Serious / Intense, default 20). Progress ring in the header.
 
-### 3. Gems (teardown 4.4)
+### 3. Gems
 - Earned: path chests (ours: 20–40, deterministic from the slot id), daily quests, timed chests, streak milestones.
 - Spent in the **Shop**: streak freeze 200, XP boost (double XP for 15 minutes) 100.
 
-### 4. Daily quests (teardown 4.7)
+### 4. Daily quests
 - 3 quests a day, chosen deterministically from the date: e.g. "Earn N XP" (N = daily goal), "Complete 2 lessons",
   "Score 90% or more in a lesson", "Finish a lesson with no mistakes", "Complete a review or practice".
 - Each finished quest is claimed for gems (ours: 10 / 15 / 20). Quests reset at local midnight.
 
-### 5. Timed chests (teardown 4.6)
+### 5. Timed chests
 - **Early bird**: finish a lesson between 06:00 and 12:00 → a chest is claimable until 12:00.
 - **Night owl**: finish a lesson between 18:00 and 24:00 → a chest is claimable until midnight.
 - Ours: 30 gems each, once per window per day.
 
-### 6. XP boost (teardown 4.4)
+### 6. XP boost
 - Double XP for 15 minutes, from the shop. Shown as a timer in the header.
 
 ### 7. Onboarding (DoF streaks 01.1)
@@ -58,14 +56,14 @@ The app is local-first (no server yet), so everything below runs on the device f
 - Chests sit on the path between lessons; each unit ends in a trophy; when a unit is finished a divider announces the
   next unit's goal ("Next: Use feminine forms").
 
-### 10. Achievements (UI kit: achievements screen)
+### 10. Achievements
 - Levelled badges with a progress bar to the next level. Ours (titles original):
   Plameň / Flame (streak 3, 7, 14, 30, 60, 100, 365), Mudrc / Sage (total XP 100, 500, 1000, 2500, 5000, 10000),
   Usilovný / Diligent (lessons 10, 50, 100, 250, 500), Ostrostrelec / Sharpshooter (perfect lessons 5, 20, 50, 100),
   Víkendár / Weekender (lessons on both Saturday and Sunday of a weekend: 1, 5, 10),
   Šampión / Champion (unit trophies 1, 5, 10, 25, 50).
 
-### 11. Profile (UI kit: profile screen)
+### 11. Profile
 - Stats grid: day streak, total XP, units completed, trophies. "XP this week" chart (last 7 days). Streak calendar.
   Achievements preview with "View all".
 
@@ -78,11 +76,11 @@ The app is local-first (no server yet), so everything below runs on the device f
 - "Can't listen now" and "Can't speak now" swap those exercises for silent ones, with no penalty.
 
 ## Not adopted (and why)
-- **Energy / hearts** (teardown 4.1–4.2): exists to limit free practice and sell a subscription; its rewards are tuned
+- **Energy / hearts**: exists to limit free practice and sell a subscription; its rewards are tuned
   by predicted willingness to pay. Ahoj has nothing to sell, so learners can practise without limits.
-- **Leagues** (4.5): need other learners and a server. Revisit when there is a backend.
+- **Leagues**: need other learners and a server. Revisit when there is a backend.
 - **Friend streaks, leagues, share cards**: need accounts and a server. Revisit with a backend.
-- **Lesson formats** (video calls, radio, stories): the reference course outline has no stories; revisit later.
+- **Lesson formats** (video calls, radio, stories): the syllabus has no stories; revisit later.
 - **Guilt mechanics**: passive-aggressive notifications, an app icon that rotates "absence" faces, model-decided freezes.
 - **Reminders**: deferred to the mobile app. When built, a reminder must re-check at delivery time whether it is still
-  needed and stay silent if the streak is already extended or already lost (teardown retention lesson 2).
+  needed and stay silent if the streak is already extended or already lost.

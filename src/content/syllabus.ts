@@ -1,4 +1,4 @@
-// GENERATED from docs/course/syllabus.md (source: the reference course outline). Owned by the lead; do not edit by hand.
+// GENERATED from docs/course/syllabus.md. Owned by the lead; do not edit by hand.
 // Node tuples: ['level', lessons, title] | ['practice', lessons] | ['review', lessons] | ['chest'] | ['trophy']
 export type NodeSpec = ['level', number, string] | ['practice', number] | ['review', number] | ['chest'] | ['trophy']
 export interface UnitSpec { id: string; title: string; nodes: NodeSpec[] }

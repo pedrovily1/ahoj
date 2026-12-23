@@ -1,14 +1,14 @@
 # Antigravity — UI v3: the full app (`src/ui/`, plus wiring in `src/App.tsx`)
 
-**Goal: the same UI as the reference app, made our own.** Match the reference's layout, screen set, information
-hierarchy and interaction flow (see the inventory below). Everything visual and verbal is ours: the Ahoj name, the stork
-mascot, our palette, our own icons and illustrations, our own wording. Never use the reference's characters or owl,
-its brand green, its font, icons traced from it, or real people's names/photos.
+**Goal: the full app UI.** Build the layout, screen set, information hierarchy and interaction flow in the
+inventory below. Everything visual and verbal is ours: the Ahoj name, the stork
+mascot, our palette, our own icons and illustrations, our own wording. Never use another app's characters,
+brand colours, font or traced icons, or real people's names/photos.
 
 Read `docs/course/app-mechanics.md` (what each mechanic does) and `src/types.ts` (the `Progress` fields you render).
 The progress logic is being written in parallel by Codex; code against the contract only.
 
-## Layout (same as the reference)
+## Layout
 - **Bottom tab bar** on phones, **left sidebar** from 1024px: Learn, Quests, Shop, Profile (each with our own icon).
   Hidden during a lesson, onboarding and the after-lesson sequence.
 - **Top stats bar** on Learn: streak (flame + number; halo when `progress.perfect`), gems, daily goal ring
