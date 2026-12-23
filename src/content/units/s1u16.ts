@@ -12,6 +12,33 @@ const unit: UnitContent = {
     { sk: 'Vidíme vás.', en: 'We see you. (nás us, vás you, ich them)' },
     { sk: 'Mám ťa rád. / Mám ťa rada.', en: 'I like you. (a man / a woman speaking)' },
   ],
+  tips: [
+    {
+      title: 'Personal pronouns',
+      text: 'Because the verb ending already shows who is meant, Slovaks often leave the pronoun out and use it only for emphasis. "Ono" is for neuter words like "dieťa".',
+      table: {
+        head: ['person', 'pronoun', 'byť'],
+        rows: [['I', 'ja', 'som'], ['you (informal)', 'ty', 'si'], ['he / she / it', 'on / ona / ono', 'je'], ['we', 'my', 'sme'], ['you (plural, formal)', 'vy', 'ste'], ['they', 'oni / ony', 'sú']],
+      },
+      examples: [
+        { sk: 'My sme doma.', en: 'We are at home.' },
+        { sk: 'Ony sú sestry.', en: 'They are sisters.' },
+      ],
+    },
+    {
+      title: 'Me, you, him: short object forms',
+      text: 'After verbs like vidím, poznám, hľadám, use these short forms. They usually come right after the verb, or second in the sentence: "Ja ho poznám". "Ho" covers both "him" and masculine or neuter "it"; "ju" covers "her" and feminine "it".',
+      table: {
+        head: ['subject', 'object'],
+        rows: [['ja', 'ma'], ['ty', 'ťa'], ['on / ono', 'ho'], ['ona', 'ju'], ['my', 'nás'], ['vy', 'vás'], ['oni / ony', 'ich']],
+      },
+      examples: [
+        { sk: 'Vidím ťa.', en: 'I see you.' },
+        { sk: 'Poznáš ma?', en: 'Do you know me?' },
+        { sk: 'Kde je kniha? Mám ju.', en: 'Where is the book? I have it.' },
+      ],
+    },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['ja', 'I'], ['ty', 'you (informal)'], ['on', 'he'], ['ona', 'she'], ['ono', 'it']] },
@@ -66,7 +93,7 @@ const unit: UnitContent = {
       { kind: 'listen', sk: 'Vidím ho', answers: ['Vidím ho'] },
       { kind: 'listen', sk: 'Mám ťa rada', answers: ['Mám ťa rada'] },
       { kind: 'listen', sk: 'Poznáme ich', answers: ['Poznáme ich'] },
-      { kind: 'listen', sk: 'Čakáme vás', answers: ['Čakáme vás'] },
+      { kind: 'listen', sk: 'Čakáme na vás', answers: ['Čakáme na vás'] },
     ],
   ],
 }

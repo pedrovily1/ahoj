@@ -12,6 +12,29 @@ const unit: UnitContent = {
     { sk: 'Je tu voľno?', en: 'Is this seat free?' },
     { sk: 'Prosím si kávu.', en: 'A coffee, please.' },
   ],
+  tips: [
+    {
+      title: 'Asking questions politely',
+      text: 'Start with "Prosím vás" or "Prepáčte" (excuse me) to get attention. A yes/no question is just a statement with rising intonation. Use the "vy" forms with people you don\'t know.',
+      table: {
+        head: ['you want to know…', 'ask'],
+        rows: [['where something is', 'Kde je…?'], ['if there is one here', 'Je tu…?'], ['if they have it', 'Máte…?'], ['the price', 'Koľko stojí…?'], ['if you may', 'Môžem…?']],
+      },
+      examples: [
+        { sk: 'Prosím vás, kde je stanica?', en: 'Excuse me, where is the station?' },
+        { sk: 'Koľko stojí lístok?', en: 'How much is a ticket?' },
+      ],
+    },
+    {
+      title: 'Extra polite: Nemáte…? and Prosím si…',
+      text: 'Asking in the negative, "Nemáte…?", sounds softer, like "Would you have…?". To order, say "Prosím si" plus the thing: feminine -a becomes -u, as after "mám".',
+      examples: [
+        { sk: 'Nemáte voľnú izbu?', en: 'Would you have a free room?' },
+        { sk: 'Prosím si kávu.', en: 'A coffee, please.' },
+        { sk: 'Účet, prosím.', en: 'The bill, please.' },
+      ],
+    },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['stanica', 'station'], ['banka', 'bank'], ['obchod', 'shop'], ['pošta', 'post office'], ['toaleta', 'toilet']] },
@@ -57,7 +80,7 @@ const unit: UnitContent = {
       { kind: 'translate', prompt: 'Prosím vás, kde je hotel?', from: 'sk', answers: ['Excuse me, where is the hotel?', "Excuse me, where's the hotel?"] },
       { kind: 'translate', prompt: 'Účet, prosím', from: 'sk', answers: ['The bill, please', 'Bill, please', 'The check, please', 'Check, please'] },
       { kind: 'translate', prompt: 'Do you have a free room? (formal)', from: 'en', answers: ['Máte voľnú izbu?', 'Nemáte voľnú izbu?'] },
-      { kind: 'translate', prompt: 'Is this seat free?', from: 'en', answers: ['Je tu voľno?', 'Je tu voľné?', 'Je to voľné?'] },
+      { kind: 'translate', prompt: 'Is this seat free?', from: 'en', answers: ['Je tu voľno?', 'Je tu voľné?', 'Je to voľné?', 'Je toto miesto voľné?'] },
       { kind: 'translate', prompt: 'A coffee, please', from: 'en', answers: ['Prosím si kávu', 'Kávu, prosím', 'Jednu kávu, prosím'] },
       { kind: 'translate', prompt: 'How much is the room?', from: 'en', answers: ['Koľko stojí izba?'] },
       { kind: 'translate', prompt: 'May I ask?', from: 'en', answers: ['Môžem sa opýtať?', 'Môžem sa spýtať?'] },
@@ -68,7 +91,7 @@ const unit: UnitContent = {
       { kind: 'listen', sk: 'Účet, prosím', answers: ['Účet, prosím'] },
       { kind: 'listen', sk: 'Môžem sa opýtať?', answers: ['Môžem sa opýtať?'] },
       { kind: 'match', pairs: [['Prosím si…', 'I would like…'], ['Nemáte…?', 'Would you have…?'], ['Je tu voľno?', 'Is this seat free?'], ['Môžem sa opýtať?', 'May I ask?']] },
-      { kind: 'match', pairs: [['voľná izba', 'free room'], ['voľný stôl', 'free table'], ['voľné miesto', 'free seat']] },
+      { kind: 'match', pairs: [['voľná izba', 'free room'], ['voľný stôl', 'free table'], ['voľné miesto', 'free seat'], ['voľné izby', 'free rooms']] },
     ],
   ],
 }

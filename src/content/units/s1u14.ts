@@ -12,6 +12,29 @@ const unit: UnitContent = {
     { sk: 'Ako sa voláte?', en: 'What is your name? (formal)' },
     { sk: 'Dovidenia, pán doktor.', en: 'Goodbye, doctor.' },
   ],
+  tips: [
+    {
+      title: 'Ty or vy?',
+      text: 'Use "ty" with friends, family and children. Use "vy" with strangers, older people and at work, and also when you talk to more than one person. The verb changes with it.',
+      table: {
+        head: ['', 'ty (informal)', 'vy (formal / plural)'],
+        rows: [['hello', 'Ahoj!', 'Dobrý deň!'], ['how are you?', 'Ako sa máš?', 'Ako sa máte?'], ['you are', 'si', 'ste'], ['sorry / excuse me', 'Prepáč!', 'Prepáčte!']],
+      },
+      examples: [
+        { sk: 'Ahoj, ako sa máš?', en: 'Hi, how are you?' },
+        { sk: 'Odkiaľ ste?', en: 'Where are you from? (formal)' },
+      ],
+    },
+    {
+      title: 'Pán and pani',
+      text: 'Address people politely with "pán" (Mr) or "pani" (Mrs, Ms) plus the surname. Women\'s surnames end in -ová. You can also use a job title: "pán doktor", "pani učiteľka".',
+      examples: [
+        { sk: 'Dobrý deň, pán Novák.', en: 'Hello, Mr Novák.' },
+        { sk: 'Prepáčte, pani Horváthová.', en: 'Excuse me, Mrs Horváthová.' },
+        { sk: 'Dovidenia, pani učiteľka.', en: 'Goodbye, teacher.' },
+      ],
+    },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['pán', 'Mr'], ['pani', 'Mrs / Ms'], ['ty', 'you (informal)'], ['vy', 'you (formal)'], ['prepáčte', 'excuse me (formal)']] },
@@ -51,7 +74,7 @@ const unit: UnitContent = {
       { kind: 'choice', prompt: '"Goodbye, Mr Horváth" is…', choices: ['Dovidenia, pán Horváth', 'Ahoj, pán Horváth', 'Dovidenia, pani Horváth'], answer: 0 },
       { kind: 'choice', prompt: '"Odkiaľ ste, pani Nováková?" means…', choices: ['Where are you from, Mrs Nováková?', 'Where is Mrs Nováková?', 'Who is Mrs Nováková?'], answer: 0 },
       { kind: 'translate', prompt: 'Odkiaľ ste, pán Kováč?', from: 'sk', answers: ['Where are you from, Mr Kováč?', 'Where are you from, Mr. Kováč?'] },
-      { kind: 'translate', prompt: 'Ako sa voláte?', from: 'sk', answers: ['What is your name?', "What's your name?"] },
+      { kind: 'translate', prompt: 'Ako sa voláte?', from: 'sk', answers: ['What is your name?', "What's your name?", 'What are your names?'] },
       { kind: 'translate', prompt: 'Pani Horváthová, ste z Bratislavy?', from: 'sk', answers: ['Mrs Horváthová, are you from Bratislava?', 'Mrs. Horváthová, are you from Bratislava?', 'Ms Horváthová, are you from Bratislava?', 'Ms. Horváthová, are you from Bratislava?'] },
       { kind: 'translate', prompt: 'Dovidenia, pani učiteľka', from: 'sk', answers: ['Goodbye, teacher', 'Goodbye, miss', 'Goodbye, Miss'] },
       { kind: 'translate', prompt: 'Chceš čaj?', from: 'sk', answers: ['Do you want tea?', 'Do you want some tea?', 'Would you like tea?', 'Would you like some tea?'] },

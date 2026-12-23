@@ -12,6 +12,29 @@ const unit: UnitContent = {
     { sk: 'Psy sú veľké.', en: 'The dogs are big.' },
     { sk: 'Mám rád zvieratá.', en: 'I like animals. (a man speaking)' },
   ],
+  tips: [
+    {
+      title: 'Mám psa: animals after "mám"',
+      text: 'After "mám" (I have), male animals add -a, and feminine animals in -a change to -u. Feminine words that end in a consonant, like "myš", do not change.',
+      table: {
+        head: ['', 'word', 'after "mám"'],
+        rows: [['masculine', 'pes, kôň, vták', 'psa, koňa, vtáka'], ['feminine -a', 'mačka, ryba, krava', 'mačku, rybu, kravu'], ['feminine, other', 'myš', 'myš']],
+      },
+      examples: [
+        { sk: 'Mám psa.', en: 'I have a dog.' },
+        { sk: 'Máš mačku?', en: 'Do you have a cat?' },
+        { sk: 'Mám koňa.', en: 'I have a horse.' },
+      ],
+    },
+    {
+      title: 'Animals in the plural',
+      text: 'Animal plurals mostly end in -y or -e, and they take the -é adjective ending you know from things. "Pes" loses its e: one "pes", two "psy".',
+      examples: [
+        { sk: 'Psy sú veľké.', en: 'The dogs are big.' },
+        { sk: 'Kone sú rýchle.', en: 'The horses are fast.' },
+      ],
+    },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['pes', 'dog'], ['mačka', 'cat'], ['kôň', 'horse'], ['vták', 'bird']] },
@@ -52,11 +75,11 @@ const unit: UnitContent = {
       { kind: 'choice', prompt: 'How do you say "The horses are fast"?', choices: ['Kone sú rýchle.', 'Kone je rýchly.', 'Kôň je rýchly.'], answer: 0 },
       { kind: 'choice', prompt: 'Which word means "pig"?', choices: ['prasa', 'ovca', 'krava'], answer: 0 },
       { kind: 'choice', prompt: 'Which sentence is correct?', choices: ['Mám psa a mačku.', 'Mám pes a mačka.', 'Mám psa a mačka.'], answer: 0 },
-      { kind: 'translate', prompt: 'I like dogs. (a man speaking)', from: 'en', answers: ['Mám rád psy.', 'Ja mám rád psy.', 'Psy mám rád.'] },
+      { kind: 'translate', prompt: 'I like dogs. (a man speaking)', from: 'en', answers: ['Mám rád psy.', 'Ja mám rád psy.', 'Psy mám rád.', 'Mám rád psov.', 'Ja mám rád psov.'] },
       { kind: 'translate', prompt: 'Mám rada zvieratá.', from: 'sk', answers: ['I like animals.', 'I love animals.'] },
       { kind: 'translate', prompt: 'I have a horse.', from: 'en', answers: ['Mám koňa.', 'Ja mám koňa.'] },
       { kind: 'translate', prompt: 'Mačky sú pekné.', from: 'sk', answers: ['Cats are pretty.', 'The cats are pretty.', 'Cats are beautiful.', 'The cats are beautiful.', 'Cats are nice.', 'The cats are nice.'] },
-      { kind: 'translate', prompt: 'The birds are small.', from: 'en', answers: ['Vtáky sú malé.'] },
+      { kind: 'translate', prompt: 'The birds are small.', from: 'en', answers: ['Vtáky sú malé.', 'Vtáci sú malí.'] },
       { kind: 'translate', prompt: 'Kde sú kravy?', from: 'sk', answers: ['Where are the cows?'] },
       { kind: 'translate', prompt: 'These are sheep.', from: 'en', answers: ['To sú ovce.', 'Toto sú ovce.'] },
       { kind: 'translate', prompt: 'Máte zvieratá?', from: 'sk', answers: ['Do you have animals?', 'Do you have any animals?', 'Have you got animals?', 'Have you got any animals?'] },
