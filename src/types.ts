@@ -61,11 +61,50 @@ export interface LessonResult {
 
 export type Verdict = 'correct' | 'typo' | 'wrong'
 
+// Mechanics below follow docs/course/app-mechanics.md.
+
+export type StreakStatus = 'none' | 'extended' | 'at-risk' | 'repairable'
+
+export interface CalendarDay {
+  day: string // YYYY-MM-DD local
+  status: 'done' | 'frozen' | 'none'
+}
+
+export interface Quest {
+  id: string
+  label: string // e.g. "Earn 20 XP"
+  progress: number
+  goal: number
+  reward: number // gems
+  claimed: boolean
+}
+
+export interface TimedChest {
+  kind: 'early-bird' | 'night-owl'
+  until: string // local ISO datetime when it expires
+}
+
+export type ShopItem = 'freeze' | 'repair' | 'boost'
+
 export interface Progress {
   xp: number
-  streak: number
+  streak: number // length shown to the learner (0 when lost)
+  streakStatus: StreakStatus
+  calendar: CalendarDay[] // last 35 days, oldest first
+  freezes: number // held, max 2
+  gems: number
+  dailyGoal: number // 10 | 20 | 30 | 50
+  todayXp: number
+  quests: Quest[] // today's 3 quests
+  timedChest: TimedChest | null // claimable now
+  boostUntil: string | null // local ISO datetime while double XP is active
   completed: string[] // slot ids
   mistakes: Exercise[] // most recent first, capped
+
   record(result: LessonResult): void
-  openChest(slotId: string): void // marks the chest slot completed and awards bonus XP
+  openChest(slotId: string): void // path chest: completes the slot, awards gems
+  setDailyGoal(xp: number): void
+  claimQuest(id: string): void
+  claimTimedChest(): void
+  buy(item: ShopItem): boolean // false when not enough gems or not allowed
 }
