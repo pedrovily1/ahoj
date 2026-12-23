@@ -54,6 +54,6 @@ There is no server. Progress is saved in the browser's localStorage, so clearing
 - `main`: the app.
 - `s2/integration`: Section 2 content, waiting for the proofread. It predates the landmarks, so merge `main` into it first.
 - `s2/*`, `s2b2/*`: the pieces already inside `s2/integration`.
-- `r3/*`: old Section 1 content, replaced. Safe to ignore.
+- Tags `archive/r3-*`: old Section 1 content, replaced. Safe to ignore.
 
 The original Android project has not been found yet; the owner may send it later. The Figma kit (`*.fig`) in the project folder is git-ignored and exists only on this computer.
