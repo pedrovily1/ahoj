@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { sections } from './content'
 import { poolsBefore, slotIds } from './course'
-import { buildLesson, LessonPlayer } from './engine'
+import { buildLesson, canRecognise, lacksSlovakVoice, LessonPlayer, unlockSpeech } from './engine'
 import { useProgress } from './progress'
 import { useSetting } from './settings'
 import { AfterLesson, Home, Onboarding, Shell } from './ui'
@@ -30,8 +30,12 @@ export default function App() {
       if (!devSlot) progress.openChest(slotId)
       return
     }
+    unlockSpeech()
     const earlier = poolsBefore(sections, node.id)
-    const lesson = buildLesson({ slotId, node, unit, mistakes: progress.mistakes, earlier })
+    const canListen = !lacksSlovakVoice()
+    const lesson = buildLesson({
+      slotId, node, unit, mistakes: progress.mistakes, earlier, canListen, canSpeak: canListen && canRecognise(),
+    })
     setPlaying({ lesson, devNode: devSlot && node.id })
   }
 

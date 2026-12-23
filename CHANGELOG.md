@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Shorter lessons: 8 exercises, or 10 for a unit trophy, going from easy to hard
+- Slovak plays by itself, and when you tap a word, tile, answer or pair
+- Tap a word in a Slovak sentence to see what it means
+- Say sentences aloud and have them checked, in browsers with Slovak speech recognition
+- Listening with word tiles, and pairs that are checked as you tap them
+- Sounds for right and wrong answers, which you can turn off in Profile
+- "Can't listen now" and "Can't speak now" for quiet places
 - Developer mode (Profile, Settings): open any lesson, see every exercise and its answers. Nothing you do there is saved.
 
 ## 0.2.0 (2026-12-23)

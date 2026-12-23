@@ -50,7 +50,7 @@ function AchievementRow({ item }: { item: Achievement }) {
 
 const achievementList = 'divide-y-2 divide-line rounded-3xl border-2 border-line'
 
-function Switch({ setting, title, detail }: { setting: 'dev'; title: string; detail: string }) {
+function Switch({ setting, title, detail }: { setting: 'dev' | 'sounds'; title: string; detail: string }) {
   const on = useSetting(setting)
   return (
     <button
@@ -194,6 +194,7 @@ export function ProfileScreen({ progress }: { progress: Progress }) {
         <section aria-labelledby="settings-heading">
           <h2 id="settings-heading" className="mb-2 text-2xl font-extrabold">Settings</h2>
           <div className="divide-y-2 divide-line rounded-3xl border-2 border-line">
+            <Switch setting="sounds" title="Lesson sounds" detail="Short sounds for right and wrong answers." />
             <Switch setting="dev" title="Developer mode" detail="Open any lesson and see all answers. Nothing you do there is saved." />
           </div>
         </section>

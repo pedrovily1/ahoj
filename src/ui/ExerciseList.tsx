@@ -42,6 +42,8 @@ function Row({ exercise: e }: { exercise: Exercise }) {
           </div>
         </>
       )
+    case 'speak':
+      return <p>{e.sk} = {e.en}</p>
     case 'listen':
       return (
         <>

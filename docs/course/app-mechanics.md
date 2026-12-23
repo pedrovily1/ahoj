@@ -69,6 +69,14 @@ The app is local-first (no server yet), so everything below runs on the device f
 - Stats grid: day streak, total XP, units completed, trophies. "XP this week" chart (last 7 days). Streak calendar.
   Achievements preview with "View all".
 
+### 12. Lessons
+- 8 exercises (10 for a unit trophy), easy to hard: match, choose, read, listen, speak, write. Early lessons of a level
+  lean on matching and choosing, later ones on writing Slovak. A mistake comes back once at the end.
+- Slovak plays when it appears, when tapped, and after the answer. A device with no Slovak voice stays silent and
+  gets no listening exercises, because another language's voice would teach the wrong sounds.
+- One speaking exercise per lesson where the browser can recognise Slovak. Checking is lenient, with three tries.
+- "Can't listen now" and "Can't speak now" swap those exercises for silent ones, with no penalty.
+
 ## Not adopted (and why)
 - **Energy / hearts** (teardown 4.1–4.2): exists to limit free practice and sell a subscription; its rewards are tuned
   by predicted willingness to pay. Ahoj has nothing to sell, so learners can practise without limits.

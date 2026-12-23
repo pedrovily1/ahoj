@@ -26,11 +26,15 @@
 
   --animate-bob: bob 1.6s ease-in-out infinite;
   --animate-pop: pop 0.35s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  --animate-slide: slide 0.28s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  --animate-shake: shake 0.35s ease-in-out both;
   --animate-sheet: sheet 0.25s cubic-bezier(0.2, 0.9, 0.3, 1) both;
 }
 
 @keyframes bob { 50% { transform: translateY(-6px); } }
 @keyframes pop { from { transform: scale(0.7); opacity: 0; } }
+@keyframes slide { from { transform: translateX(48px); opacity: 0; } }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 @keyframes sheet { from { transform: translateY(100%); } }
 @keyframes wave { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-16deg); } }
 @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }

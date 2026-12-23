@@ -10,17 +10,28 @@ export type Exercise =
   | { kind: 'match'; pairs: [sk: string, en: string][] }
   /** Hear Slovak (browser TTS, sk-SK) and type what you heard. */
   | { kind: 'listen'; sk: string; answers: string[] }
+  /** Say a Slovak sentence aloud. The engine makes these from other exercises; never write them in unit files. */
+  | { kind: 'speak'; sk: string; en: string }
 
 /** A playable session: what LessonPlayer runs. Built from a node by the engine's buildLesson. */
 export interface Lesson {
   id: string // the lesson slot id, e.g. "s1u1-n1-2"
   title: string
   exercises: Exercise[]
+  spare: Exercise[] // silent exercises that stand in when the learner can't listen or speak right now
+  vocab: Vocab
+}
+
+/** Words known up to this lesson, for hints, word tiles and telling Slovak from English. Keys are normalized. */
+export interface Vocab {
+  meanings: Map<string, string> // Slovak word or phrase -> English
+  sk: Set<string>
+  en: Set<string>
 }
 
 /** A stop on the path. level/practice/review hold `lessons` slots played one after another. */
 export type PathNode =
-  /** Teaches new material: each lesson samples ~12 exercises from `pool`. */
+  /** Teaches new material: each lesson samples ~8 exercises from `pool`. */
   | { kind: 'level'; id: string; title: string; lessons: number; pool: Exercise[] }
   /** Personalized practice: the learner's recent mistakes, topped up from levels already done. */
   | { kind: 'practice'; id: string; lessons: number }

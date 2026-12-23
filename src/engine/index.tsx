@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Exercise, Lesson, LessonResult, Verdict } from '../types'
 import { grade } from './check'
-import { Choice, Listen, Match, Translate } from './exercises'
+import { Choice, Listen, Match, Speak, Translate } from './exercises'
+import { withoutKind } from './session'
+import { play } from './sounds'
+import { hush, lacksSlovakVoice, speak } from './speech'
+import { isSlovak } from './vocab'
+import { getSetting, setSetting } from '../settings'
 import { Bar } from '../ui/Bar'
 import { bigKey, face, paint } from '../ui/colors'
 import { CheckIcon, ClockIcon, CloseIcon, FlameIcon, LightningIcon, TargetIcon } from '../ui/Icons'
@@ -9,7 +14,7 @@ import { Confetti, Tatras } from '../ui/Scenery'
 import { Stork } from '../ui/Stork'
 
 export { checkAnswer } from './check'
-export { speak } from './exercises'
+export { canRecognise, lacksSlovakVoice, speak, unlockSpeech } from './speech'
 export { buildLesson, LESSON_SIZE } from './session'
 
 const PRAISE = ['Výborne!', 'Super!', 'Skvelé!', 'Presne tak!', 'Paráda!']
@@ -25,43 +30,50 @@ function solutions(e: Exercise): string {
   switch (e.kind) {
     case 'choice': return e.choices[e.answer]
     case 'match': return e.pairs.map(pair => pair.join(' = ')).join(' · ')
+    case 'speak': return e.sk
     default: return e.answers.join(' / ')
   }
 }
 
-function Step({ exercise, lesson, dev, keyboard, toggle, advance }: {
-  exercise: Exercise; lesson: Lesson; dev: boolean; keyboard: boolean; toggle(): void; advance(right: boolean): void
+function Step({ exercise, lesson, dev, keyboard, toggle, cannot, advance }: {
+  exercise: Exercise; lesson: Lesson; dev: boolean; keyboard: boolean; toggle(): void; cannot(): void; advance(right: boolean): void
 }) {
   const [selected, pick] = useState(-1)
   const [text, setText] = useState('')
-  const [links, update] = useState(() => exercise.kind === 'match' ? exercise.pairs.map(() => -1) : [])
   const [result, setResult] = useState<{ verdict: Verdict; answer: string } | null>(null)
   const [praise] = useState(() => PRAISE[Math.floor(Math.random() * PRAISE.length)])
   const ready = exercise.kind === 'choice' ? selected >= 0
-    : exercise.kind === 'match' ? !links.includes(-1) : !!text.trim()
+    : exercise.kind === 'match' || exercise.kind === 'speak' ? !!result : !!text.trim()
+  // These two check themselves, so they only show a button once they are done.
+  const selfChecking = exercise.kind === 'match' || exercise.kind === 'speak'
+
+  /** Shows the verdict with its sound, then says the Slovak answer if the learner has not just heard it. */
+  function settle(verdict: Verdict, answer: string, say?: string) {
+    setResult({ verdict, answer })
+    play(verdict === 'wrong' ? 'wrong' : 'right')
+    if (say) later.current = window.setTimeout(() => speak(say), 450)
+  }
+  const later = useRef<number>(undefined)
+  useEffect(() => () => window.clearTimeout(later.current), [])
 
   function submit() {
     if (result) return advance(result.verdict !== 'wrong')
     if (!ready) return
     switch (exercise.kind) {
       case 'choice':
-        return setResult({
-          verdict: selected === exercise.answer ? 'correct' : 'wrong',
-          answer: exercise.choices[exercise.answer],
-        })
-      case 'match':
-        return setResult({
-          verdict: links.every((right, i) => exercise.pairs[right][1] === exercise.pairs[i][1]) ? 'correct' : 'wrong',
-          answer: exercise.pairs.map(pair => pair.join(' — ')).join('\n'),
-        })
-      default:
-        setResult(grade(text, exercise.answers, lesson.title === 'Unit trophy'))
+        return settle(selected === exercise.answer ? 'correct' : 'wrong', exercise.choices[exercise.answer],
+          isSlovak(exercise.choices, lesson.vocab) ? exercise.choices[exercise.answer] : undefined)
+      case 'translate':
+      case 'listen': {
+        const { verdict, answer } = grade(text, exercise.answers, lesson.title === 'Unit trophy')
+        settle(verdict, answer, exercise.kind === 'listen' ? exercise.sk : exercise.from === 'en' ? answer : undefined)
+      }
     }
   }
 
   const action = useRef<HTMLButtonElement>(null)
   useEffect(() => {
-    if (result || (ready && (exercise.kind === 'choice' || exercise.kind === 'match'))) {
+    if (result || (ready && exercise.kind === 'choice')) {
       action.current?.focus()
     }
   }, [result, ready, exercise.kind])
@@ -69,14 +81,17 @@ function Step({ exercise, lesson, dev, keyboard, toggle, advance }: {
   const look = result && feedback[result.verdict]
 
   return <>
-    <fieldset disabled={!!result} className="contents"><div className="flex min-w-0 flex-1 flex-col gap-5 px-4 pb-8 pt-5">
-      {exercise.kind === 'choice' && <Choice exercise={exercise} selected={selected} pick={pick} />}
-      {exercise.kind === 'translate' && <Translate exercise={exercise} exercises={lesson.exercises}
+    <fieldset disabled={!!result} className="contents"><div className="flex min-w-0 flex-1 animate-slide flex-col gap-5 px-4 pb-8 pt-5">
+      {exercise.kind === 'choice' && <Choice exercise={exercise} vocab={lesson.vocab} selected={selected} pick={pick} />}
+      {exercise.kind === 'translate' && <Translate exercise={exercise} lesson={lesson}
         keyboard={keyboard} toggle={toggle} value={text} onChange={setText} />}
-      {exercise.kind === 'listen' && <Listen sk={exercise.sk} value={text} onChange={setText} />}
-      {exercise.kind === 'match' && <Match pairs={exercise.pairs} links={links} update={update} />}
+      {exercise.kind === 'listen' && <Listen exercise={exercise} lesson={lesson} cannot={cannot}
+        keyboard={keyboard} toggle={toggle} value={text} onChange={setText} />}
+      {exercise.kind === 'match' && <Match pairs={exercise.pairs} onDone={() => settle('correct', '')} />}
+      {exercise.kind === 'speak' && <Speak exercise={exercise} vocab={lesson.vocab} cannot={cannot}
+        onDone={right => settle(right ? 'correct' : 'wrong', exercise.sk, right ? undefined : exercise.sk)} />}
     </div></fieldset>
-    <div className={'sticky bottom-0 z-10 px-4 pb-6 pt-4 ' + (look ? look.sheet : 'border-t-2 border-line bg-white')}>
+    <div className={'sticky bottom-0 z-10 px-4 pb-6 pt-4 ' + (look ? look.sheet : selfChecking && !dev ? 'hidden' : 'border-t-2 border-line bg-white')}>
       {dev && !result && <div className="mb-3 flex items-center justify-between gap-3 text-[15px] font-semibold leading-snug">
         <p className="max-h-24 overflow-y-auto">{solutions(exercise)}</p>
         <button type="button" onClick={() => advance(true)}
@@ -99,10 +114,10 @@ function Step({ exercise, lesson, dev, keyboard, toggle, advance }: {
           </div>
         </div>}
       </div>
-      <button ref={action} data-action className={bigKey} disabled={!ready} onClick={submit}
+      {(result || !selfChecking) && <button ref={action} data-action className={bigKey} disabled={!ready} onClick={submit}
         style={{ ...paint(look ? look.key : 'leaf'), ...(look?.key === 'gold' && { color: '#5a3b00' }) }}>
         {result ? 'Continue' : 'Check'}
-      </button>
+      </button>}
     </div>
   </>
 }
@@ -117,8 +132,28 @@ export function LessonPlayer(props: { lesson: Lesson; dev?: boolean; onFinish(r:
   const [correct, setCorrect] = useState(0)
   const [mistakes, setMistakes] = useState<Exercise[]>([])
   const [run, setRun] = useState(0)
+  const [swaps, setSwaps] = useState(0)
   const exercise = queue[index]
   const total = queue.length
+  const [planned, setPlanned] = useState(queue.length) // before mistakes come back at the end
+  const [voiceMissing, setVoiceMissing] = useState(() => lacksSlovakVoice() && !getSetting('voiceNote'))
+
+  function go(next: number, length: number) {
+    if (next >= length) {
+      setSeconds(Math.floor((performance.now() - started) / 1000))
+      play('finish')
+    }
+    setIndex(next)
+  }
+
+  function skipKind(kind: 'listen' | 'speak') {
+    hush()
+    const next = withoutKind(queue, index, kind, lesson.spare)
+    setPlanned(withoutKind(queue.slice(0, planned), index, kind, lesson.spare).length)
+    setQueue(next)
+    setSwaps(swaps + 1)
+    go(index, next.length)
+  }
 
   function advance(right: boolean) {
     setRun(right ? run + 1 : 0)
@@ -126,9 +161,9 @@ export function LessonPlayer(props: { lesson: Lesson; dev?: boolean; onFinish(r:
     else {
       if (!mistakes.includes(exercise)) setMistakes([...mistakes, exercise])
     }
-    if (!right && index < lesson.exercises.length) setQueue([...queue, exercise])
-    else if (index + 1 === total) setSeconds(Math.floor((performance.now() - started) / 1000))
-    setIndex(index + 1)
+    const again = !right && index < planned
+    if (again) setQueue([...queue, exercise])
+    go(index + 1, total + Number(again))
   }
 
   const player = useRef<HTMLElement>(null)
@@ -178,7 +213,7 @@ export function LessonPlayer(props: { lesson: Lesson; dev?: boolean; onFinish(r:
     </section>
   }
 
-  return <section ref={player} aria-label={lesson.title} className="flex min-h-dvh flex-col wrap-anywhere">
+  return <section ref={player} aria-label={lesson.title} className="flex min-h-dvh flex-col overflow-x-clip wrap-anywhere">
     <div className="flex items-center gap-3 px-4 pt-6">
       <button aria-label="Exit lesson" onClick={onExit} className="p-1 text-[#8fa3b3]"><CloseIcon className="h-7 w-7" /></button>
       <div className="relative flex flex-1">
@@ -188,7 +223,14 @@ export function LessonPlayer(props: { lesson: Lesson; dev?: boolean; onFinish(r:
       </div>
       {run > 1 && <FlameIcon key={run} className="h-8 w-8 animate-pop" />}
     </div>
-    <Step key={index} exercise={exercise} lesson={lesson} dev={dev} keyboard={keyboard}
-      toggle={() => setKeyboard(!keyboard)} advance={advance} />
+    {voiceMissing && <div className="mx-4 mt-4 flex items-start gap-3 rounded-2xl bg-[#fff0c2] p-4 text-[15px] font-semibold leading-snug">
+      <p>This device has no Slovak voice, so listening exercises are left out. You can add one in the device's text-to-speech settings.</p>
+      <button type="button" className="shrink-0 font-display font-bold text-sky-deep" onClick={() => {
+        setSetting('voiceNote', true)
+        setVoiceMissing(false)
+      }}>Got it</button>
+    </div>}
+    <Step key={`${index}-${swaps}`} exercise={exercise} lesson={lesson} dev={dev} keyboard={keyboard}
+      toggle={() => setKeyboard(!keyboard)} cannot={() => skipKind(exercise.kind === 'speak' ? 'speak' : 'listen')} advance={advance} />
   </section>
 }

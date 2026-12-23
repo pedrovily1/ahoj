@@ -14,6 +14,7 @@ function exercise(e: Exercise) {
     case 'match': return Array.isArray(e.pairs) && e.pairs.length > 0 && e.pairs.every(p => strings(p) && p.length === 2)
     case 'translate': return typeof e.prompt === 'string' && ['sk','en'].includes(e.from) && strings(e.answers) && e.answers.length > 0
     case 'listen': return typeof e.sk === 'string' && strings(e.answers) && e.answers.length > 0
+    case 'speak': return typeof e.sk === 'string' && typeof e.en === 'string'
     default: return false
   }
 }

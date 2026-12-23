@@ -1,33 +1,41 @@
-import type { Exercise } from '../types'
+import type { Exercise, Vocab } from '../types'
 import { normalize } from './check'
 import { shuffle } from './session'
 
-type Translation = Extract<Exercise, { kind: 'translate' }>
+type Written = Extract<Exercise, { kind: 'translate' | 'listen' }>
 
+/** Words without punctuation or notes such as "(formal)". */
 function words(text: string) {
-  return text.trim().split(/\s+/).filter(Boolean)
+  return text.replace(/\([^)]*\)/g, ' ').replace(/[.,!?…"„“]/g, '').split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w))
 }
 
-export function buildTiles(current: Translation, exercises: Exercise[], random = Math.random) {
+/** Word tiles for the canonical answer, plus up to five others from the lesson, topped up from known words. */
+export function buildTiles(current: Written, exercises: Exercise[], vocab?: Vocab, random = Math.random) {
   const answer = words(current.answers[0])
   const seen = new Set(answer.map(normalize))
-  const extras: string[] = []
-  const slovak = current.from === 'en'
-  for (const exercise of exercises) {
-    if (exercise === current) continue
-    let phrases: string[]
-    switch (exercise.kind) {
-      case 'choice': continue // Choices have no language tag.
-      case 'listen': phrases = slovak ? [exercise.sk] : []; break
-      case 'match': phrases = exercise.pairs.map(pair => pair[slovak ? 0 : 1]); break
-      case 'translate': phrases = exercise.from === current.from ? exercise.answers : [exercise.prompt]
-    }
-    for (const word of phrases.flatMap(words)) {
+  const slovak = current.kind === 'listen' || current.from === 'en'
+
+  function unused(texts: string[]) {
+    const out: string[] = []
+    for (const word of texts.flatMap(words)) {
       const key = normalize(word)
-      if (!key || seen.has(key)) continue
+      if (seen.has(key)) continue
       seen.add(key)
-      extras.push(word)
+      out.push(word)
     }
+    return shuffle(out, random)
   }
-  return shuffle([...answer, ...shuffle(extras, random).slice(0, 5)], random)
+
+  const fromLesson = unused(exercises.flatMap((e) => {
+    if (e === current) return []
+    switch (e.kind) {
+      case 'choice': return [] // Choices have no language tag.
+      case 'listen': return slovak ? [e.sk] : []
+      case 'speak': return [slovak ? e.sk : e.en]
+      case 'match': return e.pairs.map((pair) => pair[slovak ? 0 : 1])
+      case 'translate': return (e.from === 'en') === slovak ? e.answers : [e.prompt]
+    }
+  }))
+  const known = vocab ? unused([...(slovak ? vocab.meanings.keys() : vocab.meanings.values())]) : []
+  return shuffle([...answer, ...[...fromLesson, ...known].slice(0, 5)], random)
 }

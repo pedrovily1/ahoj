@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { content, sections } from './index'
+import { grade } from '../engine/check'
+import { buildTiles } from '../engine/tiles'
 import { landmarks } from './landmarks'
 import { syllabus } from './syllabus'
 
@@ -48,10 +50,20 @@ describe.each(units.filter((u) => u.ready).map((u) => [u.id, u] as const))('unit
         expect(new Set(e.choices).size, where).toBe(e.choices.length)
       } else if (e.kind === 'match') {
         expect(e.pairs.length, where).toBeGreaterThanOrEqual(3)
+      } else if (e.kind === 'speak') {
+        expect.unreachable('speak exercises are made by the engine: ' + where)
       } else {
         expect(e.answers.length, where).toBeGreaterThan(0)
         expect(e.answers.every((a) => a.trim() !== ''), where).toBe(true)
       }
+    }
+  })
+
+  it('can be answered with word tiles', () => {
+    for (const e of c.levels.flat()) {
+      if (e.kind !== 'translate' && e.kind !== 'listen') continue
+      const tiles = buildTiles(e, [], undefined, () => 0.999999) // no shuffling
+      expect(grade(tiles.join(' '), e.answers).verdict, e.answers[0]).toBe('correct')
     }
   })
 })

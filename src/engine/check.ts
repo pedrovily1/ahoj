@@ -4,11 +4,11 @@ export function normalize(text: string) {
   return text.normalize('NFC').toLowerCase().replace(/[.,!?¿¡"']/g, '').trim().replace(/\s+/g, ' ')
 }
 
-function stripMarks(text: string) {
+export function stripMarks(text: string) {
   return text.normalize('NFD').replace(/\p{M}/gu, '')
 }
 
-function oneEdit(a: string, b: string) {
+export function oneEdit(a: string, b: string) {
   if (Math.min(a.length, b.length) < 5 || Math.abs(a.length - b.length) > 1) return false
   let i = 0
   while (i < a.length && a[i] === b[i]) i++

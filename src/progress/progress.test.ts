@@ -224,3 +224,10 @@ it('migrates v1, prefers v2 and rejects corrupt nested data', () => {
     expect(load(now, store)).toEqual(start())
   }
 })
+
+it('keeps saved speaking mistakes', () => {
+  const mistakes = [{ kind: 'speak' as const, sk: 'Ahoj', en: 'Hi' }]
+  const store = memStore()
+  save({ ...start(), xp: 5, mistakes }, store)
+  expect(load(now, store)).toMatchObject({ xp: 5, mistakes })
+})

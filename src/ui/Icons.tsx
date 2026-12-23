@@ -220,6 +220,9 @@ type GlyphProps = { className?: string }
 export const SpeakerIcon = (p: GlyphProps) => (
   <Glyph {...p}><path d="M12 5 7 9H3v6h4l5 4Z" fill="currentColor" /><path d="M16 9a4.500 4.500 0 0 1 0 6M19 6a9 9 0 0 1 0 12" /></Glyph>
 )
+export const MicIcon = (p: GlyphProps) => (
+  <Glyph {...p}><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" /><path d="M5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M9 21h6" /></Glyph>
+)
 export const SnailIcon = (p: GlyphProps) => (
   <Glyph {...p}><path d="M3 19h13c4 0 5-3 5-6V8M21 8l1-3M21 8l-2-3" /><circle cx="10" cy="12" r="6" /><path d="M10 12a2 2 0 1 1 2 2" /></Glyph>
 )

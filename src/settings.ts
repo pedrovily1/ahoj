@@ -8,6 +8,8 @@ const defaults = {
   sounds: true,
   /** The learner has read the note about the microphone. */
   micNote: false,
+  /** The learner has read that the device has no Slovak voice. */
+  voiceNote: false,
 }
 type Settings = typeof defaults
 
