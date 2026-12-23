@@ -3,11 +3,13 @@ import { speak } from '../engine'
 import { landmarks } from '../content/landmarks'
 import type { Unit } from '../types'
 import { bigKey } from './colors'
+import { ExerciseList } from './ExerciseList'
 import { CloseIcon, SpeakerIcon } from './Icons'
 import { LandmarkArt } from './Landmark'
 
 interface GuidebookDialogProps {
   unit: Unit
+  dev: boolean
   sectionTitle: string
   unitNumber: number
   colors: CSSProperties
@@ -17,7 +19,7 @@ interface GuidebookDialogProps {
 const FOCUSABLE_SELECTOR =
   'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
-export function GuidebookDialog({ unit, sectionTitle, unitNumber, colors, onClose }: GuidebookDialogProps) {
+export function GuidebookDialog({ unit, dev, sectionTitle, unitNumber, colors, onClose }: GuidebookDialogProps) {
   const dialogRef = useRef<HTMLDivElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const landmark = landmarks[unit.id]
@@ -200,6 +202,8 @@ export function GuidebookDialog({ unit, sectionTitle, unitNumber, colors, onClos
               ))}
             </section>
           )}
+
+          {dev && <ExerciseList unit={unit} />}
 
           <button type="button" onClick={onClose} className={bigKey}>Got it</button>
         </div>

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Developer mode (Profile, Settings): open any lesson, see every exercise and its answers. Nothing you do there is saved.
+
 ## 0.2.0 (2026-12-23)
 
 Section 2 is here, with 40 new units through Orava, Liptov and the Tatras. It opens when you finish Section 1.

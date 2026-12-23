@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
+import { slotIds } from '../course'
 import type { PathNode, Progress, Section, Unit } from '../types'
 import { face, paint, unitPaint } from './colors'
 import { GuidebookDialog } from './GuidebookDialog'
@@ -226,19 +227,22 @@ function NodeButton({ view, isSelected, onToggle }: { view: NodeView; isSelected
   )
 }
 
-function PathNodeItem({ view, unit, isSelected, currentRef, landmark, decor, onToggle, onStart }: {
+function PathNodeItem({ view, unit, isSelected, currentRef, landmark, decor, dev, onToggle, onStart }: {
   view: NodeView
   unit: Unit
   isSelected: boolean
   currentRef?: RefObject<HTMLLIElement | null>
   landmark?: ReactNode
   decor?: ReactNode
+  dev: boolean
   onToggle(): void
-  onStart(): void
+  onStart(devSlot?: string): void
 }) {
   const { state, node, offset } = view
   const popover = getNodePopoverContent(view, unit)
-  const canOpen = popover.actionLabel !== null
+  // Developer mode opens every written lesson; chests hold nothing to check.
+  const devSlots = dev && unit.ready && node.kind !== 'chest' ? slotIds(node) : []
+  const canOpen = popover.actionLabel !== null || devSlots.length > 0
 
   return (
     <li ref={currentRef} className="relative flex w-full flex-col items-center">
@@ -267,15 +271,33 @@ function PathNodeItem({ view, unit, isSelected, currentRef, landmark, decor, onT
           />
           <div className={`relative rounded-2xl p-4 ${canOpen ? 'bg-(--unit) text-white' : 'bg-line text-ink'}`}>
             <h3 className="flex items-center gap-2 text-xl font-extrabold leading-tight">
-              {state === 'locked' && <LockIcon className="h-5 w-5 text-soft" />}
+              {!canOpen && <LockIcon className="h-5 w-5 text-soft" />}
               {popover.title}
             </h3>
             <p className="text-base font-bold">{popover.subtitle}</p>
-            {popover.lockedReason && <p className="mt-1 text-[15px] font-semibold">{popover.lockedReason}</p>}
+            {popover.lockedReason && !canOpen && <p className="mt-1 text-[15px] font-semibold">{popover.lockedReason}</p>}
+            {devSlots.length > 0 && (
+              <div className="mt-3 border-t-2 border-white/40 pt-2">
+                <p className="text-[15px] font-bold">Developer mode: open any lesson. Nothing is saved.</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {devSlots.map((slot, i) => (
+                    <button
+                      key={slot}
+                      type="button"
+                      aria-label={`Open lesson ${i + 1} in developer mode`}
+                      onClick={() => onStart(slot)}
+                      className="h-11 min-w-11 rounded-xl border-2 border-white font-display text-lg font-extrabold"
+                    >
+                      {i + 1}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
             {popover.actionLabel && (
               <button
                 type="button"
-                onClick={onStart}
+                onClick={() => onStart()}
                 className="key mt-3 w-full rounded-xl py-3 font-display text-lg font-extrabold leading-6 text-(--unit)"
                 style={face('#fff', 'rgb(0 0 0 / 0.22)')}
               >
@@ -299,12 +321,17 @@ const DECOR: ReactNode[] = [
 export function Home(props: {
   sections: Section[]
   progress: Progress
-  onStart(node: PathNode, unit: Unit): void
+  dev: boolean
+  returnTo?: string // node to come back to after a developer-mode lesson
+  onStart(node: PathNode, unit: Unit, devSlot?: string): void
 }) {
-  const { sections, progress, onStart } = props
-  const [sectionIndex, setSectionIndex] = useState(() => initialSectionIndex(sections, progress.completed))
+  const { sections, progress, dev, returnTo, onStart } = props
+  const [sectionIndex, setSectionIndex] = useState(() => {
+    const back = sections.findIndex((s) => s.units.some((u) => u.nodes.some((n) => n.id === returnTo)))
+    return back >= 0 ? back : initialSectionIndex(sections, progress.completed)
+  })
   const [pickerOpen, setPickerOpen] = useState(false)
-  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null)
+  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(returnTo ?? null)
   const [guidebook, setGuidebook] = useState<{ unit: Unit; unitNumber: number } | null>(null)
   const currentNodeRef = useRef<HTMLLIElement | null>(null)
 
@@ -402,7 +429,8 @@ export function Home(props: {
                       view={view}
                       unit={unit}
                       isSelected={selectedNodeId === view.node.id}
-                      currentRef={view.state === 'current' ? currentNodeRef : undefined}
+                      currentRef={(returnTo?.startsWith(section.id + 'u') ? view.node.id === returnTo : view.state === 'current') ? currentNodeRef : undefined}
+                      dev={dev}
                       landmark={
                         i === 2 && (
                           <PathLandmark unitId={unit.id} onOpen={unit.ready ? () => setGuidebook({ unit, unitNumber }) : undefined} />
@@ -410,9 +438,9 @@ export function Home(props: {
                       }
                       decor={i > 2 && i % 4 === 2 ? DECOR[unitIndex % DECOR.length] : undefined}
                       onToggle={() => setSelectedNodeId((prev) => (prev === view.node.id ? null : view.node.id))}
-                      onStart={() => {
+                      onStart={(devSlot) => {
                         setSelectedNodeId(null)
-                        onStart(view.node, unit)
+                        onStart(view.node, unit, devSlot)
                       }}
                     />
                   ))}
@@ -426,6 +454,7 @@ export function Home(props: {
       {guidebook && (
         <GuidebookDialog
           unit={guidebook.unit}
+          dev={dev}
           sectionTitle={section.title}
           unitNumber={guidebook.unitNumber}
           colors={unitPaint(guidebook.unitNumber - 1, true)}

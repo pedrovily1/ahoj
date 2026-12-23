@@ -20,8 +20,17 @@ const feedback = {
   wrong: { sheet: 'bg-[#ffdce6] text-berry-deep', key: 'berry', Icon: CloseIcon },
 } as const
 
-function Step({ exercise, lesson, keyboard, toggle, advance }: {
-  exercise: Exercise; lesson: Lesson; keyboard: boolean; toggle(): void; advance(right: boolean): void
+/** Every accepted answer, shown in developer mode. */
+function solutions(e: Exercise): string {
+  switch (e.kind) {
+    case 'choice': return e.choices[e.answer]
+    case 'match': return e.pairs.map(pair => pair.join(' = ')).join(' · ')
+    default: return e.answers.join(' / ')
+  }
+}
+
+function Step({ exercise, lesson, dev, keyboard, toggle, advance }: {
+  exercise: Exercise; lesson: Lesson; dev: boolean; keyboard: boolean; toggle(): void; advance(right: boolean): void
 }) {
   const [selected, pick] = useState(-1)
   const [text, setText] = useState('')
@@ -68,6 +77,11 @@ function Step({ exercise, lesson, keyboard, toggle, advance }: {
       {exercise.kind === 'match' && <Match pairs={exercise.pairs} links={links} update={update} />}
     </div></fieldset>
     <div className={'sticky bottom-0 z-10 px-4 pb-6 pt-4 ' + (look ? look.sheet : 'border-t-2 border-line bg-white')}>
+      {dev && !result && <div className="mb-3 flex items-center justify-between gap-3 text-[15px] font-semibold leading-snug">
+        <p className="max-h-24 overflow-y-auto">{solutions(exercise)}</p>
+        <button type="button" onClick={() => advance(true)}
+          className="shrink-0 rounded-xl border-2 border-line px-3 py-1.5 font-display font-bold text-sky-deep">Skip</button>
+      </div>}
       <div role="status">
         {result && look && <div className="mb-4 flex animate-pop items-center gap-3">
           <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-white">
@@ -93,8 +107,8 @@ function Step({ exercise, lesson, keyboard, toggle, advance }: {
   </>
 }
 
-export function LessonPlayer(props: { lesson: Lesson; onFinish(r: LessonResult): void; onExit(): void }) {
-  const { lesson, onFinish, onExit } = props
+export function LessonPlayer(props: { lesson: Lesson; dev?: boolean; onFinish(r: LessonResult): void; onExit(): void }) {
+  const { lesson, dev = false, onFinish, onExit } = props
   const [keyboard, setKeyboard] = useState(false)
   const [started] = useState(() => performance.now())
   const [seconds, setSeconds] = useState(0)
@@ -150,6 +164,7 @@ export function LessonPlayer(props: { lesson: Lesson; onFinish(r: LessonResult):
               <Icon className="h-7 w-7" />{value}</dd>
           </div>)}
         </dl>
+        {dev && <p className="mt-4 font-bold">Developer mode: this lesson was not saved.</p>}
       </div>
       <div className="relative mt-6">
         <Tatras className="h-72" />
@@ -173,7 +188,7 @@ export function LessonPlayer(props: { lesson: Lesson; onFinish(r: LessonResult):
       </div>
       {run > 1 && <FlameIcon key={run} className="h-8 w-8 animate-pop" />}
     </div>
-    <Step key={index} exercise={exercise} lesson={lesson} keyboard={keyboard}
+    <Step key={index} exercise={exercise} lesson={lesson} dev={dev} keyboard={keyboard}
       toggle={() => setKeyboard(!keyboard)} advance={advance} />
   </section>
 }

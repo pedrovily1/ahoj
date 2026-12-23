@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { setSetting, useSetting } from '../settings'
 import type { Achievement, Progress } from '../types'
 import { Bar } from './Bar'
 import { paint, type Color } from './colors'
@@ -48,6 +49,27 @@ function AchievementRow({ item }: { item: Achievement }) {
 }
 
 const achievementList = 'divide-y-2 divide-line rounded-3xl border-2 border-line'
+
+function Switch({ setting, title, detail }: { setting: 'dev'; title: string; detail: string }) {
+  const on = useSetting(setting)
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      onClick={() => setSetting(setting, !on)}
+      className="flex w-full items-center justify-between gap-4 p-4 text-left"
+    >
+      <span>
+        <span className="block font-display text-xl font-bold leading-tight">{title}</span>
+        <span className="block text-[15px] font-semibold leading-snug text-soft">{detail}</span>
+      </span>
+      <span aria-hidden="true" className={`flex h-8 w-14 shrink-0 rounded-full p-1 transition-colors ${on ? 'bg-leaf' : 'bg-[#8fa3b3]'}`}>
+        <span className={`h-6 w-6 rounded-full bg-white transition-transform ${on ? 'translate-x-6' : ''}`} />
+      </span>
+    </button>
+  )
+}
 
 export function ProfileScreen({ progress }: { progress: Progress }) {
   const [showAll, setShowAll] = useState(false)
@@ -167,6 +189,13 @@ export function ProfileScreen({ progress }: { progress: Progress }) {
         <section aria-labelledby="profile-calendar-heading" className="rounded-3xl border-2 border-line p-4">
           <h2 id="profile-calendar-heading" className="mb-3 text-2xl font-extrabold">Streak calendar</h2>
           <StreakCalendar calendar={progress.calendar} perfect={progress.perfect} />
+        </section>
+
+        <section aria-labelledby="settings-heading">
+          <h2 id="settings-heading" className="mb-2 text-2xl font-extrabold">Settings</h2>
+          <div className="divide-y-2 divide-line rounded-3xl border-2 border-line">
+            <Switch setting="dev" title="Developer mode" detail="Open any lesson and see all answers. Nothing you do there is saved." />
+          </div>
         </section>
       </div>
     </>
