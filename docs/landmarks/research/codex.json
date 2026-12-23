@@ -1,0 +1,691 @@
+[
+  {
+    "unit": "s1u1",
+    "name": "Bratislavský hrad",
+    "english": "Bratislava Castle",
+    "place": "Bratislava",
+    "fact": "Four towers mark the corners of Bratislava Castle above the Danube in Slovakia’s capital.",
+    "why": "Start the trip with two short sentences, “To je hrad. Tu je Bratislava.”",
+    "look": "White rectangular palace with four square corner towers, steep red roofs and a green hillside below.",
+    "sources": [
+      "https://www.visitbratislava.com/sights-attractions/bratislava-castle-attraction-landmark/",
+      "https://artsandculture.google.com/entity/0098/m04xls8?categoryId=place"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s1u2",
+    "name": "Čumil",
+    "english": "The Watcher",
+    "place": "Bratislava",
+    "fact": "Look down at the corner of Panská and Rybárska brána. Čumil watches the street from a manhole.",
+    "why": "Introduce him to a friend with “Toto je Čumil.”",
+    "look": "Dark bronze head in a hard hat, chin above folded arms resting on a round manhole rim.",
+    "sources": [
+      "https://www.visitbratislava.com/sights-attractions/cumil-statue/",
+      "https://www.visitbratislava.com/sk/miesta/socha-cumila/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s1u3",
+    "name": "Most SNP",
+    "english": "Slovak National Uprising Bridge",
+    "place": "Bratislava",
+    "fact": "The flying saucer above the Danube houses a restaurant and a viewing deck.",
+    "why": "Most is masculine, so you can point to the bridge and say “ten most”.",
+    "look": "A single leaning steel pylon, fan of cables and a silver saucer perched on top.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Most_SNP",
+      "https://slovnik.aktuality.sk/pravopis/?q=most"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s1u4",
+    "name": "Michalská brána",
+    "english": "Michael’s Gate",
+    "place": "Bratislava",
+    "fact": "Only one gate from Bratislava’s medieval city walls survives. You can climb its tower for a view of the Old Town.",
+    "why": "The feminine noun brána pairs with tá in “tá brána”.",
+    "look": "A street arch under a tall white tower with an octagonal upper section and a bulbous green copper roof.",
+    "sources": [
+      "https://www.visitbratislava.com/sights-attractions/michaels-tower/",
+      "https://slovnik.aktuality.sk/pravopis/?q=br%C3%A1na"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s1u5",
+    "name": "Historická budova Slovenského národného divadla",
+    "english": "Historic Slovak National Theatre",
+    "place": "Bratislava",
+    "fact": "Look for the Ganymede Fountain in front of the theatre on Hviezdoslav Square.",
+    "why": "Divadlo is neuter, as in “to krásne divadlo”.",
+    "look": "Cream façade with arched openings, sculpted figures above the entrance and a bronze eagle on the fountain.",
+    "sources": [
+      "https://www.visitbratislava.com/sights-attractions/slovak-national-theatre-historical-building/",
+      "https://www.visitbratislava.com/sights-attractions/ganymedes-fountain/",
+      "https://slovnikonline.sk/slovo/divadlo/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s1u6",
+    "name": "Kostol svätej Alžbety (Modrý kostolík)",
+    "english": "Church of St Elizabeth (Blue Church)",
+    "place": "Bratislava",
+    "fact": "Even the pews in this Art Nouveau church match its blue roof tiles.",
+    "why": "Try describing the colour, the round tower and the white trim in one sentence.",
+    "look": "Pastel blue walls edged in white, glossy blue tiles and one cylindrical tower with a domed cap.",
+    "sources": [
+      "https://www.visitbratislava.com/sights-attractions/blue-church/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s1u7",
+    "name": "Hrad Devín a Panenská veža",
+    "english": "Devín Castle and the Maiden Tower",
+    "place": "Bratislava-Devín",
+    "fact": "In one legend, Margaréta from Carinthia takes refuge in the tower with Mikuláš, the lord of Devín, on their wedding day.",
+    "why": "Describe Margaréta as a character in the legend and imagine how she felt.",
+    "look": "A slim octagonal brick turret with a notched parapet stands alone on a needle of rock below the main ruins.",
+    "sources": [
+      "https://hraddevin.mmb.sk/mapa-arealu/informacno-navigacny-system/19/",
+      "https://bratislavskykraj.sk/devin-krasne-miesto-kde-sa-pisali-nase-dejiny-2/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s1u8",
+    "name": "Smolenický zámok",
+    "english": "Smolenice Castle",
+    "place": "Smolenice",
+    "fact": "The Slovak Academy of Sciences hosts conferences in this castle in the Little Carpathians.",
+    "why": "A visitor might ask “Kde je konferencia?” or “Kedy sa začína?”",
+    "look": "Pale stone walls, a tall main tower with a steep pointed roof and smaller round turrets among trees.",
+    "sources": [
+      "https://smolenickyzamok.sav.sk/informacie/",
+      "https://slovakia.travel/en/places-to-go/charming-slovakia/smolenice-chateau"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s1u9",
+    "name": "Kostolné veže Trnavy",
+    "english": "Church Towers of Trnava",
+    "place": "Trnava",
+    "fact": "Trnava has so many churches that people call it Malý Rím, or Little Rome.",
+    "why": "Pick out one veža on the skyline, then count several veže.",
+    "look": "Pairs of white bell towers with dark domes and crosses rise above red-tiled roofs.",
+    "sources": [
+      "https://slovakia.travel/en/through-the-little-rome-trnava",
+      "https://www.trnava.sk/userfiles/download/attachment/TRNAVA%20ROYAL%20TOWN.pdf#page=9"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s1u10",
+    "name": "Nitriansky hrad",
+    "english": "Nitra Castle",
+    "place": "Nitra",
+    "fact": "A text written around 870–871 calls the place Nitrava. Today we call it Nitra.",
+    "why": "Compare the two names while looking up at the castle above the city.",
+    "look": "Stone ramparts ring a hill crowned by pale church walls and a tall tower with a green tiered spire.",
+    "sources": [
+      "https://www.slovensko.sk/sk/lokality/_b6b134d6-e5a4-45c8-ba5d-a3770b3f8718",
+      "https://nitrianskyhrad.sk/a-brief-history/?lang=en",
+      "https://slovakia.travel/en/things-to-see-and-do/lets-explore-slovakia-online/nitra-castle",
+      "https://slovakia.travel/en/to-the-castle-of-nitra-nitra"
+    ],
+    "problem": "Around 828 dates the church consecration, not the written record. Keep the castle with the corrected date, or use Pribina’s statue in Nitra to introduce a personal name."
+  },
+  {
+    "unit": "s1u11",
+    "name": "Skalický trdelník",
+    "english": "Skalica Spit Cake",
+    "place": "Skalica",
+    "fact": "Bakers wind dough around a spit to make this hollow pastry. Its name has EU protected geographical indication (PGI) status.",
+    "why": "Order a slice and say what you would like to drink with it.",
+    "look": "Golden hollow cylinder with spiral seams, chopped nuts and a dusting of white sugar.",
+    "sources": [
+      "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52007XC0421%2802%29",
+      "https://www.skalica.sk/seniori/aktuality/trdelnik-z-ciernej-kuchyne-je-v-poriadku-1016sk.html",
+      "https://www.skalica.sk/modules/file_storage/download.php?file=99b2c811%7C775#page=5"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s1u12",
+    "name": "Bojnický zámok",
+    "english": "Bojnice Castle",
+    "place": "Bojnice",
+    "fact": "Slovakia’s oldest zoo is right beside Bojnice Castle.",
+    "why": "Choose an animal you would like to see on a trip to the zoo.",
+    "look": "Cream walls, a cluster of slender turrets with teal cone roofs and a high central roof.",
+    "sources": [
+      "https://slovakia.travel/en/zoological-garden-bojnice",
+      "https://www.bojnice.sk/download_file_f.php?id=2379115#page=1"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s1u13",
+    "name": "Barlolámač a Kolonádový most",
+    "english": "Crutch Breaker and Colonnade Bridge",
+    "place": "Piešťany",
+    "fact": "A bronze man breaks a crutch at the entrance to the covered bridge in Piešťany.",
+    "why": "In “Muž láme barlu,” the direct object barla becomes barlu in the accusative.",
+    "look": "Muscular bronze figure bending a crutch across a raised knee on a stone plinth beside a long white colonnade.",
+    "sources": [
+      "https://www.pic-piestany.sk/o-meste/pamiatky/detaily/?tx_kioscosmotron_pi1%5Bdetail%5D=0100247",
+      "https://www.kniznica.sk/fileadmin/kniznica/o_kniznici/revue_piestany/26_Leto_2013.pdf#page=13"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s1u14",
+    "name": "Kaštieľ Topoľčianky",
+    "english": "Topoľčianky Chateau",
+    "place": "Topoľčianky",
+    "fact": "Czechoslovak presidents spent summers at this chateau surrounded by parkland.",
+    "why": "Practise a formal greeting with “Dobrý deň, pán prezident.”",
+    "look": "A symmetrical pale façade with tall columns, a triangular pediment and a dome behind it.",
+    "sources": [
+      "https://www.topolcianky.sk/e_download.php?file=data%2Furedni_deska%2Fobsah256_15.pdf&original=Text+-KONCEPT.pdf#page=40",
+      "https://slovakia.travel/kastiel-a-zamok-topolcianky"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s1u15",
+    "name": "Čachtický hrad",
+    "english": "Čachtice Castle",
+    "place": "Čachtice",
+    "fact": "In 1610, György Thurzó investigated accusations against Elizabeth Báthory, who was later confined at Čachtice Castle.",
+    "why": "Ask who led the inquiry and what the witnesses said.",
+    "look": "Jagged pale stone walls and a tall roofless tower with empty windows on a grassy ridge.",
+    "sources": [
+      "https://conservancy.umn.edu/bitstream/handle/11299/208558/Rachel%20Lawhead%20summa%20CLA%20sp2019.pdf#page=10",
+      "https://www.minv.sk/swift_data/source/verejna_sprava/statny_archiv_v_presove/dokumenty/zaujimavosti/Alzbeta%20Bathoryova.pdf#page=1",
+      "https://slovakia.travel/en/the-castle-of-cachtice"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s1u16",
+    "name": "Trenčiansky hrad a Studňa lásky",
+    "english": "Trenčín Castle and the Well of Love",
+    "place": "Trenčín",
+    "fact": "Legend says Omar dug the castle well to win Fatima’s freedom.",
+    "why": "Imagine Omar and Fatima talking to each other using ja and ty.",
+    "look": "A low stone well beneath a timber roof in the courtyard, with a massive square tower rising above it.",
+    "sources": [
+      "https://slovakia.travel/en/things-to-see-and-do/discovering-slovakia-from-home/trencin-castle",
+      "https://visit.trencin.sk/en/trencin-castle/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u1",
+    "name": "Rebríky v rokline Suchá Belá",
+    "english": "Suchá Belá Gorge Ladders",
+    "place": "Slovenský raj, Hrabušice",
+    "fact": "Ladders and chains help hikers climb past waterfalls in the Suchá Belá gorge.",
+    "why": "Give a hiking companion a short instruction like “Drž sa reťaze!”",
+    "look": "Steep metal ladders beside white cascades, chains fixed to grey rock and a narrow stream below.",
+    "sources": [
+      "https://www.npsr.sk/en/hiking/75/sucha-bela",
+      "https://www.kamnavylet.sk/en/attraction/sucha-bela-gulley"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u2",
+    "name": "Park tmavej oblohy Poloniny a Astronomické observatórium na Kolonickom sedle",
+    "english": "Poloniny Dark Sky Park and Kolonica Observatory",
+    "place": "Kolonické sedlo, Poloniny",
+    "fact": "The observatory at Kolonica Saddle sits inside Poloniny Dark Sky Park. It houses the Vihorlat National Telescope.",
+    "why": "Plan a night under the stars by asking “Čo budeme pozorovať?”",
+    "look": "A round telescope dome silhouetted against a band of stars above dark wooded hills.",
+    "sources": [
+      "https://www.snina.sk/e_download.php?file=data%2Feditor%2F67sk_1.pdf&original=29_1.pdf#page=31",
+      "https://poloniny.svetelneznecistenie.sk/wordpress/wp-content/uploads/posterKolos2011.pdf#page=1"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u3",
+    "name": "Dóm svätej Alžbety",
+    "english": "St Elisabeth’s Cathedral",
+    "place": "Košice",
+    "fact": "The Gothic cathedral bears the name of Elisabeth of Hungary, who shared bread with the poor.",
+    "why": "In “Alžbeta dávala chlieb chudobným,” the dative tells us who received the bread.",
+    "look": "Pointed stone arches, a colourful patterned roof and two unequal towers, one with a green copper cap.",
+    "sources": [
+      "https://www.kosice.sk/city/saint-elizabeths-cathedral",
+      "https://www.vatican.va/content/benedict-xvi/en/audiences/2010/documents/hf_ben-xvi_aud_20101020.html"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u4",
+    "name": "Múzeum moderného umenia Andyho Warhola",
+    "english": "Andy Warhol Museum of Modern Art",
+    "place": "Medzilaborce",
+    "fact": "A bronze figure with an open umbrella greets visitors outside this museum of Pop Art.",
+    "why": "Predict who will be famous in the future and how long their fame will last.",
+    "look": "A broad modern façade, oversized red-and-white soup cans and a dark statue holding an umbrella.",
+    "sources": [
+      "https://www.mzv.sk/documents/10182/14273973/Slovensko-publikacia-EN.pdf/f3712f04-bbeb-4645-82c3-8605ee43d9dc#page=37",
+      "https://www.mzv.sk/documents/10182/14273973/Slovensko-publikacia-FR.pdf/56b65ca8-fd37-4ada-a9fb-d3ffd59150c2#page=35",
+      "https://bezmapy.com/en/medzilaborce-warhol-museum-dukla/",
+      "https://www.smithsonianmag.com/smart-news/andy-warhol-probably-never-said-his-celebrated-fame-line-180950456/",
+      "https://visitkosice.org/en/vidiet-a-zazit/singing-fountain-chimes"
+    ],
+    "problem": "Warhol’s authorship of the fifteen-minute fame line is disputed. Use it as a prediction prompt without crediting him, or try Košice’s Singing Fountain and predict what it will play next."
+  },
+  {
+    "unit": "s3u5",
+    "name": "Posol víťazstva (socha maratónca)",
+    "english": "Messenger of Victory (Marathon Runner Statue)",
+    "place": "Košice",
+    "fact": "The runner celebrates the Košice Peace Marathon. First held in 1924, it’s Europe’s oldest marathon.",
+    "why": "Talk about training, running a race and reaching the finish line.",
+    "look": "A lean bronze runner strides forward on a tall stone base, one arm raised and a sprig in the other hand.",
+    "sources": [
+      "https://www.kosicemarathon.com/posol-vitazstva/",
+      "https://www.kosicemarathon.com/medzinarodny-maraton-mieru-4-oktober-2026/",
+      "https://slovakia.travel/en/kosice-town-monument-reserve",
+      "https://sportnet.sme.sk/spravy/zhodil-mu-mundur-a-zobrazil-ho-naheho/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u6",
+    "name": "Vysielač Kráľova hoľa",
+    "english": "Kráľova Hoľa Transmitter",
+    "place": "Šumiac, Nízke Tatry",
+    "fact": "A television transmitter has stood on the summit of Kráľova hoľa since 1960.",
+    "why": "Trace how a TV programme gets from a transmitter to viewers at home.",
+    "look": "A slender steel mast with guy wires towers above low buildings on a broad, treeless summit.",
+    "sources": [
+      "https://www.sumiac.sk/sumiac/oplati-sa-navstivit-vidiet/kralova-hola/",
+      "https://n49.sk/hory/kralova-hola/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u7",
+    "name": "Hrad Krásna Hôrka",
+    "english": "Krásna Hôrka Castle",
+    "place": "Krásnohorské Podhradie",
+    "fact": "Krásna Hôrka was one of the residences of the Andrássy family.",
+    "why": "Ask “Čí je to hrad?” and practise answering with “ich hrad”.",
+    "look": "White walls and round bastions step up a steep conical hill towards the upper castle.",
+    "sources": [
+      "https://www.snm.sk/en/museums/betliar-museum/betliar-museum/about-the-museum",
+      "https://www.regiongemer.sk/en/explore/krasna-horka-castle/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u8",
+    "name": "Mariánska hora",
+    "english": "Marian Hill",
+    "place": "Levoča",
+    "fact": "Pilgrims climb Mariánska hora to reach the basilica overlooking Levoča.",
+    "why": "The phrase “k bazilike” shows how k takes the dative when you walk towards a place.",
+    "look": "A pale hilltop church with a tall, sharply pointed spire above a wooded slope and an open meadow.",
+    "sources": [
+      "https://slovakia.travel/en/levoca",
+      "https://www.filmcommission.sk/388-en/marianska-hora/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u9",
+    "name": "Grassalkovičov palác",
+    "english": "Grassalkovich Palace",
+    "place": "Bratislava",
+    "fact": "Slovakia’s president has an official seat in this palace. A French-style garden lies behind it.",
+    "why": "Use the palace to start a conversation about the president’s role.",
+    "look": "Long cream Baroque façade with a raised central pavilion, a dark curved roof and ornate iron gates.",
+    "sources": [
+      "https://www.visitbratislava.com/sights-attractions/grassalkovich-palace/",
+      "https://www.visitbratislava.com/wp-content/uploads/2017/02/42_TOP_-A5_SK_ENG_2017_web.pdf#page=5"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u10",
+    "name": "Morské oko",
+    "english": "Morské Oko Lake",
+    "place": "Vihorlatské vrchy",
+    "fact": "A landslide blocked a valley in the Vihorlat Mountains and formed this forest lake.",
+    "why": "The reflexive sa appears in “Obloha sa odráža vo vode” as you describe the reflection.",
+    "look": "Deep blue-green water, a stony shoreline and wooded slopes mirrored on the surface.",
+    "sources": [
+      "https://slovakia.travel/en/protected-landscape-area-vihorlat",
+      "https://www.kosiceregion.com/en/route/vihorlat-morske-oko/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u11",
+    "name": "Chrám svätého Mikuláša",
+    "english": "Wooden Church of St Nicholas",
+    "place": "Bodružal",
+    "fact": "This wooden Greek Catholic church is part of a UNESCO World Heritage site that includes several Slovak churches.",
+    "why": "Link the church to its neighbours with “kostoly, ktoré sú v zozname UNESCO”.",
+    "look": "Dark timber walls and three shingled towers of increasing height, each topped by a bulb and cross.",
+    "sources": [
+      "https://slovakia.travel/en/places-to-go/charming-slovakia/st-nicolas-wooden-church-in-bodruzal",
+      "https://www.regionsaris.sk/en/nabozensky-turizmus/dreveny-chram-svateho-mikulasa-bodruzal/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u12",
+    "name": "Pamätník 1. československého armádneho zboru na Dukle",
+    "english": "First Czechoslovak Army Corps Memorial at Dukla",
+    "place": "Vyšný Komárnik, okres Svidník",
+    "fact": "The memorial and military cemetery near the Dukla Pass remember the fighting here in autumn 1944.",
+    "why": "Words for sadness, gratitude and hope can help visitors express how they feel here.",
+    "look": "A tall pale stone monument, a soldier on a pedestal and rows of grave markers on a grassy slope.",
+    "sources": [
+      "https://slovakia.travel/co-vidiet-a-robit/spoznajme-slovensko-online/pamaetnik-na-dukle",
+      "https://www.vhu.sk/socha-cs-vojaka-bude-opat-dominantou-pamatnika-na-dukle",
+      "https://slovakia.travel/en/things-to-see-and-do/lets-explore-slovakia-online/the-dukla-memorial",
+      "https://slovakia.travel/en/the-military-museum-and-the-memorial-of-the-soviet-army-in-svidnik"
+    ],
+    "problem": "The pass memorial is in Vyšný Komárnik, in Svidník district. For a site in Svidník itself, use the Soviet Army Memorial there."
+  },
+  {
+    "unit": "s3u13",
+    "name": "Plte na Dunajci pri Červenom Kláštore",
+    "english": "Dunajec Rafts at Červený Kláštor",
+    "place": "Červený Kláštor, Pieniny",
+    "fact": "Wooden rafts carry visitors from Červený Kláštor through the Dunajec Gorge.",
+    "why": "Face downstream and point out what lies on the left and right banks.",
+    "look": "Long narrow wooden boats lashed side by side, rafters with long poles and pale cliffs above the river.",
+    "sources": [
+      "https://slovakia.travel/en/wood-rafting",
+      "https://tatryspispieniny.sk/en/activities/dunajec-river-gorge/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u14",
+    "name": "Prvé slovenské gymnázium v Revúcej",
+    "english": "First Slovak Grammar School",
+    "place": "Revúca",
+    "fact": "This Slovak-language secondary school opened in 1862. Its original home was a Rococo manor house that now houses a museum.",
+    "why": "Compare the subjects students studied then with the ones you study today.",
+    "look": "A low plastered manor house with a steep tiled roof, a central doorway and rows of tall windows.",
+    "sources": [
+      "https://slovakia.representation.ec.europa.eu/aktuality-podujatia/aktuality/94-dobre-fondy-eu-prve-gymnazium-v-revucej-2020-10-08_sk?prefLang=en",
+      "https://www.prveslovenskegymnazium.sk/otvaracia-doba/",
+      "https://www.regiongemer.sk/objavuj/prve-slovenske-gymnazium-v-revucej/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u15",
+    "name": "Herliansky gejzír",
+    "english": "Herľany Geyser",
+    "place": "Herľany",
+    "fact": "Cold mineral water shoots up from a borehole drilled for the former spa at Herľany.",
+    "why": "Follow the water with motion verbs as it shoots up and falls back down.",
+    "look": "A narrow white plume fans into spray above a low stone basin surrounded by park trees.",
+    "sources": [
+      "https://slovakia.travel/en/the-geyser-of-herlany",
+      "https://slovakia.travel/herliansky-gejzir",
+      "https://en.wikipedia.org/wiki/Her%C4%BEany_geyser"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u16",
+    "name": "Chmarošský viadukt",
+    "english": "Chmaroš Viaduct",
+    "place": "Telgárt",
+    "fact": "Nine stone arches carry the railway across a valley near Telgárt.",
+    "why": "Describe a train journey across the viaduct and say how you got to the station.",
+    "look": "Nine rounded grey masonry arches on tall piers form a gentle curve against a forested hillside.",
+    "sources": [
+      "https://www.obectelgart.sk/turistika-a-priroda/zaujimavosti/telgartska-slucka-a-chmarossky-viadukt/",
+      "https://www.kamnavylet.sk/sk/atrakcia/chmarossky-viadukt"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u17",
+    "name": "Bryndzové halušky",
+    "english": "Potato Dumplings with Sheep’s Cheese",
+    "place": "Slovensko",
+    "fact": "These little potato dumplings are mixed with bryndza, a sheep’s cheese, and often topped with fried bacon.",
+    "why": "Order a portion with “Prosím si bryndzové halušky.”",
+    "look": "Small irregular dumplings coated in creamy white cheese with crisp golden-brown bacon cubes on top.",
+    "sources": [
+      "https://slovakia.travel/en/practical-information",
+      "https://files.slovakia.travel/objects/7976/SLOVAKIA_near_and_full_of_surprises_shortened.pdf#page=28"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u18",
+    "name": "Moravianska venuša",
+    "english": "Venus of Moravany",
+    "place": "Moravany nad Váhom",
+    "fact": "This tiny figure of a woman was carved from mammoth ivory. It stands just 7.5 cm tall.",
+    "why": "Name the shoulders, waist and legs you can see on the carving.",
+    "look": "A small, warm ivory-coloured figure with no head, rounded hips and legs that taper towards the feet.",
+    "sources": [
+      "https://www.archeologickemuzeum.sk/swift_data/source/archeologicke_muzeum/zborniky/z34/1-Sefcakova-Barta.pdf#page=2",
+      "https://encyklopediapoznania.sk/clanok/7234/moravianska-venusa",
+      "https://slovakia.travel/en/piestany"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u19",
+    "name": "Ochtinská aragonitová jaskyňa",
+    "english": "Ochtiná Aragonite Cave",
+    "place": "Ochtiná",
+    "fact": "Some aragonite crystals in this cave look like fine white needles. Others curl into spirals.",
+    "why": "Ask how a mineral can grow into such different shapes.",
+    "look": "White sprays of fine crystals and curling branches stand out against rusty brown rock.",
+    "sources": [
+      "https://www.ssj.sk/en/jaskyna/12-ochtinska-aragonite-cave",
+      "https://www.ssj.sk/sk/documentloader.php?filename=ochtina.pdf&id=516#page=2",
+      "https://www.ssj.sk/en/clanok/186-natural-world-heritage-the-slovak-karst"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u20",
+    "name": "Medovníkové srdce",
+    "english": "Gingerbread Heart",
+    "place": "Slovensko",
+    "fact": "At fairs, young men would give decorated gingerbread hearts to girls they liked.",
+    "why": "Imagine choosing a sweet message for someone you love.",
+    "look": "A brown heart with scalloped white icing, piped flowers and often a short dedication in the middle.",
+    "sources": [
+      "https://gmmuzeum.sk/podujatie/predmet-mesiaca-december-medovnikove-formy/",
+      "https://www.vkmk.sk/download_file_f.php?id=1021713#page=1"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u21",
+    "name": "Spišský hrad",
+    "english": "Spiš Castle",
+    "place": "Žehra, Spiš",
+    "fact": "Spiš Castle was devastated by fire in 1780. Its long walls still trace the shape of the hill.",
+    "why": "Retell the fire in the passive with “Hrad bol zničený požiarom.”",
+    "look": "A round stone keep above roofless chambers and long pale defensive walls spreading down a grassy hill.",
+    "sources": [
+      "https://slovakia.travel/en/places-to-go/the-best-of-slovakia/spis-castle",
+      "https://www.kosiceregion.com/wp-content/uploads/2024/11/Unesco-A5-EN.pdf#page=11"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u22",
+    "name": "Veža Kostola Nanebovzatia Panny Márie",
+    "english": "Tower of the Church of the Assumption of the Virgin Mary",
+    "place": "Spišská Nová Ves",
+    "fact": "At 87 metres, this Neo-Gothic tower is the tallest church tower in Slovakia.",
+    "why": "Use a dative number to say the height approaches 90 metres in “Výška veže sa blíži k deväťdesiatim metrom.”",
+    "look": "A tall square tower with pointed openings, small corner pinnacles and a slender green spire.",
+    "sources": [
+      "https://visit.spisskanovaves.eu/en/about-town/virtual-tours/the-highest-church-tower-87m/",
+      "https://visit.spisskanovaves.eu/en/what-to-do/adventure/ascent-to-the-highest-church-tower/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u23",
+    "name": "Historická radnica v Levoči",
+    "english": "Old Town Hall of Levoča",
+    "place": "Levoča",
+    "fact": "Levoča’s elected town council once met in this building on Master Paul Square.",
+    "why": "Imagine a day at the town office with meetings, letters and decisions to record.",
+    "look": "White Renaissance arcades on two levels, a steep red roof and painted figures on the upper wall.",
+    "sources": [
+      "https://www.snm.sk/en/museums/spis-museum/spis-museum/about-the-museum",
+      "https://slovakia.travel/en/spis-museum-snm-levoca"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u24",
+    "name": "Radničné námestie v Bardejove",
+    "english": "Bardejov Market Square",
+    "place": "Bardejov",
+    "fact": "A ring of narrow merchants’ houses frames the old market square. Look for the town hall in the middle.",
+    "why": "Imagine browsing market stalls and asking how much something costs.",
+    "look": "A broad rectangular paved square lined with pastel gables, a red-roofed town hall and a church tower at one end.",
+    "sources": [
+      "https://whc.unesco.org/en/list/973",
+      "https://www.visitbardejov.sk/en/monuments"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u25",
+    "name": "Solivar v Prešove",
+    "english": "Solivar Salt Works",
+    "place": "Prešov-Solivar",
+    "fact": "Horses once powered a machine called a gápeľ to draw salty water from a shaft at Solivar.",
+    "why": "Imagine wishing for salt in the fairy tale Soľ nad zlato and say “Kiežby sme mali soľ!”",
+    "look": "A broad dark polygonal roof shelters a huge wooden winding drum with long horizontal beams.",
+    "sources": [
+      "https://stm-ke.sk/en/branches/saltworks-museum-in-presov/exhibitons",
+      "https://muzeumsolivar.sk/en/the-history-of-the-salt-plant/",
+      "https://zlatyfond.sme.sk/dielo/389/povesti"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u26",
+    "name": "Danubiana Meulensteen Art Museum",
+    "english": "Danubiana Meulensteen Art Museum",
+    "place": "Bratislava-Čunovo",
+    "fact": "This museum on a Danube peninsula has shown geometric abstract paintings by Slovak artist Dušan Sekela.",
+    "why": "Discuss how a shape or colour can suggest an idea like freedom.",
+    "look": "Low white galleries with long bands of glass, bright outdoor sculptures and water on three sides.",
+    "sources": [
+      "https://danubiana.sk/en/danubiana/architektura",
+      "https://danubiana.sk/vystavy/ciary-mary-fuk"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u27",
+    "name": "Neologická synagóga v Lučenci",
+    "english": "Neolog Synagogue of Lučenec",
+    "place": "Lučenec",
+    "fact": "Built in 1924–1925 as a synagogue, this restored building has also hosted cultural events.",
+    "why": "Compare how people used the building in the past with what happens there today.",
+    "look": "A large central dome above a pale symmetrical façade, round windows and a deep arched entrance.",
+    "sources": [
+      "https://www.lucenec.sk/umenie-a-kultura.html",
+      "https://www.lucenec.sk/download_file_f.php?id=510623#page=2",
+      "https://www.lucenec.sk/kalendar-podujati/ca/197473/ma0/2025-12-18/.html"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u28",
+    "name": "Hlavný oltár Majstra Pavla z Levoče",
+    "english": "Master Paul’s High Altar",
+    "place": "Levoča",
+    "fact": "Master Paul’s altar in St James’s Church stands 18.6 metres high. It’s the world’s tallest Gothic wooden altar.",
+    "why": "Look for the skills of a sculptor, painter and woodcarver in one work.",
+    "look": "A soaring gilded canopy of lace-like wooden spires above painted wings and a central Madonna and Child.",
+    "sources": [
+      "https://slovakia.travel/en/things-to-see-and-do/discovering-slovakia-from-home/altar-of-master-pavol-in-levoca",
+      "https://slovakia.travel/en/levoca-town-monument-reserve"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u29",
+    "name": "Budova Slovenského rozhlasu",
+    "english": "Slovak Radio Building",
+    "place": "Bratislava",
+    "fact": "Slovak Radio’s building looks like an upside-down pyramid. Its widest floors are at the top.",
+    "why": "Introduce a radio news bulletin with “Tu sú správy.”",
+    "look": "A rust-brown inverted pyramid with exposed diagonal steel beams and dark horizontal strips of windows.",
+    "sources": [
+      "https://slovakia.travel/en/the-building-of-the-slovak-radio-in-bratislava",
+      "https://enrsi.stvr.sk/articles/Culture/397231/40-years-of-radio-broadcast-from-pyramid"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u30",
+    "name": "Mohyla Milana Rastislava Štefánika",
+    "english": "Milan Rastislav Štefánik’s Tomb",
+    "place": "Bradlo, Brezová pod Bradlom",
+    "fact": "Four stone obelisks mark the hilltop tomb of Milan Rastislav Štefánik, who helped found Czechoslovakia.",
+    "why": "Introduce him with “muž, ktorý pomohol založiť Československo”.",
+    "look": "Broad pale stone terraces, symmetrical stairs and four tall tapering obelisks framing the summit.",
+    "sources": [
+      "https://www.bradlo.sk/",
+      "https://slovakia.travel/en/things-to-see-and-do/discovering-slovakia-from-home/the-barrow-of-milan-rastislav-stefanik-on-the-bradlo"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u31",
+    "name": "Črpák",
+    "english": "Carved Shepherd’s Cup",
+    "place": "Sheep farms across Slovakia",
+    "fact": "Shepherds used these wooden cups to drink milk or žinčica, a whey drink. The handle often carries the most elaborate carving.",
+    "why": "Ask for a local drink with “Dáte mi za črpák žinčice?”",
+    "look": "A squat cylindrical wooden cup with a high carved handle, sometimes with a brass band around the bowl.",
+    "sources": [
+      "https://www.ludovakultura.sk/en/polozka-encyklopedie/crpak/",
+      "https://www.ludovakultura.sk/zoznam-nkd/crpaky/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s3u32",
+    "name": "Lipa kráľa Mateja",
+    "english": "King Matthias’s Linden",
+    "place": "Bojnice",
+    "fact": "King Matthias is said to have held feasts and meetings under this linden in the castle park.",
+    "why": "The tree can cue the proverb “Jablko ďaleko od stromu nepadá” (the apple doesn’t fall far from the tree).",
+    "look": "An immense gnarled grey trunk with a hollow centre, thick spreading limbs and heart-shaped green leaves.",
+    "sources": [
+      "https://slovakia.travel/kam-ist/skryte-zakutia-slovenska/lipa-krala-mateja",
+      "https://zlatyfond.sme.sk/dielo/1433/Zaturecky_Slovenske-prislovia-porekadla-a-uslovia-Clovek/7"
+    ],
+    "problem": "I couldn’t verify “Za kráľa Mateja bolo v krajine hej” as a traditional proverb. An apple tree with a fallen apple would illustrate the documented saying more directly."
+  }
+]

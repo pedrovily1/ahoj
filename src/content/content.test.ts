@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { content, sections } from './index'
+import { landmarks } from './landmarks'
 import { syllabus } from './syllabus'
 
 export const MIN_POOL = 20
@@ -13,6 +14,15 @@ describe('syllabus', () => {
   })
   it('only has content files named after syllabus units', () => {
     for (const id of Object.keys(content)) expect(specIds.has(id), `${id}.ts is not a syllabus unit`).toBe(true)
+  })
+})
+
+describe('landmarks', () => {
+  it('gives every unit its own landmark, with a drawing', () => {
+    expect(new Set(Object.keys(landmarks))).toEqual(specIds)
+    expect(new Set(Object.values(landmarks).map((l) => l.sk)).size).toBe(units.length)
+    const drawn = Object.keys(import.meta.glob('/public/landmarks/*.svg')).map((path) => path.slice(18, -4))
+    expect(new Set(drawn), 'run npm run art').toEqual(specIds)
   })
 })
 

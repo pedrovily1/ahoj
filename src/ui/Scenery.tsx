@@ -19,6 +19,43 @@ export function Tatras({ className = '' }: { className?: string }) {
   )
 }
 
+/** The west: vineyards and a small castle above the Danube plain. */
+function Vineyards({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" className={`block w-full ${className}`} aria-hidden="true">
+      <path d="M292 96V56h6v-8h4v8h12V42l7-9 7 9v14h12v-6h4v6h6v40Z" fill={mix(58)} />
+      <path d="M0 92C60 60 120 62 176 84s120 2 224-22v88H0Z" fill={mix(38)} />
+      <path d="M0 116c70-30 150-34 220-8s130 4 180-14v56H0Z" fill={mix(62)} />
+      <path d="M30 118q60-26 130-16M24 128q70-26 150-14M20 138q80-24 172-10" fill="none" stroke={mix(38)} strokeWidth="4" strokeLinecap="round" strokeDasharray="1 9" />
+      <path d="M0 138c60-12 120-6 180 0s140 4 220-10v22H0Z" fill={mix(82)} />
+    </svg>
+  )
+}
+
+/** The east: rounded hills, a wooden church and beech woods. */
+function Highlands({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" className={`block w-full ${className}`} aria-hidden="true">
+      <path d="M0 78c40-26 84-26 124-2 34-34 84-36 124-4 44-30 104-26 152 8v70H0Z" fill={mix(38)} />
+      <path transform="translate(262 0)" d="M78 100V84l-5-1 8-12 3-10 3 10 8 12-5 1v2h10V74l-6-1 9-14 4-13 4 13 9 14-6 1v26Z" fill={mix(82, '#12324a')} />
+      <path d="M0 116c60-26 130-26 190-8s140 6 210-18v60H0Z" fill={mix(62)} />
+      <g fill={mix(82, '#12324a')}>
+        {[24, 44, 62, 84, 104].map((x, i) => (
+          <circle key={x} cx={x} cy={96 - (i % 2) * 5} r={12} />
+        ))}
+      </g>
+      <path d="M0 136c70-16 140-10 210-2s130 2 190-12v28H0Z" fill={mix(82)} />
+    </svg>
+  )
+}
+
+/** Each section crosses another part of the country, and the land changes with it. */
+const TERRAIN = [Vineyards, Tatras, Highlands]
+export function Terrain({ section, className }: { section: number; className?: string }) {
+  const Land = TERRAIN[section % TERRAIN.length]
+  return <Land className={className} />
+}
+
 /** Painted log cottage from Čičmany. */
 export function Cottage({ className = 'h-28' }: { className?: string }) {
   return (
@@ -31,20 +68,6 @@ export function Cottage({ className = 'h-28' }: { className?: string }) {
       <path d="m70 24 9 10-9 10-9-10Z" fill="#fff" />
       <path d="M59 112V86a11 11 0 0 1 22 0v26Z" fill="#ffbe0b" /><circle cx="76" cy="97" r="2" fill="#7d4524" />
       <path d="M30 74h18v18H30ZM92 74h18v18H92Z" fill="#c8eaff" stroke="#fff" strokeWidth="3" /><path d="M39 74v18M101 74v18" stroke="#fff" strokeWidth="2" />
-    </svg>
-  )
-}
-
-/** Castle on a limestone rock, in the spirit of Orava and Spiš. */
-export function Castle({ className = 'h-32' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 140 140" className={className} aria-hidden="true">
-      <ellipse cx="70" cy="133" rx="62" ry="6" fill="#23364a" opacity="0.13" />
-      <path d="M14 132 30 92l16-8 50-4 20 18 12 34Z" fill="#8fa3b3" /><path d="m30 92 16-8 8 48H14ZM96 80l20 18-14 34Z" fill="#a9bac7" />
-      <path d="M34 54h72v36H34Z" fill="#fff1d6" /><path d="M34 54h72v8H34Z" fill="#e8d2a6" />
-      <path d="M26 44h22v48H26ZM94 38h22v56H94Z" fill="#ffe3b0" /><path d="M58 26h24v64H58Z" fill="#fff1d6" />
-      <path d="M37 18 22 46h30ZM105 12 90 40h30ZM70 0 53 28h34Z" fill="#1c8ee8" /><path d="M37 18 22 46h15ZM105 12 90 40h15ZM70 0 53 28h17Z" fill="#54aef4" />
-      <path d="M33 54h8v11h-8ZM101 50h8v11h-8ZM66 38h8v12h-8Z" fill="#23364a" /><path d="M62 90V77a8 8 0 0 1 16 0v13Z" fill="#7d4524" />
     </svg>
   )
 }

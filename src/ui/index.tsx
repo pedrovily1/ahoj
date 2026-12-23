@@ -29,9 +29,10 @@ import {
   progressRingDashOffset,
   type NodeView,
 } from './path'
+import { PathLandmark } from './Landmark'
 import { ProfileScreen } from './ProfileScreen'
 import { QuestsScreen } from './QuestsScreen'
-import { Castle, Cottage, Sheep, Tatras } from './Scenery'
+import { Sheep, Terrain } from './Scenery'
 import { SectionPicker } from './SectionPicker'
 import { ShopScreen } from './ShopScreen'
 import { Stork } from './Stork'
@@ -225,11 +226,12 @@ function NodeButton({ view, isSelected, onToggle }: { view: NodeView; isSelected
   )
 }
 
-function PathNodeItem({ view, unit, isSelected, currentRef, decor, onToggle, onStart }: {
+function PathNodeItem({ view, unit, isSelected, currentRef, landmark, decor, onToggle, onStart }: {
   view: NodeView
   unit: Unit
   isSelected: boolean
   currentRef?: RefObject<HTMLLIElement | null>
+  landmark?: ReactNode
   decor?: ReactNode
   onToggle(): void
   onStart(): void
@@ -240,6 +242,7 @@ function PathNodeItem({ view, unit, isSelected, currentRef, decor, onToggle, onS
 
   return (
     <li ref={currentRef} className="relative flex w-full flex-col items-center">
+      {landmark}
       {decor && (
         <div className={`pointer-events-none absolute -top-3 ${offset < 0 ? 'right-7' : 'left-7'}`}>{decor}</div>
       )}
@@ -286,12 +289,10 @@ function PathNodeItem({ view, unit, isSelected, currentRef, decor, onToggle, onS
   )
 }
 
-/** What stands beside the path, in rotation. */
+/** What stands beside the path further down long units, in rotation. */
 const DECOR: ReactNode[] = [
   <Stork key="read" pose="read" className="h-32" />,
-  <Cottage key="cottage" className="h-28" />,
   <Sheep key="sheep" className="h-24" />,
-  <Castle key="castle" className="h-32" />,
   <Stork key="sleep" pose="sleep" className="h-32" />,
 ]
 
@@ -402,7 +403,12 @@ export function Home(props: {
                       unit={unit}
                       isSelected={selectedNodeId === view.node.id}
                       currentRef={view.state === 'current' ? currentNodeRef : undefined}
-                      decor={i % 4 === 2 ? DECOR[(unitIndex + (i > 4 ? 2 : 0)) % DECOR.length] : undefined}
+                      landmark={
+                        i === 2 && (
+                          <PathLandmark unitId={unit.id} onOpen={unit.ready ? () => setGuidebook({ unit, unitNumber }) : undefined} />
+                        )
+                      }
+                      decor={i > 2 && i % 4 === 2 ? DECOR[unitIndex % DECOR.length] : undefined}
                       onToggle={() => setSelectedNodeId((prev) => (prev === view.node.id ? null : view.node.id))}
                       onStart={() => {
                         setSelectedNodeId(null)
@@ -411,7 +417,7 @@ export function Home(props: {
                     />
                   ))}
                 </ol>
-                <Tatras className="h-28" />
+                <Terrain section={sectionIndex} />
               </div>
             </section>
           )

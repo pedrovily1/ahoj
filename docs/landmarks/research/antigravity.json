@@ -1,0 +1,562 @@
+[
+  {
+    "unit": "s2u1",
+    "name": "Banskoštiavnická kalvária",
+    "english": "Banská Štiavnica Calvary",
+    "place": "Banská Štiavnica",
+    "fact": "Built between 1744 and 1751 by Jesuit priest František Perger, this Baroque complex of 22 chapels and 3 churches was funded by the mining town.",
+    "why": "Possessives let you say whose hilltop complex this is: the mining town's and the miners' Calvary.",
+    "look": "White and ochre Baroque chapels climbing a steep volcanic hill, crowned by the twin-towered Upper Church with dark onion-shaped domes.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bansk%C3%A1_%C5%A0tiavnica",
+      "https://www.wmf.org/project/banska-stiavnica-calvary"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u2",
+    "name": "Vlkolínec",
+    "english": "Vlkolínec",
+    "place": "Ružomberok (Veľká Fatra)",
+    "fact": "Listed by UNESCO in 1993, this mountain village preserves traditional timber log houses coated in pastel blue, pink, white, and ochre limewash.",
+    "why": "Its brightly limewashed log cottages make it the ideal place to practise Slovak colour words.",
+    "look": "Steep-roofed timber houses with dark wooden shingles, stone foundations, and soft pastel walls in blue, rose, ochre, and white.",
+    "sources": [
+      "https://www.vlkolinec.sk/",
+      "https://slovakia.travel/en/vlkolinec"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u3",
+    "name": "Hrad Strečno a plte na Váhu",
+    "english": "Strečno Castle and Váh rafts",
+    "place": "Strečno (Váh River)",
+    "fact": "Strečno Castle stands on a 103-metre cliff above the Váh, where traditional wooden rafts still carry visitors 7 km downstream through the gorge.",
+    "why": "Wooden rafts still glide past the cliff today, matching the present tense for ongoing actions.",
+    "look": "Pale stone castle ruins with a tall square keep perched on a sheer limestone crag above a wide green river with flat wooden rafts.",
+    "sources": [
+      "https://slovakia.travel/en/strecno-castle",
+      "https://www.plte-strecno.sk/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u4",
+    "name": "Slovenský betlehem",
+    "english": "Slovak Nativity",
+    "place": "Rajecká Lesná",
+    "fact": "Carved from limewood by Jozef Pekara from 1980 to 2000, this 8.5-metre nativity features about 300 figures—more than half mechanically moving.",
+    "why": "At its heart is the Holy Family, surrounded by generations of Slovak villagers at work and celebration.",
+    "look": "An 8.5-metre-long warm honey-coloured limewood diorama packed with moving carved figures, miniature castles, churches, and mountain peaks.",
+    "sources": [
+      "https://slovakia.travel/en/slovak-bethlehem-in-rajecka-lesna",
+      "https://en.wikipedia.org/wiki/Rajeck%C3%A1_Lesn%C3%A1"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u5",
+    "name": "Modrotlač",
+    "english": "Blueprint cloth",
+    "place": "Slovakia (national craft)",
+    "fact": "Added to UNESCO's Intangible Cultural Heritage list in 2018, modrotlač uses hand-carved wooden blocks and resist paste to print white motifs on indigo cloth.",
+    "why": "Indigo-dyed blueprint fabric was a staple of traditional Slovak folk clothing and modern fashion.",
+    "look": "Deep midnight-blue linen or cotton cloth covered in crisp white floral, bird, and geometric folk patterns.",
+    "sources": [
+      "https://ich.unesco.org/en/RL/blaudruck-modrotisk-kekfestes-modrotlac-resist-block-printing-and-indigo-dyeing-in-europe-01365",
+      "https://www.ludovakultura.sk/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u6",
+    "name": "Manínska tiesňava",
+    "english": "Manín Gorge",
+    "place": "Považská Bystrica (Súľov Mountains)",
+    "fact": "Carved by the Manín stream between Veľký and Malý Manín, this is Slovakia's narrowest gorge—its limestone walls rise up to 400 metres high.",
+    "why": "Standing between two towering cliffs invites pointing with demonstratives: this rock face, that peak.",
+    "look": "Two sheer, pale grey limestone walls closing in over a narrow winding road and shallow forest stream.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Man%C3%ADn_Gorge",
+      "https://slovakia.travel/en/maninska-tiesnava-gorge"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u7",
+    "name": "Stred Európy (Kostol sv. Jána Krstiteľa)",
+    "english": "Centre of Europe, Kremnické Bane",
+    "place": "Kremnické Bane",
+    "fact": "Beside the 13th-century Gothic Church of St John the Baptist stands a stone monument marking one of Europe's symbolic geographical centres.",
+    "why": "A monument marking the middle of the continent is a natural anchor for saying where and when.",
+    "look": "A whitewashed medieval hilltop church with a steep shingle roof and stone defensive wall, beside a rough-hewn stone marker on a grassy ridge.",
+    "sources": [
+      "https://slovakia.travel/en/geographical-centre-of-europe-kremnicke-bane",
+      "https://medievalheritage.eu/en/main-page/heritage/slovakia/kremnicke-bane-church-of-st-john-the-baptist/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u8",
+    "name": "Mincovňa Kremnica",
+    "english": "Kremnica Mint",
+    "place": "Kremnica",
+    "fact": "Founded on 17 November 1328 by King Charles Robert of Anjou, Kremnica Mint is one of the world's oldest continuously operating mints.",
+    "why": "Coins, denominations, and seven centuries of minting tie directly to learning basic numbers.",
+    "look": "A historic yellow-and-white town-square complex with red tiled roofs and arched windows, housing 19th-century Vulkan coin presses inside.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kremnica_Mint",
+      "https://www.mint.sk/en"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u9",
+    "name": "Historická lesná úvraťová železnica",
+    "english": "Vychylovka switchback forest railway",
+    "place": "Nová Bystrica – Vychylovka",
+    "fact": "Built between 1915 and 1918 and linked in 1926, this narrow-gauge railway climbs steep slopes in zig-zag switchbacks to join Kysuce and Orava.",
+    "why": "Just as the zig-zag track joined two mountain valleys, conjunctions join simple sentences together.",
+    "look": "A small black steam locomotive pulling open wooden carriages along narrow tracks that zig-zag through pine forest and wooden folk houses.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kysuce-Orava_Forest_Railway",
+      "https://slovakia.travel/en/historical-logging-switchback-railway-vychylovka"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u10",
+    "name": "Chopok a Jasná",
+    "english": "Chopok and Jasná",
+    "place": "Low Tatras (Nízke Tatry)",
+    "fact": "At 2,024 metres, Chopok is the Low Tatras' second-highest peak; Jasná on its slopes is Slovakia's largest ski resort, with over 50 km of pistes.",
+    "why": "Chopok and Jasná are where people go to ski in winter and to hike in summer—perfect for infinitives.",
+    "look": "A broad grassy-and-rocky mountain ridge topped by the circular glass-and-stone Rotunda station and cable cars rising from pine-clad ski slopes.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Chopok",
+      "https://www.jasna.sk/en"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u11",
+    "name": "Čičmany",
+    "english": "Čičmany painted houses",
+    "place": "Čičmany (Strážovské vrchy)",
+    "fact": "Declared the world's first folk architecture reserve in 1977, Čičmany is famous for dark log houses painted with white lime geometric motifs.",
+    "why": "These iconic traditional timber homes fit a unit on describing the household and its rooms.",
+    "look": "Dark brown timber-log cottages with steep shingled gable roofs, covered in crisp white lace-like geometric patterns of hearts, stars, and zig-zags.",
+    "sources": [
+      "https://slovakia.travel/en/cicmany",
+      "https://www.pmza.sk/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u12",
+    "name": "Archeoskanzen Havránok",
+    "english": "Havránok Celtic hillfort",
+    "place": "Liptovská Mara (Liptov)",
+    "fact": "Inhabited by Celts of the Púchov culture from 300 BCE to the 1st century CE, Havránok is Slovakia's first open-air archaeological museum.",
+    "why": "Reconstructed Iron Age dwellings and a medieval tower bring the distant past to life for past-tense practice.",
+    "look": "Timber palisades, thatched mud-and-log Celtic huts, and a tall wooden watchtower on a green hill overlooking the blue Liptovská Mara reservoir.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Havr%C3%A1nok",
+      "https://www.liptovskemuzeum.sk/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u13",
+    "name": "Folklórny festival Východná",
+    "english": "Východná Folk Festival",
+    "place": "Východná",
+    "fact": "First held in 1953, Východná is Slovakia's oldest folk festival; its open-air amphitheatre, built in 1954, overlooks the High Tatras.",
+    "why": "A lively festival of live music, singing, and dancing is a natural setting to say what is happening.",
+    "look": "A sweeping wooden open-air amphitheatre with carved folk-style timber roofs and a wide stage framed by the distant peaks of the High Tatras.",
+    "sources": [
+      "https://www.festivalvychodna.sk/",
+      "https://slovakia.travel/en/vychodna-folklore-festival"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u14",
+    "name": "Gerlachovský štít",
+    "english": "Gerlachovský štít",
+    "place": "High Tatras (Vysoké Tatry)",
+    "fact": "At an official height of 2,654.4 metres (commonly rounded to 2,655 m), Gerlachovský štít is the highest peak in Slovakia and the Carpathians.",
+    "why": "Slovakia's tallest mountain peak gives learners a memorable four-digit figure to practise numbers.",
+    "look": "A jagged grey granite massif with a dramatic bowl-shaped cirque (Gerlachovský kotol) and steep rocky ridges dusted with snow.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Gerlachovsk%C3%BD_%C5%A1t%C3%ADt",
+      "https://sk.wikipedia.org/wiki/Gerlachovsk%C3%BD_%C5%A1t%C3%ADt"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u15",
+    "name": "Demänovská jaskyňa slobody",
+    "english": "Demänovská Cave of Liberty",
+    "place": "Demänovská Dolina (Low Tatras)",
+    "fact": "Discovered in 1921 and opened in 1924, this 11-km cave is part of Slovakia's longest cave system, stretching over 50 km underground.",
+    "why": "Colourful stalactites, underground pools, and sinter waterfalls offer rich textures and shapes to describe.",
+    "look": "Lit underground caverns filled with cream, rust-red, and yellow stalactites, terraced sinter pools, and a subterranean stream.",
+    "sources": [
+      "https://www.ssj.sk/en/jaskyna/4-demanovska-cave-of-liberty",
+      "https://en.wikipedia.org/wiki/Dem%C3%A4novsk%C3%A1_Cave_of_Liberty"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u16",
+    "name": "Slovenský orloj",
+    "english": "Slovak Orloj",
+    "place": "Stará Bystrica",
+    "fact": "Unveiled in 2009 and designed by Viliam Loviška, this is Slovakia's only astronomical clock and its largest wooden sculpture.",
+    "why": "An astronomical clock tracking solar time, days, and seasons fits a unit on days of the week.",
+    "look": "A sweeping shingled wooden sculpture shaped like a seated Virgin Mary, with a round astrolabe dial and niches holding bronze and wooden statues.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Slovak_Astronomical_Clock",
+      "https://slovakia.travel/en/slovak-astronomical-clock-in-stara-bystrica"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u17",
+    "name": "Oravský hrad",
+    "english": "Orava Castle",
+    "place": "Oravský Podzámok",
+    "fact": "Orava Castle rises in three stacked tiers—Lower, Middle, and Upper—atop a sheer 112-metre limestone cliff directly above the Orava River.",
+    "why": "Stacked on a rock above a river, it illustrates location prepositions like on, above, and below.",
+    "look": "A dramatic white-and-stone fortress climbing vertically up a jagged grey cliff in three terraced levels with red-tiled roofs and slender towers.",
+    "sources": [
+      "https://www.oravskemuzeum.sk/",
+      "https://en.wikipedia.org/wiki/Orava_Castle"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u18",
+    "name": "Lomnický štít",
+    "english": "Lomnický štít and its cable car",
+    "place": "High Tatras (Vysoké Tatry)",
+    "fact": "At 2,634 metres, Slovakia's second-highest peak is reached by a dramatic red cable car completed in 1940 and opened to the public in 1941.",
+    "why": "Its 2,634-metre elevation and 1940 cable-car milestone make great practice for bigger numbers.",
+    "look": "A sharp, pyramidal granite peak topped by a stone-and-glass observatory and a bright red cable car suspended on a single dramatic span.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lomnick%C3%BD_%C5%A1t%C3%ADt",
+      "https://slovakia.travel/en/lomnicky-stit-peak"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u19",
+    "name": "Modrý kúpeľ",
+    "english": "Blue Bath",
+    "place": "Turčianske Teplice",
+    "fact": "Built in 1885 over mineral-rich thermal springs, the Late Classicist Blue Bath is a protected monument in one of Slovakia's oldest spa towns.",
+    "why": "A historic healing spa built for soothing aches and joints connects naturally to vocabulary for the body.",
+    "look": "An elegant pale-walled Neoclassical pavilion topped by a polygonal dome, with a bright, blue-tiled circular thermal pool inside.",
+    "sources": [
+      "https://slovakia.travel/en/turcianske-teplice-spa",
+      "https://www.therme.sk/en"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u20",
+    "name": "O dvanástich mesiačikoch",
+    "english": "The Twelve Months",
+    "place": "Slovakia (folklore)",
+    "fact": "Recorded by Božena Němcová and Pavol Dobšinský, this beloved folktale follows Maruška meeting the Twelve Months around a winter campfire.",
+    "why": "The twelve personified months around their forest fire are the classic Slovak way to remember the months.",
+    "look": "Twelve bearded and youthful figures in cloaks seated in a circle around a glowing campfire on a snowy mountain clearing, with a girl holding violets.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Twelve_Months",
+      "https://www.ludoslovensky.sk/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u21",
+    "name": "Štrbské pleso",
+    "english": "Štrbské pleso",
+    "place": "High Tatras (Vysoké Tatry)",
+    "fact": "Lying at 1,346 metres, Štrbské pleso is the second-largest glacial lake on the Slovak side of the High Tatras, reaching 20 metres deep.",
+    "why": "Talking about being at the lake ('na plese') gives a memorable real-world anchor for the locative case.",
+    "look": "A calm alpine lake bordered by spruce forests, wooden boathouses, and grand mountain hotels with jagged High Tatra peaks reflected in the water.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/%C5%A0trbsk%C3%A9_pleso",
+      "https://slovakia.travel/en/strbske-pleso"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u22",
+    "name": "Matica slovenská",
+    "english": "Matica slovenská",
+    "place": "Martin",
+    "fact": "Founded on 4 August 1863 in Martin, Matica slovenská is Slovakia's oldest national cultural and scientific institution, revived in 1919.",
+    "why": "As Slovakia's first national cultural institution, it naturally anchors ordinal numbers like first and second.",
+    "look": "A stately ochre-and-white Neoclassical building with a symmetrical colonnaded facade, pediment, and landscaped front square.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Matica_slovensk%C3%A1",
+      "https://matica.sk/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u23",
+    "name": "Múzeum Slovenského národného povstania",
+    "english": "SNP Museum",
+    "place": "Banská Bystrica",
+    "fact": "Opened in 1969 and designed by Dušan Kuzma, this brutalist memorial honours the 1944 Slovak National Uprising against Nazi occupation.",
+    "why": "A museum dedicated to a defining 20th-century historical event fits a unit on talking about the past.",
+    "look": "Two sweeping, curved grey concrete shells split dramatically down the middle by a glazed cleft, housing a bronze memorial sculpture inside.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Museum_of_the_Slovak_National_Uprising",
+      "https://www.muzeumsnp.sk/en/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u24",
+    "name": "Kriváň",
+    "english": "Kriváň",
+    "place": "High Tatras (Vysoké Tatry)",
+    "fact": "Rising to 2,494.7 metres, Kriváň is a national symbol of Slovak sovereignty featured on the 1-, 2-, and 5-cent Slovak euro coins.",
+    "why": "Known as the peak every Slovak should climb, it pairs naturally with modal verbs like should and must.",
+    "look": "An unmistakable crooked, horn-like granite peak leaning sharply to one side above green alpine valleys.",
+    "sources": [
+      "https://www.ecb.europa.eu/euro/coins/html/sk.en.html",
+      "https://slovakia.travel/en/krivan-peak"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u25",
+    "name": "Socha Juraja Jánošíka",
+    "english": "Juraj Jánošík statue",
+    "place": "Terchová",
+    "fact": "Sculpted by Ján Kulich and unveiled in 1988, this 7.5-metre stainless-steel statue overlooks Terchová, birthplace of the folk-hero highwayman.",
+    "why": "The legend of a bandit who took something from the rich for someone in need fits indefinite words.",
+    "look": "A gleaming 7.5-metre silver stainless-steel figure of a striding highwayman in a broad hat, holding a shepherd's axe (valaška) on a green hillside.",
+    "sources": [
+      "https://slovakia.travel/en/statue-of-juraj-janosik-in-terchova",
+      "https://en.wikipedia.org/wiki/Juraj_J%C3%A1no%C5%A1%C3%ADk"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u26",
+    "name": "Sobášny palác",
+    "english": "Wedding Palace",
+    "place": "Bytča",
+    "fact": "Built in 1601 by Count Juraj Thurzo, this Renaissance palace was constructed solely to host the grand wedding banquets of his daughters.",
+    "why": "A palace built exclusively for a father's daughters' weddings is a vivid match for discussing family.",
+    "look": "A two-storey rectangular Renaissance building with geometric sgraffito-decorated walls, ornate stone window frames, and a steep red-tiled hip roof.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Wedding_Palace_in_Byt%C4%8Da",
+      "https://www.pmza.sk/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u27",
+    "name": "Trojmedzie",
+    "english": "Tripoint at Čierne",
+    "place": "Čierne (Kysuce)",
+    "fact": "At Trojmedzie near Čierne, the borders of Slovakia, Czechia, and Poland meet in a stream bed framed by three 2.4-metre granite monoliths.",
+    "why": "Standing where three European nations meet in a single step is ideal for talking about countries.",
+    "look": "Three tall triangular grey granite obelisks bearing national coats of arms, set on wooded banks around a small stream with wooden footbridges.",
+    "sources": [
+      "https://www.regionkysuce.sk/",
+      "https://en.wikipedia.org/wiki/%C4%8Cierne"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u28",
+    "name": "Fujara",
+    "english": "Fujara",
+    "place": "Central Slovakia (Podpoľanie)",
+    "fact": "Proclaimed a UNESCO Intangible Cultural Heritage masterpiece in 2005, this 1.6–2-metre shepherd's overtone flute is played with breath control.",
+    "why": "Carving and playing this tall overtone flute demands real craftsmanship, fitting a unit on skills.",
+    "look": "A slender, richly carved brown wooden pipe up to 2 metres tall with a shorter parallel air tube strapped to its side and three finger holes.",
+    "sources": [
+      "https://ich.unesco.org/en/RL/fujara-and-its-music-00099",
+      "https://en.wikipedia.org/wiki/Fujara"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u29",
+    "name": "Vodné mlyny Oblazy",
+    "english": "Oblazy water mills",
+    "place": "Kvačianska dolina (Chočské vrchy)",
+    "fact": "Built in the first half of the 19th century where three mountain brooks meet, these restored timber mills still run wooden waterwheels and a saw.",
+    "why": "Water turns the wheel, which drives the millstone and saw—a clear chain for putting events in sequence.",
+    "look": "Two weathered dark-timber mountain mills with steep shingle roofs and large wooden waterwheels fed by raised wooden chutes beside a rocky stream.",
+    "sources": [
+      "https://slovakia.travel/en/water-mills-oblazy-kvacianska-dolina-valley",
+      "https://www.mikulas.sk/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u30",
+    "name": "Čiernohronská železnica",
+    "english": "Čierny Hron Railway",
+    "place": "Čierny Balog",
+    "fact": "Opened in 1909 as a 760-mm forestry line and revived by volunteers in 1992, this steam railway famously runs right through a football stadium.",
+    "why": "Travelling by train ('vlakom') is one of the most common everyday uses of the Slovak instrumental case.",
+    "look": "A vintage black-and-red steam locomotive puffing white smoke as it pulls green wooden carriages along narrow tracks through a mountain valley.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/%C4%8Cierny_Hron_Railway",
+      "https://slovakia.travel/en/cierny-hron-forest-railway"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u31",
+    "name": "Sitno",
+    "english": "Sitno",
+    "place": "Štiavnica Mountains (Štiavnické vrchy)",
+    "fact": "At 1,009.2 metres, Sitno is the highest peak of the Štiavnica Mountains; legend says armoured knights sleep inside, ready to ride out in peril.",
+    "why": "The legend of sleeping knights who would ride out to help fits conditional sentences about what would happen.",
+    "look": "A forested volcanic peak ringed by sheer grey andesite cliffs, crowned by a historic white-and-timber lookout tower and a tall transmitter mast.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sitno",
+      "https://slovakia.travel/en/sitno-peak"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u32",
+    "name": "Drevený artikulárny kostol",
+    "english": "Wooden Articular Church",
+    "place": "Kežmarok",
+    "fact": "Rebuilt in 1717 entirely of wood without iron nails and UNESCO-listed in 2008, this Protestant church was funded with help from Sweden and Denmark.",
+    "why": "Built with financial help from northern European nations, it connects directly to discussing nationalities.",
+    "look": "A Greek-cross red-spruce church coated in pale lime-clay plaster with a steep shingle roof, circular porthole-like windows, and no bell tower.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Wooden_Articular_Church_of_Ke%C5%BEmarok",
+      "https://slovakia.travel/en/wooden-articular-church-in-kezmarok"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u33",
+    "name": "Tatranská elektrická železnica",
+    "english": "Tatra Electric Railway",
+    "place": "High Tatras (Vysoké Tatry)",
+    "fact": "Opened on 20 December 1908, this 35-km metre-gauge electric railway links Poprad with Starý Smokovec, Tatranská Lomnica, and Štrbské Pleso.",
+    "why": "The mountain tram linking the High Tatras' main resorts is an iconic symbol of Slovak rail travel.",
+    "look": "Sleek red-and-white narrow-gauge electric mountain trains gliding along single tracks beneath snow-dusted pine forests and alpine peaks.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tatra_Electric_Railway",
+      "https://www.tatry.sk/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u34",
+    "name": "Folklórne slávnosti pod Poľanou",
+    "english": "Podpoľanie Folk Festival",
+    "place": "Detva",
+    "fact": "Founded in 1966, Detva's annual folk festival takes place in a 1975 timber amphitheatre celebrating the dances and music of Podpoľanie.",
+    "why": "Folk dancers spinning with partners in traditional dress illustrate saying who you are with.",
+    "look": "Dancers in richly embroidered white-and-red folk costumes performing on a wide open-air wooden stage framed by carved Detva-style timber gables.",
+    "sources": [
+      "https://www.festivaldetva.sk/",
+      "https://www.detva.sk/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u35",
+    "name": "Symbolický cintorín pri Popradskom plese",
+    "english": "Symbolic Cemetery at Popradské pleso",
+    "place": "High Tatras (Popradské pleso)",
+    "fact": "Opened in 1940 near Popradské pleso, it honours lost climbers with the motto: 'To the dead in memory, to the living as a warning.'",
+    "why": "Its solemn warning about mountain safety pairs naturally with modal verbs of advice and obligation.",
+    "look": "Brightly painted, hand-carved wooden crosses and bronze memorial plaques nestled among boulders and Swiss stone pines beside a tiny shingle-roofed chapel.",
+    "sources": [
+      "https://www.tatry.sk/",
+      "https://www.atlasobscura.com/places/symbolic-cemetery-popradske-pleso"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u36",
+    "name": "Zvolenský zámok",
+    "english": "Zvolen Castle",
+    "place": "Zvolen",
+    "fact": "Built in the 1370s by King Louis I of Hungary as a Gothic hunting residence and fortified in the 16th century, it now houses the Slovak National Gallery.",
+    "why": "Centuries of royal hunts, weddings, and Renaissance rebuilding make it a rich subject for past actions.",
+    "look": "A compact, whitewashed rectangular castle with four two-storey wings, red tiled roofs, outer Renaissance stone walls, and corner bastions.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Zvolen_Castle",
+      "https://www.sng.sk/en/zvolen"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u37",
+    "name": "Bača na salaši a slovenská bryndza",
+    "english": "Shepherd (bača) at a mountain farm (salaš)",
+    "place": "Central and Northern Slovakia",
+    "fact": "At a mountain salaš, the head shepherd (bača) crafts sheep's milk into Slovenská bryndza, a tangy soft cheese granted EU PGI protection in 2008.",
+    "why": "The traditional head shepherd is one of Slovakia's most iconic rural jobs and craftspeople.",
+    "look": "A wooden shepherd's hut (koliba) on a green hillside pasture, with flocks of sheep, a shepherd in a wide-brimmed hat and belt, and wooden cheese vats.",
+    "sources": [
+      "https://ec.europa.eu/agriculture/quality/door/",
+      "https://www.qualigeo.eu/en/prodotto-qualigeo/slovenska-bryndza-igp/"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u38",
+    "name": "Kláštor v Hronskom Beňadiku",
+    "english": "Hronský Beňadik Abbey",
+    "place": "Hronský Beňadik",
+    "fact": "Founded in 1075 by Géza I above the Hron River, this fortified Benedictine abbey blends a 14th-century Gothic basilica with 16th-century walls.",
+    "why": "Founded nearly a thousand years ago in 1075, it is an ideal landmark for saying how long ago something happened.",
+    "look": "A twin-towered Gothic stone basilica with tall pointed spires enclosed by massive pale stone fortification walls on a cliff above the Hron River.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hronsk%C3%BD_Be%C5%88adik",
+      "https://slovakia.travel/en/benedictine-monastery-in-hronsky-benadik"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u39",
+    "name": "Veľký Rozsutec",
+    "english": "Veľký Rozsutec",
+    "place": "Malá Fatra National Park",
+    "fact": "Rising to 1,609.8 metres in Malá Fatra National Park, Veľký Rozsutec is a dramatic dolomite peak famed for its rugged crags and alpine flora.",
+    "why": "As the emblem of Malá Fatra National Park, this wild dolomite peak anchors vocabulary for nature.",
+    "look": "A jagged, pale grey dolomite pyramid rising steeply above lush green mountain meadows and dense spruce forests.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ve%C4%BEk%C3%BD_Rozsutec",
+      "https://sk.wikipedia.org/wiki/Ve%C4%BEk%C3%BD_Rozsutec"
+    ],
+    "problem": null
+  },
+  {
+    "unit": "s2u40",
+    "name": "Vartovka",
+    "english": "Vartovka watchtower",
+    "place": "Krupina",
+    "fact": "Built around 1564 to warn mining towns of Ottoman raids by smoke and fire, this 13-metre stone tower is the last surviving watchtower of its kind.",
+    "why": "Watchmen relaying urgent warnings along a chain of towers fit a unit on reported speech—saying who said what.",
+    "look": "A sturdy 13-metre square stone tower on a wooded hill, encircled by a cantilevered wooden gallery and topped with a steep shingled pyramidal roof.",
+    "sources": [
+      "https://www.krupina.sk/",
+      "https://medievalheritage.eu/en/main-page/heritage/slovakia/krupina-watchtower-vartovka/"
+    ],
+    "problem": null
+  }
+]

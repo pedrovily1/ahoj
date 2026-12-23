@@ -1,9 +1,10 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
 import { speak } from '../engine'
+import { landmarks } from '../content/landmarks'
 import type { Unit } from '../types'
 import { bigKey } from './colors'
 import { CloseIcon, SpeakerIcon } from './Icons'
-import { Stork } from './Stork'
+import { LandmarkArt } from './Landmark'
 
 interface GuidebookDialogProps {
   unit: Unit
@@ -19,6 +20,7 @@ const FOCUSABLE_SELECTOR =
 export function GuidebookDialog({ unit, sectionTitle, unitNumber, colors, onClose }: GuidebookDialogProps) {
   const dialogRef = useRef<HTMLDivElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
+  const landmark = landmarks[unit.id]
 
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null
@@ -78,18 +80,37 @@ export function GuidebookDialog({ unit, sectionTitle, unitNumber, colors, onClos
             <CloseIcon className="h-5 w-5" />
           </button>
         </div>
-        <div className="relative overflow-hidden bg-(--c) px-5 pt-6 text-white">
+        <div className="relative overflow-hidden bg-(--c) px-5 py-6 text-white">
           <span className="folk absolute inset-0 opacity-10" aria-hidden="true" />
-          <div className="relative flex items-end gap-3">
-            <div className="min-w-0 flex-1 pb-6">
-              <p className="text-[17px] font-bold">
-                {sectionTitle}, unit {unitNumber}
-              </p>
-              <h2 id="guidebook-title" className="text-3xl font-extrabold leading-tight">{unit.title}</h2>
-            </div>
-            <Stork pose="read" className="mr-4 mt-8 h-40 shrink-0" />
+          <div className="relative pr-12">
+            <p className="text-[17px] font-bold">
+              {sectionTitle}, unit {unitNumber}
+            </p>
+            <h2 id="guidebook-title" className="text-balance text-3xl font-extrabold leading-tight">{unit.title}</h2>
           </div>
         </div>
+
+        <figure className="bg-[color-mix(in_srgb,var(--c)_14%,white)] px-5 pb-6 pt-4">
+          <LandmarkArt unitId={unit.id} className="mx-auto w-full max-w-72" />
+          <figcaption className="mt-3">
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => speak(landmark.sk)}
+                aria-label={`Listen to ${landmark.sk}`}
+                className="key grid h-11 w-11 shrink-0 place-items-center rounded-2xl text-white"
+              >
+                <SpeakerIcon />
+              </button>
+              <div className="min-w-0">
+                <h3 lang="sk" className="font-display text-2xl font-extrabold leading-tight">{landmark.sk}</h3>
+                <p className="font-bold leading-snug">{landmark.en}</p>
+              </div>
+            </div>
+            <p className="mt-3 text-base font-medium leading-relaxed">{landmark.fact}</p>
+            <p className="mt-1 text-[15px] font-bold text-soft">{landmark.place}</p>
+          </figcaption>
+        </figure>
 
         <div className="space-y-8 px-5 py-6">
           <p className="text-lg font-semibold leading-snug">{unit.description}</p>

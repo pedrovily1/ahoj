@@ -13,7 +13,8 @@ The course structure is fixed by `docs/course/syllabus.md` (3 sections, 88 units
 | Unit content | `src/content/units/<unitId>.ts`, one file per unit, assigned per round in `docs/tasks/` | Content writers (Claude workers; Grok when it has credits) |
 | Lesson engine (exercises, word bank, lesson builder, TTS) | `src/engine/` | Codex |
 | Progress and app mechanics (docs/course/app-mechanics.md) | `src/progress/` | Codex |
-| UI: same screens and flow as the reference app, our own look (docs/tasks/ui-v3.md) | `src/ui/` | Antigravity (agy) |
+| UI: same screens and flow as the reference app, our own look (see HANDOFF.md, Design) | `src/ui/` | Claude (lead) |
+| Landmark drawings and facts (docs/landmarks/README.md) | `art/`, `public/landmarks/`, `src/content/landmarks.ts` | Claude (lead); research by Codex and Antigravity |
 
 ## Rules
 1. Edit only your own folder. Never edit `src/types.ts`, `src/App.tsx`, `package.json` or another agent's folder.
