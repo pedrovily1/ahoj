@@ -1,37 +1,46 @@
 import { describe, expect, it } from 'vitest'
-import { units } from './index'
+import { content, sections } from './index'
+import { syllabus } from './syllabus'
 
-const lessons = units.flatMap((u) => u.lessons)
-const exercises = lessons.flatMap((l) => l.exercises.map((e) => ({ id: l.id, e })))
+export const MIN_POOL = 20
+const units = sections.flatMap((s) => s.units)
+const specIds = new Set(syllabus.flatMap((s) => s.units.map((u) => u.id)))
 
-describe('curriculum', () => {
-  it('numbers units u1..uN with no gaps', () => {
-    expect(units.map((u) => u.id)).toEqual(units.map((_, i) => `u${i + 1}`))
+describe('syllabus', () => {
+  it('has 3 sections and 88 units', () => {
+    expect(sections).toHaveLength(3)
+    expect(units).toHaveLength(88)
+  })
+  it('only has content files named after syllabus units', () => {
+    for (const id of Object.keys(content)) expect(specIds.has(id), `${id}.ts is not a syllabus unit`).toBe(true)
+  })
+})
+
+describe.each(units.filter((u) => u.ready).map((u) => [u.id, u] as const))('unit %s', (id, unit) => {
+  const c = content[id]
+  const levels = unit.nodes.filter((n) => n.kind === 'level')
+
+  it('has one pool per level node and a 5–10 item guidebook', () => {
+    expect(c.levels.length, 'levels[] length must equal the number of level nodes in the syllabus').toBe(levels.length)
+    expect(c.description.trim()).not.toBe('')
+    expect(c.guidebook.length).toBeGreaterThanOrEqual(5)
+    expect(c.guidebook.length).toBeLessThanOrEqual(10)
   })
 
-  it('has unique unit and lesson ids in u<unit>-l<n> form', () => {
-    const ids = [...units.map((u) => u.id), ...lessons.map((l) => l.id)]
-    expect(new Set(ids).size).toBe(ids.length)
-    units.forEach((u) => u.lessons.forEach((l, i) => expect(l.id).toBe(`${u.id}-l${i + 1}`)))
-  })
-
-  it('has 8–10 exercises per lesson, mixing all four kinds', () => {
-    for (const l of lessons) {
-      expect(l.exercises.length, l.id).toBeGreaterThanOrEqual(8)
-      expect(l.exercises.length, l.id).toBeLessThanOrEqual(10)
-      expect(new Set(l.exercises.map((e) => e.kind)).size, l.id).toBe(4)
-    }
-  })
-
-  it('has valid exercises', () => {
-    for (const { id, e } of exercises) {
+  it.each(c.levels.map((pool, i) => [i + 1, pool] as const))('level %i pool is big, varied and valid', (_, pool) => {
+    expect(pool.length).toBeGreaterThanOrEqual(MIN_POOL)
+    expect(new Set(pool.map((e) => e.kind)).size, 'use all four kinds').toBe(4)
+    expect(new Set(pool.map((e) => JSON.stringify(e))).size, 'no duplicate exercises').toBe(pool.length)
+    for (const e of pool) {
+      const where = JSON.stringify(e).slice(0, 80)
       if (e.kind === 'choice') {
-        expect(Number.isInteger(e.answer) && e.answer >= 0 && e.answer < e.choices.length, id).toBe(true)
+        expect(Number.isInteger(e.answer) && e.answer >= 0 && e.answer < e.choices.length, where).toBe(true)
+        expect(new Set(e.choices).size, where).toBe(e.choices.length)
       } else if (e.kind === 'match') {
-        expect(e.pairs.length, id).toBeGreaterThanOrEqual(3)
+        expect(e.pairs.length, where).toBeGreaterThanOrEqual(3)
       } else {
-        expect(e.answers.length, id).toBeGreaterThan(0)
-        expect(e.answers.every((a) => a.trim() !== ''), id).toBe(true)
+        expect(e.answers.length, where).toBeGreaterThan(0)
+        expect(e.answers.every((a) => a.trim() !== ''), where).toBe(true)
       }
     }
   })

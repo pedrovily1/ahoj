@@ -1,7 +1,8 @@
 // Owned by Antigravity (agy).
 import type { ReactNode } from 'react'
-import type { Lesson, Progress, Unit } from '../types'
-import { computeUnitPath, formatLessonAriaLabel, type LessonState, type WindingOffset } from './path'
+import type { PathNode, Progress, Section, Unit } from '../types'
+import { useState } from 'react'
+import { computeSectionPath, formatNodeAriaLabel, nextSlot, nodeLabel, type NodeView, type WindingOffset } from './path'
 import { StorkMascot } from './StorkMascot'
 
 export function Shell(props: { progress: Progress; children: ReactNode }) {
@@ -47,124 +48,83 @@ const OFFSET_CLASS: Record<WindingOffset, string> = {
   left: '-translate-x-10',
 }
 
-function NodeIcon({ state }: { state: LessonState }) {
-  if (state === 'completed') {
-    return (
-      <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-      </svg>
-    )
-  }
-  if (state === 'current') {
-    return (
-      <svg viewBox="0 0 24 24" className="h-7 w-7 fill-current" aria-hidden="true">
-        <path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.8-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14Z" />
-      </svg>
-    )
-  }
+const KIND_ICON: Record<PathNode['kind'], string> = { level: '★', practice: '⚒', review: '↻', chest: '🎁', trophy: '🏆' }
+
+function NodeButton({ view, onClick }: { view: NodeView; onClick(): void }) {
+  const { state, done, total, node } = view
+  const style =
+    state === 'locked'
+      ? 'bg-slate-200 border-slate-300 text-slate-500 cursor-not-allowed'
+      : node.kind === 'chest'
+        ? 'bg-amber-400 border-amber-600 text-amber-950 hover:bg-amber-300'
+        : 'bg-emerald-500 border-emerald-700 text-white hover:bg-emerald-600'
   return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-      <rect x="5" y="11" width="14" height="9" rx="2.5" />
-      <path strokeLinecap="round" d="M8 11V8a4 4 0 0 1 8 0v3" />
-    </svg>
+    <li className={`relative flex flex-col items-center ${OFFSET_CLASS[view.offset]}`}>
+      {state === 'current' && (
+        <span aria-hidden="true" className="mb-2 rounded-2xl border-2 border-emerald-500 bg-white px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-emerald-700 shadow-sm">
+          {node.kind === 'chest' ? 'Open' : 'Start'}
+        </span>
+      )}
+      <div className="relative flex items-center justify-center">
+        {state === 'current' && (
+          <span aria-hidden="true" className="pointer-events-none absolute -inset-2 rounded-full bg-emerald-400/35 motion-safe:animate-pulse" />
+        )}
+        <button
+          type="button"
+          disabled={state === 'locked'}
+          aria-label={formatNodeAriaLabel(view)}
+          onClick={onClick}
+          className={`relative flex h-18 w-18 items-center justify-center rounded-full border-b-4 text-2xl font-black transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500 focus-visible:ring-offset-2 enabled:active:translate-y-0.5 enabled:active:border-b-2 ${style}`}
+        >
+          <span aria-hidden="true">{state === 'completed' && node.kind === 'level' ? '✓' : KIND_ICON[node.kind]}</span>
+        </button>
+      </div>
+      <span className={`mt-2 max-w-36 text-center text-sm font-semibold leading-tight ${state === 'locked' ? 'text-slate-500' : 'text-slate-800'}`}>
+        {nodeLabel(node)}
+        {total > 1 && <span className="block text-xs font-bold text-slate-500">{done}/{total}</span>}
+      </span>
+    </li>
   )
 }
 
-export function Home(props: { units: Unit[]; progress: Progress; onStart(lesson: Lesson): void }) {
-  const { units, progress, onStart } = props
-  const unitPaths = computeUnitPath(units, progress.completed)
-
-  if (unitPaths.length === 0) {
-    return (
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center text-slate-600">
-        No lessons available yet.
-      </div>
-    )
-  }
+export function Home(props: {
+  sections: Section[]
+  progress: Progress
+  onStart(node: PathNode, unit: Unit): void
+}) {
+  const { sections, progress, onStart } = props
+  const next = nextSlot(sections, progress.completed)
+  const initial = Math.max(0, sections.findIndex((s) => s.units.some((u) => u.nodes.some((n) => next?.startsWith(n.id + '-')))))
+  const [sectionIndex, setSectionIndex] = useState(initial)
+  const section = sections[sectionIndex]
+  if (!section) return null
+  const units = computeSectionPath(sections, section, progress.completed)
 
   return (
     <div className="space-y-8">
-      {unitPaths.map(({ unit, nodes }, unitIndex) => {
-        const isAccentUnit = unitIndex % 2 === 1
-        const bannerClass = isAccentUnit
-          ? 'bg-sky-600 border-sky-700'
-          : 'bg-emerald-600 border-emerald-700'
-
-        return (
-          <section key={unit.id} aria-labelledby={`unit-heading-${unit.id}`} className="space-y-6">
-            <div className={`rounded-2xl border-b-4 px-5 py-4 text-white shadow-sm ${bannerClass}`}>
-              <p className="text-xs font-extrabold uppercase tracking-wider text-white/90">
-                Unit {unitIndex + 1}
-              </p>
-              <h2 id={`unit-heading-${unit.id}`} className="mt-0.5 text-lg font-extrabold leading-snug">
-                {unit.title}
-              </h2>
-              <p className="mt-1 text-sm text-white/95">{unit.description}</p>
-            </div>
-
-            <ol className="flex flex-col items-center gap-7 py-2">
-              {nodes.map((node) => {
-                const { lesson, globalNumber, state, offset } = node
-                const isLocked = state === 'locked'
-                const isCurrent = state === 'current'
-                const ariaLabel = formatLessonAriaLabel(globalNumber, lesson.title, state)
-
-                const buttonStyle =
-                  state === 'completed'
-                    ? 'bg-emerald-500 border-emerald-700 text-white hover:bg-emerald-600 active:translate-y-0.5 active:border-b-2'
-                    : state === 'current'
-                      ? 'bg-emerald-500 border-emerald-700 text-white hover:bg-emerald-600 active:translate-y-0.5 active:border-b-2'
-                      : 'bg-slate-200 border-slate-300 text-slate-500 cursor-not-allowed'
-
-                return (
-                  <li
-                    key={lesson.id}
-                    className={`relative flex flex-col items-center ${OFFSET_CLASS[offset]}`}
-                  >
-                    {isCurrent && (
-                      <span
-                        aria-hidden="true"
-                        className="mb-2 rounded-2xl border-2 border-emerald-500 bg-white px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-emerald-700 shadow-sm"
-                      >
-                        Start
-                      </span>
-                    )}
-
-                    <div className="relative flex items-center justify-center">
-                      {isCurrent && (
-                        <span
-                          aria-hidden="true"
-                          className="pointer-events-none absolute -inset-2 rounded-full bg-emerald-400/35 motion-safe:animate-pulse"
-                        />
-                      )}
-
-                      <button
-                        type="button"
-                        disabled={isLocked}
-                        aria-label={ariaLabel}
-                        onClick={() => {
-                          if (!isLocked) onStart(lesson)
-                        }}
-                        className={`relative flex h-18 w-18 items-center justify-center rounded-full border-b-4 transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500 focus-visible:ring-offset-2 ${buttonStyle}`}
-                      >
-                        <NodeIcon state={state} />
-                      </button>
-                    </div>
-
-                    <span
-                      className={`mt-2 max-w-36 text-center text-sm font-semibold leading-tight ${
-                        isLocked ? 'text-slate-500' : 'text-slate-800'
-                      }`}
-                    >
-                      {lesson.title}
-                    </span>
-                  </li>
-                )
-              })}
-            </ol>
-          </section>
-        )
-      })}
+      <nav aria-label="Sections" className="flex gap-2 overflow-x-auto">
+        {sections.map((s, i) => (
+          <button key={s.id} type="button" aria-pressed={i === sectionIndex} onClick={() => setSectionIndex(i)}
+            className={`shrink-0 rounded-2xl border-2 border-b-4 px-3 py-2 text-sm font-bold ${i === sectionIndex ? 'border-sky-500 bg-sky-50 text-sky-900' : 'border-slate-200 bg-white text-slate-700'}`}>
+            {s.title}
+          </button>
+        ))}
+      </nav>
+      <p className="text-sm text-slate-600">{section.description}</p>
+      {units.map(({ unit, nodes }, unitIndex) => (
+        <section key={unit.id} aria-labelledby={`unit-heading-${unit.id}`} className="space-y-6">
+          <div className={`rounded-2xl border-b-4 px-5 py-4 text-white shadow-sm ${unit.ready ? (unitIndex % 2 ? 'bg-sky-600 border-sky-700' : 'bg-emerald-600 border-emerald-700') : 'bg-slate-400 border-slate-500'}`}>
+            <p className="text-xs font-extrabold uppercase tracking-wider text-white/90">{section.title}, Unit {unitIndex + 1}</p>
+            <h2 id={`unit-heading-${unit.id}`} className="mt-0.5 text-lg font-extrabold leading-snug">{unit.title}</h2>
+            <p className="mt-1 text-sm text-white/95">{unit.ready ? unit.description : 'Coming soon'}</p>
+          </div>
+          <ol className="flex flex-col items-center gap-7 py-2">
+            {nodes.map((view) => (
+              <NodeButton key={view.node.id} view={view} onClick={() => onStart(view.node, unit)} />
+            ))}
+          </ol>
+        </section>
+      ))}
     </div>
   )
 }

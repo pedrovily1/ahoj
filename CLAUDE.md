@@ -4,14 +4,16 @@ Ahoj is a web app for English speakers learning Slovak: bite-sized lessons, XP, 
 Stack: Vite + React 19 + TypeScript + Tailwind v4 + Vitest. No backend; progress lives in localStorage.
 
 ## Who owns what
+The course structure is fixed by `docs/course/syllabus.md` (3 sections, 88 units). Never change it.
+
 | Area | Folder | Owner |
 |------|--------|-------|
-| Shared contract (types) | `src/types.ts` | Claude (lead) |
+| Shared contract, syllabus, course helpers | `src/types.ts`, `src/content/syllabus.ts`, `src/content/index.ts`, `src/content/unitContent.ts`, `src/course.ts` | Claude (lead) |
 | App wiring, merges, releases | `src/App.tsx`, root config | Claude (lead) |
-| Curriculum (Slovak content) | `src/content/` | Claude worker (Grok when it has credits) |
-| Lesson engine (exercises, answer checking, TTS) | `src/engine/` | Codex |
-| Progress (XP, streak, completion, persistence) | `src/progress/` | Claude worker |
-| UI shell, home/path screen, design system | `src/ui/` | Antigravity (agy) |
+| Unit content | `src/content/units/<unitId>.ts`, one file per unit, assigned per round in `docs/tasks/` | Content writers (Claude workers; Grok when it has credits) |
+| Lesson engine (exercises, word bank, lesson builder, TTS) | `src/engine/` | Codex |
+| Progress (XP, streak, completion, mistakes, chests) | `src/progress/` | Claude worker |
+| UI shell, learning path, design system | `src/ui/` | Antigravity (agy) |
 
 ## Rules
 1. Edit only your own folder. Never edit `src/types.ts`, `src/App.tsx`, `package.json` or another agent's folder.

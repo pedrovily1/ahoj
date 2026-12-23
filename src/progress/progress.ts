@@ -1,17 +1,21 @@
 // Pure progress logic: reducer, streak rules, persistence. No React here.
-import type { LessonResult } from '../types'
+import type { Exercise, LessonResult } from '../types'
 
 export interface ProgressState {
   xp: number
   streak: number
   completed: string[]
   lastDay: string | null // YYYY-MM-DD local, last day a lesson was finished
+  mistakes: Exercise[] // most recent first, unique, capped at MAX_MISTAKES
 }
+
+export const MAX_MISTAKES = 50
+export const CHEST_XP = 20
 
 export const STORAGE_KEY = 'ahoj.progress.v1'
 const VERSION = 1
 
-export const freshState = (): ProgressState => ({ xp: 0, streak: 0, completed: [], lastDay: null })
+export const freshState = (): ProgressState => ({ xp: 0, streak: 0, completed: [], lastDay: null, mistakes: [] })
 
 /** Local calendar date as YYYY-MM-DD. */
 export function localDay(d = new Date()): string {
@@ -33,7 +37,24 @@ export function applyResult(state: ProgressState, result: LessonResult, today: s
   const completed = state.completed.includes(result.lessonId)
     ? state.completed
     : [...state.completed, result.lessonId]
-  return { xp, streak, completed, lastDay: today }
+  return { xp, streak, completed, lastDay: today, mistakes: mergeMistakes(result.mistakes ?? [], state.mistakes) }
+}
+
+/** Newest first, no duplicates, capped. */
+function mergeMistakes(fresh: Exercise[], old: Exercise[]): Exercise[] {
+  const seen = new Set<string>()
+  return [...fresh, ...old]
+    .filter((e) => {
+      const k = JSON.stringify(e)
+      return seen.has(k) ? false : (seen.add(k), true)
+    })
+    .slice(0, MAX_MISTAKES)
+}
+
+/** Opening a chest completes its slot once and awards CHEST_XP; it does not touch the streak. */
+export function applyChest(state: ProgressState, slotId: string): ProgressState {
+  if (state.completed.includes(slotId)) return state
+  return { ...state, xp: state.xp + CHEST_XP, completed: [...state.completed, slotId] }
 }
 
 /** Streak to show: 0 once a whole day has been missed. */
@@ -71,7 +92,8 @@ export function load(store: Store | undefined = defaultStore()): ProgressState {
       d.completed.every((id: unknown) => typeof id === 'string') &&
       (d.lastDay === null || isDay(d.lastDay))
     ) {
-      return { xp: d.xp, streak: d.streak, completed: [...new Set<string>(d.completed)], lastDay: d.lastDay }
+      const mistakes = Array.isArray(d.mistakes) ? d.mistakes.filter((e: unknown) => typeof (e as Exercise)?.kind === 'string') : []
+      return { xp: d.xp, streak: d.streak, completed: [...new Set<string>(d.completed)], lastDay: d.lastDay, mistakes }
     }
   } catch {
     // corrupt JSON or storage error: fall through to fresh state

@@ -10,7 +10,7 @@ import {
   type ProgressState,
 } from './progress'
 
-const r = (lessonId: string, correct: number, total: number) => ({ lessonId, correct, total })
+const r = (lessonId: string, correct: number, total: number) => ({ lessonId, correct, total, mistakes: [] })
 
 const memStore = (init: Record<string, string> = {}) => {
   const data = { ...init }
@@ -86,4 +86,22 @@ describe('isUnlocked', () => {
     expect(isUnlocked('u2-l1', ids, ['u1-l1'])).toBe(false)
   })
   it('unknown id is locked', () => expect(isUnlocked('x', ids, ids)).toBe(false))
+})
+
+describe('mistakes and chests', () => {
+  const ex = (prompt: string) => ({ kind: 'choice' as const, prompt, choices: ['a', 'b'], answer: 0 })
+  it('keeps mistakes newest first, unique, capped', async () => {
+    const { applyResult, freshState, MAX_MISTAKES } = await import('./progress')
+    let s = applyResult(freshState(), { lessonId: 'a', correct: 0, total: 2, mistakes: [ex('1'), ex('2')] }, '2026-01-01')
+    s = applyResult(s, { lessonId: 'b', correct: 0, total: 1, mistakes: [ex('2')] }, '2026-01-01')
+    expect(s.mistakes.map((e) => (e as { prompt: string }).prompt)).toEqual(['2', '1'])
+    const many = Array.from({ length: MAX_MISTAKES + 5 }, (_, i) => ex(String(i)))
+    expect(applyResult(s, { lessonId: 'c', correct: 0, total: 1, mistakes: many }, '2026-01-01').mistakes).toHaveLength(MAX_MISTAKES)
+  })
+  it('opens a chest once for CHEST_XP', async () => {
+    const { applyChest, freshState, CHEST_XP } = await import('./progress')
+    const once = applyChest(freshState(), 's1u1-n4-1')
+    expect(once.xp).toBe(CHEST_XP)
+    expect(applyChest(once, 's1u1-n4-1')).toBe(once)
+  })
 })

@@ -5,6 +5,7 @@ import { button, Choice, Listen, Match, Translate } from './exercises'
 
 export { checkAnswer } from './check'
 export { speak } from './exercises'
+export { buildLesson, LESSON_SIZE } from './session'
 
 const primary = button + ' w-full border-emerald-700 bg-emerald-500 text-emerald-950 disabled:opacity-40'
 const feedback = {
@@ -72,11 +73,15 @@ export function LessonPlayer(props: { lesson: Lesson; onFinish(r: LessonResult):
   const [queue, setQueue] = useState(lesson.exercises)
   const [index, setIndex] = useState(0)
   const [correct, setCorrect] = useState(0)
+  const [mistakes, setMistakes] = useState<Exercise[]>([])
   const exercise = queue[index]
 
   function advance(right: boolean) {
     if (right) setCorrect(correct + 1)
-    else if (index < lesson.exercises.length) setQueue([...queue, exercise])
+    else {
+      if (!mistakes.includes(exercise)) setMistakes([...mistakes, exercise])
+      if (index < lesson.exercises.length) setQueue([...queue, exercise])
+    }
     setIndex(index + 1)
   }
 
@@ -108,7 +113,7 @@ export function LessonPlayer(props: { lesson: Lesson; onFinish(r: LessonResult):
       <h2 className="text-3xl font-bold">Lesson complete!</h2>
       <p className="text-xl">{correct}/{queue.length} correct</p>
       <button data-action className={primary}
-        onClick={() => onFinish({ lessonId: lesson.id, correct, total: queue.length })}>Finish</button>
+        onClick={() => onFinish({ lessonId: lesson.id, correct, total: queue.length, mistakes })}>Finish</button>
     </>}
   </section>
 }

@@ -1,74 +1,45 @@
 import { describe, expect, it } from 'vitest'
-import type { Unit } from '../types'
-import { computeUnitPath, formatLessonAriaLabel, getWindingOffset } from './path'
+import type { Section } from '../types'
+import { computeSectionPath, formatNodeAriaLabel, getWindingOffset, nextSlot } from './path'
 
-const sampleUnits: Unit[] = [
+const sections: Section[] = [
   {
-    id: 'u1',
-    title: 'Základy',
-    description: 'Greetings and essentials',
-    lessons: [
-      { id: 'u1-l1', title: 'Pozdravy', exercises: [] },
-      { id: 'u1-l2', title: 'Čísla', exercises: [] },
-    ],
-  },
-  {
-    id: 'u2',
-    title: 'Každý deň',
-    description: 'Everyday phrases',
-    lessons: [
-      { id: 'u2-l1', title: 'Rodina', exercises: [] },
-      { id: 'u2-l2', title: 'Jedlo', exercises: [] },
+    id: 's1', title: 'Section 1', description: '',
+    units: [
+      { id: 's1u1', title: 'A', description: '', guidebook: [], ready: true, nodes: [
+        { kind: 'level', id: 's1u1-n1', title: 'Start', lessons: 2, pool: [] },
+        { kind: 'chest', id: 's1u1-n2' },
+      ] },
+      { id: 's1u2', title: 'B', description: '', guidebook: [], ready: false, nodes: [
+        { kind: 'level', id: 's1u2-n1', title: 'Next', lessons: 1, pool: [] },
+      ] },
     ],
   },
 ]
 
-describe('computeUnitPath', () => {
-  it('marks only the first lesson as current when nothing is completed', () => {
-    const path = computeUnitPath(sampleUnits, [])
-    expect(path[0].nodes.map((n) => [n.lesson.id, n.globalNumber, n.state])).toEqual([
-      ['u1-l1', 1, 'current'],
-      ['u1-l2', 2, 'locked'],
-    ])
-    expect(path[1].nodes.map((n) => [n.lesson.id, n.globalNumber, n.state])).toEqual([
-      ['u2-l1', 3, 'locked'],
-      ['u2-l2', 4, 'locked'],
-    ])
+describe('path', () => {
+  it('finds the next slot in course order', () => {
+    expect(nextSlot(sections, [])).toBe('s1u1-n1-1')
+    expect(nextSlot(sections, ['s1u1-n1-1'])).toBe('s1u1-n1-2')
+    expect(nextSlot(sections, ['s1u1-n1-1', 's1u1-n1-2', 's1u1-n2-1'])).toBe('s1u2-n1-1')
   })
 
-  it('unlocks the next lesson across unit boundaries', () => {
-    const path = computeUnitPath(sampleUnits, ['u1-l1', 'u1-l2'])
-    expect(path[0].nodes.map((n) => n.state)).toEqual(['completed', 'completed'])
-    expect(path[1].nodes.map((n) => n.state)).toEqual(['current', 'locked'])
+  it('marks node states and progress', () => {
+    const [u1, u2] = computeSectionPath(sections, sections[0], ['s1u1-n1-1'])
+    expect(u1.nodes.map((n) => [n.state, n.done, n.total])).toEqual([['current', 1, 2], ['locked', 0, 1]])
+    expect(u2.nodes[0].state).toBe('locked')
   })
 
-  it('marks all lessons completed when every lesson id is in completed', () => {
-    const path = computeUnitPath(sampleUnits, ['u1-l1', 'u1-l2', 'u2-l1', 'u2-l2'])
-    const states = path.flatMap((u) => u.nodes.map((n) => n.state))
-    expect(states).toEqual(['completed', 'completed', 'completed', 'completed'])
+  it('keeps units that are not ready locked even when next', () => {
+    const all = ['s1u1-n1-1', 's1u1-n1-2', 's1u1-n2-1']
+    const [u1, u2] = computeSectionPath(sections, sections[0], all)
+    expect(u1.nodes.every((n) => n.state === 'completed')).toBe(true)
+    expect(u2.nodes[0].state).toBe('locked')
   })
 
-  it('returns empty array for empty units', () => {
-    expect(computeUnitPath([], [])).toEqual([])
-  })
-})
-
-describe('getWindingOffset', () => {
-  it('cycles center -> right -> center -> left', () => {
-    expect([0, 1, 2, 3, 4].map(getWindingOffset)).toEqual([
-      'center',
-      'right',
-      'center',
-      'left',
-      'center',
-    ])
-  })
-})
-
-describe('formatLessonAriaLabel', () => {
-  it('formats lesson number, title with diacritics, and state', () => {
-    expect(formatLessonAriaLabel(2, 'Čísla', 'locked')).toBe('Lesson 2: Čísla, locked')
-    expect(formatLessonAriaLabel(1, 'Pozdravy', 'completed')).toBe('Lesson 1: Pozdravy, completed')
-    expect(formatLessonAriaLabel(3, 'Rodina', 'current')).toBe('Lesson 3: Rodina, current')
+  it('labels nodes for screen readers', () => {
+    const [u1] = computeSectionPath(sections, sections[0], ['s1u1-n1-1'])
+    expect(formatNodeAriaLabel(u1.nodes[0])).toBe('Start, current, 1 of 2 lessons done')
+    expect(getWindingOffset(1)).toBe('right')
   })
 })
