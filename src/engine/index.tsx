@@ -1,23 +1,111 @@
-// Owned by Codex. Stub: replace with the real lesson engine.
-import type { Lesson, LessonResult, Verdict } from '../types'
+import { useEffect, useRef, useState } from 'react'
+import type { Exercise, Lesson, LessonResult, Verdict } from '../types'
+import { grade } from './check'
+import { button, Choice, Listen, Match, Translate } from './exercises'
 
-export function checkAnswer(input: string, answers: string[]): Verdict {
-  return answers.some((a) => a.trim().toLowerCase() === input.trim().toLowerCase()) ? 'correct' : 'wrong'
+export { checkAnswer } from './check'
+export { speak } from './exercises'
+
+const primary = button + ' w-full border-emerald-700 bg-emerald-500 text-emerald-950 disabled:opacity-40'
+const feedback = {
+  correct: 'border-emerald-500 bg-emerald-50 text-emerald-950',
+  typo: 'border-amber-400 bg-amber-50 text-amber-950',
+  wrong: 'border-rose-500 bg-rose-50 text-rose-950',
 }
 
-export function speak(sk: string): void {
-  const u = new SpeechSynthesisUtterance(sk)
-  u.lang = 'sk-SK'
-  speechSynthesis.speak(u)
+function Step({ exercise, advance }: { exercise: Exercise; advance(right: boolean): void }) {
+  const [selected, pick] = useState(-1)
+  const [text, setText] = useState('')
+  const [links, update] = useState(() => exercise.kind === 'match' ? exercise.pairs.map(() => -1) : [])
+  const [result, setResult] = useState<{ verdict: Verdict; answer: string } | null>(null)
+  const ready = exercise.kind === 'choice' ? selected >= 0
+    : exercise.kind === 'match' ? !links.includes(-1) : !!text.trim()
+
+  function submit() {
+    if (result) return advance(result.verdict !== 'wrong')
+    if (!ready) return
+    switch (exercise.kind) {
+      case 'choice':
+        return setResult({
+          verdict: selected === exercise.answer ? 'correct' : 'wrong',
+          answer: exercise.choices[exercise.answer],
+        })
+      case 'match':
+        return setResult({
+          verdict: links.every((right, i) => exercise.pairs[right][1] === exercise.pairs[i][1]) ? 'correct' : 'wrong',
+          answer: exercise.pairs.map(pair => pair.join(' — ')).join('\n'),
+        })
+      default:
+        setResult(grade(text, exercise.answers))
+    }
+  }
+
+  const action = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (result || (ready && (exercise.kind === 'choice' || exercise.kind === 'match'))) {
+      action.current?.focus()
+    }
+  }, [result, ready, exercise.kind])
+
+  return <>
+    <fieldset disabled={!!result} className="grid min-w-0 gap-4">
+      {exercise.kind === 'choice' && <Choice exercise={exercise} selected={selected} pick={pick} />}
+      {exercise.kind === 'translate' && <Translate exercise={exercise} value={text} onChange={setText} />}
+      {exercise.kind === 'listen' && <Listen sk={exercise.sk} value={text} onChange={setText} />}
+      {exercise.kind === 'match' && <Match pairs={exercise.pairs} links={links} update={update} />}
+    </fieldset>
+    <div role="status">
+      {result && <div className={'rounded-2xl border-l-4 p-4 ' + feedback[result.verdict]}>
+        <strong>{result.verdict === 'correct' ? 'Correct!' :
+          result.verdict === 'typo' ? 'Accepted! Check the spelling' : 'Incorrect. Correct answer'}</strong>
+        {result.verdict !== 'correct' && <p className="whitespace-pre-line">{result.answer}</p>}
+      </div>}
+    </div>
+    <button ref={action} data-action className={primary} disabled={!ready} onClick={submit}>
+      {result ? 'Continue' : 'Check'}
+    </button>
+  </>
 }
 
 export function LessonPlayer(props: { lesson: Lesson; onFinish(r: LessonResult): void; onExit(): void }) {
   const { lesson, onFinish, onExit } = props
-  return (
-    <div>
-      <p>{lesson.title} (engine stub)</p>
-      <button onClick={() => onFinish({ lessonId: lesson.id, correct: lesson.exercises.length, total: lesson.exercises.length })}>Finish</button>
-      <button onClick={onExit}>Exit</button>
+  const [queue, setQueue] = useState(lesson.exercises)
+  const [index, setIndex] = useState(0)
+  const [correct, setCorrect] = useState(0)
+  const exercise = queue[index]
+
+  function advance(right: boolean) {
+    if (right) setCorrect(correct + 1)
+    else if (index < lesson.exercises.length) setQueue([...queue, exercise])
+    setIndex(index + 1)
+  }
+
+  const player = useRef<HTMLElement>(null)
+  useEffect(() => {
+    function enter(event: KeyboardEvent) {
+      if (event.key !== 'Enter' || event.isComposing) return
+      if (event.target !== document.body && !player.current?.contains(event.target as Node)) return
+      if (!event.repeat && event.target instanceof HTMLButtonElement) return
+      event.preventDefault()
+      if (!event.repeat) player.current?.querySelector<HTMLButtonElement>('[data-action]')?.click()
+    }
+    document.addEventListener('keydown', enter)
+    return () => document.removeEventListener('keydown', enter)
+  }, [])
+
+  return <section ref={player} className="mx-auto grid w-full max-w-lg gap-5 p-4 wrap-anywhere">
+    <div className="flex items-center gap-3">
+      <button aria-label="Exit lesson" onClick={onExit} className={button + ' border-slate-200'}>✕</button>
+      <progress aria-label="Lesson progress" className="h-4 min-w-0 flex-1 accent-emerald-500"
+        value={index} max={queue.length || 1} />
+      <span>{index}/{queue.length}</span>
     </div>
-  )
+    <h1 className="font-bold text-slate-600">{lesson.title}</h1>
+    {exercise ? <Step key={index} exercise={exercise} advance={advance} /> : <>
+      <h2 className="text-3xl font-bold">Lesson complete!</h2>
+      <p className="text-xl">{correct}/{queue.length} correct</p>
+      <button data-action className={primary}
+        onClick={() => onFinish({ lessonId: lesson.id, correct, total: queue.length })}>Finish</button>
+    </>}
+  </section>
 }
