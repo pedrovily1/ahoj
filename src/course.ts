@@ -12,15 +12,11 @@ export function courseSlots(sections: Section[]): string[] {
   return sections.flatMap((s) => s.units.flatMap((u) => u.nodes.flatMap(slotIds)))
 }
 
-/** Pools of every level that comes before `nodeId` in the course (for practice top-ups). */
-export function poolsBefore(sections: Section[], nodeId: string): Exercise[] {
-  const out: Exercise[] = []
-  for (const u of sections.flatMap((s) => s.units))
-    for (const n of u.nodes) {
-      if (n.id === nodeId) return out
-      if (n.kind === 'level') out.push(...n.pool)
-    }
-  return out
+/** Up to `count` written units right before this one, nearest first (for practice top-ups and known words). */
+export function unitsBefore(sections: Section[], unitId: string, count: number): Unit[] {
+  const units = sections.flatMap((s) => s.units).filter((u) => u.ready)
+  const at = units.findIndex((u) => u.id === unitId)
+  return units.slice(Math.max(0, at - count), Math.max(0, at)).reverse()
 }
 
 /** Every level pool of one unit. */

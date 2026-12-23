@@ -40,6 +40,7 @@ import { Stork } from './Stork'
 import { StreakPanel } from './StreakPanel'
 
 export { AfterLesson } from './AfterLesson'
+export { Loading } from './Loading'
 export { Onboarding } from './Onboarding'
 
 type Tab = 'learn' | 'quests' | 'shop' | 'profile'
@@ -324,8 +325,9 @@ export function Home(props: {
   dev: boolean
   returnTo?: string // node to come back to after a developer-mode lesson
   onStart(node: PathNode, unit: Unit, devSlot?: string): void
+  loadGuidebook(unit: Unit, show: (full: Unit) => void): void
 }) {
-  const { sections, progress, dev, returnTo, onStart } = props
+  const { sections, progress, dev, returnTo, onStart, loadGuidebook } = props
   const [sectionIndex, setSectionIndex] = useState(() => {
     const back = sections.findIndex((s) => s.units.some((u) => u.nodes.some((n) => n.id === returnTo)))
     return back >= 0 ? back : initialSectionIndex(sections, progress.completed)
@@ -334,6 +336,8 @@ export function Home(props: {
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(returnTo ?? null)
   const [guidebook, setGuidebook] = useState<{ unit: Unit; unitNumber: number } | null>(null)
   const currentNodeRef = useRef<HTMLLIElement | null>(null)
+
+  const openGuidebook = (unit: Unit, unitNumber: number) => loadGuidebook(unit, (full) => setGuidebook({ unit: full, unitNumber }))
 
   const summaries = computeSectionSummaries(sections, progress.completed)
   const section = sections[sectionIndex]
@@ -413,7 +417,7 @@ export function Home(props: {
                   {unit.ready && (
                     <button
                       type="button"
-                      onClick={() => setGuidebook({ unit, unitNumber })}
+                      onClick={() => openGuidebook(unit, unitNumber)}
                       aria-label={`Open guidebook for Unit ${unitNumber}: ${unit.title}`}
                       className="key grid h-13 w-13 shrink-0 place-items-center rounded-2xl border-2 border-(--d)"
                     >
@@ -433,7 +437,7 @@ export function Home(props: {
                       dev={dev}
                       landmark={
                         i === 2 && (
-                          <PathLandmark unitId={unit.id} onOpen={unit.ready ? () => setGuidebook({ unit, unitNumber }) : undefined} />
+                          <PathLandmark unitId={unit.id} onOpen={unit.ready ? () => openGuidebook(unit, unitNumber) : undefined} />
                         )
                       }
                       decor={i > 2 && i % 4 === 2 ? DECOR[unitIndex % DECOR.length] : undefined}

@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { content, sections } from './index'
+import { unitsBefore } from '../course'
+import { loadUnit, sections } from './index'
 import { grade } from '../engine/check'
 import { buildTiles } from '../engine/tiles'
 import { landmarks } from './landmarks'
 import { syllabus } from './syllabus'
+import type { UnitContent } from './unitContent'
 
 export const MIN_POOL = 20
+const files = import.meta.glob<{ default: UnitContent }>('./units/*.ts', { eager: true })
+const content = Object.fromEntries(Object.entries(files).map(([path, mod]) => [path.slice(8, -3), mod.default]))
 const units = sections.flatMap((s) => s.units)
 const specIds = new Set(syllabus.flatMap((s) => s.units.map((u) => u.id)))
 
@@ -16,6 +20,20 @@ describe('syllabus', () => {
   })
   it('only has content files named after syllabus units', () => {
     for (const id of Object.keys(content)) expect(specIds.has(id), `${id}.ts is not a syllabus unit`).toBe(true)
+  })
+})
+
+describe('loading', () => {
+  it('keeps exercises out of the path and loads them one unit at a time', async () => {
+    expect(units.every((u) => u.nodes.every((n) => n.kind !== 'level' || n.pool.length === 0))).toBe(true)
+    const unit = await loadUnit('s1u2')
+    expect(unit).toMatchObject({ id: 's1u2', ready: true, description: content.s1u2.description })
+    expect(unit.nodes.flatMap((n) => (n.kind === 'level' ? [n.pool] : []))).toEqual(content.s1u2.levels)
+    await expect(loadUnit('s9u9')).rejects.toThrow()
+  })
+  it('finds the units before one, nearest first, across sections', () => {
+    expect(unitsBefore(sections, 's2u2', 3).map((u) => u.id)).toEqual(['s2u1', 's1u16', 's1u15'])
+    expect(unitsBefore(sections, 's1u1', 3)).toEqual([])
   })
 })
 

@@ -1,11 +1,11 @@
 // Owned by Claude (lead): wires the modules together.
-import { useState } from 'react'
-import { sections } from './content'
-import { poolsBefore, slotIds } from './course'
+import { useEffect, useState } from 'react'
+import { loadUnit, sections } from './content'
+import { slotIds, unitPool, unitsBefore } from './course'
 import { buildLesson, canRecognise, lacksSlovakVoice, LessonPlayer, unlockSpeech } from './engine'
 import { useProgress } from './progress'
 import { useSetting } from './settings'
-import { AfterLesson, Home, Onboarding, Shell } from './ui'
+import { AfterLesson, Home, Loading, Onboarding, Shell } from './ui'
 import type { Lesson, LessonResult, PathNode, Quest, StreakStatus, Unit } from './types'
 
 interface AfterLessonSnapshot {
@@ -14,6 +14,9 @@ interface AfterLessonSnapshot {
   quests: Quest[]
 }
 
+/** How many earlier units a lesson draws on for practice and known words. */
+const LOOK_BACK = 3
+
 export default function App() {
   const progress = useProgress()
   const dev = useSetting('dev')
@@ -21,6 +24,30 @@ export default function App() {
   const [playing, setPlaying] = useState<{ lesson: Lesson; devNode?: string } | null>(null)
   const [returnTo, setReturnTo] = useState<string>()
   const [afterLesson, setAfterLesson] = useState<AfterLessonSnapshot | null>(null)
+
+  const [loading, setLoading] = useState<{ failed: boolean; retry(): void } | null>(null)
+
+  // Fetch the learner's current unit and the one after it ahead of time.
+  const written = sections.flatMap((s) => s.units).filter((u) => u.ready)
+  const current = written.findIndex((u) => u.nodes.flatMap(slotIds).some((id) => !progress.completed.includes(id)))
+  useEffect(() => {
+    if (current < 0) return
+    for (const u of written.slice(current, current + 2)) loadUnit(u.id).catch(() => {}) // tried again when opened
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `written` never changes
+  }, [current])
+
+  /** Downloads units, then hands them over; shows the loading screen meanwhile and a retry if it fails. */
+  async function withUnits(ids: string[], onReady: (units: Unit[]) => void) {
+    const retry = () => void withUnits(ids, onReady)
+    setLoading({ failed: false, retry })
+    try {
+      const units = await Promise.all(ids.map(loadUnit))
+      setLoading(null)
+      onReady(units)
+    } catch {
+      setLoading({ failed: true, retry })
+    }
+  }
 
   /** `devSlot` opens that exact lesson without touching progress. */
   function start(node: PathNode, unit: Unit, devSlot?: string) {
@@ -31,12 +58,15 @@ export default function App() {
       return
     }
     unlockSpeech()
-    const earlier = poolsBefore(sections, node.id)
-    const canListen = !lacksSlovakVoice()
-    const lesson = buildLesson({
-      slotId, node, unit, mistakes: progress.mistakes, earlier, canListen, canSpeak: canListen && canRecognise(),
+    const ids = [unit, ...unitsBefore(sections, unit.id, LOOK_BACK)].map((u) => u.id)
+    void withUnits(ids, ([full, ...before]) => {
+      const canListen = !lacksSlovakVoice()
+      const lesson = buildLesson({
+        slotId, node: full.nodes.find((n) => n.id === node.id) ?? node, unit: full, mistakes: progress.mistakes,
+        earlier: before.flatMap(unitPool), canListen, canSpeak: canListen && canRecognise(),
+      })
+      setPlaying({ lesson, devNode: devSlot && node.id })
     })
-    setPlaying({ lesson, devNode: devSlot && node.id })
   }
 
   function startFirstLesson() {
@@ -91,8 +121,10 @@ export default function App() {
           onDone={() => setAfterLesson(null)}
         />
       ) : (
-        <Home sections={sections} progress={progress} dev={dev} returnTo={returnTo} onStart={start} />
+        <Home sections={sections} progress={progress} dev={dev} returnTo={returnTo} onStart={start}
+          loadGuidebook={(unit, show) => void withUnits([unit.id], ([full]) => show(full))} />
       )}
+      {loading && <Loading {...loading} onCancel={() => setLoading(null)} />}
       {dev && (
         <span className="pointer-events-none fixed right-0 top-1/2 z-40 rounded-l-lg bg-ink px-1.5 py-1 text-xs font-extrabold text-white">DEV</span>
       )}

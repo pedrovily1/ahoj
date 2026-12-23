@@ -9,6 +9,7 @@
 - Listening with word tiles, and pairs that are checked as you tap them
 - Sounds for right and wrong answers, which you can turn off in Profile
 - "Can't listen now" and "Can't speak now" for quiet places
+- Faster first visit: each unit's lessons download when you open them
 - Developer mode (Profile, Settings): open any lesson, see every exercise and its answers. Nothing you do there is saved.
 
 ## 0.2.0 (2026-12-23)

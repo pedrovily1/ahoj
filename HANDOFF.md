@@ -11,6 +11,8 @@ State on 23 December 2026. Everything is in this folder and on GitHub (`main`). 
 | Landmark names and facts | `src/content/landmarks.ts` |
 | Landmark drawings | drawn in `art/`, written to `public/landmarks/` by `npm run art` |
 | Lesson engine (exercises, speech, session order) | `src/engine/` |
+| Voice, speech recognition, sounds | `src/engine/speech.ts`, `src/engine/sounds.ts` |
+| Device settings, developer mode | `src/settings.ts`, `src/ui/ExerciseList.tsx` |
 | XP, streak, gems, quests, saved progress | `src/progress/`, rules in `docs/course/app-mechanics.md` |
 | Screens | `src/ui/` (`index.tsx` holds the shell and the path) |
 | Stork, icons, landscapes | `src/ui/Stork.tsx`, `Icons.tsx`, `Scenery.tsx` |
@@ -34,6 +36,14 @@ There is no server. Progress is saved in the browser's localStorage, so clearing
 - Drawings are static files that load as you scroll, so they add nothing to the JavaScript bundle.
 - Lettering inside a drawing uses system fonts, because an SVG shown as an image cannot load web fonts.
 
+## How lessons load
+
+`sections` in `src/content/index.ts` holds only the structure of the course, so the path draws at once. `loadUnit(id)` downloads one unit when a lesson or guidebook opens, and `App.tsx` fetches the current and next unit ahead of time.
+
+## Publish the site
+
+`.github/workflows/pages.yml` publishes `main` to https://pedrovily1.github.io/ahoj/ once the checks pass. It needs a public repository and Settings > Pages > Source set to "GitHub Actions".
+
 ## Change or add a landmark
 
 1. Edit the drawing in `art/section<1-3>.mjs`, then run `npm run art`. Do not edit the SVG files by hand; they are overwritten.
@@ -47,7 +57,7 @@ There is no server. Progress is saved in the browser's localStorage, so clearing
 - Drawings are simplified: window counts and proportions are approximate.
 - Speech uses the device's own Slovak voice. A device without one may sound wrong or stay silent.
 - Checked in Chrome at 320, 390 and 1280 px wide. Not yet tried on a real phone or in Safari.
-- The build warns that the bundle is large (about 210 kB compressed). Load lessons per section to fix it.
+- Speaking exercises appear only where the browser can recognise Slovak (Chrome, Edge, Safari). The browser may send the audio to its maker; the app says so first.
 
 ## Branches
 
