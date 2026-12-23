@@ -4,7 +4,7 @@ Learn Slovak in bite-sized lessons. Web app (Vite + React + TypeScript + Tailwin
 
 ```bash
 npm install
-npm run dev     # http://localhost:5173
+npm start       # opens http://localhost:5173 in your browser (also reachable from your phone on the same Wi-Fi)
 npm test
 npm run build
 ```
