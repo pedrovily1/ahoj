@@ -1,5 +1,9 @@
-import { LockIcon } from './NodeIcons'
+import { Bar } from './Bar'
+import { face, paint, type Color } from './colors'
+import { LockIcon } from './Icons'
 import type { SectionSummary } from './path'
+import { Castle, Cottage, Sheep, Tatras } from './Scenery'
+import { Stork } from './Stork'
 
 interface SectionPickerProps {
   summaries: SectionSummary[]
@@ -9,96 +13,71 @@ interface SectionPickerProps {
   onSelect(index: number): void
 }
 
-export function SectionPicker({
-  summaries,
-  selectedIndex,
-  isOpen,
-  onToggle,
-  onSelect,
-}: SectionPickerProps) {
+const SECTION_COLORS: Color[] = ['leaf', 'berry', 'plum']
+const SECTION_ART = [Sheep, Castle, Cottage]
+
+export function SectionPicker({ summaries, selectedIndex, isOpen, onToggle, onSelect }: SectionPickerProps) {
   const active = summaries[selectedIndex]
   if (!active) return null
 
   return (
-    <div className="space-y-3">
-      <div className="flex items-center justify-between gap-2 rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 shadow-xs">
-        <div className="min-w-0">
-          <p className="text-xs font-extrabold uppercase tracking-wider text-sky-600">
-            {active.section.title}
-          </p>
-          <p className="truncate text-sm font-semibold text-slate-700">
-            {active.unitsDone} / {active.unitsTotal} units completed
-          </p>
+    <>
+      <div data-bar className="relative overflow-hidden bg-[#cfeaff]" style={paint('sky')}>
+        <Tatras className="absolute inset-x-0 bottom-0 h-36" />
+        <div className="relative flex min-h-48 items-start justify-between gap-2 px-4 pt-4">
+          <div className="min-w-0 flex-1">
+            <h1 className="text-3xl font-extrabold leading-none text-[#0b3f6d]">{active.section.title}</h1>
+            <p className="mt-1 text-[15px] font-bold text-[#0b4f88]">
+              {active.unitsDone} of {active.unitsTotal} units finished
+            </p>
+            <button
+              type="button"
+              aria-expanded={isOpen}
+              aria-controls="section-picker-panel"
+              onClick={onToggle}
+              className="key mt-3 rounded-xl px-4 py-2 font-display text-base font-bold text-[#0b5c9f]"
+              style={face('#fff', '#8cc4ef')}
+            >
+              {isOpen ? 'Back to path' : 'All sections'}
+            </button>
+          </div>
+          <Stork pose={isOpen ? 'read' : 'wave'} className="mr-6 mt-3 h-40 shrink-0 max-[359px]:mt-10 max-[359px]:h-32" />
         </div>
-
-        <button
-          type="button"
-          aria-expanded={isOpen}
-          aria-controls="section-picker-panel"
-          onClick={onToggle}
-          className="shrink-0 rounded-2xl border-2 border-b-4 border-sky-500 bg-sky-50 px-3.5 py-2 text-xs font-extrabold uppercase tracking-wide text-sky-800 transition hover:bg-sky-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500 active:translate-y-0.5 active:border-b-2"
-        >
-          {isOpen ? 'Back to path' : 'Sections'}
-        </button>
       </div>
 
       {isOpen && (
-        <nav
-          id="section-picker-panel"
-          aria-label="Course sections"
-          className="space-y-3"
-        >
+        <nav id="section-picker-panel" aria-label="Course sections" className="space-y-5 px-4 py-6">
           {summaries.map((s) => {
-            const isSelected = s.index === selectedIndex
-            const pct = s.unitsTotal > 0 ? Math.round((s.unitsDone / s.unitsTotal) * 100) : 0
+            const Art = SECTION_ART[s.index % SECTION_ART.length]
             return (
               <button
                 key={s.section.id}
                 type="button"
-                aria-pressed={isSelected}
+                aria-pressed={s.index === selectedIndex}
                 onClick={() => onSelect(s.index)}
-                className={`block w-full rounded-2xl border-2 border-b-4 p-4 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500 active:translate-y-0.5 active:border-b-2 ${
-                  isSelected
-                    ? 'border-sky-500 bg-sky-50/70'
-                    : s.locked
-                      ? 'border-slate-200 bg-slate-100 text-slate-600 hover:bg-slate-100/80'
-                      : 'border-slate-200 bg-white hover:border-emerald-300'
-                }`}
+                className="key relative block w-full overflow-hidden rounded-3xl p-5 text-left text-white"
+                style={paint(SECTION_COLORS[s.index % SECTION_COLORS.length])}
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-base font-extrabold text-slate-900">
-                    {s.section.title}
-                  </span>
-                  {s.locked ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-bold text-slate-600">
-                      <LockIcon className="h-3.5 w-3.5" />
-                      Locked
+                <span className="folk absolute inset-0 opacity-10" aria-hidden="true" />
+                <span className="relative flex items-end gap-3">
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center gap-2 font-display text-2xl font-extrabold">
+                      {s.section.title}
+                      {s.locked && <LockIcon className="h-5 w-5" />}
                     </span>
-                  ) : s.isCurrent ? (
-                    <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-extrabold text-emerald-800">
-                      Current
+                    <span className="mt-1 block text-[15px] font-semibold leading-snug">{s.section.description}</span>
+                    <span className="mt-4 flex items-center gap-3 text-[15px] font-extrabold">
+                      <Bar value={s.unitsDone} max={s.unitsTotal} label={`${s.section.title} units finished`} />
+                      {s.unitsDone}/{s.unitsTotal}
                     </span>
-                  ) : null}
-                </div>
-
-                <p className="mt-1 text-sm text-slate-600">{s.section.description}</p>
-
-                <div className="mt-3 flex items-center gap-3">
-                  <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-slate-200">
-                    <div
-                      className={`h-full rounded-full ${s.locked ? 'bg-slate-400' : 'bg-emerald-500'}`}
-                      style={{ width: `${pct}%` }}
-                    />
-                  </div>
-                  <span className="shrink-0 text-xs font-bold text-slate-600">
-                    {s.unitsDone} / {s.unitsTotal} units
                   </span>
-                </div>
+                  <Art className="h-24 shrink-0" />
+                </span>
               </button>
             )
           })}
         </nav>
       )}
-    </div>
+    </>
   )
 }

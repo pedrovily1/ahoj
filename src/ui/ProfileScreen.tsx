@@ -1,185 +1,174 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { Achievement, Progress } from '../types'
+import { Bar } from './Bar'
+import { paint, type Color } from './colors'
 import { computeWeeklyChart } from './helpers'
-import { BadgeIcon, FlameIcon, LightningIcon } from './Icons'
-import { CheckIcon, StarIcon } from './NodeIcons'
+import { BackIcon, CalendarIcon, CapIcon, CrownIcon, FlameIcon, LearnIcon, LightningIcon, MedalIcon, TargetIcon } from './Icons'
+import { Tatras } from './Scenery'
+import { Stork } from './Stork'
 import { StreakCalendar } from './StreakCalendar'
 
-function AchievementCard({ item }: { item: Achievement }) {
-  const pct = Math.min(100, Math.round((item.progress / (item.goal || 1)) * 100))
+type Icon = (p: { className?: string }) => ReactNode
+
+const BADGES: Record<string, { color: Color; Icon: Icon }> = {
+  flame: { color: 'berry', Icon: FlameIcon },
+  sage: { color: 'leaf', Icon: CapIcon },
+  diligent: { color: 'sky', Icon: LearnIcon },
+  sharpshooter: { color: 'plum', Icon: TargetIcon },
+  weekender: { color: 'ember', Icon: CalendarIcon },
+  champion: { color: 'sky', Icon: CrownIcon },
+}
+
+function AchievementRow({ item }: { item: Achievement }) {
+  const { color, Icon } = BADGES[item.id] ?? { color: 'leaf', Icon: MedalIcon }
   return (
-    <li className="flex items-center gap-3.5 rounded-2xl border-2 border-slate-200 bg-white p-3.5">
-      <BadgeIcon level={item.level} className="h-12 w-12 shrink-0" />
+    <li className="flex items-center gap-4 p-4">
+      <span
+        className="relative flex h-24 w-20 shrink-0 flex-col items-center justify-between overflow-hidden rounded-2xl pb-2 pt-3 text-white"
+        style={{ ...paint(color), background: 'var(--c)', boxShadow: 'inset 0 -5px 0 var(--d)' }}
+      >
+        <span className="folk absolute inset-0 opacity-15" aria-hidden="true" />
+        <Icon className="relative h-11 w-11" />
+        <span className="relative font-display text-[15px] font-bold leading-5">{item.level > 0 ? `Level ${item.level}` : 'New'}</span>
+      </span>
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline justify-between gap-2">
-          <h3 className="truncate text-base font-extrabold text-slate-900">{item.title}</h3>
-          <span className="shrink-0 text-xs font-extrabold text-slate-500">
+          <h3 lang="sk" className="truncate text-xl font-extrabold leading-tight">{item.title}</h3>
+          <span className="shrink-0 text-[15px] font-bold text-soft">
             {Math.min(item.progress, item.goal)}/{item.goal}
           </span>
         </div>
-        <p className="mt-0.5 text-xs font-medium text-slate-600">{item.description}</p>
-        <div
-          role="progressbar"
-          aria-label={item.title}
-          aria-valuemin={0}
-          aria-valuemax={item.goal}
-          aria-valuenow={Math.min(item.progress, item.goal)}
-          className="mt-2 h-2.5 overflow-hidden rounded-full bg-slate-200"
-        >
-          <div
-            className="h-full rounded-full bg-amber-400 transition-[width] motion-reduce:transition-none"
-            style={{ width: `${pct}%` }}
-          />
+        <div className="my-1.5 flex">
+          <Bar value={item.progress} max={item.goal} label={item.title} />
         </div>
+        <p className="text-[15px] font-semibold leading-snug text-soft">{item.description}</p>
       </div>
     </li>
   )
 }
 
+const achievementList = 'divide-y-2 divide-line rounded-3xl border-2 border-line'
+
 export function ProfileScreen({ progress }: { progress: Progress }) {
-  const [showAllAchievements, setShowAllAchievements] = useState(false)
+  const [showAll, setShowAll] = useState(false)
   const chart = computeWeeklyChart(progress.history)
+  const last = chart.points[chart.points.length - 1]
 
-  if (showAllAchievements) {
+  function show(all: boolean) {
+    setShowAll(all)
+    window.scrollTo(0, 0)
+  }
+
+  if (showAll) {
     return (
-      <div className="space-y-5">
-        <div className="flex items-center justify-between gap-3">
-          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">Achievements</h1>
-          <button
-            type="button"
-            onClick={() => setShowAllAchievements(false)}
-            className="rounded-2xl border-2 border-b-4 border-slate-300 bg-white px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wide text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500"
-          >
-            Back
+      <div className="px-4 py-5">
+        <div className="mb-4 flex items-center gap-3">
+          <button type="button" aria-label="Back to profile" onClick={() => show(false)} className="p-1 text-soft">
+            <BackIcon className="h-7 w-7" />
           </button>
+          <h1 className="text-3xl font-extrabold leading-none">Achievements</h1>
         </div>
-
-        <ul className="space-y-3">
-          {progress.achievements.map((a) => (
-            <AchievementCard key={a.id} item={a} />
-          ))}
+        <ul className={achievementList}>
+          {progress.achievements.map((a) => <AchievementRow key={a.id} item={a} />)}
         </ul>
       </div>
     )
   }
 
+  const stats: { Icon: Icon; value: number; label: string; tint: string }[] = [
+    { Icon: FlameIcon, value: progress.streak, label: 'Day streak', tint: '#ffe0c9' },
+    { Icon: LightningIcon, value: progress.xp, label: 'Total XP', tint: '#fff0c2' },
+    { Icon: LearnIcon, value: progress.lessonsDone, label: 'Lessons', tint: '#ffdce6' },
+    { Icon: TargetIcon, value: progress.perfectLessons, label: 'Perfect lessons', tint: '#d3f3e2' },
+  ]
+
   return (
-    <div className="space-y-6">
-      <header>
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">Profile</h1>
-        <p className="mt-1 text-sm font-medium text-slate-600">Your Slovak learning progress.</p>
+    <>
+      <header className="relative h-60 overflow-hidden bg-[linear-gradient(#7c4fe0,#b79bf5)]" style={paint('plum')}>
+        <Tatras className="absolute inset-x-0 bottom-0 h-36" />
+        <h1 className="absolute left-4 top-5 text-4xl font-extrabold leading-none text-white">Profile</h1>
+        <Stork className="absolute bottom-2 left-1/2 h-48 -translate-x-1/2" />
       </header>
 
-      <section aria-labelledby="stats-heading" className="space-y-3">
-        <h2 id="stats-heading" className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-          Statistics
-        </h2>
-        <div className="grid grid-cols-2 gap-3">
-          <div className="flex items-center gap-3 rounded-2xl border-2 border-slate-200 bg-white p-3.5">
-            <FlameIcon className="h-7 w-7 shrink-0 text-orange-500" halo={progress.perfect} />
-            <div>
-              <p className="text-lg font-extrabold text-slate-900">{progress.streak}</p>
-              <p className="text-xs font-bold text-slate-500">Day streak</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 rounded-2xl border-2 border-slate-200 bg-white p-3.5">
-            <LightningIcon className="h-7 w-7 shrink-0 text-amber-500" />
-            <div>
-              <p className="text-lg font-extrabold text-slate-900">{progress.xp}</p>
-              <p className="text-xs font-bold text-slate-500">Total XP</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 rounded-2xl border-2 border-slate-200 bg-white p-3.5">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
-              <CheckIcon className="h-4 w-4" />
-            </span>
-            <div>
-              <p className="text-lg font-extrabold text-slate-900">{progress.lessonsDone}</p>
-              <p className="text-xs font-bold text-slate-500">Lessons done</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 rounded-2xl border-2 border-slate-200 bg-white p-3.5">
-            <StarIcon className="h-7 w-7 shrink-0 text-sky-500" />
-            <div>
-              <p className="text-lg font-extrabold text-slate-900">{progress.perfectLessons}</p>
-              <p className="text-xs font-bold text-slate-500">Perfect lessons</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="weekly-xp-heading" className="rounded-2xl border-2 border-slate-200 bg-white p-4">
-        <div className="mb-3 flex items-center justify-between">
-          <h2 id="weekly-xp-heading" className="text-base font-extrabold text-slate-900">
-            XP this week
-          </h2>
-          <span className="text-xs font-bold text-slate-500">
-            {chart.points.reduce((sum, p) => sum + p.xp, 0)} XP total
-          </span>
-        </div>
-
-        {chart.points.length > 0 ? (
-          <svg
-            viewBox="0 0 280 132"
-            className="h-36 w-full"
-            role="img"
-            aria-label={`XP earned over the last ${chart.points.length} days`}
-          >
-            <line x1="18" y1="96" x2="262" y2="96" className="stroke-slate-200" strokeWidth="1.5" />
-            <polyline
-              fill="none"
-              points={chart.polyline}
-              className="stroke-emerald-500"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            {chart.points.map((p) => (
-              <g key={p.day}>
-                <circle cx={p.x} cy={p.y} r="4.5" className="fill-emerald-500 stroke-white" strokeWidth="2" />
-                <text x={p.x} y="118" textAnchor="middle" className="fill-slate-500 text-[10px] font-bold">
-                  {p.label}
-                </text>
-              </g>
+      <div className="space-y-7 px-4 py-6">
+        <section aria-labelledby="stats-heading">
+          <h2 id="stats-heading" className="mb-2 text-2xl font-extrabold">Statistics</h2>
+          <dl className="grid grid-cols-2 gap-3">
+            {stats.map(({ Icon, value, label, tint }) => (
+              <div key={label} className="flex items-center gap-2.5 rounded-2xl p-3" style={{ background: tint }}>
+                <Icon className="h-11 w-11 shrink-0" />
+                <div className="flex min-w-0 flex-col-reverse">
+                  <dt className="text-sm font-bold leading-tight">{label}</dt>
+                  <dd className="font-display text-2xl font-extrabold leading-none">{value}</dd>
+                </div>
+              </div>
             ))}
-          </svg>
-        ) : (
-          <p className="py-6 text-center text-sm text-slate-500">Complete a lesson to see your weekly chart.</p>
-        )}
-      </section>
+          </dl>
+        </section>
 
-      <section aria-labelledby="profile-calendar-heading" className="rounded-2xl border-2 border-slate-200 bg-white p-4">
-        <h2 id="profile-calendar-heading" className="mb-3 text-base font-extrabold text-slate-900">
-          Streak calendar
-        </h2>
-        <StreakCalendar calendar={progress.calendar} perfect={progress.perfect} />
-      </section>
-
-      <section aria-labelledby="achievements-preview-heading" className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 id="achievements-preview-heading" className="text-base font-extrabold text-slate-900">
-            Achievements
-          </h2>
-          {progress.achievements.length > 3 && (
-            <button
-              type="button"
-              onClick={() => setShowAllAchievements(true)}
-              className="text-xs font-extrabold uppercase tracking-wide text-sky-600 hover:text-sky-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+        <section aria-labelledby="weekly-xp-heading" className="rounded-3xl border-2 border-line p-4">
+          <div className="mb-1 flex items-baseline justify-between">
+            <h2 id="weekly-xp-heading" className="text-2xl font-extrabold">XP this week</h2>
+            <span className="font-display text-lg font-bold text-sky-deep">
+              {chart.points.reduce((sum, p) => sum + p.xp, 0)} XP
+            </span>
+          </div>
+          {last ? (
+            <svg
+              viewBox="0 0 280 122"
+              className="w-full"
+              role="img"
+              aria-label={`XP per day: ${chart.points.map((p) => `${p.label} ${p.xp}`).join(', ')}`}
             >
-              View all
-            </button>
+              {[14, 55, 96].map((y) => (
+                <path key={y} d={`M10 ${y}h260`} stroke="var(--color-line)" strokeWidth="1.5" />
+              ))}
+              <polygon
+                points={`${chart.points[0].x},96 ${chart.polyline} ${last.x},96`}
+                fill="var(--color-sky)"
+                opacity="0.15"
+              />
+              <polyline
+                points={chart.polyline}
+                fill="none"
+                stroke="var(--color-sky)"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {chart.points.map((p) => (
+                <g key={p.day}>
+                  <circle cx={p.x} cy={p.y} r="5" fill="var(--color-sky)" stroke="#fff" strokeWidth="2" />
+                  <text x={p.x} y="117" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--color-soft)">
+                    {p.label}
+                  </text>
+                </g>
+              ))}
+            </svg>
+          ) : (
+            <p className="py-6 text-center font-semibold text-soft">Finish a lesson to start your chart.</p>
           )}
-        </div>
+        </section>
 
-        <ul className="space-y-3">
-          {progress.achievements.slice(0, 3).map((a) => (
-            <AchievementCard key={a.id} item={a} />
-          ))}
-        </ul>
-      </section>
-    </div>
+        <section aria-labelledby="achievements-heading">
+          <div className="mb-2 flex items-baseline justify-between">
+            <h2 id="achievements-heading" className="text-2xl font-extrabold">Achievements</h2>
+            {progress.achievements.length > 3 && (
+              <button type="button" onClick={() => show(true)} className="font-display text-lg font-bold text-sky-deep">
+                View all
+              </button>
+            )}
+          </div>
+          <ul className={achievementList}>
+            {progress.achievements.slice(0, 3).map((a) => <AchievementRow key={a.id} item={a} />)}
+          </ul>
+        </section>
+
+        <section aria-labelledby="profile-calendar-heading" className="rounded-3xl border-2 border-line p-4">
+          <h2 id="profile-calendar-heading" className="mb-3 text-2xl font-extrabold">Streak calendar</h2>
+          <StreakCalendar calendar={progress.calendar} perfect={progress.perfect} />
+        </section>
+      </div>
+    </>
   )
 }

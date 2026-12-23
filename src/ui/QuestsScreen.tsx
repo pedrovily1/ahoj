@@ -1,8 +1,49 @@
 import { useEffect, useState } from 'react'
-import type { Progress } from '../types'
+import type { Progress, Quest } from '../types'
+import { Bar } from './Bar'
+import { paint } from './colors'
 import { formatRemainingTime } from './helpers'
-import { GemIcon } from './Icons'
-import { ChestIcon } from './NodeIcons'
+import { CheckIcon, ChestIcon, GemIcon, TargetIcon } from './Icons'
+import { Stork } from './Stork'
+
+const claimKey = 'key shrink-0 rounded-xl px-4 py-2 font-display text-base font-extrabold text-[#5a3b00]'
+
+/** One quest: its bar runs into the chest that holds the reward. */
+export function QuestRow({ quest: q, onClaim }: { quest: Quest; onClaim(): void }) {
+  const ready = q.progress >= q.goal && !q.claimed
+  return (
+    <li className="flex items-center gap-3 p-4">
+      <div className="min-w-0 flex-1">
+        <p className="font-display text-lg font-bold leading-tight">{q.label}</p>
+        <div className="mt-1 flex items-center">
+          <div className="relative flex flex-1">
+            <Bar value={q.progress} max={q.goal} label={q.label} className="h-6" />
+            <span aria-hidden="true" className="absolute inset-0 text-center text-[15px] font-extrabold leading-6">
+              {Math.min(q.progress, q.goal)} / {q.goal}
+            </span>
+          </div>
+          <ChestIcon open={q.claimed} className="relative -ml-3 h-12 w-12 shrink-0" />
+        </div>
+      </div>
+      {q.claimed ? (
+        <span className="grid h-9 w-9 place-items-center rounded-full bg-leaf text-white">
+          <CheckIcon className="h-5 w-5" />
+          <span className="sr-only">Claimed</span>
+        </span>
+      ) : ready ? (
+        <button type="button" onClick={onClaim} className={claimKey} style={paint('gold')}>
+          Claim {q.reward}
+        </button>
+      ) : (
+        <span className="flex w-14 items-center gap-1 font-display text-lg font-bold text-berry-deep">
+          <GemIcon className="h-6 w-6" />
+          {q.reward}
+          <span className="sr-only">gems</span>
+        </span>
+      )}
+    </li>
+  )
+}
 
 export function QuestsScreen({ progress }: { progress: Progress }) {
   const [now, setNow] = useState(() => Date.now())
@@ -13,157 +54,74 @@ export function QuestsScreen({ progress }: { progress: Progress }) {
     return () => window.clearInterval(id)
   }, [progress.timedChest])
 
-  const goalPct = Math.min(100, Math.round((progress.todayXp / (progress.dailyGoal || 1)) * 100))
-  const chestRemaining = progress.timedChest ? formatRemainingTime(progress.timedChest.until, now) : null
+  const chest = progress.timedChest
+  const chestRemaining = chest ? formatRemainingTime(chest.until, now) : null
 
   return (
-    <div className="space-y-6">
-      <header>
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">Quests</h1>
-        <p className="mt-1 text-sm font-medium text-slate-600">
-          Finish daily quests to earn gems and bonus freezes.
-        </p>
+    <>
+      <header className="relative overflow-hidden bg-plum text-white">
+        <span className="folk absolute inset-0 opacity-10" aria-hidden="true" />
+        <div className="relative flex items-end justify-between gap-2 px-4 pt-5">
+          <div className="pb-7">
+            <h1 className="text-4xl font-extrabold leading-none">Quests</h1>
+            <p className="mt-2 max-w-52 text-[17px] font-bold leading-snug">Three new ones every day. Finish them for gems.</p>
+          </div>
+          <div className="relative mr-6 shrink-0 pt-6">
+            <ChestIcon open className="absolute -left-10 top-0 h-18 w-18 -rotate-12 max-[359px]:hidden" />
+            <Stork pose="cheer" className="-mb-1 h-40" />
+          </div>
+        </div>
       </header>
 
-      <section
-        aria-labelledby="daily-goal-heading"
-        className="rounded-2xl border-2 border-emerald-200 bg-emerald-50/70 p-4"
-      >
-        <div className="flex items-center justify-between gap-2">
-          <h2 id="daily-goal-heading" className="text-base font-extrabold text-emerald-950">
-            Daily XP goal
-          </h2>
-          <span className="text-sm font-extrabold text-emerald-700">
-            {progress.todayXp} / {progress.dailyGoal} XP
-          </span>
-        </div>
-        <div
-          role="progressbar"
-          aria-label="Daily XP goal"
-          aria-valuemin={0}
-          aria-valuemax={progress.dailyGoal}
-          aria-valuenow={Math.min(progress.todayXp, progress.dailyGoal)}
-          className="mt-2.5 h-3.5 overflow-hidden rounded-full bg-white ring-1 ring-emerald-200"
-        >
-          <div
-            className="h-full rounded-full bg-emerald-500 transition-[width] motion-reduce:transition-none"
-            style={{ width: `${goalPct}%` }}
-          />
-        </div>
-      </section>
+      <div className="space-y-7 px-4 py-6">
+        <section aria-labelledby="daily-goal-heading" className="flex items-center gap-3 rounded-3xl bg-[#d3f3e2] p-4">
+          <TargetIcon className="h-13 w-13 shrink-0" />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-baseline justify-between font-display font-bold">
+              <h2 id="daily-goal-heading" className="text-xl">
+                {progress.todayXp >= progress.dailyGoal ? 'Daily goal done!' : 'Daily goal'}
+              </h2>
+              <span className="text-lg text-leaf-deep">
+                {progress.todayXp} / {progress.dailyGoal} XP
+              </span>
+            </div>
+            <div className="mt-1 flex">
+              <Bar value={progress.todayXp} max={progress.dailyGoal} label="Daily XP goal" color="var(--color-leaf)" className="h-5" />
+            </div>
+          </div>
+        </section>
 
-      <section aria-labelledby="daily-quests-heading" className="space-y-3">
-        <h2
-          id="daily-quests-heading"
-          className="text-xs font-extrabold uppercase tracking-wider text-slate-500"
-        >
-          Today&apos;s quests
-        </h2>
+        <section aria-labelledby="daily-quests-heading">
+          <h2 id="daily-quests-heading" className="mb-2 text-2xl font-extrabold">Today&apos;s quests</h2>
+          <ul className="divide-y-2 divide-line rounded-3xl border-2 border-line">
+            {progress.quests.map((q) => (
+              <QuestRow key={q.id} quest={q} onClaim={() => progress.claimQuest(q.id)} />
+            ))}
+          </ul>
+        </section>
 
-        <ul className="space-y-3">
-          {progress.quests.map((q) => {
-            const pct = Math.min(100, Math.round((q.progress / (q.goal || 1)) * 100))
-            const ready = q.progress >= q.goal && !q.claimed
-
-            return (
-              <li
-                key={q.id}
-                className="rounded-2xl border-2 border-slate-200 bg-white p-4 shadow-xs"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0 flex-1">
-                    <p className="text-base font-extrabold text-slate-900">{q.label}</p>
-                    <div className="mt-2 flex items-center gap-2.5">
-                      <div
-                        role="progressbar"
-                        aria-label={q.label}
-                        aria-valuemin={0}
-                        aria-valuemax={q.goal}
-                        aria-valuenow={Math.min(q.progress, q.goal)}
-                        className="h-3 flex-1 overflow-hidden rounded-full bg-slate-200"
-                      >
-                        <div
-                          className={`h-full rounded-full transition-[width] motion-reduce:transition-none ${
-                            q.claimed ? 'bg-emerald-500' : 'bg-amber-400'
-                          }`}
-                          style={{ width: `${pct}%` }}
-                        />
-                      </div>
-                      <span className="text-xs font-extrabold text-slate-600">
-                        {Math.min(q.progress, q.goal)}/{q.goal}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex shrink-0 flex-col items-end gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-xl bg-amber-50 px-2.5 py-1 text-xs font-extrabold text-amber-800 ring-1 ring-amber-200">
-                      <GemIcon className="h-3.5 w-3.5 text-amber-500" />
-                      +{q.reward}
-                    </span>
-
-                    {q.claimed ? (
-                      <span className="text-xs font-extrabold uppercase tracking-wide text-emerald-600">
-                        Claimed
-                      </span>
-                    ) : ready ? (
-                      <button
-                        type="button"
-                        onClick={() => progress.claimQuest(q.id)}
-                        className="rounded-2xl border-b-4 border-amber-600 bg-amber-400 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wide text-amber-950 transition hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500 active:translate-y-0.5 active:border-b-2"
-                      >
-                        Claim
-                      </button>
-                    ) : null}
-                  </div>
-                </div>
-              </li>
-            )
-          })}
-        </ul>
-      </section>
-
-      <section aria-labelledby="timed-chest-heading" className="space-y-3">
-        <h2
-          id="timed-chest-heading"
-          className="text-xs font-extrabold uppercase tracking-wider text-slate-500"
-        >
-          Timed chest
-        </h2>
-
-        {progress.timedChest ? (
-          <div className="flex items-center justify-between gap-4 rounded-2xl border-2 border-amber-300 bg-amber-50 p-4">
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-400 text-amber-950">
-                <ChestIcon open={false} className="h-7 w-7" />
-              </div>
+        <section aria-labelledby="timed-chest-heading">
+          <h2 id="timed-chest-heading" className="mb-2 text-2xl font-extrabold">Bonus chest</h2>
+          <div className="flex items-center gap-4 rounded-3xl bg-[#fff0c2] p-4">
+            <ChestIcon open={false} dim={!chest} className={`h-20 w-20 shrink-0 ${chest ? 'animate-bob' : ''}`} />
+            {chest ? (
               <div>
-                <p className="text-base font-extrabold text-amber-950">
-                  {progress.timedChest.kind === 'early-bird' ? 'Early Bird Chest' : 'Night Owl Chest'}
+                <p className="font-display text-xl font-bold leading-tight">
+                  {chest.kind === 'early-bird' ? 'Early bird chest' : 'Night owl chest'}
                 </p>
-                <p className="text-xs font-semibold text-amber-800">
-                  {chestRemaining ? `Expires in ${chestRemaining}` : 'Claim before it expires'}
-                </p>
+                <p className="mb-2 text-[15px] font-bold">{chestRemaining ? `${chestRemaining} left` : 'Claim it before it goes'}</p>
+                <button type="button" onClick={() => progress.claimTimedChest()} className={claimKey} style={paint('gold')}>
+                  Claim 30 gems
+                </button>
               </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => progress.claimTimedChest()}
-              className="shrink-0 rounded-2xl border-b-4 border-amber-600 bg-amber-400 px-4 py-2 text-xs font-extrabold uppercase tracking-wide text-amber-950 transition hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500 active:translate-y-0.5 active:border-b-2"
-            >
-              Claim +30
-            </button>
+            ) : (
+              <p className="text-base font-bold leading-snug">
+                Do a lesson in the morning (6:00 to 12:00) or evening (18:00 to midnight) to win 30 gems.
+              </p>
+            )}
           </div>
-        ) : (
-          <div className="flex items-center gap-3 rounded-2xl border-2 border-slate-200 bg-white p-4 text-slate-600">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
-              <ChestIcon open={false} className="h-6 w-6" />
-            </div>
-            <p className="text-sm font-medium">
-              Complete a lesson in the morning (06:00–12:00) or evening (18:00–24:00) to unlock a 30-gem bonus chest.
-            </p>
-          </div>
-        )}
-      </section>
-    </div>
+        </section>
+      </div>
+    </>
   )
 }

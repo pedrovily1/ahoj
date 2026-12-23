@@ -2,14 +2,13 @@ import { courseSlots, slotIds } from '../course'
 import type { PathNode, Section, Unit } from '../types'
 
 export type NodeState = 'completed' | 'current' | 'locked'
-export type WindingOffset = 'center' | 'right' | 'left'
 
 export interface NodeView {
   node: PathNode
   state: NodeState
   done: number // completed slots
   total: number // slots in node
-  offset: WindingOffset
+  offset: number // px left (-) or right (+) of the centre line
 }
 
 export interface UnitView {
@@ -33,8 +32,8 @@ export interface NodePopoverContent {
   lockedReason: string | null
 }
 
-const WINDING_PATTERN: readonly WindingOffset[] = ['center', 'right', 'center', 'left']
-export const getWindingOffset = (i: number): WindingOffset => WINDING_PATTERN[i % WINDING_PATTERN.length]
+const WINDING_PATTERN: readonly number[] = [0, -46, -70, -46, 0, 46, 70, 46]
+export const getWindingOffset = (i: number): number => WINDING_PATTERN[i % WINDING_PATTERN.length]
 
 /** The first slot not completed, in path order (undefined when the whole course is done). */
 export function nextSlot(sections: Section[], completed: readonly string[]): string | undefined {

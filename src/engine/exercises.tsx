@@ -2,27 +2,31 @@ import { useEffect, useState } from 'react'
 import type { Exercise } from '../types'
 import { shuffle } from './session'
 import { buildTiles } from './tiles'
+import { paint } from '../ui/colors'
+import { SnailIcon, SpeakerIcon } from '../ui/Icons'
+import { StorkSays } from '../ui/Stork'
 
 type Kind<K extends Exercise['kind']> = Extract<Exercise, { kind: K }>
 type TextProps = { value: string; onChange(value: string): void }
 
-export function speak(sk: string): void {
+export function speak(sk: string, rate = 0.9): void {
   if (!globalThis.speechSynthesis || !globalThis.SpeechSynthesisUtterance) return
   const utterance = new SpeechSynthesisUtterance(sk)
   utterance.lang = 'sk-SK'
-  utterance.rate = 0.9
+  utterance.rate = rate
   utterance.voice = speechSynthesis.getVoices().find(v => /^sk(-|$)/i.test(v.lang)) ?? null
   speechSynthesis.cancel()
   speechSynthesis.speak(utterance)
 }
 
-export const button = 'min-h-12 rounded-2xl border-b-4 px-4 py-3 font-bold enabled:cursor-pointer enabled:active:translate-y-0.5'
-const heading = 'text-2xl font-bold'
-function tile(selected: boolean) {
-  return button + ' border-2 wrap-anywhere ' + (selected
-    ? 'border-emerald-500 bg-emerald-50 text-emerald-900'
-    : 'border-slate-200 bg-white text-slate-800 enabled:hover:bg-slate-50')
-}
+const heading = 'text-[26px] font-extrabold leading-tight'
+const card = 'tile min-h-14 rounded-2xl px-4 py-3 text-lg font-bold leading-snug'
+
+/** Each matched pair gets its own colour: fill, edge. */
+const PAIR_COLORS = [
+  ['#ffdce6', '#e23d6d'], ['#d6edff', '#1c8ee8'], ['#fff0c2', '#d99100'],
+  ['#e9e0ff', '#7c4fe0'], ['#d3f3e2', '#08945b'], ['#ffe0c9', '#e8620f'],
+]
 
 export function Choice({ exercise, selected, pick }: {
   exercise: Kind<'choice'>; selected: number; pick(index: number): void
@@ -30,10 +34,13 @@ export function Choice({ exercise, selected, pick }: {
   // Shuffled display order, so the answer's position in the content is never a tell.
   const [order] = useState(() => shuffle(exercise.choices.map((_, i) => i)))
   return <>
-    <h2 className={heading}>{exercise.prompt}</h2>
-    {order.map(i =>
-      <button key={i} type="button" className={tile(selected === i)}
-        aria-pressed={selected === i} onClick={() => pick(i)}>{exercise.choices[i]}</button>)}
+    <h2 className={heading}>Pick the right answer</h2>
+    <StorkSays className="h-36"><p className="text-xl font-bold leading-snug">{exercise.prompt}</p></StorkSays>
+    <div className="mt-auto grid gap-3">
+      {order.map(i =>
+        <button key={i} type="button" className={card} aria-pressed={selected === i}
+          onClick={() => pick(i)}>{exercise.choices[i]}</button>)}
+    </div>
   </>
 }
 
@@ -41,7 +48,7 @@ function Answer({ value, onChange, lang }: TextProps & { lang: string }) {
   const label = lang === 'sk' ? 'Your answer in Slovak' : 'Your answer in English'
   return <input autoFocus lang={lang} value={value} onChange={e => onChange(e.target.value)}
     autoComplete="off" spellCheck={false} aria-label={label} placeholder={label}
-    className="w-full rounded-2xl border-2 border-slate-300 p-4 text-lg focus:border-emerald-500" />
+    className="w-full rounded-2xl border-2 border-line bg-mist p-4 text-xl font-bold placeholder:font-semibold placeholder:text-soft" />
 }
 
 export function Translate({ exercise, exercises, keyboard, toggle, value, onChange }: TextProps & {
@@ -59,7 +66,8 @@ export function Translate({ exercise, exercises, keyboard, toggle, value, onChan
 
   function word(i: number) {
     const used = chosen.includes(i)
-    return <button key={i} type="button" className={tile(used)} aria-pressed={used}
+    return <button key={i} type="button" aria-label={used ? `Remove ${tiles[i]}` : undefined}
+      className="tile rounded-xl px-4 py-2.5 text-lg font-bold leading-6"
       onClick={() => {
         const next = used ? chosen.filter(id => id !== i) : [...chosen, i]
         setChosen(next)
@@ -69,17 +77,26 @@ export function Translate({ exercise, exercises, keyboard, toggle, value, onChan
 
   return <>
     <h2 className={heading}>Translate into {slovak ? 'Slovak' : 'English'}</h2>
-    <p className="text-xl" lang={exercise.from}>{exercise.prompt}</p>
+    <StorkSays className="h-36">
+      <div className="flex items-center gap-3">
+        {exercise.from === 'sk' && <button type="button" aria-label="Listen" onClick={() => speak(exercise.prompt)}
+          className="shrink-0 text-sky"><SpeakerIcon className="h-8 w-8" /></button>}
+        <p className="text-xl font-bold leading-snug" lang={exercise.from}>{exercise.prompt}</p>
+      </div>
+    </StorkSays>
     {keyboard ? <Answer value={value} onChange={onChange} lang={lang} /> : <>
       <div role="group" aria-label="Your answer" lang={lang}
-        className="flex min-h-16 flex-wrap gap-2 border-b-2 border-slate-200 pb-2">
+        className="flex min-h-[122px] flex-wrap content-start gap-x-2 gap-y-3 border-y-2 border-line bg-[linear-gradient(transparent_59px,var(--color-line)_59px,var(--color-line)_61px,transparent_61px)] py-1.5">
         {chosen.map(word)}
       </div>
-      <div role="group" aria-label="Word bank" lang={lang} className="flex flex-wrap gap-2">
-        {tiles.map((_, i) => !chosen.includes(i) && word(i))}
+      <div role="group" aria-label="Word bank" lang={lang} className="my-auto flex flex-wrap justify-center gap-x-2 gap-y-3">
+        {tiles.map((t, i) => chosen.includes(i)
+          ? <span key={i} aria-hidden="true"
+            className="rounded-xl border-2 border-line bg-line px-4 py-2.5 text-lg font-bold leading-6 text-transparent">{t}</span>
+          : word(i))}
       </div>
     </>}
-    <button type="button" className={button + ' border-slate-200 text-slate-700'} onClick={() => {
+    <button type="button" className="self-center rounded-xl px-3 py-1 font-display text-lg font-bold text-sky-deep" onClick={() => {
       if (keyboard) setDraft(value)
       onChange(keyboard ? joined(chosen) : draft)
       toggle()
@@ -94,7 +111,12 @@ export function Listen({ sk, ...props }: TextProps & { sk: string }) {
   }, [sk])
   return <>
     <h2 className={heading}>Type what you hear</h2>
-    <button type="button" className={tile(false)} onClick={() => speak(sk)}>▶ Replay</button>
+    <div className="my-6 flex items-end justify-center gap-4 text-white" style={paint('sky')}>
+      <button type="button" aria-label="Play" className="key grid h-32 w-32 place-items-center rounded-[2rem]"
+        onClick={() => speak(sk)}><SpeakerIcon className="h-18 w-18" /></button>
+      <button type="button" aria-label="Play slowly" className="key grid h-18 w-18 place-items-center rounded-2xl"
+        onClick={() => speak(sk, 0.5)}><SnailIcon className="h-10 w-10" /></button>
+    </div>
     <Answer {...props} lang="sk" />
   </>
 }
@@ -110,20 +132,26 @@ export function Match({ pairs, links, update }: {
     select(-1)
   }
 
+  function tint(i: number) {
+    if (i < 0 || links[i] < 0) return undefined
+    const [background, borderColor] = PAIR_COLORS[i % PAIR_COLORS.length]
+    return { background, borderColor, boxShadow: `0 3px 0 ${borderColor}` }
+  }
+
   return <>
     <h2 className={heading}>Match the pairs</h2>
-    <p>Tap a Slovak word, then its English meaning. Tap again to change a pair.</p>
-    <div className="grid grid-cols-2 gap-3">
-      <div className="grid gap-2">
+    <p className="-mt-3 text-base font-semibold text-soft">Tap a Slovak word, then its meaning.</p>
+    <div className="my-auto grid grid-cols-2 gap-3">
+      <div className="grid auto-rows-fr gap-3">
         {pairs.map(([sk], i) =>
-          <button type="button" key={i} className={tile(left === i)} aria-pressed={left === i}
-            onClick={() => select(left === i ? -1 : i)}>{i + 1}. <span lang="sk">{sk}</span></button>)}
+          <button type="button" key={i} lang="sk" className={card} aria-pressed={left === i}
+            style={left === i ? undefined : tint(i)} onClick={() => select(left === i ? -1 : i)}>{sk}</button>)}
       </div>
-      <div className="grid gap-2">
+      <div className="grid auto-rows-fr gap-3">
         {order.map(i => {
           const linked = links.indexOf(i)
-          return <button type="button" key={i} disabled={left < 0} className={tile(linked >= 0)}
-            onClick={() => pair(i)}>{linked >= 0 && linked + 1 + '. '}{pairs[i][1]}</button>
+          return <button type="button" key={i} disabled={left < 0} className={card} style={tint(linked)}
+            onClick={() => pair(i)}>{pairs[i][1]}{linked >= 0 && <span className="sr-only">, matched with {pairs[linked][0]}</span>}</button>
         })}
       </div>
     </div>

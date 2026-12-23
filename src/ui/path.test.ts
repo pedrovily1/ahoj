@@ -105,7 +105,8 @@ describe('path', () => {
   it('labels nodes for screen readers', () => {
     const [u1] = computeSectionPath(sections, sections[0], ['s1u1-n1-1'])
     expect(formatNodeAriaLabel(u1.nodes[0])).toBe('Start, current, 1 of 2 lessons done')
-    expect(getWindingOffset(1)).toBe('right')
+    expect(getWindingOffset(1)).toBeLessThan(0)
+    expect(getWindingOffset(5)).toBeGreaterThan(0)
   })
 
   it('builds popover content for current, completed, chest, and locked nodes', () => {

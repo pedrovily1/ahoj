@@ -1,8 +1,16 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { Progress, Quest, StreakStatus } from '../types'
+import { bigKey, face, paint } from './colors'
 import { computeAfterLessonSteps, milestoneRewardGems } from './helpers'
-import { FlameIcon, GemIcon, SnowflakeIcon } from './Icons'
-import { ChestIcon } from './NodeIcons'
+import { CheckIcon, ChestIcon, FlameIcon, FreezeIcon, GemIcon } from './Icons'
+import { QuestRow } from './QuestsScreen'
+import { Confetti } from './Scenery'
+import { Stork } from './Stork'
+
+function weekday(day: string) {
+  const [y, m, d] = day.split('-').map(Number)
+  return new Date(y, m - 1, d).toLocaleDateString('en', { weekday: 'short' })
+}
 
 export function AfterLesson(props: {
   before: { streak: number; streakStatus: StreakStatus; quests: Quest[] }
@@ -10,8 +18,10 @@ export function AfterLesson(props: {
   onDone(): void
 }) {
   const { before, progress, onDone } = props
-  const steps = useMemo(() => computeAfterLessonSteps(before, progress), [before, progress])
+  // Fixed on arrival, so claiming a quest here cannot reshuffle the steps.
+  const [steps] = useState(() => computeAfterLessonSteps(before, progress))
   const [index, setIndex] = useState(0)
+  const week = useMemo(() => progress.calendar.slice(-7), [progress.calendar])
 
   useEffect(() => {
     if (steps.length === 0) onDone()
@@ -20,108 +30,84 @@ export function AfterLesson(props: {
   const current = steps[index]
   if (!current) return null
 
-  function next() {
-    if (index + 1 < steps.length) setIndex(index + 1)
-    else onDone()
-  }
+  const color = current === 'streak' ? 'ember' : current === 'milestone' ? 'plum' : null
 
   return (
     <section
       aria-label="Lesson rewards"
-      className="mx-auto flex min-h-[72vh] max-w-md flex-col justify-between py-6"
+      style={color ? { background: `var(--color-${color})` } : undefined}
+      className={`relative flex min-h-dvh flex-col px-4 pb-8 pt-10 ${color ? 'text-white' : ''}`}
     >
+      {color && <span className="folk absolute inset-0 opacity-10" aria-hidden="true" />}
+
       {current === 'streak' && (
-        <div className="my-auto flex flex-col items-center text-center">
-          <div className="flex h-28 w-28 items-center justify-center rounded-full bg-orange-100 motion-safe:animate-bounce">
-            <FlameIcon className="h-18 w-18 text-orange-500" halo={progress.perfect} />
+        <div className="relative my-auto flex flex-col items-center text-center">
+          <div className="relative animate-pop">
+            <FlameIcon className="h-56 w-56" halo={progress.perfect} />
+            <span className="absolute inset-x-0 bottom-7 font-display text-7xl font-extrabold leading-none text-ember-deep">
+              {progress.streak}
+            </span>
           </div>
-          <p className="mt-6 text-5xl font-extrabold text-orange-500">{progress.streak}</p>
-          <h1 className="mt-2 text-2xl font-extrabold text-slate-900">
-            {progress.streak === 1 ? 'Day 1 streak started!' : 'Day streak extended!'}
+          <h1 className="mt-4 text-4xl font-extrabold leading-none">
+            {progress.streak === 1 ? 'Your streak has begun!' : `${progress.streak} day streak!`}
           </h1>
-          <p className="mt-2 max-w-xs text-sm font-medium text-slate-600">
-            Great work practicing Slovak today. Come back tomorrow to keep your flame burning.
-          </p>
+          <ol className="mt-7 flex w-full max-w-sm justify-between rounded-3xl bg-white p-4 text-ink">
+            {week.map((d) => (
+              <li key={d.day} className="flex flex-col items-center gap-1.5 text-sm font-extrabold">
+                {weekday(d.day)}
+                <span
+                  className={`grid h-9 w-9 place-items-center rounded-full text-white ${d.status === 'done' ? 'bg-ember' : 'bg-line'}`}
+                >
+                  {d.status === 'done' && <CheckIcon className="h-5 w-5" />}
+                  {d.status === 'frozen' && <FreezeIcon className="h-8 w-8" />}
+                  <span className="sr-only">{d.status}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-5 text-lg font-bold">Come back tomorrow to keep it burning.</p>
         </div>
       )}
 
       {current === 'milestone' && (
-        <div className="my-auto flex flex-col items-center text-center">
-          <div className="flex h-28 w-28 items-center justify-center rounded-3xl border-2 border-amber-300 bg-amber-100 text-amber-700">
-            <ChestIcon open className="h-16 w-16" />
-          </div>
-          <p className="mt-5 text-xs font-extrabold uppercase tracking-wider text-amber-600">
-            Streak milestone
-          </p>
-          <h1 className="mt-1 text-3xl font-extrabold text-slate-900">
-            {progress.streak} days strong!
-          </h1>
-          <div className="mt-5 flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 rounded-2xl border-2 border-amber-300 bg-amber-50 px-4 py-2 text-sm font-extrabold text-amber-900">
-              <GemIcon className="h-4 w-4 text-amber-500" />+{milestoneRewardGems(progress.streak)} gems
+        <div className="relative my-auto flex flex-col items-center text-center">
+          <Confetti />
+          <ChestIcon open className="h-48 w-48 animate-pop" />
+          <h1 className="mt-4 text-4xl font-extrabold leading-tight">{progress.streak} days in a row!</h1>
+          <p className="mt-1 text-lg font-bold">That earns you a present.</p>
+          <div className="mt-6 flex gap-3 font-display text-xl font-extrabold text-ink">
+            <span className="flex items-center gap-2 rounded-2xl bg-white px-4 py-3">
+              <GemIcon className="h-9 w-9" />
+              {milestoneRewardGems(progress.streak)} gems
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-2xl border-2 border-sky-200 bg-sky-50 px-4 py-2 text-sm font-extrabold text-sky-900">
-              <SnowflakeIcon className="h-4 w-4 text-sky-500" />
-              +1 freeze
+            <span className="flex items-center gap-2 rounded-2xl bg-white px-4 py-3">
+              <FreezeIcon className="h-9 w-9" />1 freeze
             </span>
           </div>
         </div>
       )}
 
       {current === 'quests' && (
-        <div className="my-auto space-y-4">
-          <div className="text-center">
-            <h1 className="text-2xl font-extrabold text-slate-900">Quest progress</h1>
-            <p className="mt-1 text-sm font-medium text-slate-600">
-              Every lesson moves you closer to today&apos;s rewards.
-            </p>
-          </div>
-          <ul className="space-y-3">
-            {progress.quests.map((q) => {
-              const pct = Math.min(100, Math.round((q.progress / (q.goal || 1)) * 100))
-              const ready = q.progress >= q.goal && !q.claimed
-              return (
-                <li
-                  key={q.id}
-                  className="rounded-2xl border-2 border-slate-200 bg-white p-3.5"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-extrabold text-slate-900">{q.label}</span>
-                    {ready ? (
-                      <button
-                        type="button"
-                        onClick={() => progress.claimQuest(q.id)}
-                        className="rounded-xl border-b-2 border-amber-600 bg-amber-400 px-3 py-1 text-xs font-extrabold uppercase text-amber-950 hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
-                      >
-                        Claim +{q.reward}
-                      </button>
-                    ) : (
-                      <span className="text-xs font-extrabold text-slate-500">
-                        {q.claimed ? 'Claimed' : `${Math.min(q.progress, q.goal)}/${q.goal}`}
-                      </span>
-                    )}
-                  </div>
-                  <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-slate-200">
-                    <div
-                      className={`h-full rounded-full transition-[width] motion-reduce:transition-none ${
-                        q.claimed ? 'bg-emerald-500' : 'bg-amber-400'
-                      }`}
-                      style={{ width: `${pct}%` }}
-                    />
-                  </div>
-                </li>
-              )
-            })}
+        <div className="my-auto">
+          <Stork pose="cheer" className="mx-auto h-48" />
+          <h1 className="mb-5 mt-3 text-center text-4xl font-extrabold leading-none">Quest progress</h1>
+          <ul className="divide-y-2 divide-line rounded-3xl border-2 border-line">
+            {progress.quests.map((q) => (
+              <QuestRow key={q.id} quest={q} onClaim={() => progress.claimQuest(q.id)} />
+            ))}
           </ul>
         </div>
       )}
 
       <button
         type="button"
-        onClick={next}
-        className="mt-6 w-full rounded-2xl border-b-4 border-emerald-700 bg-emerald-500 px-5 py-3.5 text-base font-extrabold uppercase tracking-wide text-white transition hover:bg-emerald-600 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500 active:translate-y-0.5 active:border-b-2"
+        onClick={() => (index + 1 < steps.length ? setIndex(index + 1) : onDone())}
+        className={`${bigKey} relative z-20 mt-8`}
+        style={color
+          ? { ...face('#fff', `var(--color-${color}-deep)`), color: `var(--color-${color}-deep)` }
+          : paint('leaf')}
       >
-        {index + 1 < steps.length ? 'Continue' : 'Back to Learn'}
+        Continue
       </button>
     </section>
   )

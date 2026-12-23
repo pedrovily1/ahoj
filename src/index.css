@@ -1,1 +1,95 @@
 @import "tailwindcss";
+@import "@fontsource-variable/baloo-2";
+@import "@fontsource-variable/nunito";
+
+@theme {
+  --font-sans: "Nunito Variable", system-ui, sans-serif;
+  --font-display: "Baloo 2 Variable", "Nunito Variable", system-ui, sans-serif;
+
+  --color-ink: #23364a;
+  --color-soft: #5b6f82;
+  --color-line: #dfe7ee;
+  --color-mist: #f2f6f9;
+
+  --color-leaf: #079a5c;
+  --color-leaf-deep: #067647;
+  --color-sky: #1c8ee8;
+  --color-sky-deep: #0f69b4;
+  --color-berry: #e23d6d;
+  --color-berry-deep: #ad2049;
+  --color-plum: #7c4fe0;
+  --color-plum-deep: #5a31b3;
+  --color-ember: #e8620f;
+  --color-ember-deep: #bb4c08;
+  --color-gold: #ffbe0b;
+  --color-gold-deep: #d99100;
+
+  --animate-bob: bob 1.6s ease-in-out infinite;
+  --animate-pop: pop 0.35s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  --animate-sheet: sheet 0.25s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+@keyframes bob { 50% { transform: translateY(-6px); } }
+@keyframes pop { from { transform: scale(0.7); opacity: 0; } }
+@keyframes sheet { from { transform: translateY(100%); } }
+@keyframes wave { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-16deg); } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+@keyframes confetti {
+  from { transform: translateY(-15vh) rotate(0); opacity: 1; }
+  to { transform: translateY(105vh) rotate(700deg); opacity: 0.9; }
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-white font-sans text-ink; }
+  h1, h2, h3 { @apply font-display; }
+  button:enabled { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-sky); outline-offset: 3px; }
+}
+
+/* A chunky key that sits on a darker lip and sinks when pressed.
+   Colour it with --c (face) and --d (lip). */
+@utility key {
+  background: var(--c);
+  box-shadow: 0 5px 0 var(--d);
+  transition: transform 0.06s, box-shadow 0.06s, filter 0.15s;
+  &:enabled:hover { filter: brightness(1.05); }
+  &:enabled:active { transform: translateY(5px); box-shadow: 0 0 0 var(--d); }
+  &:disabled { background: #dfe6ec; box-shadow: 0 5px 0 #c3ced8; color: #5b6f82 !important; cursor: not-allowed; }
+}
+
+/* An oval path node on a deep lip. */
+@utility node {
+  width: 76px;
+  height: 66px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 8px 0 var(--d);
+  transition: transform 0.06s, box-shadow 0.06s;
+  &:active { transform: translateY(6px); box-shadow: 0 2px 0 var(--d); }
+}
+
+/* A white, outlined key: answer cards, word tiles, option rows. */
+@utility tile {
+  background: #fff;
+  border: 2px solid var(--color-line);
+  box-shadow: 0 3px 0 var(--color-line);
+  transition: transform 0.06s, box-shadow 0.06s;
+  &:enabled:active { transform: translateY(3px); box-shadow: none; }
+  &[aria-pressed="true"] {
+    background: #e2f2ff;
+    border-color: #7cc2fb;
+    box-shadow: 0 3px 0 #7cc2fb;
+    color: #0b5c9f;
+  }
+}
+
+/* Carved zig-zag from the painted houses of Čičmany. */
+@utility folk {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' fill='none' stroke='%23fff' stroke-width='3'%3E%3Cpath d='M0 12 12 0l12 12L36 0l12 12M24 18l9 9-9 9-9-9zM0 18l9 9-9 9M48 18l-9 9 9 9M0 47l12-7 12 7 12-7 12 7'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
