@@ -12,6 +12,29 @@ const unit: UnitContent = {
     { sk: 'Moje mačiatko je malé.', en: 'My kitten is small.' },
     { sk: 'To je dieťa. Ono je malé.', en: 'That is a child. It is small.' },
   ],
+  tips: [
+    {
+      title: 'Neuter nouns',
+      text: 'Neuter nouns end in -o (auto, mesto), -e (more, srdce) or -ie (námestie). Young people and animals ending in -a or -ä are neuter too: dieťa, šteňa, mláďa, and even dievča (girl).',
+      examples: [
+        { sk: 'Mesto je veľké.', en: 'The city is big.' },
+        { sk: 'Dievča je malé.', en: 'The girl is small.' },
+      ],
+    },
+    {
+      title: 'All three genders',
+      text: 'With a neuter noun, adjectives end in -é and "my" is moje. Use ono for "it" when you mean a neuter noun.',
+      table: {
+        head: ['English', 'masculine', 'feminine', 'neuter'],
+        rows: [['my', 'môj', 'moja', 'moje'], ['your', 'tvoj', 'tvoja', 'tvoje'], ['new', 'nový', 'nová', 'nové'], ['he / she / it', 'on', 'ona', 'ono']],
+      },
+      examples: [
+        { sk: 'To je moje nové auto.', en: 'That is my new car.' },
+        { sk: 'Tvoje šteňa je malé.', en: 'Your puppy is small.' },
+        { sk: 'To je dieťa. Ono je malé.', en: 'That is a child. It is small.' },
+      ],
+    },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'Which word is neuter?', choices: ['auto', 'brat', 'mama', 'stôl'], answer: 0 },

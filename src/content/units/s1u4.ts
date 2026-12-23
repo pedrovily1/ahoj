@@ -16,6 +16,29 @@ const unit: UnitContent = {
     { sk: 'dobrá, nová, veľká, malá', en: 'good, new, big, small (feminine -á)' },
     { sk: 'môj brat, moja sestra', en: 'my brother, my sister' },
   ],
+  tips: [
+    {
+      title: 'Feminine nouns',
+      text: 'Most feminine nouns end in -a: mama, sestra, kniha, škola. A few end in a soft consonant (often -ť, -sť or -ľ), like posteľ, kosť and noc. Learn those with an adjective: nová posteľ.',
+      examples: [
+        { sk: 'Kniha je nová.', en: 'The book is new.' },
+        { sk: 'To je veľká kosť.', en: 'That is a big bone.' },
+      ],
+    },
+    {
+      title: 'Feminine words: -á and moja',
+      text: 'With a feminine noun, adjectives end in -á and "my" is moja.',
+      table: {
+        head: ['English', 'masculine', 'feminine'],
+        rows: [['my', 'môj', 'moja'], ['good', 'dobrý', 'dobrá'], ['new', 'nový', 'nová'], ['big', 'veľký', 'veľká'], ['small', 'malý', 'malá']],
+      },
+      examples: [
+        { sk: 'To je moja sestra.', en: 'This is my sister.' },
+        { sk: 'Moja posteľ je nová.', en: 'My bed is new.' },
+        { sk: 'môj brat a moja sestra', en: 'my brother and my sister' },
+      ],
+    },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'Which word means "sister"?', choices: ['sestra', 'mama', 'dcéra'], answer: 0 },
@@ -69,7 +92,7 @@ const unit: UnitContent = {
       { kind: 'translate', prompt: 'My sister is a good friend.', from: 'en', answers: ['Moja sestra je dobrá kamarátka.'] },
       { kind: 'translate', prompt: 'This is my new bed.', from: 'en', answers: ['To je moja nová posteľ.', 'Toto je moja nová posteľ.'] },
       { kind: 'translate', prompt: 'The bone is small.', from: 'en', answers: ['Kosť je malá.'] },
-      { kind: 'translate', prompt: 'My mother and my sister', from: 'en', answers: ['Moja mama a moja sestra', 'Moja mama a sestra'] },
+      { kind: 'translate', prompt: 'My mother and my sister', from: 'en', answers: ['Moja mama a moja sestra', 'Moja mama a sestra', 'Moja matka a moja sestra', 'Moja matka a sestra'] },
       { kind: 'translate', prompt: 'My daughter is from Slovakia.', from: 'en', answers: ['Moja dcéra je zo Slovenska.'] },
       { kind: 'translate', prompt: 'The book is big and the bag is small.', from: 'en', answers: ['Kniha je veľká a taška je malá.'] },
     ],

@@ -12,6 +12,38 @@ const unit: UnitContent = {
     { sk: 'ja, ty, on, ona', en: 'I, you, he, she' },
     { sk: 'On je kamarát. Ona je kamarátka.', en: 'He is a friend. She is a friend.' },
   ],
+  tips: [
+    {
+      title: 'Introductions',
+      text: 'Volám sa… literally means "I call myself…", and it is the usual way to give your name. To introduce someone else, say Toto je… When someone says Teší ma, reply Aj mňa ("me too").',
+      examples: [
+        { sk: 'Volám sa Eva.', en: 'My name is Eva.' },
+        { sk: 'Toto je Marek.', en: 'This is Marek.' },
+        { sk: 'Teší ma. — Aj mňa.', en: 'Nice to meet you. — You too.' },
+      ],
+    },
+    {
+      title: 'Pronouns: ja, ty, on, ona',
+      text: 'The verb already shows who you mean, so pronouns are often dropped: Je z Kanady = "He/She is from Canada". Keep them for emphasis or contrast.',
+      table: { head: ['Slovak', 'English'], rows: [['ja', 'I'], ['ty', 'you (one friend)'], ['on', 'he'], ['ona', 'she']] },
+      examples: [
+        { sk: 'On je z Nemecka a ona je z Anglicka.', en: 'He is from Germany and she is from England.' },
+        { sk: 'Je kamarátka.', en: 'She is a friend.' },
+      ],
+    },
+    {
+      title: 'Where from: z / zo',
+      text: 'Som z… means "I am from…". The country name changes its ending after z. Use zo instead of z before words starting with s, z, š or ž.',
+      table: {
+        head: ['country', 'from…'],
+        rows: [['Anglicko', 'z Anglicka'], ['Nemecko', 'z Nemecka'], ['Amerika', 'z Ameriky'], ['Kanada', 'z Kanady'], ['Slovensko', 'zo Slovenska']],
+      },
+      examples: [
+        { sk: 'Som zo Slovenska.', en: 'I am from Slovakia.' },
+        { sk: 'Ona je z Kanady.', en: 'She is from Canada.' },
+      ],
+    },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: '"Volám sa Eva" means…', choices: ['My name is Eva', 'This is Eva', 'Eva is a friend'], answer: 0 },

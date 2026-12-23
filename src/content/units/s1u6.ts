@@ -12,6 +12,38 @@ const unit: UnitContent = {
     { sk: 'Auto je veľmi drahé.', en: 'The car is very expensive.' },
     { sk: 'Lampa nie je nová.', en: 'The lamp is not new.' },
   ],
+  tips: [
+    {
+      title: 'Čo je to? — Je to…',
+      text: 'Ask about a thing with Čo je to? Answer with Je to… or To je…; both mean "It is…" or "That is…".',
+      examples: [
+        { sk: 'Čo je to? Je to kniha.', en: 'What is it? It is a book.' },
+        { sk: 'Je to nový telefón.', en: 'It is a new phone.' },
+      ],
+    },
+    {
+      title: 'Adjective endings: -ý, -á, -é',
+      text: 'The ending of the adjective follows the gender of the noun.',
+      table: {
+        head: ['English', 'masculine', 'feminine', 'neuter'],
+        rows: [['old', 'starý', 'stará', 'staré'], ['expensive', 'drahý', 'drahá', 'drahé'], ['cheap', 'lacný', 'lacná', 'lacné'], ['nice', 'pekný', 'pekná', 'pekné']],
+      },
+      examples: [
+        { sk: 'Dom je starý.', en: 'The house is old.' },
+        { sk: 'Kniha je drahá.', en: 'The book is expensive.' },
+        { sk: 'Pero je lacné.', en: 'The pen is cheap.' },
+      ],
+    },
+    {
+      title: 'nie je, veľmi, ale',
+      text: 'Nie je means "is not". Veľmi ("very") goes right before the adjective. Put a comma before ale ("but").',
+      examples: [
+        { sk: 'Lampa nie je nová.', en: 'The lamp is not new.' },
+        { sk: 'Dom je starý, ale pekný.', en: 'The house is old but nice.' },
+        { sk: 'Auto je veľmi drahé.', en: 'The car is very expensive.' },
+      ],
+    },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'What does "Čo je to?" mean?', choices: ['What is it?', 'Who is it?', 'Where is it?', 'How are you?'], answer: 0 },
@@ -42,8 +74,7 @@ const unit: UnitContent = {
       {
         kind: 'translate', prompt: 'Čo je to? Je to kniha.', from: 'sk',
         answers: ['What is it? It is a book.', "What is it? It's a book.", 'What is that? It is a book.', "What is that? It's a book.",
-          "What's that? It's a book.", "What's that? It is a book.", 'What is this? It is a book.', "What's this? It's a book.",
-          "What's it? It's a book."],
+          "What's that? It's a book.", "What's that? It is a book.", 'What is this? It is a book.', "What's this? It's a book."],
       },
       { kind: 'match', pairs: [['nový', 'new'], ['starý', 'old'], ['drahý', 'expensive'], ['lacný', 'cheap']] },
       { kind: 'match', pairs: [['telefón', 'phone'], ['počítač', 'computer'], ['taška', 'bag'], ['pero', 'pen'], ['lampa', 'lamp']] },
