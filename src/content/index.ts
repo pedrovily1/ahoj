@@ -21,7 +21,7 @@ function buildUnit(spec: UnitSpec, c: UnitContent | undefined): Unit {
       case 'trophy': return { kind: 'trophy', id }
     }
   })
-  return { id: spec.id, title: spec.title, description: c?.description ?? '', guidebook: c?.guidebook ?? [], nodes, ready: !!c }
+  return { id: spec.id, title: spec.title, description: c?.description ?? '', guidebook: c?.guidebook ?? [], tips: c?.tips ?? [], nodes, ready: !!c }
 }
 
 export const sections: Section[] = syllabus.map((s) => ({

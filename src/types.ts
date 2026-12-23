@@ -36,11 +36,20 @@ export interface GuideTip {
   en: string
 }
 
+/** A grammar tip in the guidebook: a short explanation, an optional table, optional examples. */
+export interface GuideSection {
+  title: string // e.g. "Verbs: byť (to be)"
+  text: string // 1–3 short sentences, plain English
+  table?: { head: string[]; rows: string[][] } // e.g. head ['person', 'byť'], rows [['ja', 'som'], …]
+  examples?: GuideTip[]
+}
+
 export interface Unit {
   id: string // "s1u1"
   title: string // the skill, e.g. "Use basic sentences"
   description: string // what the learner can do afterwards, plain English
   guidebook: GuideTip[] // key phrases with translations, shown from the unit banner
+  tips: GuideSection[] // grammar tips, shown in the guidebook under the key phrases
   nodes: PathNode[]
   ready: boolean // false = content not written yet: shown on the path, locked
 }
@@ -84,13 +93,25 @@ export interface TimedChest {
   until: string // local ISO datetime when it expires
 }
 
-export type ShopItem = 'freeze' | 'repair' | 'boost'
+export interface Achievement {
+  id: string
+  title: string
+  description: string // what the next level asks for, e.g. "Reach a 7 day streak"
+  level: number // levels reached so far (0 = none)
+  progress: number // towards the next level
+  goal: number // needed for the next level
+}
+
+export type ShopItem = 'freeze' | 'boost'
 
 export interface Progress {
   xp: number
   streak: number // length shown to the learner (0 when lost)
   streakStatus: StreakStatus
   calendar: CalendarDay[] // last 35 days, oldest first
+  perfect: boolean // perfect streak: current run >= 7 days with no freeze used
+  earnBack: { lessonsLeft: number; until: string } | null // while a lost streak can still be earned back
+  streakGoal: number | null // 7 | 14 | 30; null until onboarding is done
   freezes: number // held, max 2
   gems: number
   dailyGoal: number // 10 | 20 | 30 | 50
@@ -100,10 +121,15 @@ export interface Progress {
   boostUntil: string | null // local ISO datetime while double XP is active
   completed: string[] // slot ids
   mistakes: Exercise[] // most recent first, capped
+  history: { day: string; xp: number }[] // last 35 days, oldest first, for the weekly chart
+  lessonsDone: number
+  perfectLessons: number
+  achievements: Achievement[]
 
   record(result: LessonResult): void
   openChest(slotId: string): void // path chest: completes the slot, awards gems
   setDailyGoal(xp: number): void
+  setStreakGoal(days: number): void // also marks onboarding done
   claimQuest(id: string): void
   claimTimedChest(): void
   buy(item: ShopItem): boolean // false when not enough gems or not allowed

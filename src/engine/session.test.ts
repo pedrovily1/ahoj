@@ -12,7 +12,7 @@ const first = pool('a', 14)
 const second = pool('b', 8)
 const level: PathNode = { kind: 'level', id: 'a', title: 'Greetings', lessons: 1, pool: first }
 const unit: Unit = {
-  id: 'u', title: 'Basics', description: '', ready: true, guidebook: [],
+  id: 'u', title: 'Basics', description: '', ready: true, guidebook: [], tips: [],
   nodes: [level, { ...level, id: 'b', pool: second }],
 }
 const mistakes = pool('m', 10)

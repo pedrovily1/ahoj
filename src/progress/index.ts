@@ -14,6 +14,10 @@ export function useProgress(): Progress {
     // Interim values until the mechanics in docs/course/app-mechanics.md are implemented.
     streakStatus: state.lastDay === localDay() ? 'extended' : currentStreak(state, localDay()) > 0 ? 'at-risk' : 'none',
     calendar: [],
+    perfect: false,
+    earnBack: null,
+    streakGoal: 7,
+    setStreakGoal() {},
     freezes: 0,
     gems: 0,
     dailyGoal: 20,
@@ -25,6 +29,10 @@ export function useProgress(): Progress {
     claimQuest() {},
     claimTimedChest() {},
     buy: () => false,
+    history: [],
+    lessonsDone: 0,
+    perfectLessons: 0,
+    achievements: [],
     completed: state.completed,
     mistakes: state.mistakes,
     record(r: LessonResult) {
