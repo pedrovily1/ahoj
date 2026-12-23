@@ -31,19 +31,29 @@ The path takes you around the country, with something new to see in every unit.
   <img src="public/landmarks/s3u31.svg" width="32%" alt="Carved shepherd’s cup">
 </p>
 
-## Run it
+## Getting started
+
+You need [Git](https://git-scm.com/downloads) and [Node.js](https://nodejs.org) 22.12 or newer. Paste this into a terminal:
 
 ```bash
+git clone https://github.com/pedrovily1/ahoj.git
+cd ahoj
 npm install
 npm start
 ```
 
-Then open http://localhost:5173. It works on phone and desktop, and no account is needed.
+Ahoj opens in your browser. Press `Ctrl+C` in the terminal to stop it.
 
-Built with React, TypeScript, Vite and Tailwind.
+**On your phone:** connect to the same Wi-Fi and open the "Network" address shown in the terminal.
+
+**Without Git:** click Code, then Download ZIP. Unzip it, open a terminal in that folder and run the last two commands.
+
+There is no account to create. Your progress stays in your browser.
 
 ## Status
 
 Still in development. The first two sections are playable, a third is on the way, and a mobile app comes after that. See the [changelog](CHANGELOG.md) and [releases](https://github.com/pedrovily1/ahoj/releases).
 
 Found a mistake in the Slovak? [Tell us](https://github.com/pedrovily1/ahoj/issues/new/choose). To work on the code, read [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Built with React, TypeScript, Vite and Tailwind.
