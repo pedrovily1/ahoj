@@ -1,8 +1,10 @@
+// Every src/content/unitN.ts is picked up automatically, ordered by N, so agents can add units in parallel.
 import type { Unit } from '../types'
-import { unit1 } from './unit1'
-import { unit2 } from './unit2'
-import { unit3 } from './unit3'
-import { unit4 } from './unit4'
-import { unit5 } from './unit5'
 
-export const units: Unit[] = [unit1, unit2, unit3, unit4, unit5]
+const modules = import.meta.glob<Record<string, Unit>>('./unit*.ts', { eager: true })
+const num = (path: string) => Number(path.match(/unit(\d+)\.ts$/)?.[1])
+
+export const units: Unit[] = Object.keys(modules)
+  .filter((path) => Number.isInteger(num(path)))
+  .sort((a, b) => num(a) - num(b))
+  .flatMap((path) => Object.values(modules[path]))

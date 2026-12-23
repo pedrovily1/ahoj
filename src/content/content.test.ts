@@ -5,6 +5,11 @@ const lessons = units.flatMap((u) => u.lessons)
 const exercises = lessons.flatMap((l) => l.exercises.map((e) => ({ id: l.id, e })))
 
 describe('curriculum', () => {
+  it('numbers units u<N>, ascending (gaps allowed while agents work on separate branches)', () => {
+    const nums = units.map((u) => Number(u.id.match(/^u(\d+)$/)?.[1]))
+    nums.forEach((n, i) => expect(Number.isInteger(n) && (i === 0 || n > nums[i - 1]), units[i].id).toBe(true))
+  })
+
   it('has unique unit and lesson ids in u<unit>-l<n> form', () => {
     const ids = [...units.map((u) => u.id), ...lessons.map((l) => l.id)]
     expect(new Set(ids).size).toBe(ids.length)
