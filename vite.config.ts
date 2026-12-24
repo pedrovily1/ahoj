@@ -31,4 +31,6 @@ function offline(): Plugin {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), offline()],
+  // Browsers tie saved progress to the exact address, so it must never move to another port by itself.
+  preview: { port: 2465, strictPort: true },
 })

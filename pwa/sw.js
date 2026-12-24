@@ -31,7 +31,8 @@ async function open(request) {
 
 async function file(request) {
   const cache = await caches.open(CACHE)
-  return (await cache.match(request)) ?? fetch(request)
+  // Vite's own server sends 'Vary: Origin', which would keep the page's script and styles from matching.
+  return (await cache.match(request, { ignoreVary: true })) ?? fetch(request)
 }
 
 self.addEventListener('fetch', (event) => {

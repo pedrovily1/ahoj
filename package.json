@@ -9,7 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run --passWithNoTests",
-    "start": "vite --host --open",
+    "start": "vite build && vite preview --host --open",
     "art": "node art/build.mjs"
   },
   "dependencies": {
