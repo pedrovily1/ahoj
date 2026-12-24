@@ -7,4 +7,4 @@ The goal is a finished web app that you run yourself.
 2. **1.0.0:** tested on a real iPhone and Android phone.
 
 ## Later
-- A mobile app, once the web app is finished. The drawings and lessons can be reused as they are.
+- iPhone app. A first Android app is in `android/`; it still needs testing on real phones.

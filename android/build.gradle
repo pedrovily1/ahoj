@@ -1,0 +1,45 @@
+import groovy.json.JsonSlurper
+
+plugins { id 'com.android.application' version '8.13.0' }
+repositories { google(); mavenCentral() }
+
+def app = new JsonSlurper().parse(file('../package.json')).version
+def (major, minor, patch) = app.tokenize('.')*.toInteger()
+
+android {
+  namespace 'app.ahoj.slovak'
+  compileSdk 36
+  defaultConfig {
+    applicationId 'app.ahoj.slovak' // phones treat another id as another app, with its own progress
+    minSdk 26
+    targetSdk 36
+    versionName app
+    versionCode major * 10000 + minor * 100 + patch
+  }
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+  signingConfigs {
+    // The key is private and never in the repository. An update must be signed with the same one.
+    release {
+      if (System.getenv('AHOJ_KEYSTORE')) {
+        storeFile file(System.getenv('AHOJ_KEYSTORE'))
+        storePassword System.getenv('AHOJ_KEYSTORE_PASSWORD')
+        keyAlias 'ahoj'
+        keyPassword System.getenv('AHOJ_KEYSTORE_PASSWORD')
+      }
+    }
+  }
+  buildTypes { release { if (System.getenv('AHOJ_KEYSTORE')) signingConfig signingConfigs.release } }
+  sourceSets.main.assets.srcDirs = ["$buildDir/web"]
+}
+
+// The web app from ../dist (npm run build), without what only browsers need.
+def web = tasks.register('web', Sync) {
+  into "$buildDir/web/www"
+  from('../dist') { exclude 'sw.js', 'manifest.webmanifest', 'icons/**', '**/*devanagari*', '**/*vietnamese*', '**/*cyrillic*' }
+  from 'phone.js'
+  doFirst { if (!file('../dist/index.html').exists()) throw new GradleException('Run "npm run build" first.') }
+}
+tasks.named('preBuild') { dependsOn web }

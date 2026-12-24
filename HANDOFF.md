@@ -14,6 +14,7 @@ State on 24 December 2026. Everything is in this folder and on GitHub (`main`). 
 | Lesson engine (exercises, speech, session order) | `src/engine/` |
 | Voice, speech recognition, sounds | `src/engine/speech.ts`, `src/engine/sounds.ts` |
 | Home screen app, offline use | `src/install.ts`, `pwa/sw.js`, `offline()` in `vite.config.ts`, `public/manifest.webmanifest` |
+| Android app | `android/`: the web app in one screen (`MainActivity.java`), with the phone's voice, microphone and files (`phone.js`) |
 | Backup and restore, postcards | `src/ui/Backup.tsx`, `src/ui/Postcards.tsx` |
 | Device settings, developer mode | `src/settings.ts`, `src/ui/ExerciseList.tsx` |
 | XP, streak, gems, quests, saved progress | `src/progress/`, rules in `docs/course/app-mechanics.md` |
@@ -56,6 +57,16 @@ Lessons are saved by the role of their stop, such as `s2u19-b-3`. Saves and back
 ## Offline use
 
 Each build writes `dist/sw.js`, which saves every file of that build on the device. Online, the newest page always wins. A new version's files wait until all Ahoj windows are closed, so a running app never loses files. It runs only in a build, so use `npm start`, not `npm run dev`.
+
+## Android app
+
+`android/` packs `dist` into an APK. The whole course is inside, so it needs no internet permission. Progress is separate from the browser's; move it with a backup file. The version comes from `package.json`.
+
+1. `npm run build`
+2. Set `ANDROID_HOME`, `AHOJ_KEYSTORE` (path of `ahoj.jks`) and `AHOJ_KEYSTORE_PASSWORD`.
+3. `cd android && gradle assembleRelease`. The APK is `android/build/outputs/apk/release/ahoj-release.apk`.
+
+The owner keeps the key and its password outside the repository. Phones accept an update only if it is signed with the same key; with another one the learner must uninstall first and loses their progress. For the same reason, never change the `applicationId` or the `https://ahoj.invalid/` address in `MainActivity.java`.
 
 ## Publish the site
 

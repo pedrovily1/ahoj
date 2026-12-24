@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Android app: the whole course in one file, using the phone's own Slovak voice and speech recognition. It works without internet and asks for no internet access
+
 ## 0.6.2 (2026-12-24)
 
 - The browser now blocks any code or connection that is not part of Ahoj
