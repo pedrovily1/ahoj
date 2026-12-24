@@ -77,7 +77,7 @@ const unit: UnitContent = {
       { kind: 'choice', prompt: 'Marek asks "Kde bývaš?" Report it.', choices: ['Marek sa spýtal, kde bývam.', 'Marek sa spýtal, či kde bývam.', 'Marek sa spýtal, že kde bývaš.'], answer: 0 },
       { kind: 'choice', prompt: 'Complete: "Spýtal sa, ___ to stojí." (He asked how much it cost.)', choices: ['koľko', 'či', 'že'], answer: 0 },
       { kind: 'choice', prompt: 'Complete: "Spýtala sa, ___ hovorím po slovensky." (She asked if I spoke Slovak.)', choices: ['či', 'že', 'kde'], answer: 0 },
-      { kind: 'choice', prompt: 'Complete: "Opýtal ___, kedy začína film." (He asked when the film starts.)', choices: ['sa', 'si', 'ma'], answer: 0 },
+      { kind: 'choice', prompt: 'Complete: "Opýtal ___, kedy sa začína film." (He asked when the film starts.)', choices: ['sa', 'si', 'ma'], answer: 0 },
       { kind: 'choice', prompt: 'Which sentence means "She said she had been in Prague"?', choices: ['Povedala, že bola v Prahe.', 'Povedala, že je v Prahe.', 'Spýtala sa, či bola v Prahe.'], answer: 0 },
       { kind: 'choice', prompt: 'A man says "I don\'t know if he is at home." Pick the Slovak.', choices: ['Neviem, či je doma.', 'Neviem, že je doma.', 'Neviem, kde je doma.'], answer: 0 },
       { kind: 'choice', prompt: 'Complete: "Myslím ___, že má pravdu." (I think he is right.)', choices: ['si', 'sa', 'ho'], answer: 0 },

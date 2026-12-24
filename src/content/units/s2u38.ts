@@ -65,7 +65,7 @@ const unit: UnitContent = {
       { kind: 'translate', prompt: 'Kedy si prišiel?', from: 'sk', answers: ['When did you arrive?', 'When did you come?', 'When did you get here?'] },
       { kind: 'translate', prompt: 'I saw him recently. (a woman speaking)', from: 'en', answers: ['Nedávno som ho videla.', 'Videla som ho nedávno.'] },
       { kind: 'translate', prompt: 'To bolo veľmi dávno.', from: 'sk', answers: ['That was a very long time ago.', 'It was a very long time ago.', 'That was very long ago.', 'It was very long ago.', 'That was ages ago.'] },
-      { kind: 'translate', prompt: 'The film started a minute ago.', from: 'en', answers: ['Film začal pred minútou.', 'Film sa začal pred minútou.', 'Pred minútou začal film.', 'Pred minútou sa začal film.'] },
+      { kind: 'translate', prompt: 'The film started a minute ago.', from: 'en', answers: ['Film sa začal pred minútou.', 'Film začal pred minútou.', 'Pred minútou začal film.', 'Pred minútou sa začal film.'] },
       { kind: 'translate', prompt: 'Pred rokom som sa začala učiť po slovensky.', from: 'sk', answers: ['A year ago I started learning Slovak.', 'I started learning Slovak a year ago.', 'A year ago I began to learn Slovak.', 'I began learning Slovak a year ago.', 'I started to learn Slovak a year ago.'] },
       { kind: 'translate', prompt: 'When did you call? (formal)', from: 'en', answers: ['Kedy ste volali?', 'Kedy ste telefonovali?', 'Kedy ste zavolali?'] },
       { kind: 'listen', sk: 'Prišiel pred hodinou.', answers: ['Prišiel pred hodinou.'] },

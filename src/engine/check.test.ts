@@ -9,6 +9,7 @@ it('requires exact spelling in trophies while accepting normalized alternatives'
 it.each([
   [' \t¡"DOBRÝ,   deň!"\n', 'Dobrý deň.'],
   ["¿What's\n that?", 'whats that'],
+  ['I don’t think it’s „here“', "I don't think it's here"],
   ['Ďakujem'.normalize('NFD'), 'ďakujem'],
 ])('normalizes %s', (input, answer) => {
   expect(checkAnswer(input, [answer])).toBe('correct')

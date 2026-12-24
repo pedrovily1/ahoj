@@ -1,7 +1,7 @@
 import type { Verdict } from '../types'
 
 export function normalize(text: string) {
-  return text.normalize('NFC').toLowerCase().replace(/[.,!?¿¡"']/g, '').trim().replace(/\s+/g, ' ')
+  return text.normalize('NFC').toLowerCase().replace(/[.,!?¿¡"'‘’“”„]/g, '').trim().replace(/\s+/g, ' ')
 }
 
 export function stripMarks(text: string) {
