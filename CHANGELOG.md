@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1 (2026-12-24)
+
+- Removed the note under each postcard story
+
 ## 0.6.0 (2026-12-24)
 
 Words now come back before you forget them, and every postcard tells a story.
