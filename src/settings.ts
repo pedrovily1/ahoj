@@ -2,7 +2,7 @@
 import { useSyncExternalStore } from 'react'
 
 const defaults = {
-  /** Developer mode: open any lesson, see the answers, save nothing. */
+  /** Developer mode: open any lesson and postcard, see the answers, save nothing. */
   dev: false,
   /** Right, wrong and finish sounds in lessons. */
   sounds: true,

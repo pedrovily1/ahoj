@@ -207,7 +207,7 @@ export function ProfileScreen({ progress, sections }: { progress: Progress; sect
           <h2 id="settings-heading" className="mb-2 text-2xl font-extrabold">Settings</h2>
           <div className="divide-y-2 divide-line rounded-3xl border-2 border-line">
             <Switch setting="sounds" title="Lesson sounds" detail="Short sounds for right and wrong answers." />
-            <Switch setting="dev" title="Developer mode" detail="Open any lesson and see all answers. Nothing you do there is saved." />
+            <Switch setting="dev" title="Developer mode" detail="Open any lesson or postcard and see all answers. Nothing you do there is saved." />
           </div>
         </section>
       </div>
