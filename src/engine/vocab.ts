@@ -85,7 +85,8 @@ export function mixedHints(text: string, vocab?: Vocab): Hint[] {
     }
     return piece.split(/(\s+)/).map((word) => {
       const en = hasLetters(word) && !BOTH.has(bare(word)) ? known(word) : undefined
-      return en && !en.endsWith('name)') ? { text: word, en } : { text: word, plain: true } // Eva stays Eva in English
+      // Eva and Bratislava are the same in English, so there is nothing to look up.
+      return en && bare(en.split(' ')[0]) !== bare(word) ? { text: word, en } : { text: word, plain: true }
     })
   })
 }

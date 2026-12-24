@@ -16,7 +16,7 @@ it('knows the first meaning of each word', () => {
 
 it('gives hints from the lesson first, then from the dictionary, ignoring punctuation and case', () => {
   expect(hints('Dobrý deň, kde je pes?', vocab)).toEqual([
-    { text: 'Dobrý deň,', en: 'good day' }, { text: 'kde', en: 'where' }, { text: 'je', en: 'is' }, { text: 'pes?', en: 'dog' },
+    { text: 'Dobrý deň,', en: 'good day' }, { text: 'kde', en: 'where' }, { text: 'je', en: 'is, eats' }, { text: 'pes?', en: 'dog' },
   ])
 })
 
@@ -34,4 +34,5 @@ it('finds the Slovak in English text', () => {
   expect(tappable('Put nie in front of the verb: a man on a hill.')).toEqual(['nie'])
   expect(tappable('Endings such as -om and -ou.')).toEqual([])
   expect(tappable('Do you want to go to the park?')).toEqual([])
+  expect(tappable('Eva lives in Bratislava.')).toEqual([])
 })
