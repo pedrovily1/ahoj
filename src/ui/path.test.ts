@@ -119,7 +119,7 @@ describe('path', () => {
     })
     expect(getNodePopoverContent(u1.nodes[1], u1.unit)).toEqual({
       title: 'Chest',
-      subtitle: 'Bonus XP chest',
+      subtitle: 'Gem chest',
       actionLabel: null,
       lockedReason: 'Complete the levels above to unlock',
     })
@@ -139,7 +139,7 @@ describe('path', () => {
     })
     expect(getNodePopoverContent(u1Done.nodes[1], u1Done.unit)).toEqual({
       title: 'Chest',
-      subtitle: 'Claim your bonus XP',
+      subtitle: 'Collect your gems',
       actionLabel: 'Open',
       lockedReason: null,
     })

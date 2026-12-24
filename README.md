@@ -42,17 +42,21 @@ npm install
 npm start
 ```
 
-Ahoj opens in your browser. Press `Ctrl+C` in the terminal to stop it.
+Ahoj opens in your browser at `http://localhost:2465`. Press `Ctrl+C` in the terminal to stop it.
 
-**On your phone:** connect to the same Wi-Fi and open the "Network" address shown in the terminal.
+**Without the terminal:** open Profile and choose Install. Ahoj then opens like any other app, even with the terminal closed and no internet.
+
+**On your phone:** open [pedrovily1.github.io/ahoj](https://pedrovily1.github.io/ahoj/) and add it to your home screen.
+
+**To update:** run `git pull`, `npm install` and `npm start` in the same folder.
 
 **Without Git:** click Code, then Download ZIP. Unzip it, open a terminal in that folder and run the last two commands.
 
-There is no account to create. Your progress stays in your browser.
+There is no account to create. Your progress stays in your browser, separately for each address you use. Save a backup in Profile to keep it safe or move it.
 
 ## Status
 
-Still in development. The first two sections are playable, a third is on the way, and a mobile app comes after that. See the [changelog](CHANGELOG.md) and [releases](https://github.com/pedrovily1/ahoj/releases).
+Still in development. All 88 units are playable, but no fluent speaker has checked the Slovak yet. See the [changelog](CHANGELOG.md), the [releases](https://github.com/pedrovily1/ahoj/releases) and [what comes next](TODO.md).
 
 Found a mistake in the Slovak? [Tell us](https://github.com/pedrovily1/ahoj/issues/new/choose). To work on the code, read [CONTRIBUTING.md](CONTRIBUTING.md).
 

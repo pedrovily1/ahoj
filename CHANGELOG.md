@@ -1,8 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (2026-12-24)
 
-Section 3 is here, so the whole course of 88 units is playable.
+Section 3 is here, so the whole course of 88 units is playable. Ahoj now works without internet and keeps your progress safer.
+
+**If you ran Ahoj before:** `npm start` now always uses `http://localhost:2465`, and progress belongs to the address. Open Ahoj where you used it until now (`npm run dev` for `http://localhost:5173`), save a backup in Profile, and restore it at the new address.
 
 - 32 new units: giving instructions, the future, sports, feelings, directions, transport, restaurants, shopping, the office, the news, everyday idioms and proverbs
 - New grammar: the imperative, the dative, both ways to talk about the future, *ktorý* sentences, *svoj*, and passive forms
@@ -18,6 +20,9 @@ Section 3 is here, so the whole course of 88 units is playable.
 - Install Ahoj on your home screen and use it without internet: the whole course is saved on the device
 - Save your progress to a file, and restore it on this or another device
 - Postcard album: finish a unit to collect its landmark
+- Fixed: with Ahoj open twice, an old window no longer overwrites lessons finished in the other one
+- Fixed: a damaged save no longer erases everything. Only the damaged part starts over, and the original is kept for you
+- Chests now say what they hold: gems, not XP
 - Developer mode (Profile, Settings): open any lesson, see every exercise and its answers. Nothing you do there is saved.
 
 ## 0.2.0 (2026-12-23)

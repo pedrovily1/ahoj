@@ -8,8 +8,10 @@ You need the Node version in `.nvmrc`.
 
 ```bash
 npm install
-npm start
+npm run dev
 ```
+
+`npm run dev` shows your changes as you make them, at its own address, so it can't touch the progress you keep at `npm start`.
 
 Before you push, run the same checks as CI:
 

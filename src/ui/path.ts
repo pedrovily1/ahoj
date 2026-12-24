@@ -121,7 +121,7 @@ export function getNodePopoverContent(view: NodeView, unit: Unit): NodePopoverCo
   if (state === 'locked') {
     const subtitle =
       node.kind === 'chest'
-        ? 'Bonus XP chest'
+        ? 'Gem chest'
         : node.kind === 'trophy'
           ? 'Unit challenge'
           : total > 1
@@ -135,9 +135,9 @@ export function getNodePopoverContent(view: NodeView, unit: Unit): NodePopoverCo
 
   if (node.kind === 'chest') {
     if (state === 'completed') {
-      return { title, subtitle: 'Bonus XP claimed', actionLabel: null, lockedReason: null }
+      return { title, subtitle: 'Gems collected', actionLabel: null, lockedReason: null }
     }
-    return { title, subtitle: 'Claim your bonus XP', actionLabel: 'Open', lockedReason: null }
+    return { title, subtitle: 'Collect your gems', actionLabel: 'Open', lockedReason: null }
   }
 
   if (state === 'completed') {

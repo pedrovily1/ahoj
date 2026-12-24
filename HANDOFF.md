@@ -1,6 +1,6 @@
 # Handoff
 
-State on 23 December 2026. Everything is in this folder and on GitHub (`main`). Releases are described in `CHANGELOG.md`; how to make one is in `CONTRIBUTING.md`.
+State on 24 December 2026. Everything is in this folder and on GitHub (`main`). Releases are described in `CHANGELOG.md`; how to make one is in `CONTRIBUTING.md`.
 
 ## Where things are
 
@@ -21,6 +21,10 @@ State on 23 December 2026. Everything is in this folder and on GitHub (`main`). 
 | Colours, fonts, 3D buttons, animations | `src/index.css`, `src/ui/colors.ts` |
 
 There is no server. Progress is saved in the browser's localStorage, so clearing site data erases it unless the learner saved a backup file (Profile).
+
+Browsers keep that storage per address. `npm start` therefore always serves the built app at `http://localhost:2465` and stops if the port is taken. `npm run dev` uses another address, with its own progress.
+
+Several windows can share one save. Every change starts from the newest save (`openProgress()` in `src/progress/storage.ts`), so an old window cannot overwrite newer lessons. A damaged save loses only its damaged part, and its original text is set aside for the learner.
 
 ## What works
 
@@ -43,7 +47,7 @@ There is no server. Progress is saved in the browser's localStorage, so clearing
 
 ## Offline use
 
-Each build writes `dist/sw.js`, which saves every file of that build on the device. Online, the newest page always wins. A new version's files wait until all Ahoj windows are closed, so a running app never loses files. It runs only in a build, not in `npm run dev`; try it with `npm run build` and `npm run preview`.
+Each build writes `dist/sw.js`, which saves every file of that build on the device. Online, the newest page always wins. A new version's files wait until all Ahoj windows are closed, so a running app never loses files. It runs only in a build, so use `npm start`, not `npm run dev`.
 
 ## Publish the site
 
