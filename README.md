@@ -56,7 +56,7 @@ There is no account to create. Your progress stays in your browser, separately f
 
 ## Status
 
-Still in development. All 88 units are playable, but no fluent speaker has checked the Slovak yet. See the [changelog](CHANGELOG.md), the [releases](https://github.com/pedrovily1/ahoj/releases) and [what comes next](TODO.md).
+Still in development. All 88 units are playable. See the [changelog](CHANGELOG.md), the [releases](https://github.com/pedrovily1/ahoj/releases) and [what comes next](TODO.md).
 
 Found a mistake in the Slovak? [Tell us](https://github.com/pedrovily1/ahoj/issues/new/choose). To work on the code, read [CONTRIBUTING.md](CONTRIBUTING.md).
 

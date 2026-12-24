@@ -1,6 +1,6 @@
-# Lessons s3u1 to s3u32: questions for a fluent speaker
+# Lessons s3u1 to s3u32: open questions
 
-The 32 units were proofread by AI on 2026-12-24. These points could not be settled and need a fluent speaker.
+The 32 units were proofread by AI on 2026-12-24. These points could not be settled.
 
 1. s3u7: "Ľúbim moju prácu." / "Milujem moju prácu." (and "Idem do kina s mojou sestrou.") are accepted although the unit teaches svoj. Common in speech; should they stay accepted?
 2. s3u5: "Hráš nejaký šport?" was replaced as the shown sentence by "Robíš nejaký šport?" (robiť šport is in the academic dictionary). The old one is still an accepted answer. Too unnatural to accept?

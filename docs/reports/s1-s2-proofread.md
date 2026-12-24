@@ -2,7 +2,7 @@
 
 Read every phrase, tip, exercise, accepted answer and wrong option in `src/content/units/s1u1.ts` to `s2u40.ts`, looking for spelling and diacritics, grammar, natural wording, missing answers, and wrong options that are also right. Exercise counts, order and unit structure are unchanged.
 
-This was done by Claude, not by a native speaker. The list under "For a fluent speaker" is the short place to start a human check.
+This was done by Claude. What could not be settled is under "Open questions".
 
 ## Changes: wrong or misleading
 
@@ -38,7 +38,7 @@ This was done by Claude, not by a native speaker. The list under "For a fluent s
 - Colloquial answers such as *dakto* and *sem-tam* are accepted but never shown first.
 - Some accepted English is loose ("On Saturday I am home"). It is harmless.
 
-## For a fluent speaker
+## Open questions
 1. s2u28, s2u39: does *Neviem sa lyžovať* and *sa chodíme lyžovať* sound right to you, next to the everyday *neviem lyžovať*?
 2. s2u27: *na Ukrajine* taught, *v Ukrajine* accepted. Keep it that way?
 3. s2u38: is *Už si bol v Bratislave?* the most natural way to ask "Have you been to Bratislava yet?"

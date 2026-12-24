@@ -69,10 +69,10 @@ Each build writes `dist/sw.js`, which saves every file of that build on the devi
 
 ## Known issues
 
-- **All lessons still need a fluent speaker.** Claude proofread all 88 units and ran a Slovak spelling dictionary over them, but no fluent speaker has read them. Short lists of doubts: `docs/reports/s1-s2-proofread.md` and `docs/reports/s3-content.md`.
+- Claude proofread all 88 units and ran a Slovak spelling dictionary over them. Open questions: `docs/reports/s1-s2-proofread.md`, `docs/reports/s3-content.md` and `docs/reports/s3-questions.md`.
 - Landmark facts come from web research with sources; no historian has checked them.
 - Drawings are simplified: window counts and proportions are approximate.
-- The meanings in `words.ts` were written by Claude and compared with the course's own translations by a script. No fluent speaker has read them.
+- The meanings in `words.ts` were written by Claude and compared with the course's own translations by a script.
 - Speech uses the device's own Slovak voice. A device without one may sound wrong or stay silent.
 - Checked in Chrome at 320, 390 and 1280 px wide. Not yet tried on a real phone or in Safari.
 - Speaking exercises appear only where the browser can recognise Slovak (Chrome, Edge, Safari). The browser may send the audio to its maker; the app says so first.

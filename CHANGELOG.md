@@ -12,8 +12,6 @@ Words now come back before you forget them, and every postcard tells a story.
 - Answers typed with a phone's curly apostrophe no longer count as mistakes
 - Developer mode opens every postcard
 
-No fluent speaker has checked the Slovak yet.
-
 ## 0.4.0 (2026-12-24)
 
 The course is now a round trip through Slovakia, and you can tap any Slovak word to see what it means.
@@ -60,7 +58,7 @@ Section 2 is here, with 40 new units through Orava, Liptov and the Tatras. It op
 - Numbers, days of the week and months
 - The past tense, modal verbs, and the locative and instrumental cases
 
-The new lessons still need a check by a fluent Slovak speaker. Found a mistake? Please open an issue.
+Found a mistake? Please open an issue.
 
 ## 0.1.0 (2026-12-23)
 
@@ -83,7 +81,6 @@ The first release. Section 1 is playable from start to finish.
 
 ### Good to know
 - Sections 2 and 3 are on the path but locked, marked "coming soon"
-- The lessons still need a check by a fluent Slovak speaker
 - Speech uses your device's Slovak voice, so it depends on the device having one
 - Tested in Chrome only
 

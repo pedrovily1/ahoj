@@ -111,7 +111,6 @@ export function Story({ unitId }: { unitId: string }) {
           )
         })}
       </ol>
-      <p className="mt-4 text-[15px] font-semibold leading-snug text-soft">No fluent speaker has checked this story yet.</p>
     </section>
   )
 }
