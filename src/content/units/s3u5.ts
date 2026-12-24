@@ -75,7 +75,7 @@ const unit: UnitContent = {
     [
       { kind: 'match', pairs: [['vyhrať', 'to win'], ['prehrať', 'to lose'], ['trénovať', 'to train'], ['fandiť', 'to support'], ['skórovať', 'to score']] },
       { kind: 'match', pairs: [['štadión', 'stadium'], ['tréner', 'coach'], ['súťaž', 'competition'], ['víťaz', 'winner'], ['bazén', 'swimming pool']] },
-      { kind: 'match', pairs: [['Kto vyhral?', 'Who won?'], ['Kto hrá?', 'Who is playing?'], ['Prehrali sme.', 'We lost.'], ['Vyhrali sme.', 'We won.']] },
+      { kind: 'match', pairs: [['Kto vyhral?', 'Who won?'], ['Kto hrá?', 'Who is playing?'], ['Prehrali sme.', 'We lost.'], ['Vyhrali sme.', 'We won.'], ['Pôjdeme na štadión.', 'We will go to the stadium.']] },
       { kind: 'choice', prompt: 'Complete: "Slovensko ___ tri – dva." (won)', choices: ['vyhralo', 'vyhral', 'vyhrala'], answer: 0 },
       { kind: 'choice', prompt: 'Complete: "Komu ___?" (Who do you support? informal)', choices: ['fandíš', 'fandím', 'fandiť'], answer: 0 },
       { kind: 'choice', prompt: 'Complete: "Fandím ___." (I support Slovakia)', choices: ['Slovensku', 'Slovensko', 'Slovenska'], answer: 0 },

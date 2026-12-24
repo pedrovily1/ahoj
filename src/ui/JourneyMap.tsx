@@ -6,6 +6,7 @@ import { LandmarkArt } from './Landmark'
 import { nextSlot } from './path'
 import { BORDER, project } from './slovakia'
 import { Stork } from './Stork'
+import { Tappable } from './Tappable'
 
 type Spot = readonly [x: number, y: number]
 
@@ -50,7 +51,7 @@ export function JourneyMap({ sections, completed }: { sections: Section[]; compl
         </div>
       </div>
       <p className="mt-2 text-[17px] font-bold leading-snug text-[#0b3f6d]">
-        {next ? 'Next stop: ' : 'You have seen it all, up to '}<span lang="sk">{stop.sk}</span>
+        {next ? 'Next stop: ' : 'You have seen it all, up to '}<Tappable parts={[{ text: stop.sk, en: stop.en }]} />
       </p>
       <ul aria-label="Found along the way" className="mt-3 grid grid-cols-6 gap-2">
         {symbols.map((u) => {

@@ -47,7 +47,7 @@ const unit: UnitContent = {
     [
       { kind: 'match', pairs: [['hory', 'mountains'], ['les', 'forest'], ['rieka', 'river'], ['jazero', 'lake'], ['more', 'sea']] },
       { kind: 'match', pairs: [['strom', 'tree'], ['kvet', 'flower'], ['tráva', 'grass'], ['zviera', 'animal'], ['príroda', 'nature']] },
-      { kind: 'match', pairs: [['stromy', 'trees'], ['kvety', 'flowers'], ['zvieratá', 'animals'], ['hora', 'mountain']] },
+      { kind: 'match', pairs: [['stromy', 'trees'], ['kvety', 'flowers'], ['zvieratá', 'animals'], ['hora', 'mountain'], ['v zime', 'in winter']] },
       { kind: 'choice', prompt: 'Which word means "forest"?', choices: ['les', 'lúka', 'rieka'], answer: 0 },
       { kind: 'choice', prompt: 'Which word means "lake"?', choices: ['jazero', 'more', 'hora'], answer: 0 },
       { kind: 'choice', prompt: 'Which word means "nature"?', choices: ['príroda', 'počasie', 'zviera'], answer: 0 },
@@ -74,8 +74,8 @@ const unit: UnitContent = {
     ],
     [
       { kind: 'match', pairs: [['v horách', 'in the mountains'], ['v lese', 'in the forest'], ['pri jazere', 'by the lake'], ['pri mori', 'by the sea'], ['na lúke', 'in the meadow']] },
-      { kind: 'match', pairs: [['lúka', 'meadow'], ['kopec', 'hill'], ['obloha', 'sky'], ['slnko', 'sun'], ['sneh', 'snow']] },
-      { kind: 'match', pairs: [['do hôr', 'to the mountains'], ['do lesa', 'to the forest'], ['k moru', 'to the seaside'], ['k jazeru', 'to the lake']] },
+      { kind: 'match', pairs: [['lúka', 'meadow'], ['kopec', 'hill'], ['obloha', 'sky'], ['lyžovať sa', 'to ski'], ['sneh', 'snow']] },
+      { kind: 'match', pairs: [['do hôr', 'to the mountains'], ['do lesa', 'to the forest'], ['k moru', 'to the seaside'], ['k jazeru', 'to the lake'], ['blízko', 'near']] },
       { kind: 'choice', prompt: 'Complete: "Cez víkend sme boli v ___." (At the weekend we were in the mountains.)', choices: ['horách', 'hory', 'horou'], answer: 0 },
       { kind: 'choice', prompt: 'Complete: "Bývame ___ rieke." (We live by the river.)', choices: ['pri', 'v', 'do'], answer: 0 },
       { kind: 'choice', prompt: 'Complete: "Deti sa hrajú na ___." (The children are playing in the meadow.)', choices: ['lúke', 'lúka', 'lúku'], answer: 0 },

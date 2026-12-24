@@ -229,9 +229,6 @@ export const SnailIcon = (p: GlyphProps) => (
 export const StarIcon = (p: GlyphProps) => (
   <Glyph {...p}><path d="m12 3 2.700 5.500 6 .900-4.300 4.300 1 6L12 16.900l-5.400 2.800 1-6L3.300 9.400l6-.900Z" fill="currentColor" /></Glyph>
 )
-export const DumbbellIcon = (p: GlyphProps) => (
-  <Glyph {...p}><path d="M7 7v10M17 7v10M3.500 9.500v5M20.500 9.500v5M7 12h10" strokeWidth="3.400" /></Glyph>
-)
 export const ReviewArrowsIcon = (p: GlyphProps) => (
   <Glyph {...p}><path d="M20 10a8 8 0 0 0-14-4L4 8M4 3v5h5M4 14a8 8 0 0 0 14 4l2-2M20 21v-5h-5" /></Glyph>
 )

@@ -68,8 +68,10 @@ The app is local-first (no server yet), so everything below runs on the device f
   Achievements preview with "View all".
 
 ### 12. Lessons
-- 8 exercises (10 for a unit trophy), roughly easy to hard (match, choose, read, listen, speak, write), mixed so the opening varies and the same kind never comes twice in a row. Early lessons of a level
-  lean on matching and choosing, later ones on writing Slovak. A mistake comes back once at the end.
+- The lessons of a level share out all its exercises, 7 to 10 each, in their written order. Within a lesson they go roughly from easy
+  to hard (match, choose, read, listen, speak, write), and the same kind never comes twice in a row. Replaying a finished level draws
+  8 at random. A unit trophy has 10. A review starts with the five newest mistakes. A mistake comes back once at the end.
+- Every Slovak word can be tapped to hear it and see its meaning. Answer options show meanings only after the answer is checked.
 - Slovak plays when it appears, when tapped, and after the answer. A device with no Slovak voice stays silent and
   gets no listening exercises, because another language's voice would teach the wrong sounds.
 - One speaking exercise per lesson where the browser can recognise Slovak. Checking is lenient, with three tries.

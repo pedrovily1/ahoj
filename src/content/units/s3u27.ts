@@ -56,7 +56,7 @@ const unit: UnitContent = {
   ],
   levels: [
     [
-      { kind: 'match', pairs: [['kedysi', 'once, in the old days'], ['predtým', 'before'], ['vtedy', 'back then'], ['teraz', 'now'], ['ešte', 'still']] },
+      { kind: 'match', pairs: [['kedysi', 'once, in the old days'], ['predtým', 'before'], ['vtedy', 'back then'], ['nemali sme', 'we didn’t have'], ['ešte', 'still']] },
       { kind: 'match', pairs: [['ako dieťa', 'as a child'], ['ako študent', 'as a student'], ['za mladi', "in one's youth"], ['v minulosti', 'in the past'], ['pred rokmi', 'years ago']] },
       { kind: 'match', pairs: [['chodieval', 'he used to go'], ['hrával', 'he used to play'], ['spával', 'he used to sleep'], ['jedával', 'he used to eat'], ['čítaval', 'he used to read']] },
       { kind: 'choice', prompt: 'Complete: "___ som tu býval." (I used to live here)', choices: ['Kedysi', 'Zajtra', 'Práve teraz'], answer: 0 },

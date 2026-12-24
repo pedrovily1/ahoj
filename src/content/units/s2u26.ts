@@ -52,7 +52,7 @@ const unit: UnitContent = {
       { kind: 'choice', prompt: 'Complete: "Mám jedného ___." (one male cousin)', choices: ['bratranca', 'bratranec', 'sesternicu'], answer: 0 },
       { kind: 'match', pairs: [['teta', 'aunt'], ['strýko', 'uncle'], ['bratranec', 'male cousin'], ['sesternica', 'female cousin']] },
       { kind: 'match', pairs: [['manžel', 'husband'], ['manželka', 'wife'], ['vnuk', 'grandson'], ['vnučka', 'granddaughter']] },
-      { kind: 'match', pairs: [['moja teta', 'my aunt'], ['môj strýko', 'my uncle'], ['môj manžel', 'my husband'], ['moja manželka', 'my wife']] },
+      { kind: 'match', pairs: [['moja teta', 'my aunt'], ['môj strýko', 'my uncle'], ['môj manžel', 'my husband'], ['moja manželka', 'my wife'], ['v banke', 'in a bank']] },
       { kind: 'listen', sk: 'Moja teta býva v Bratislave.', answers: ['Moja teta býva v Bratislave.'] },
       { kind: 'listen', sk: 'Môj strýko je veľmi milý.', answers: ['Môj strýko je veľmi milý.'] },
       { kind: 'listen', sk: 'Toto je môj manžel.', answers: ['Toto je môj manžel.'] },

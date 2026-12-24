@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { slotIds } from '../course'
+import { mixedHints } from '../engine/vocab'
 import type { PathNode, Progress, Section, Unit } from '../types'
 import { face, paint, unitPaint } from './colors'
 import { GuidebookDialog } from './GuidebookDialog'
@@ -37,6 +38,7 @@ import { SectionPicker } from './SectionPicker'
 import { ShopScreen } from './ShopScreen'
 import { Stork } from './Stork'
 import { StreakPanel } from './StreakPanel'
+import { Tappable } from './Tappable'
 
 export { AfterLesson } from './AfterLesson'
 export { Loading } from './Loading'
@@ -271,8 +273,8 @@ function PathNodeItem({ view, unit, isSelected, currentRef, landmark, decor, dev
           />
           <div className={`relative rounded-2xl p-4 ${canOpen ? 'bg-(--unit) text-white' : 'bg-line text-ink'}`}>
             <h3 className="flex items-center gap-2 text-xl font-extrabold leading-tight">
-              {!canOpen && <LockIcon className="h-5 w-5 text-soft" />}
-              {popover.title}
+              {!canOpen && <LockIcon className="h-5 w-5 shrink-0 text-soft" />}
+              <span><Tappable parts={mixedHints(popover.title)} /></span>
             </h3>
             <p className="text-base font-bold">{popover.subtitle}</p>
             {popover.lockedReason && !canOpen && <p className="mt-1 text-[15px] font-semibold">{popover.lockedReason}</p>}

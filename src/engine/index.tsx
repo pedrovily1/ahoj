@@ -1,23 +1,24 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Exercise, Lesson, LessonResult, Verdict } from '../types'
 import { grade } from './check'
-import { Choice, Listen, Match, Speak, Translate } from './exercises'
+import { Choice, Listen, Match, Prompt, Speak, Written } from './exercises'
 import { withoutKind } from './session'
 import { play } from './sounds'
 import { hush, lacksSlovakVoice, speak } from './speech'
-import { isSlovak } from './vocab'
+import { hints, isSlovak } from './vocab'
 import { getSetting, setSetting } from '../settings'
 import { Bar } from '../ui/Bar'
 import { bigKey, face, paint } from '../ui/colors'
 import { CheckIcon, ClockIcon, CloseIcon, FlameIcon, LightningIcon, TargetIcon } from '../ui/Icons'
 import { Confetti, Tatras } from '../ui/Scenery'
 import { Stork } from '../ui/Stork'
+import { Tappable } from '../ui/Tappable'
 
 export { checkAnswer } from './check'
 export { canRecognise, lacksSlovakVoice, speak, unlockSpeech } from './speech'
 export { buildLesson, LESSON_SIZE } from './session'
 
-const PRAISE = ['Výborne!', 'Super!', 'Skvelé!', 'Presne tak!', 'Paráda!']
+const PRAISE = ['Výborne!', 'Super!', 'Skvelé!', 'Presne tak!', 'Paráda!'] // each word is in content/words.ts
 
 const feedback = {
   correct: { sheet: 'bg-[#d3f3e2] text-leaf-deep', key: 'leaf', Icon: CheckIcon },
@@ -46,6 +47,8 @@ function Step({ exercise, lesson, dev, keyboard, toggle, cannot, advance }: {
     : exercise.kind === 'match' || exercise.kind === 'speak' ? !!result : !!text.trim()
   // These two check themselves, so they only show a button once they are done.
   const selfChecking = exercise.kind === 'match' || exercise.kind === 'speak'
+  const inSlovak = exercise.kind === 'listen' || (exercise.kind === 'translate' && exercise.from === 'en')
+    || (exercise.kind === 'choice' && isSlovak(exercise.choices, lesson.vocab))
 
   /** Shows the verdict with its sound, then says the Slovak answer if the learner has not just heard it. */
   function settle(verdict: Verdict, answer: string, say?: string) {
@@ -62,7 +65,7 @@ function Step({ exercise, lesson, dev, keyboard, toggle, cannot, advance }: {
     switch (exercise.kind) {
       case 'choice':
         return settle(selected === exercise.answer ? 'correct' : 'wrong', exercise.choices[exercise.answer],
-          isSlovak(exercise.choices, lesson.vocab) ? exercise.choices[exercise.answer] : undefined)
+          inSlovak ? exercise.choices[exercise.answer] : undefined)
       case 'translate':
       case 'listen': {
         const { verdict, answer } = grade(text, exercise.answers, lesson.title === 'Unit trophy')
@@ -81,16 +84,19 @@ function Step({ exercise, lesson, dev, keyboard, toggle, cannot, advance }: {
   const look = result && feedback[result.verdict]
 
   return <>
-    <fieldset disabled={!!result} className="contents"><div className="flex min-w-0 flex-1 animate-slide flex-col gap-5 px-4 pb-8 pt-5">
-      {exercise.kind === 'choice' && <Choice exercise={exercise} vocab={lesson.vocab} selected={selected} pick={pick} />}
-      {exercise.kind === 'translate' && <Translate exercise={exercise} lesson={lesson}
+    <div className="flex min-w-0 flex-1 animate-slide flex-col gap-5 px-4 pb-8 pt-5">
+      {exercise.kind !== 'listen' && exercise.kind !== 'match' && <Prompt exercise={exercise} vocab={lesson.vocab} />}
+      {exercise.kind === 'choice' && <Choice exercise={exercise} vocab={lesson.vocab} selected={selected} pick={pick} checked={!!result} />}
+      <fieldset disabled={!!result} className="contents">
+      {exercise.kind === 'translate' && <Written exercise={exercise} lesson={lesson}
         keyboard={keyboard} toggle={toggle} value={text} onChange={setText} />}
       {exercise.kind === 'listen' && <Listen exercise={exercise} lesson={lesson} cannot={cannot}
         keyboard={keyboard} toggle={toggle} value={text} onChange={setText} />}
       {exercise.kind === 'match' && <Match pairs={exercise.pairs} onDone={() => settle('correct', '')} />}
-      {exercise.kind === 'speak' && <Speak exercise={exercise} vocab={lesson.vocab} cannot={cannot}
+      {exercise.kind === 'speak' && <Speak exercise={exercise} cannot={cannot}
         onDone={right => settle(right ? 'correct' : 'wrong', exercise.sk, right ? undefined : exercise.sk)} />}
-    </div></fieldset>
+      </fieldset>
+    </div>
     <div className={'sticky bottom-0 z-10 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4 ' + (look ? look.sheet : selfChecking && !dev ? 'hidden' : 'border-t-2 border-line bg-white')}>
       {dev && !result && <div className="mb-3 flex items-center justify-between gap-3 text-[15px] font-semibold leading-snug">
         <p className="max-h-24 overflow-y-auto">{solutions(exercise)}</p>
@@ -104,12 +110,14 @@ function Step({ exercise, lesson, dev, keyboard, toggle, cannot, advance }: {
           </span>
           <div className="min-w-0">
             {result.verdict === 'correct' ? <>
-              <strong lang="sk" className="block font-display text-2xl font-extrabold leading-tight">{praise}</strong>
+              <strong className="block font-display text-2xl font-extrabold leading-tight"><Tappable parts={hints(praise)} /></strong>
               <span className="font-bold">Correct</span>
+              {inSlovak && <p className="text-lg font-bold leading-snug"><Tappable parts={hints(result.answer, lesson.vocab)} /></p>}
             </> : <>
               <strong className="block font-display text-2xl font-extrabold leading-tight">
                 {result.verdict === 'typo' ? 'Almost! Check the spelling' : 'Correct answer:'}</strong>
-              <p className="whitespace-pre-line text-lg font-bold leading-snug">{result.answer}</p>
+              <p className="whitespace-pre-line text-lg font-bold leading-snug">
+                {inSlovak || exercise.kind === 'speak' ? <Tappable parts={hints(result.answer, lesson.vocab)} /> : result.answer}</p>
             </>}
           </div>
         </div>}

@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { setSetting, useSetting } from '../settings'
+import { hints } from '../engine/vocab'
 import type { Achievement, Progress, Section } from '../types'
 import { BackupCard } from './Backup'
 import { Bar } from './Bar'
@@ -11,6 +12,7 @@ import { PostcardAlbum, PostcardsPreview } from './Postcards'
 import { Tatras } from './Scenery'
 import { Stork } from './Stork'
 import { StreakCalendar } from './StreakCalendar'
+import { Tappable } from './Tappable'
 
 type Icon = (p: { className?: string }) => ReactNode
 
@@ -37,7 +39,7 @@ function AchievementRow({ item }: { item: Achievement }) {
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline justify-between gap-2">
-          <h3 lang="sk" className="truncate text-xl font-extrabold leading-tight">{item.title}</h3>
+          <h3 className="text-xl font-extrabold leading-tight"><Tappable parts={hints(item.title)} /></h3>
           <span className="shrink-0 text-[15px] font-bold text-soft">
             {Math.min(item.progress, item.goal)}/{item.goal}
           </span>

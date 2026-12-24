@@ -1,107 +1,77 @@
-# Course syllabus (the bible)
+# Why the units are in this order
 
-88 units in 3 sections. The structure is fixed. Content is original Slovak.
-Node legend: `L4 Title` = level with 4 lessons, `⚒️2` = personalized practice (2 lessons), `✳️2` = unit review (2 lessons), `📪` = chest, `🏆` = trophy.
+The outline itself is `src/content/syllabus.ts`: 12 regions, 88 units, 782 lessons, each with its name and its number of lessons. Change it there. This page keeps only the reasons.
 
-## Section 1 — Start with essential phrases and simple grammar concepts
+- **It is a round trip.** The regions follow each other on the map, so the whole route is about 2,400 km. The first outline zigzagged for 6,100 km.
+- **Titles come from the exercises.** Every unit and level has its own name, taken from what is in it.
+- **Unit ids never change**, although `s2u19` is no longer the 19th unit of section 2. Files, drawings, landmarks and saved progress use them.
+- **Every unit runs** level, chest, level, review, trophy. A level has enough lessons to go through all its exercises once, 7 to 10 at a time. `npm test` checks this.
 
-| Unit | Skill | Nodes |
-|---|---|---|
-| s1u1 | Use basic sentences | L4 Start here · L4 Start here · ✳️2 · 📪 · 🏆 |
-| s1u2 | Introduce people | L5 Intros · L5 Intros · ✳️2 · 📪 · 🏆 |
-| s1u3 | Use masculine forms | L4 Men · L4 Men · ✳️2 · 📪 · 🏆 |
-| s1u4 | Use feminine forms | L4 Women · L4 Women · ⚒️2 · 📪 · ✳️2 · 🏆 |
-| s1u5 | Use neuter forms | L4 Children · L4 Children · 📪 · ⚒️2 · ✳️2 · 🏆 |
-| s1u6 | Describe something | L5 What? · 📪 · L5 What? · ⚒️2 · ✳️2 · 📪 · 🏆 |
-| s1u7 | Describe people | L6 Who? · L6 Who? · ⚒️2 · 📪 · ✳️3 · 🏆 |
-| s1u8 | Ask questions | L6 Questions1 · L6 Questions1 · 📪 · ⚒️2 · ✳️3 · 🏆 |
-| s1u9 | Use the plural | L6 Groups · 📪 · L6 Groups · ⚒️2 · ✳️3 · 📪 · 🏆 |
-| s1u10 | Talk about names | L5 Your name? · L5 Your name? · ⚒️2 · 📪 · ✳️2 · 🏆 |
-| s1u11 | Discuss food and drink | L7 Food · L7 Food · 📪 · ⚒️3 · ✳️3 · 🏆 |
-| s1u12 | Talk about animals | L7 Animals · 📪 · L7 Animals · ⚒️3 · ✳️3 · 📪 · 🏆 |
-| s1u13 | Use the accusative | L5 Waiting · L5 Waiting · ⚒️3 · 📪 · ✳️2 · 🏆 |
-| s1u14 | Address people | L5 In/Formal · L5 In/Formal · 📪 · ⚒️3 · ✳️2 · 🏆 |
-| s1u15 | Make inquiries | L6 Questions2 · 📪 · L6 Questions2 · ⚒️3 · ✳️3 · 📪 · 🏆 |
-| s1u16 | Use personal pronouns | L5 You and me · L5 You and me · ⚒️3 · 📪 · ✳️2 · 🏆 |
+| Region | You learn |
+|---|---|
+| 1. Bratislava (7 units) | First sentences, introductions and describing things |
+| 2. The west (9 units) | Questions, food, animals, and when to be formal |
+| 3. The heart of Slovakia (7 units) | Whose, when and where, colors, clothes, numbers and the body |
+| 4. Považie and Kysuce (8 units) | The present tense, days, family, home and countries |
+| 5. Liptov, Orava and Malá Fatra (8 units) | What you want, what you did, places and nature |
+| 6. The High Tatras (9 units) | Can and must, big numbers, months, travel and instructions |
+| 7. Pohronie and Podpoľanie (9 units) | With what and whom, would, jobs, and who said what |
+| 8. Košice and Zemplín (7 units) | Giving, the future, sports, and coming and going |
+| 9. Šariš (5 units) | Wishes, feelings, shopping and restaurants |
+| 10. Spiš and Pieniny (7 units) | Directions, dating, the office and the arts |
+| 11. Horehronie and Gemer (5 units) | Phone calls, transport, school, science and the old days |
+| 12. The way home (7 units) | Idioms, proverbs, big ideas, politics and the news |
 
-## Section 2 — Learn words, phrases, and grammar concepts for basic interactions
+## What must come first
 
-| Unit | Skill | Nodes |
-|---|---|---|
-| s2u1 | Say whose something is | L9 Yours/Mine · L9 Yours/Mine · 📪 · ⚒️3 · ✳️4 · 🏆 |
-| s2u2 | Talk about colors | L4 Colors · 📪 · L4 Colors · ⚒️3 · ✳️2 · 📪 · 🏆 |
-| s2u3 | Use the present tense | L6 Present 1 · L6 Present 1 · ⚒️3 · 📪 · ✳️3 · 🏆 |
-| s2u4 | Talk about family | L9 Family 1 · L9 Family 1 · 📪 · ⚒️3 · ✳️4 · 🏆 |
-| s2u5 | Discuss clothing | L4 Clothing · 📪 · L4 Clothing · ⚒️3 · ✳️2 · 📪 · 🏆 |
-| s2u6 | Use demonstratives | L7 This-That · L7 This-That · ⚒️3 · 📪 · ✳️3 · 🏆 |
-| s2u7 | Say when and where | L9 Adverbs · L9 Adverbs · 📪 · ⚒️3 · ✳️4 · 🏆 |
-| s2u8 | Use basic numbers | L6 Numbers 1 · 📪 · L6 Numbers 1 · ⚒️3 · ✳️3 · 📪 · 🏆 |
-| s2u9 | Join simple sentences | L4 If/When · L4 If/When · ⚒️3 · 📪 · ✳️2 · 🏆 |
-| s2u10 | Use infinitives | L7 Infinitive · L7 Infinitive · 📪 · ⚒️3 · ✳️3 · 🏆 |
-| s2u11 | Describe the household | L6 Household · 📪 · L6 Household · ⚒️3 · ✳️3 · 📪 · 🏆 |
-| s2u12 | Talk about the past | L9 Past 1 · L9 Past 1 · ⚒️3 · 📪 · ✳️4 · 🏆 |
-| s2u13 | Say what's happening | L5 Present 2 · L5 Present 2 · 📪 · ⚒️3 · ✳️2 · 🏆 |
-| s2u14 | Use numbers | L6 Numbers 2 · 📪 · L6 Numbers 2 · ⚒️3 · ✳️3 · 📪 · 🏆 |
-| s2u15 | Describe things | L7 What kind? · L7 What kind? · ⚒️3 · 📪 · ✳️3 · 🏆 |
-| s2u16 | Name days of the week | L4 Days/Week · L4 Days/Week · 📪 · ⚒️3 · ✳️2 · 🏆 |
-| s2u17 | Refer to locations | L7 Places · 📪 · L7 Places · ⚒️3 · ✳️3 · 📪 · 🏆 |
-| s2u18 | Use bigger numbers | L5 Numbers 3 · L5 Numbers 3 · ⚒️3 · 📪 · ✳️2 · 🏆 |
-| s2u19 | Discuss the body | L6 Body · L6 Body · 📪 · ⚒️3 · ✳️3 · 🏆 |
-| s2u20 | Name months | L5 Months · 📪 · L5 Months · ⚒️3 · ✳️2 · 📪 · 🏆 |
-| s2u21 | Use the locative | L9 About... · L9 About... · ⚒️3 · 📪 · ✳️4 · 🏆 |
-| s2u22 | Use ordinal numbers | L5 Ordinals · L5 Ordinals · 📪 · ⚒️3 · ✳️2 · 🏆 |
-| s2u23 | Talk about the past | L6 Past 2 · 📪 · L6 Past 2 · ⚒️3 · ✳️3 · 📪 · 🏆 |
-| s2u24 | Use modal verbs | L4 Modals 1 · L4 Modals 1 · ⚒️3 · 📪 · ✳️2 · 🏆 |
-| s2u25 | Use indefinite words | L4 Indef/Neg · L4 Indef/Neg · 📪 · ⚒️3 · ✳️2 · 🏆 |
-| s2u26 | Discuss family | L6 Family 2 · 📪 · L6 Family 2 · ⚒️3 · ✳️3 · 📪 · 🏆 |
-| s2u27 | Talk about countries | L5 Geography · L5 Geography · ⚒️3 · 📪 · ✳️2 · 🏆 |
-| s2u28 | Discuss skills | L5 Skills · L5 Skills · 📪 · ⚒️3 · ✳️2 · 🏆 |
-| s2u29 | Put events in sequence | L4 After · 📪 · L4 After · ⚒️3 · ✳️2 · 📪 · 🏆 |
-| s2u30 | Use the instrumental | L5 With what? · L5 With what? · ⚒️3 · 📪 · ✳️2 · 🏆 |
-| s2u31 | Say what would happen | L5 Would you? · L5 Would you? · 📪 · ⚒️3 · ✳️2 · 🏆 |
-| s2u32 | Discuss nationalities | L7 Nations · 📪 · L7 Nations · ⚒️3 · ✳️3 · 📪 · 🏆 |
-| s2u33 | Talk about travel | L5 Travel · L5 Travel · ⚒️3 · 📪 · ✳️2 · 🏆 |
-| s2u34 | Say who you're with | L8 With whom? · L8 With whom? · 📪 · ⚒️3 · ✳️4 · 🏆 |
-| s2u35 | Use modal verbs | L4 Modals 2 · 📪 · L4 Modals 2 · ⚒️3 · ✳️2 · 📪 · 🏆 |
-| s2u36 | Discuss past actions | L6 Aspect · L6 Aspect · ⚒️3 · 📪 · ✳️3 · 🏆 |
-| s2u37 | Talk about jobs | L6 Jobs · L6 Jobs · 📪 · ⚒️3 · ✳️3 · 🏆 |
-| s2u38 | Say how long ago | L4 Ago · 📪 · L4 Ago · ⚒️3 · ✳️2 · 📪 · 🏆 |
-| s2u39 | Talk about nature | L6 Nature · L6 Nature · ⚒️3 · 📪 · ✳️3 · 🏆 |
-| s2u40 | Say who said what | L4 Reported · L4 Reported · 📪 · ⚒️3 · ✳️2 · 🏆 |
+These 55 rules keep a lesson from using grammar nobody has explained yet. Check them before you move a unit, and give any word that then comes up too early a place in a match exercise of its new first unit.
 
-## Section 3 — Learn more foundational concepts and sentences for basic conversations
-
-| Unit | Skill | Nodes |
-|---|---|---|
-| s3u1 | Give instructions | L7 Imperative · 📪 · L7 Imperative · ⚒️3 · ✳️3 · 📪 · 🏆 |
-| s3u2 | Talk about the future | L6 Future 1 · L6 Future 1 · ⚒️3 · 📪 · ✳️3 · 🏆 |
-| s3u3 | Use the dative | L7 Giving etc · L7 Giving etc · 📪 · ⚒️3 · ✳️3 · 🏆 |
-| s3u4 | Discuss the future | L6 Future 2 · 📪 · L6 Future 2 · ⚒️3 · ✳️3 · 📪 · 🏆 |
-| s3u5 | Talk about sports | L4 Sports · L4 Sports · ⚒️3 · 📪 · ✳️2 · 🏆 |
-| s3u6 | Discuss communication | L9 Comm · L9 Comm · 📪 · ⚒️3 · ✳️4 · 🏆 |
-| s3u7 | Use possessives | L9 Possess. 2 · 📪 · L9 Possess. 2 · ⚒️3 · ✳️4 · 📪 · 🏆 |
-| s3u8 | Use dative prepositions | L6 To whom? · L6 To whom? · ⚒️3 · 📪 · ✳️3 · 🏆 |
-| s3u9 | Discuss politics | L6 Politics · L6 Politics · 📪 · ⚒️3 · ✳️3 · 🏆 |
-| s3u10 | Use reflexive pronouns | L6 Reflexives · 📪 · L6 Reflexives · ⚒️3 · ✳️3 · 📪 · 🏆 |
-| s3u11 | Use relative pronouns | L4 Relative1 · L4 Relative1 · ⚒️3 · 📪 · ✳️2 · 🏆 |
-| s3u12 | Describe feelings | L4 Feelings · L4 Feelings · 📪 · ⚒️3 · ✳️2 · 🏆 |
-| s3u13 | Talk about directions | L6 Directions · 📪 · L6 Directions · ⚒️3 · ✳️3 · 📪 · 🏆 |
-| s3u14 | Discuss education | L7 Education · L7 Education · ⚒️3 · 📪 · ✳️3 · 🏆 |
-| s3u15 | Use verbs of motion | L8 Movement · L8 Movement · 📪 · ⚒️3 · ✳️4 · 🏆 |
-| s3u16 | Discuss transportation | L9 Transport · 📪 · L9 Transport · ⚒️3 · ✳️4 · 📪 · 🏆 |
-| s3u17 | Order at a restaurant | L7 Restaurant · L7 Restaurant · ⚒️3 · 📪 · ✳️3 · 🏆 |
-| s3u18 | Talk about body parts | L5 Dual · L5 Dual · 📪 · ⚒️3 · ✳️2 · 🏆 |
-| s3u19 | Discuss science | L10 Science · 📪 · L10 Science · ⚒️3 · ✳️5 · 📪 · 🏆 |
-| s3u20 | Talk about romance | L5 Dating · L5 Dating · ⚒️3 · 📪 · ✳️2 · 🏆 |
-| s3u21 | Use passive forms | L4 Passives · L4 Passives · 📪 · ⚒️3 · ✳️2 · 🏆 |
-| s3u22 | Use dative numbers | L4 Numbers 4 · 📪 · L4 Numbers 4 · ⚒️3 · ✳️2 · 📪 · 🏆 |
-| s3u23 | Talk about the office | L4 Office · L4 Office · ⚒️3 · 📪 · ✳️2 · 🏆 |
-| s3u24 | Talk about shopping | L4 Shopping · L4 Shopping · 📪 · ⚒️3 · ✳️2 · 🏆 |
-| s3u25 | Express your wishes | L4 Wishes · 📪 · L4 Wishes · ⚒️3 · ✳️2 · 📪 · 🏆 |
-| s3u26 | Tackle abstract topics | L4 Abstract · L4 Abstract · ⚒️3 · 📪 · ✳️2 · 🏆 |
-| s3u27 | Say what used to be | L4 Used to · L4 Used to · 📪 · ⚒️3 · ✳️2 · 🏆 |
-| s3u28 | Discuss arts | L9 Arts · 📪 · L9 Arts · ⚒️3 · ✳️4 · 📪 · 🏆 |
-| s3u29 | Talk about the news | L4 News · L4 News · ⚒️3 · 📪 · ✳️2 · 🏆 |
-| s3u30 | Use relative pronouns | L8 Relative 2 · L8 Relative 2 · 📪 · ⚒️3 · ✳️4 · 🏆 |
-| s3u31 | Talk like the locals | L8 What the?! · 📪 · L8 What the?! · ⚒️3 · ✳️4 · 📪 · 🏆 |
-| s3u32 | Use common proverbs | L5 Proverbs · L5 Proverbs · ⚒️3 · 📪 · ✳️2 · 🏆 |
+| Unit | Comes after |
+|---|---|
+| Meet someone new (s1u2) | Say hello (s1u1) |
+| My brother, my house (s1u3) | Meet someone new (s1u2) |
+| My sister, my school (s1u4) | My brother, my house (s1u3) |
+| My child, my car (s1u5) | My sister, my school (s1u4) |
+| What is it? (s1u6) | My child, my car (s1u5) |
+| Who is it? (s1u7) | What is it? (s1u6) |
+| Ask politely (s1u15) | Ask away (s1u8) |
+| I see, I have, I want (s1u13) | Eat and drink (s1u11) |
+| He knows her (s1u16) | I see, I have, I want (s1u13) |
+| Pets and farm animals (s1u12) | More than one (s1u9) |
+| Ty or vy? (s1u14) | First name, surname (s1u10) |
+| What color is it? (s2u2) | Whose is it? (s2u1) |
+| Get dressed (s2u5) | What color is it? (s2u2) |
+| Where does it hurt? (s2u19) | What color is it? (s2u2) |
+| First, second, third (s2u22) | Count to twenty (s2u8) |
+| Monday to Sunday (s2u16) | Count to twenty (s2u8) |
+| This is my family (s2u4) | Whose is it? (s2u1), I read, you write (s2u3) |
+| This one or that one (s2u6) | I read, you write (s2u3) |
+| Aunts, uncles, cousins (s2u26) | This is my family (s2u4) |
+| I want to sleep (s2u10) | I read, you write (s2u3) |
+| What did you do yesterday? (s2u12) | I want to sleep (s2u10) |
+| Right now (s2u13) | I read, you write (s2u3) |
+| Someone or nobody (s2u25) | What did you do yesterday? (s2u12) |
+| Mountains, forests, lakes (s2u39) | What did you do yesterday? (s2u12) |
+| First this, then that (s2u29) | What did you do yesterday? (s2u12) |
+| Can I? Must I? (s2u24) | I want to sleep (s2u10) |
+| You should rest (s2u35) | Can I? Must I? (s2u24) |
+| Count to a hundred (s2u14) | Count to twenty (s2u8) |
+| Twelve months (s2u20) | Count to a hundred (s2u14) |
+| In, on and about (s2u21) | Around town (s2u17) |
+| Count to ten thousand (s2u18) | Count to a hundred (s2u14) |
+| Who speaks Slovak? (s2u32) | Around Europe (s2u27) |
+| Come here, sit down (s3u1) | Count to a hundred (s2u14), Count to ten thousand (s2u18), Twelve months (s2u20), In, on and about (s2u21), Can I? Must I? (s2u24), Who speaks Slovak? (s2u32), Pack your suitcase (s2u33), You should rest (s2u35) |
+| What didn't happen (s2u23) | What did you do yesterday? (s2u12) |
+| What would you like? (s2u31) | What did you do yesterday? (s2u12) |
+| Did you finish it? (s2u36) | What didn't happen (s2u23) |
+| A year ago (s2u38) | What did you do yesterday? (s2u12) |
+| He said, she asked (s2u40) | Did you finish it? (s2u36) |
+| Come with me (s2u34) | With milk and sugar (s2u30) |
+| Give it to me (s3u3) | Come here, sit down (s3u1) |
+| I'll do it (s3u4) | What will you do tomorrow? (s3u2) |
+| To the doctor, to Grandma's (s3u8) | Give it to me (s3u3) |
+| From eight to five (s3u22) | Give it to me (s3u3) |
+| Catch the train (s3u16) | Come and go (s3u15) |
+| Slovak proverbs (s3u32) | Sound like a Slovak (s3u31) |
+| The house I live in (s3u30) | Who, which, that (s3u11) |
+| What happened? (s3u29) | Who gets your vote? (s3u9) |

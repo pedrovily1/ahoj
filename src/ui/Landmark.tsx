@@ -1,6 +1,8 @@
 import { landmarks } from '../content/landmarks'
 import { speak } from '../engine'
+import { hints } from '../engine/vocab'
 import { SpeakerIcon } from './Icons'
+import { Tappable } from './Tappable'
 
 /** Drawing for a unit. Static file, so 88 drawings never enter the bundle. */
 export function LandmarkArt({ unitId, className = '' }: { unitId: string; className?: string }) {
@@ -33,7 +35,7 @@ export function LandmarkFigure({ unitId }: { unitId: string }) {
             <SpeakerIcon />
           </button>
           <div className="min-w-0">
-            <h3 lang="sk" className="font-display text-2xl font-extrabold leading-tight">{sk}</h3>
+            <h3 className="font-display text-2xl font-extrabold leading-tight"><Tappable parts={hints(sk)} /></h3>
             <p className="font-bold leading-snug">{en}</p>
           </div>
         </div>

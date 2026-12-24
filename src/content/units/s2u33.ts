@@ -73,7 +73,7 @@ const unit: UnitContent = {
     ],
     [
       { kind: 'match', pairs: [['Kam?', 'Where to?'], ['Odkiaľ?', 'Where from?'], ['do', 'to (a place)'], ['z / zo', 'from']] },
-      { kind: 'match', pairs: [['ísť na dovolenku', 'to go on holiday'], ['byť na dovolenke', 'to be on holiday'], ['letieť', 'to fly'], ['zbaliť si kufor', 'to pack a suitcase']] },
+      { kind: 'match', pairs: [['ísť na dovolenku', 'to go on holiday'], ['byť na dovolenke', 'to be on holiday'], ['letieť', 'to fly'], ['zbaliť si kufor', 'to pack a suitcase'], ['cestoval som', 'I travelled (a man)']] },
       { kind: 'match', pairs: [['spiatočný lístok', 'return ticket'], ['jednosmerný lístok', 'one-way ticket'], ['nástupište', 'platform'], ['meškať', 'to be late']] },
       { kind: 'choice', prompt: 'Fill in: "Kam ___ na dovolenku?" (Where are you going on holiday? informal)', choices: ['ideš', 'idem', 'ide'], answer: 0 },
       { kind: 'choice', prompt: 'Fill in: "Vraciam sa ___ Londýna." (I am coming back from London.)', choices: ['z', 'do', 'na'], answer: 0 },

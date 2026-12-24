@@ -1,10 +1,13 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
 import { speak } from '../engine'
+import { unitPool } from '../course'
+import { buildVocab, hints, mixedHints } from '../engine/vocab'
 import type { Unit } from '../types'
 import { bigKey } from './colors'
 import { ExerciseList } from './ExerciseList'
 import { CloseIcon, SpeakerIcon } from './Icons'
 import { LandmarkFigure } from './Landmark'
+import { Tappable } from './Tappable'
 
 interface GuidebookDialogProps {
   unit: Unit
@@ -21,6 +24,7 @@ const FOCUSABLE_SELECTOR =
 export function GuidebookDialog({ unit, dev, sectionTitle, unitNumber, colors, onClose }: GuidebookDialogProps) {
   const dialogRef = useRef<HTMLDivElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
+  const vocab = buildVocab(unitPool(unit))
 
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null
@@ -86,7 +90,7 @@ export function GuidebookDialog({ unit, dev, sectionTitle, unitNumber, colors, o
             <p className="text-[17px] font-bold">
               {sectionTitle}, unit {unitNumber}
             </p>
-            <h2 id="guidebook-title" className="text-balance text-3xl font-extrabold leading-tight">{unit.title}</h2>
+            <h2 id="guidebook-title" className="text-balance text-3xl font-extrabold leading-tight"><Tappable parts={mixedHints(unit.title, vocab)} /></h2>
           </div>
         </div>
 
@@ -119,7 +123,7 @@ export function GuidebookDialog({ unit, dev, sectionTitle, unitNumber, colors, o
                         <SpeakerIcon />
                       </button>
                       <div className="min-w-0">
-                        <p lang="sk" className="font-display text-xl font-bold leading-tight">{tip.sk}</p>
+                        <p className="font-display text-xl font-bold leading-tight"><Tappable parts={hints(tip.sk, vocab)} /></p>
                         <p className="text-base font-semibold leading-snug">{tip.en}</p>
                       </div>
                     </div>
@@ -134,8 +138,8 @@ export function GuidebookDialog({ unit, dev, sectionTitle, unitNumber, colors, o
               <h3 id="guidebook-tips-heading" className="text-2xl font-extrabold">Grammar tips</h3>
               {unit.tips.map((sec, idx) => (
                 <article key={`${sec.title}-${idx}`} className="space-y-3 border-l-4 border-(--c) pl-4">
-                  <h4 className="font-display text-xl font-bold leading-tight">{sec.title}</h4>
-                  <p className="text-base font-medium leading-relaxed">{sec.text}</p>
+                  <h4 className="font-display text-xl font-bold leading-tight"><Tappable parts={mixedHints(sec.title, vocab)} /></h4>
+                  <p className="text-base font-medium leading-relaxed"><Tappable parts={mixedHints(sec.text, vocab)} /></p>
 
                   {sec.table && (
                     <div className="overflow-x-auto rounded-2xl border-2 border-(--c)">
@@ -143,7 +147,7 @@ export function GuidebookDialog({ unit, dev, sectionTitle, unitNumber, colors, o
                         <thead className="bg-(--c) font-display text-lg text-white">
                           <tr>
                             {sec.table.head.map((col, c) => (
-                              <th key={c} scope="col" className="px-3 py-1.5 font-bold">{col}</th>
+                              <th key={c} scope="col" className="px-3 py-1.5 font-bold"><Tappable parts={mixedHints(col, vocab)} /></th>
                             ))}
                           </tr>
                         </thead>
@@ -151,7 +155,7 @@ export function GuidebookDialog({ unit, dev, sectionTitle, unitNumber, colors, o
                           {sec.table.rows.map((row, r) => (
                             <tr key={r} className="odd:bg-[color-mix(in_srgb,var(--c)_9%,white)]">
                               {row.map((cell, c) => (
-                                <td key={c} className={`px-3 py-2 ${c === 0 ? 'font-extrabold' : 'font-semibold'}`}>{cell}</td>
+                                <td key={c} className={`px-3 py-2 ${c === 0 ? 'font-extrabold' : 'font-semibold'}`}><Tappable parts={mixedHints(cell, vocab)} /></td>
                               ))}
                             </tr>
                           ))}
@@ -171,7 +175,7 @@ export function GuidebookDialog({ unit, dev, sectionTitle, unitNumber, colors, o
                         <SpeakerIcon />
                       </button>
                       <div className="min-w-0">
-                        <p lang="sk" className="font-extrabold leading-snug">{ex.sk}</p>
+                        <p className="font-extrabold leading-snug"><Tappable parts={hints(ex.sk, vocab)} /></p>
                         <p className="font-medium leading-snug text-soft">{ex.en}</p>
                       </div>
                     </div>

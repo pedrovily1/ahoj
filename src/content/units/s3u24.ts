@@ -50,7 +50,7 @@ const unit: UnitContent = {
   ],
   levels: [
     [
-      { kind: 'match', pairs: [['obchod', 'shop'], ['pokladnica', 'checkout'], ['košík', 'basket'], ['taška', 'bag'], ['zákazník', 'customer']] },
+      { kind: 'match', pairs: [['obchod', 'shop'], ['pokladnica', 'checkout'], ['košík', 'basket'], ['o deviatej', "at nine o'clock"], ['zákazník', 'customer']] },
       { kind: 'match', pairs: [['veľkosť', 'size'], ['cena', 'price'], ['zľava', 'discount'], ['kabínka', 'fitting room'], ['hotovosť', 'cash']] },
       { kind: 'match', pairs: [['tričko', 'T-shirt'], ['sveter', 'sweater'], ['nohavice', 'trousers'], ['topánky', 'shoes'], ['bunda', 'jacket']] },
       { kind: 'choice', prompt: 'Complete: "Môžem si to ___?" (Can I try it on?)', choices: ['vyskúšať', 'vyskúšam', 'vyskúšal'], answer: 0 },
@@ -81,7 +81,7 @@ const unit: UnitContent = {
     [
       { kind: 'match', pairs: [['kilo jabĺk', 'a kilo of apples'], ['liter mlieka', 'a litre of milk'], ['fľaša vody', 'a bottle of water'], ['kúsok syra', 'a piece of cheese'], ['balík ryže', 'a packet of rice']] },
       { kind: 'match', pairs: [['väčší', 'bigger'], ['menší', 'smaller'], ['lepší', 'better'], ['lacnejší', 'cheaper'], ['drahší', 'more expensive']] },
-      { kind: 'match', pairs: [['predať', 'to sell'], ['kúpiť', 'to buy'], ['vrátiť', 'to return'], ['vymeniť', 'to exchange'], ['šetriť', 'to save']] },
+      { kind: 'match', pairs: [['predať', 'to sell'], ['potrebujeme', 'we need'], ['vrátiť', 'to return'], ['vymeniť', 'to exchange'], ['šetriť', 'to save']] },
       { kind: 'choice', prompt: 'Complete: "Kilo ___, prosím." (of potatoes)', choices: ['zemiakov', 'zemiaky', 'zemiakom'], answer: 0 },
       { kind: 'choice', prompt: 'Complete: "Fľaša ___, prosím." (of wine)', choices: ['vína', 'víno', 'vínom'], answer: 0 },
       { kind: 'choice', prompt: 'Complete: "Máte niečo ___?" (cheaper)', choices: ['lacnejšie', 'lacný', 'najlacnejší'], answer: 0 },

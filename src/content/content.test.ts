@@ -1,9 +1,10 @@
-import { describe, expect, it } from 'vitest'
+import { beforeAll, describe, expect, it } from 'vitest'
 import { slotIds, unitsBefore } from '../course'
-import { loadUnit, sections } from './index'
+import { loadUnit, meaningOf, sections } from './index'
 import { grade } from '../engine/check'
 import { buildLesson } from '../engine/session'
 import { buildTiles } from '../engine/tiles'
+import { buildVocab, hints, isSlovak, mixedHints } from '../engine/vocab'
 import { landmarks } from './landmarks'
 import { syllabus } from './syllabus'
 import type { UnitContent } from './unitContent'
@@ -13,6 +14,8 @@ const files = import.meta.glob<{ default: UnitContent }>('./units/*.ts', { eager
 const content = Object.fromEntries(Object.entries(files).map(([path, mod]) => [path.slice(8, -3), mod.default]))
 const units = sections.flatMap((s) => s.units)
 const specIds = new Set(syllabus.flatMap((s) => s.units.map((u) => u.id)))
+
+beforeAll(() => loadUnit('s1u1')) // brings the dictionary
 
 describe('syllabus', () => {
   it('has 12 regions and 88 units, all with their own names', () => {
@@ -98,6 +101,29 @@ describe.each(units.filter((u) => u.ready).map((u) => [u.id, u] as const))('unit
       expect(new Set(lessons.flat())).toEqual(new Set(c.levels[i]))
       for (const l of lessons) expect(l.length >= 7 && l.length <= 10, `${level.title}: change its number of lessons in syllabus.ts`).toBe(true)
     })
+  })
+
+  it('has a meaning in words.ts for every Slovak word', () => {
+    const vocab = buildVocab(c.levels.flat())
+    const sk = [
+      landmarks[id].sk,
+      ...c.guidebook.map((g) => g.sk),
+      ...(c.tips ?? []).flatMap((t) => t.examples?.map((x) => x.sk) ?? []),
+      ...c.levels.flat().flatMap((e) => e.kind === 'match' ? e.pairs.map(([word]) => word)
+        : e.kind === 'choice' ? (isSlovak(e.choices, vocab) && !/[-+(]/.test(e.choices.join()) ? e.choices : []) // not "-om", "v (in)"
+        : e.kind === 'translate' && e.from === 'sk' ? [e.prompt] : e.kind === 'speak' ? [] : e.answers),
+    ]
+    expect(sk.flatMap((text) => hints(text)).filter((h) => !h.en && /\p{L}/u.test(h.text)).map((h) => h.text)).toEqual([])
+  })
+
+  it('shows questions and tips word for word, with their Slovak words tappable', () => {
+    const prompts = c.levels.flat().flatMap((e) => e.kind === 'choice' ? [e.prompt] : [])
+    for (const text of [...prompts, ...(c.tips ?? []).map((t) => t.text)]) {
+      const parts = mixedHints(text)
+      expect(parts.map((p, i) => (i > 0 && !p.plain && !parts[i - 1].plain ? ' ' : '') + p.text).join('')).toBe(text)
+      const missed = parts.filter((p) => p.plain && /^\p{L}*[äčďĺľňôŕšťžáíóúý]\p{L}+$/u.test(p.text) && !meaningOf(p.text.toLowerCase())).map((p) => p.text) // surnames stay plain
+      expect(missed, text).toEqual([])
+    }
   })
 
   it('can be answered with word tiles', () => {

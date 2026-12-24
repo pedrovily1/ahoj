@@ -75,7 +75,7 @@ const unit: UnitContent = {
       { kind: 'choice', prompt: 'Chcem ___ učiť. (study)', choices: ['sa', 'som', 'ste'], answer: 0 },
       { kind: 'choice', prompt: 'Which means “You mustn’t go” (informal, singular)?', choices: ['Nesmieš ísť.', 'Musíš ísť.', 'Smieš ísť.'], answer: 0 },
       { kind: 'match', pairs: [['smiem', 'I may'], ['smieš', 'you may'], ['smie', 'he may'], ['smieme', 'we may'], ['smú', 'they may']] },
-      { kind: 'match', pairs: [['nemôžem', 'I can’t'], ['nechceme', 'we don’t want to'], ['nesmú', 'they aren’t allowed to'], ['musíte', 'you have to']] },
+      { kind: 'match', pairs: [['nemôžem', 'I can’t'], ['nechceme', 'we don’t want to'], ['nesmú', 'they aren’t allowed to'], ['musíte', 'you have to'], ['vrátiť sa', 'to go back']] },
       { kind: 'listen', sk: 'Smiem tu sedieť?', answers: ['Smiem tu sedieť?'] },
       { kind: 'listen', sk: 'Prečo nemôžeš prísť?', answers: ['Prečo nemôžeš prísť?'] },
       { kind: 'listen', sk: 'Musíme sa učiť.', answers: ['Musíme sa učiť.'] },

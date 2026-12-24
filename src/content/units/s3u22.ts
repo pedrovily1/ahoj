@@ -49,7 +49,7 @@ const unit: UnitContent = {
   ],
   levels: [
     [
-      { kind: 'match', pairs: [['dvom deťom', 'to two children'], ['trom sestrám', 'to three sisters'], ['štyrom ľuďom', 'to four people'], ['piatim študentom', 'to five students']] },
+      { kind: 'match', pairs: [['dvom deťom', 'to two children'], ['trom sestrám', 'to three sisters'], ['štyrom ľuďom', 'to four people'], ['piatim študentom', 'to five students'], ['do druhej', "until two o'clock"]] },
       { kind: 'match', pairs: [['dvom', 'to two'], ['trom', 'to three'], ['štyrom', 'to four'], ['piatim', 'to five'], ['desiatim', 'to ten']] },
       { kind: 'match', pairs: [['od jednej', "from one o'clock"], ['do tretej', "until three o'clock"], ['po piatej', "after five o'clock"], ['pred siedmou', "before seven o'clock"], ['o deviatej', "at nine o'clock"]] },
       { kind: 'choice', prompt: 'Complete: "Pomáham ___ deťom." (two)', choices: ['dvom', 'dve', 'dvoch'], answer: 0 },

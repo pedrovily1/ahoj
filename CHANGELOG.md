@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.4.0 (2026-12-24)
+
+The course is now a round trip through Slovakia, and you can tap any Slovak word to see what it means.
+
+**Your progress carries over.** Finished units stay finished, and XP, streak and gems do not change. The units have a new order, so your next lesson may be in a unit you have not seen yet.
+
+- Every Slovak word can be tapped: in questions, answers, guidebooks and grammar tips, before and after you check. Answer options show their meaning once you have checked, so they don't give the answer away
+- Twelve regions with their own titles, from Bratislava through the Tatras to the east and back
+- Journey map: the places you have visited, your route and your next stop
+- About half as many lessons. Each one brings new exercises, so a level covers everything once instead of repeating at random
+- Reviews start with your latest mistakes
+- After a correct answer in Slovak, the sentence stays on screen so you can look at it
+
 ## 0.3.0 (2026-12-24)
 
 Section 3 is here, so the whole course of 88 units is playable. Ahoj now works without internet and keeps your progress safer.

@@ -34,7 +34,7 @@ const unit: UnitContent = {
       text: 'Use s (or so before s/z/š/ž) for "with" ingredients or companions (s mliekom, so syrom). Do NOT use s for tools or means of transport — just use the instrumental noun by itself (vlakom, perom).',
       examples: [
         { sk: 'Káva s mliekom a cukrom.', en: 'Coffee with milk and sugar.' },
-        { sk: 'Idem autobusom. (not s autobusom)', en: 'I go by bus.' },
+        { sk: 'Idem autobusom.', en: 'I go by bus. (not "s autobusom")' },
       ],
     },
   ],

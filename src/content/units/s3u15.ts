@@ -54,7 +54,7 @@ const unit: UnitContent = {
     [
       { kind: 'match', pairs: [['idem', 'I am going (now)'], ['chodím', 'I go (regularly)'], ['bežím', 'I am running (now)'], ['behám', 'I run (regularly)']] },
       { kind: 'match', pairs: [['letieť', 'to fly (one trip)'], ['lietať', 'to fly (often)'], ['niesť', 'to carry (now)'], ['nosiť', 'to carry, wear (often)']] },
-      { kind: 'match', pairs: [['idem pešo', 'I am going on foot'], ['idem autom', 'I am going by car'], ['chodím do práce', 'I go to work'], ['chodím plávať', 'I go swimming']] },
+      { kind: 'match', pairs: [['idem pešo', 'I am going on foot'], ['idem autom', 'I am going by car'], ['chodím do práce', 'I go to work'], ['chodím plávať', 'I go swimming'], ['unavená', 'tired (a woman)']] },
       { kind: 'match', pairs: [['vždy', 'always'], ['zvyčajne', 'usually'], ['často', 'often'], ['práve teraz', 'right now'], ['zriedka', 'rarely']] },
       { kind: 'choice', prompt: 'Complete: "Každý deň ___ do práce autobusom."', choices: ['chodím', 'idem', 'prídem'], answer: 0 },
       { kind: 'choice', prompt: 'Complete: "Práve teraz ___ do obchodu."', choices: ['idem', 'chodím', 'chodiť'], answer: 0 },

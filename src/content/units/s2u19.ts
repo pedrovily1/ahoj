@@ -64,9 +64,9 @@ const unit: UnitContent = {
       { kind: 'listen', sk: 'Pes má veľké uši.', answers: ['Pes má veľké uši.'] },
     ],
     [
-      { kind: 'match', pairs: [['Bolí ma hlava.', 'I have a headache.'], ['Bolí ma zub.', 'I have a toothache.'], ['Bolí ma brucho.', 'I have a stomach ache.'], ['Bolí ma hrdlo.', 'I have a sore throat.']] },
+      { kind: 'match', pairs: [['Bolí ma hlava.', 'I have a headache.'], ['Bolí ma zub.', 'I have a toothache.'], ['Bolí ma brucho.', 'I have a stomach ache.'], ['Bolí ma hrdlo.', 'I have a sore throat.'], ['Idem k lekárovi.', 'I am going to the doctor.']] },
       { kind: 'match', pairs: [['brucho', 'belly, stomach'], ['chrbát', 'back'], ['hrdlo', 'throat'], ['prst', 'finger'], ['srdce', 'heart']] },
-      { kind: 'match', pairs: [['lekár', 'doctor'], ['chorý', 'ill'], ['zdravý', 'healthy'], ['bolí', 'hurts']] },
+      { kind: 'match', pairs: [['lekár', 'doctor'], ['chorý', 'ill'], ['zdravý', 'healthy'], ['bolí', 'hurts'], ['lebo', 'because']] },
       { kind: 'choice', prompt: 'Complete: "___ ma hlava." (I have a headache.)', choices: ['Bolí', 'Bolia', 'Bolím'], answer: 0 },
       { kind: 'choice', prompt: 'Complete: "___ ma nohy." (My legs hurt.)', choices: ['Bolia', 'Bolí', 'Bolím'], answer: 0 },
       { kind: 'choice', prompt: 'Complete: "Bolí ___ chrbát." (His back hurts.)', choices: ['ho', 'ju', 'ma'], answer: 0 },

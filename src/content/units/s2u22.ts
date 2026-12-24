@@ -84,6 +84,7 @@ const unit: UnitContent = {
       { kind: 'choice', prompt: 'Kedy máš narodeniny? Druhého ___. (January)', choices: ['januára', 'január', 'januári'], answer: 0 },
       { kind: 'match', pairs: [['jedenásty', 'eleventh'], ['dvanásty', 'twelfth'], ['trinásty', 'thirteenth'], ['štrnásty', 'fourteenth'], ['pätnásty', 'fifteenth']] },
       { kind: 'match', pairs: [['šestnásty', 'sixteenth'], ['sedemnásty', 'seventeenth'], ['osemnásty', 'eighteenth'], ['devätnásty', 'nineteenth'], ['dvadsiaty', 'twentieth']] },
+      { kind: 'match', pairs: [['poschodie', 'floor'], ['prízemie', 'ground floor'], ['narodeniny', 'birthday'], ['kuchyňa', 'kitchen']] },
       { kind: 'listen', sk: 'Bývam na druhom poschodí.', answers: ['Bývam na druhom poschodí.'] },
       { kind: 'listen', sk: 'Narodeniny mám tretieho apríla.', answers: ['Narodeniny mám tretieho apríla.'] },
       { kind: 'listen', sk: 'Na prvom poschodí je kuchyňa.', answers: ['Na prvom poschodí je kuchyňa.'] },

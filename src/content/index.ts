@@ -25,10 +25,16 @@ function buildUnit(spec: UnitSpec, c: UnitContent | undefined): Unit {
 /** The whole course without exercises, descriptions or guidebooks: enough to draw the path and track progress. */
 export const sections: Section[] = syllabus.map((s) => ({ ...s, units: s.units.map((u) => buildUnit(u, undefined)) }))
 
+let words: Record<string, string> = {}
+/** What a Slovak word form means, once the first unit has been loaded: the course dictionary comes with it. */
+export const meaningOf = (word: string): string | undefined => words[word]
+
 /** One unit with everything in it. Rejects when the download fails. */
 export async function loadUnit(id: string): Promise<Unit> {
   const spec = syllabus.flatMap((s) => s.units).find((u) => u.id === id)
   const load = file(id)
   if (!spec || !load) throw new Error(`No content for unit ${id}`)
-  return buildUnit(spec, (await load()).default)
+  const [content, dictionary] = await Promise.all([load(), import('./words')])
+  words = dictionary.words
+  return buildUnit(spec, content.default)
 }

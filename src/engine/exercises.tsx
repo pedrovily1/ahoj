@@ -4,11 +4,12 @@ import { getSetting, setSetting } from '../settings'
 import { paint } from '../ui/colors'
 import { MicIcon, SnailIcon, SpeakerIcon } from '../ui/Icons'
 import { StorkSays } from '../ui/Stork'
+import { Tappable } from '../ui/Tappable'
 import { shuffle } from './session'
 import { play } from './sounds'
 import { hush, recognise, saidIt, speak } from './speech'
 import { buildTiles } from './tiles'
-import { hints, isSlovak } from './vocab'
+import { hints, isSlovak, mixedHints } from './vocab'
 
 type Kind<K extends Exercise['kind']> = Extract<Exercise, { kind: K }>
 type TextProps = { value: string; onChange(value: string): void; keyboard: boolean; toggle(): void }
@@ -17,59 +18,66 @@ const heading = 'text-[26px] font-extrabold leading-tight'
 const card = 'tile min-h-14 rounded-2xl px-4 py-3 text-lg font-bold leading-snug'
 const quiet = 'self-center rounded-xl px-3 py-1 font-display text-lg font-bold text-sky-deep'
 
-/** A Slovak sentence that plays when it appears. Tap a word to hear it and see its meaning. */
+/** A Slovak sentence that plays when it appears. */
 function SlovakPrompt({ sk, vocab }: { sk: string; vocab: Vocab }) {
-  const [open, setOpen] = useState<{ text: string; en?: string } | null>(null)
   useEffect(() => {
     speak(sk)
     return hush
   }, [sk])
   return (
-    <>
-      <div className="flex items-start gap-2">
-        <button type="button" aria-label="Listen" onClick={() => speak(sk)} className="shrink-0 text-sky">
-          <SpeakerIcon className="h-8 w-8" />
-        </button>
-        <p lang="sk" className="text-xl font-bold leading-relaxed">
-          {hints(sk, vocab).map((part, i) => (
-            <span key={i}>
-              {i > 0 && ' '}
-              <button
-                type="button"
-                onClick={() => { speak(part.text); setOpen(part) }}
-                className={`font-bold ${part.en ? 'border-b-3 border-dotted border-[#9fb4c5]' : ''}`}
-              >{part.text}</button>
-            </span>
-          ))}
-        </p>
-      </div>
-      <p role="status" className="text-base font-semibold leading-snug text-soft">{open?.en && `${open.text.replace(/[.,!?]+$/, '')} = ${open.en}`}</p>
-    </>
+    <div className="flex items-start gap-2">
+      <button type="button" aria-label="Listen" onClick={() => speak(sk)} className="shrink-0 text-sky">
+        <SpeakerIcon className="h-8 w-8" />
+      </button>
+      <p className="text-xl font-bold leading-relaxed"><Tappable parts={hints(sk, vocab)} /></p>
+    </div>
   )
 }
 
-export function Choice({ exercise, vocab, selected, pick }: {
-  exercise: Kind<'choice'>; vocab: Vocab; selected: number; pick(index: number): void
+/** What the exercise asks, said by the stork. Its Slovak words can be tapped before and after the answer is checked. */
+export function Prompt({ exercise, vocab }: { exercise: Kind<'choice' | 'translate' | 'speak'>; vocab: Vocab }) {
+  const says = {
+    choice: 'Pick the right answer',
+    speak: 'Say this in Slovak',
+    translate: `Translate into ${exercise.kind === 'translate' && exercise.from === 'en' ? 'Slovak' : 'English'}`,
+  }
+  return <>
+    <h2 className={heading}>{says[exercise.kind]}</h2>
+    <StorkSays className="h-36">
+      {exercise.kind === 'choice' && <p className="text-xl font-bold leading-snug"><Tappable parts={mixedHints(exercise.prompt, vocab)} /></p>}
+      {exercise.kind === 'translate' && (exercise.from === 'sk'
+        ? <SlovakPrompt sk={exercise.prompt} vocab={vocab} />
+        : <p className="text-xl font-bold leading-snug" lang="en">{exercise.prompt}</p>)}
+      {exercise.kind === 'speak' && <>
+        <SlovakPrompt sk={exercise.sk} vocab={vocab} />
+        <p className="mt-1 text-base font-semibold leading-snug text-soft">{exercise.en}</p>
+      </>}
+    </StorkSays>
+  </>
+}
+
+/** Once the answer is checked, Slovak options show their meanings on tap; before that it would give the answer away. */
+export function Choice({ exercise, vocab, selected, pick, checked }: {
+  exercise: Kind<'choice'>; vocab: Vocab; selected: number; pick(index: number): void; checked: boolean
 }) {
   // Shuffled display order, so the answer's position in the content is never a tell.
   const [order] = useState(() => shuffle(exercise.choices.map((_, i) => i)))
   const spoken = isSlovak(exercise.choices, vocab)
-  return <>
-    <h2 className={heading}>Pick the right answer</h2>
-    <StorkSays className="h-36"><p className="text-xl font-bold leading-snug">{exercise.prompt}</p></StorkSays>
-    <div className="mt-auto grid gap-3">
-      {order.map(i =>
-        <button key={i} type="button" lang={spoken ? 'sk' : undefined} className={card} aria-pressed={selected === i}
-          onClick={() => {
-            pick(i)
-            if (spoken) speak(exercise.choices[i])
-          }}>{exercise.choices[i]}</button>)}
-    </div>
-  </>
+  return <div className="mt-auto grid gap-3">
+    {order.map(i => checked && spoken
+      ? <p key={i} className={`${card} text-center ${selected === i ? 'border-[#7cc2fb]! bg-[#e2f2ff]! text-[#0b5c9f]' : ''}`}>
+        <Tappable parts={hints(exercise.choices[i], vocab)} />
+      </p>
+      : <button key={i} type="button" lang={spoken ? 'sk' : undefined} className={card} aria-pressed={selected === i} disabled={checked}
+        onClick={() => {
+          pick(i)
+          if (spoken) speak(exercise.choices[i])
+        }}>{exercise.choices[i]}</button>)}
+  </div>
 }
 
 /** The answer in word tiles, or typed. Slovak tiles speak when tapped. */
-function Written({ exercise, lesson, keyboard, toggle, value, onChange }: TextProps & {
+export function Written({ exercise, lesson, keyboard, toggle, value, onChange }: TextProps & {
   exercise: Kind<'translate' | 'listen'>; lesson: Lesson
 }) {
   const lang = exercise.kind === 'listen' || exercise.from === 'en' ? 'sk' : 'en'
@@ -117,18 +125,6 @@ function Written({ exercise, lesson, keyboard, toggle, value, onChange }: TextPr
   </>
 }
 
-export function Translate({ exercise, lesson, ...text }: TextProps & { exercise: Kind<'translate'>; lesson: Lesson }) {
-  return <>
-    <h2 className={heading}>Translate into {exercise.from === 'en' ? 'Slovak' : 'English'}</h2>
-    <StorkSays className="h-36">
-      {exercise.from === 'sk'
-        ? <SlovakPrompt sk={exercise.prompt} vocab={lesson.vocab} />
-        : <p className="text-xl font-bold leading-snug" lang="en">{exercise.prompt}</p>}
-    </StorkSays>
-    <Written exercise={exercise} lesson={lesson} {...text} />
-  </>
-}
-
 export function Listen({ exercise, lesson, cannot, ...text }: TextProps & {
   exercise: Kind<'listen'>; lesson: Lesson; cannot(): void
 }) {
@@ -152,8 +148,8 @@ export function Listen({ exercise, lesson, cannot, ...text }: TextProps & {
 
 const TRIES = 3
 
-export function Speak({ exercise, vocab, cannot, onDone }: {
-  exercise: Kind<'speak'>; vocab: Vocab; cannot(): void; onDone(right: boolean): void
+export function Speak({ exercise, cannot, onDone }: {
+  exercise: Kind<'speak'>; cannot(): void; onDone(right: boolean): void
 }) {
   const [explained, setExplained] = useState(() => getSetting('micNote'))
   const [state, setState] = useState<'idle' | 'listening' | 'again' | 'broken'>('idle')
@@ -177,11 +173,6 @@ export function Speak({ exercise, vocab, cannot, onDone }: {
   }
 
   return <>
-    <h2 className={heading}>Say this in Slovak</h2>
-    <StorkSays className="h-36">
-      <SlovakPrompt sk={exercise.sk} vocab={vocab} />
-      <p className="mt-1 text-base font-semibold leading-snug text-soft">{exercise.en}</p>
-    </StorkSays>
     <div className="my-auto flex flex-col items-center gap-4 text-center">
       {!explained ? <>
         <p className="text-base font-semibold leading-relaxed">

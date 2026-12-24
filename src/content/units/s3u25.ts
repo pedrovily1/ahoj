@@ -85,9 +85,9 @@ const unit: UnitContent = {
       { kind: 'listen', sk: 'Želám vám pekný deň.', answers: ['Želám vám pekný deň.'] },
     ],
     [
-      { kind: 'match', pairs: [['chcem, aby si prišiel', 'I want you to come'], ['chcem, aby prišla', 'I want her to come'], ['chcem, aby sme išli', 'I want us to go'], ['chcem, aby to videli', 'I want them to see it']] },
-      { kind: 'match', pairs: [['nech', 'may, let'], ['kiež by', 'if only, I wish'], ['aby', 'so that, that (after want)'], ['keby', 'if (imagined)']] },
-      { kind: 'match', pairs: [['sen', 'dream'], ['želanie', 'wish'], ['budúcnosť', 'future'], ['nádej', 'hope'], ['darček', 'present']] },
+      { kind: 'match', pairs: [['chcem, aby si prišiel', 'I want you to come'], ['chcem, aby prišla', 'I want her to come'], ['chcem, aby sme išli', 'I want us to go'], ['chcem, aby to videli', 'I want them to see it'], ['Zatvor oči.', 'Close your eyes.']] },
+      { kind: 'match', pairs: [['nech', 'may, let'], ['kiež by', 'if only, I wish'], ['aby', 'so that, that (after want)'], ['keby', 'if (imagined)'], ['študovať medicínu', 'to study medicine']] },
+      { kind: 'match', pairs: [['sen', 'dream'], ['želanie', 'wish'], ['budúcnosť', 'future'], ['nádej', 'hope'], ['pravda', 'truth']] },
       { kind: 'choice', prompt: 'Complete: "Chcem, ___ si prišiel." (I want you to come)', choices: ['aby', 'že', 'či'], answer: 0 },
       { kind: 'choice', prompt: 'Complete: "Mama chce, aby som ___." (Mum wants me to clean up, a woman)', choices: ['upratala', 'upraceš', 'upratať'], answer: 0 },
       { kind: 'choice', prompt: 'Complete: "___ by som mal viac času!" (I wish)', choices: ['Kiež', 'Nech', 'Aby'], answer: 0 },

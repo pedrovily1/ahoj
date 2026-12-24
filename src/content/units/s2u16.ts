@@ -70,7 +70,7 @@ const unit: UnitContent = {
     ],
     [
       { kind: 'match', pairs: [['v pondelok', 'on Monday'], ['v utorok', 'on Tuesday'], ['v stredu', 'on Wednesday'], ['vo štvrtok', 'on Thursday']] },
-      { kind: 'match', pairs: [['v piatok', 'on Friday'], ['v sobotu', 'on Saturday'], ['v nedeľu', 'on Sunday'], ['cez víkend', 'at the weekend']] },
+      { kind: 'match', pairs: [['v piatok', 'on Friday'], ['v sobotu', 'on Saturday'], ['v nedeľu', 'on Sunday'], ['cez víkend', 'at the weekend'], ['ideme', 'we are going']] },
       { kind: 'match', pairs: [['každý deň', 'every day'], ['každý týždeň', 'every week'], ['budúci týždeň', 'next week'], ['minulý týždeň', 'last week']] },
       { kind: 'choice', prompt: 'Complete: "___ stredu mám slovenčinu." (On Wednesday I have Slovak.)', choices: ['V', 'Vo', 'Na'], answer: 0 },
       { kind: 'choice', prompt: 'Complete: "___ štvrtok idem do práce." (On Thursday I go to work.)', choices: ['Vo', 'V', 'Na'], answer: 0 },

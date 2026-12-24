@@ -21,7 +21,7 @@ npm test
 npm run build
 ```
 
-- Lessons are in `src/content/units/`, one file per unit.
+- Lessons are in `src/content/units/`, one file per unit. A new Slovak word also needs its meaning in `src/content/words.ts`; `npm test` names the missing ones.
 - Landmark drawings are generated. Edit them in `art/`, then run `npm run art`.
 - [HANDOFF.md](HANDOFF.md) explains how everything fits together.
 

@@ -1,4 +1,5 @@
 // The words a lesson can lean on: hints, spare tiles, and telling Slovak from English.
+import { meaningOf } from '../content'
 import type { Exercise, Vocab } from '../types'
 import { normalize } from './check'
 
@@ -30,24 +31,61 @@ export function buildVocab(exercises: Exercise[]): Vocab {
 
 /** Choices carry no language tag, so go by their words. Unknown words and bare endings ("-om") count as not Slovak. */
 export function isSlovak(texts: string[], { sk, en }: Vocab): boolean {
+  const words = texts.flatMap(tokens)
+  if (allSlovak(words)) return true
   let score = 0
-  for (const word of texts.flatMap(tokens)) score += Number(sk.has(word) || /[äčďĺľňôŕšťž]/.test(word)) - Number(en.has(word))
+  for (const word of words) score += Number(sk.has(word) || /[äčďĺľňôŕšťž]/.test(word)) - Number(en.has(word))
   return score > 0
 }
 
-/** Splits a Slovak sentence into tappable parts, longest known phrase first, with the meaning where it is known. */
-export function hints(sentence: string, { meanings }: Vocab): { text: string; en?: string }[] {
+/** A piece of text on screen. With `en` it is a Slovak word that can be tapped; `plain` text brings its own spaces. */
+export interface Hint { text: string; en?: string; plain?: boolean }
+
+/** A word as the dictionary has it. Hyphens stay, so an ending such as "-om" is not taken for a word. */
+const bare = (word: string) => normalize(word).replace(/^[^\p{L}\d-]+|[^\p{L}\d-]+$/gu, '')
+const hasLetters = (text: string) => /\p{L}/u.test(text)
+
+/** Words of both languages. Alone they don't make a text Slovak. */
+const BOTH = new Set(('a by do list more most my no on so ten to ' +
+  'email euro experiment festival film hotel internet menu minister moment opera park test').split(' '))
+/** Every word is in the course dictionary, and not only because English has the same word. */
+function allSlovak(texts: string[]) {
+  const words = texts.filter(hasLetters).map(bare)
+  return words.every(meaningOf) && !words.every((w) => BOTH.has(w))
+}
+
+/** Splits a Slovak sentence into tappable parts, longest phrase from this lesson first, then word by word. */
+export function hints(sentence: string, vocab?: Vocab): Hint[] {
   const words = sentence.split(/\s+/).filter(Boolean)
-  const out: { text: string; en?: string }[] = []
+  const out: Hint[] = []
   for (let i = 0; i < words.length;) {
     let size = Math.min(3, words.length - i)
     let en: string | undefined
     for (; size > 0; size--) {
-      en = meanings.get(normalize(words.slice(i, i + size).join(' ')))
+      en = vocab?.meanings.get(normalize(words.slice(i, i + size).join(' ')))
       if (en) break
     }
-    out.push(en ? { text: words.slice(i, i + size).join(' '), en } : { text: words[i] })
-    i += Math.max(size, 1)
+    en ??= meaningOf(bare(words[i]))
+    size = Math.max(size, 1)
+    const text = words.slice(i, i + size).join(' ')
+    out.push(en ? { text, en } : { text })
+    i += size
   }
   return out
+}
+
+/** English text with Slovak in it, such as 'Complete: "Kde je ___?" (Where is the shop?)'. Only the Slovak can be tapped. */
+export function mixedHints(text: string, vocab?: Vocab): Hint[] {
+  const known = (word: string) => vocab?.meanings.get(bare(word)) ?? meaningOf(bare(word))
+  // Quotes, brackets, slashes, colons and sentence ends keep the two languages apart.
+  return text.split(/(["“”„()/]|:\s|(?<=[.?!])\s)/).flatMap((piece): Hint[] => {
+    if (allSlovak(piece.split(/\s+/))) {
+      const [, before, , after] = piece.match(/^(\s*)([\s\S]*?)(\s*)$/)!
+      return [{ text: before, plain: true }, ...hints(piece, vocab), { text: after, plain: true }]
+    }
+    return piece.split(/(\s+)/).map((word) => {
+      const en = hasLetters(word) && !BOTH.has(bare(word)) ? known(word) : undefined
+      return en && !en.endsWith('name)') ? { text: word, en } : { text: word, plain: true } // Eva stays Eva in English
+    })
+  })
 }

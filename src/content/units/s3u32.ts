@@ -66,7 +66,7 @@ const unit: UnitContent = {
       { kind: 'listen', sk: 'Dvakrát meraj, raz rež.', answers: ['Dvakrát meraj, raz rež.'] },
     ],
     [
-      { kind: 'match', pairs: [['Tichá voda brehy myje.', 'Still waters run deep.'], ['Nie je všetko zlato, čo sa blyští.', 'All that glitters is not gold.'], ['V núdzi poznáš priateľa.', 'A friend in need is a friend indeed.'], ['Mlčať je zlato.', 'Silence is golden.']] },
+      { kind: 'match', pairs: [['Tichá voda brehy myje.', 'Still waters run deep.'], ['Nie je všetko zlato, čo sa blyští.', 'All that glitters is not gold.'], ['V núdzi poznáš priateľa.', 'A friend in need is a friend indeed.'], ['Mlčať je zlato.', 'Silence is golden.'], ['skutočný priateľ', 'a true friend']] },
       { kind: 'match', pairs: [['núdza', 'need, hardship'], ['breh', 'bank, shore'], ['jama', 'pit'], ['vrabec', 'sparrow'], ['holub', 'pigeon']] },
       { kind: 'match', pairs: [['striebro', 'silver'], ['zlato', 'gold'], ['hrsť', 'handful, palm'], ['strecha', 'roof'], ['múdrosť', 'wisdom']] },
       { kind: 'choice', prompt: 'Complete: "Nie je všetko ___, čo sa blyští."', choices: ['zlato', 'striebro', 'pravda'], answer: 0 },

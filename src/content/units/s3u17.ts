@@ -52,7 +52,7 @@ const unit: UnitContent = {
       { kind: 'match', pairs: [['polievka', 'soup'], ['mäso', 'meat'], ['ryba', 'fish'], ['šalát', 'salad'], ['koláč', 'cake']] },
       { kind: 'match', pairs: [['jedálny lístok', 'menu'], ['čašník', 'waiter'], ['stôl', 'table'], ['účet', 'bill'], ['pohár', 'glass']] },
       { kind: 'match', pairs: [['ryža', 'rice'], ['zemiaky', 'potatoes'], ['hranolčeky', 'chips, fries'], ['cestoviny', 'pasta'], ['zelenina', 'vegetables']] },
-      { kind: 'match', pairs: [['Dobrú chuť!', 'Enjoy your meal!'], ['Na zdravie!', 'Cheers!'], ['Nech sa páči.', 'Here you are.'], ['Som hladný.', 'I am hungry.']] },
+      { kind: 'match', pairs: [['Dobrú chuť!', 'Enjoy your meal!'], ['Na zdravie!', 'Cheers!'], ['Nech sa páči.', 'Here you are.'], ['Som hladný.', 'I am hungry.'], ['Nemáme jedálny lístok.', 'We don’t have a menu.']] },
       { kind: 'choice', prompt: 'Complete: "Stôl pre ___, prosím." (for two)', choices: ['dvoch', 'dva', 'dvaja'], answer: 0 },
       { kind: 'choice', prompt: 'The waiter asks "Čo si dáte?" What do you say?', choices: ['Dám si polievku.', 'Dovidenia.', 'Dobrú chuť.'], answer: 0 },
       { kind: 'choice', prompt: 'Complete: "Dám si ___." (fish)', choices: ['rybu', 'ryba', 'rybe'], answer: 0 },

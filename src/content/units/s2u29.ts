@@ -58,7 +58,7 @@ const unit: UnitContent = {
       { kind: 'choice', prompt: 'How do you say "after work"?', choices: ['po práci', 'po prácou', 'po práca'], answer: 0 },
       { kind: 'choice', prompt: 'How do you say "after school"?', choices: ['po škole', 'po školou', 'po škola'], answer: 0 },
       { kind: 'choice', prompt: '"Najprv pracujem, potom čítam" means…', choices: ['First I work, then I read', 'First I read, then I work', 'Finally I work and read'], answer: 0 },
-      { kind: 'match', pairs: [['najprv', 'first'], ['potom', 'then'], ['neskôr', 'later'], ['nakoniec', 'finally']] },
+      { kind: 'match', pairs: [['najprv', 'first'], ['potom', 'then'], ['neskôr', 'later'], ['nakoniec', 'finally'], ['do školy', 'to school']] },
       { kind: 'match', pairs: [['po obede', 'after lunch'], ['po práci', 'after work'], ['po škole', 'after school'], ['po večeri', 'after dinner']] },
       { kind: 'match', pairs: [['raňajky', 'breakfast'], ['obed', 'lunch'], ['večera', 'dinner'], ['po filme', 'after the movie']] },
       { kind: 'listen', sk: 'Najprv pijem kávu, potom pracujem.', answers: ['Najprv pijem kávu, potom pracujem.'] },
