@@ -3,7 +3,7 @@ import {
   advance, applyChest, applyResult, buy, claimQuest, claimTimedChest, freshState, MAX_MISTAKES,
   isUnlocked, setGoal, snapshot, type ProgressState,
 } from './progress'
-import { load, readBackup, save, serialize, STORAGE_KEY } from './storage'
+import { load, openProgress, ORIGINAL_KEY, readBackup, save, serialize, STORAGE_KEY } from './storage'
 
 const date = (d: string, time = '10:00') => new Date(d + 'T' + time)
 const now = date('2026-01-10')
@@ -63,9 +63,16 @@ describe('persistence', () => {
     expect(JSON.parse(store.data[STORAGE_KEY]).v).toBe(2)
     expect(load(now, store)).toEqual(s)
   })
-  it('falls back to fresh on missing, corrupt, wrong-version or malformed data', () => {
-    for (const raw of [undefined, '{not json', '{"v":2,"xp":5,"streak":1,"completed":[],"lastDay":null}', '{"v":1,"xp":"5"}', 'null', '42']) {
-      expect(load(now, memStore(raw === undefined ? {} : { [STORAGE_KEY]: raw }))).toEqual(start())
+  it('starts fresh when nothing is saved', () => {
+    const store = memStore()
+    expect(load(now, store)).toEqual(start())
+    expect(store.data).toEqual({})
+  })
+  it('starts fresh on unreadable text, and sets that text aside', () => {
+    for (const raw of ['{not json', '{"v":1,"xp":"5"}', '{"v":3,"xp":5}', 'null', '42']) {
+      const store = memStore({ [STORAGE_KEY]: raw })
+      expect(load(now, store), raw).toEqual(start())
+      expect(store.data[ORIGINAL_KEY], raw).toBe(raw)
     }
   })
   it('survives no storage or throwing storage', () => {
@@ -212,17 +219,93 @@ it('levels all six badges, counting weekends and trophies once', () => {
   expect(view(advance(s, date('2026-02-28')), date('2026-02-28')).achievements[0].goal).toBe(7)
 })
 
-it('migrates v1, prefers v2 and rejects corrupt nested data', () => {
+it('migrates v1 and prefers v2', () => {
   const old = { xp: 123, streak: 2, completed: ['a'], lastDay: '2026-01-10',
     mistakes: [{ kind: 'listen', sk: 'Ahoj', answers: ['Ahoj'] }] }
   const store = memStore({ 'ahoj.progress.v1': JSON.stringify({ ...old, v: 1 }) })
   expect(load(now, store)).toMatchObject(old)
   save(play(start()), store)
   expect(load(now, store).xp).toBe(20)
-  for (const bad of [{ mistakes: [null] }, { freezes: 3 }, { today: {} }, { days: { bad: 2 } }]) {
-    store.data[STORAGE_KEY] = JSON.stringify({ ...play(start()), v: 2, ...bad })
-    expect(load(now, store)).toEqual(start())
-  }
+})
+
+describe('a damaged save', () => {
+  const good = { ...play(play(start())), streakGoal: 7, mistakes: [{ kind: 'speak' as const, sk: 'Ahoj', en: 'Hi' }] }
+  const text = (change: object) => JSON.stringify({ ...good, v: 2, ...change })
+
+  it.each<[string, object, Partial<ProgressState>]>([
+    ['an unknown daily goal', { dailyGoal: 40 }, { dailyGoal: 20 }],
+    ['negative gems', { gems: -5 }, { gems: 0 }],
+    ['too many freezes', { freezes: 3 }, { freezes: 1 }],
+    ['a broken today', { today: {} }, { today: start().today }],
+    ['one bad finished lesson', { completed: ['trophy', 7] }, {}],
+    ['one bad mistake', { mistakes: [null, ...good.mistakes, { kind: 'choice' }] }, {}],
+    ['one bad day', { days: { ...good.days, bad: 2, '2026-99-99': 5 } }, {}],
+    ['lists that are not lists', { completed: 'trophy', mistakes: null, days: '' }, { completed: [], mistakes: [], days: {} }],
+    ['a streak without its last day', { lastDay: 'yesterday' }, { lastDay: null, streak: 0 }],
+    ['fewer lessons than perfect ones', { lessonsDone: 1 }, {}],
+  ])('loses only %s', (_, change, expected) => {
+    const store = memStore({ [STORAGE_KEY]: text(change) })
+    expect(load(now, store)).toEqual({ ...good, ...expected })
+    expect(store.data[ORIGINAL_KEY]).toBe(text(change))
+  })
+  it('keeps the fuller original when it happens again', () => {
+    const store = memStore({ [STORAGE_KEY]: text({ dailyGoal: 40 }) })
+    load(now, store)
+    store.data[STORAGE_KEY] = '{'
+    load(now, store)
+    expect(store.data[ORIGINAL_KEY]).toBe(text({ dailyGoal: 40 }))
+  })
+  it('does not call a save from before a new field damaged', () => {
+    const { weekends: _, ...older } = good
+    const store = memStore({ [STORAGE_KEY]: JSON.stringify({ ...older, v: 2 }) })
+    expect(load(now, store)).toEqual({ ...good, weekends: 0 })
+    expect(store.data[ORIGINAL_KEY]).toBeUndefined()
+  })
+  it('still counts when the original cannot be set aside', () => {
+    const store = { ...memStore({ [STORAGE_KEY]: text({ dailyGoal: 40 }) }), setItem: () => { throw new Error('full') } }
+    expect(load(now, store).xp).toBe(good.xp)
+  })
+})
+
+describe('several windows', () => {
+  const lesson = (id: string) => (s: ProgressState, when: Date) => applyResult(s, r(id, 5, 5), when)
+
+  it('keeps lessons from another window when an older one wakes up', () => {
+    const store = memStore()
+    const older = openProgress(now, store)
+    older.update(lesson('a'), now)
+    const newer = openProgress(now, store)
+    newer.update(lesson('b'), now)
+    newer.update(lesson('c'), now)
+    expect(older.update(advance, now).state).toMatchObject({ xp: 60, lessonsDone: 3, completed: ['a', 'b', 'c'] })
+    expect(load(now, store)).toMatchObject({ xp: 60, lessonsDone: 3 })
+  })
+  it('adds a lesson to what another window saved', () => {
+    const store = memStore()
+    const one = openProgress(now, store)
+    const two = openProgress(now, store)
+    one.update(lesson('a'), now)
+    two.update(lesson('b'), now)
+    expect(one.update(lesson('c'), now).state).toMatchObject({ xp: 60, completed: ['a', 'b', 'c'] })
+  })
+  it('writes only when something changed, so two windows cannot keep waking each other', () => {
+    const store = memStore()
+    let writes = 0
+    const counting = { getItem: store.getItem, setItem: (k: string, v: string) => { writes++; store.setItem(k, v) } }
+    const one = openProgress(now, counting)
+    const two = openProgress(now, counting)
+    one.update(lesson('a'), now)
+    expect(writes).toBe(1)
+    for (let i = 0; i < 3; i++) for (const w of [one, two]) w.update(advance, now)
+    expect(writes).toBe(1)
+  })
+  it('keeps counting when the browser refuses to save', () => {
+    const store = memStore()
+    save(play(start()), store)
+    const full = openProgress(now, { getItem: store.getItem, setItem: () => { throw new Error('full') } })
+    full.update(lesson('a'), now)
+    expect(full.update(lesson('b'), now).state).toMatchObject({ xp: 60, lessonsDone: 3 })
+  })
 })
 
 it('keeps saved speaking mistakes', () => {
@@ -238,7 +321,7 @@ describe('backup', () => {
     expect(readBackup(serialize(played), now)).toEqual(played)
   })
   it('refuses anything else, so a wrong file cannot erase progress', () => {
-    for (const text of ['', 'hello', 'null', '[]', '{}', '{"v":1}', serialize(played).replace('"xp":20', '"xp":-1'), serialize(played).slice(0, -5)]) {
+    for (const text of ['', 'hello', 'null', '[]', '{}', '{"v":1}', '{"v":2}', serialize({ ...played, dailyGoal: 40 }), serialize(played).replace('"xp":20', '"xp":-1'), serialize(played).slice(0, -5)]) {
       expect(readBackup(text, now), text).toBeNull()
     }
   })

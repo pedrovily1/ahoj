@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react'
+﻿import { useCallback, useEffect, useState } from 'react'
 import { sections } from '../content'
 import { slotIds } from '../course'
 import type { Progress } from '../types'
@@ -6,7 +6,7 @@ import {
   advance, applyChest, applyResult, buy, claimQuest, claimTimedChest, setGoal,
   snapshot, type ProgressState,
 } from './progress'
-import { load, readBackup, save, serialize } from './storage'
+import { deleteOriginal, load, openProgress, readBackup, readOriginal, serialize, STORAGE_KEY } from './storage'
 
 export { isUnlocked } from './progress'
 
@@ -15,34 +15,34 @@ const trophies = nodes.filter(n => n.kind === 'trophy').flatMap(slotIds)
 const practice = new Set(nodes.filter(n => n.kind === 'review' || n.kind === 'practice').flatMap(slotIds))
 
 export function useProgress(): Progress {
-  const [{ state, asOf }, setState] = useState(() => {
-    const asOf = new Date()
-    return { state: load(asOf), asOf }
-  })
-  // Synchronous purchases must see earlier actions in the same React batch.
-  const current = useRef(state)
-  function update(rule: (s: ProgressState, now: Date) => ProgressState) {
-    const before = current.current
+  const [saved] = useState(() => openProgress(new Date()))
+  const [{ state, asOf }, setState] = useState(() => ({ state: saved.state(), asOf: new Date() }))
+  const update = useCallback((rule: (s: ProgressState, now: Date) => ProgressState) => {
     const now = new Date()
-    const next = rule(before, now)
-    current.current = next
-    setState({ state: next, asOf: now })
-    return next.gems < before.gems
-  }
+    const { before, state } = saved.update(rule, now)
+    setState({ state, asOf: now })
+    return state.gems < before.gems
+  }, [saved])
 
   useEffect(() => {
-    save(state)
     const now = new Date()
     const boundary = new Date(now)
     boundary.setHours(now.getHours() < 12 ? 12 : 24, 0, 0, 0)
     const refresh = () => update(advance)
+    // Another window saved. This only shows it: writing here could make two windows wake each other forever.
+    const otherWindow = (e: StorageEvent) => {
+      const now = new Date()
+      if (e.key === STORAGE_KEY && e.newValue) setState({ state: load(now), asOf: now })
+    }
     const timer = window.setTimeout(refresh, Math.min(boundary.getTime(), state.boost || Infinity) - now.getTime())
     window.addEventListener('focus', refresh)
+    window.addEventListener('storage', otherWindow)
     return () => {
       window.clearTimeout(timer)
       window.removeEventListener('focus', refresh)
+      window.removeEventListener('storage', otherWindow)
     }
-  }, [state])
+  }, [state, update])
 
   return {
     ...snapshot(state, asOf, trophies),
@@ -53,15 +53,20 @@ export function useProgress(): Progress {
     claimQuest(id) { update((s, now) => claimQuest(s, id, now)) },
     claimTimedChest() { update(claimTimedChest) },
     buy(item) { return update((s, now) => buy(s, item, now)) },
-    backup: () => serialize(current.current),
+    backup: () => serialize(saved.update(advance, new Date()).state),
     checkBackup(text) {
       const now = new Date()
-      const saved = readBackup(text, now)
-      return saved && { xp: saved.xp, lessonsDone: saved.lessonsDone, streak: snapshot(saved, now, trophies).streak }
+      const file = readBackup(text, now)
+      return file && { xp: file.xp, lessonsDone: file.lessonsDone, streak: snapshot(file, now, trophies).streak }
     },
     restore(text) {
-      const saved = readBackup(text, new Date())
-      if (saved) update(() => saved)
+      const file = readBackup(text, new Date())
+      if (file) update(() => file)
+    },
+    original: readOriginal(),
+    deleteOriginal() {
+      deleteOriginal()
+      update(advance)
     },
   }
 }

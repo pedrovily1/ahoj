@@ -3,17 +3,18 @@ import type { BackupSummary, Progress } from '../types'
 import { bigKey, paint } from './colors'
 import { Modal } from './Modal'
 
-async function saveFile(text: string) {
+/** False when the learner closed the phone's share sheet instead of saving. */
+async function saveFile(text: string, name = 'progress') {
   const d = new Date()
   const day = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-')
-  const file = new File([text], `ahoj-progress-${day}.json`, { type: 'application/json' })
+  const file = new File([text], `ahoj-${name}-${day}.json`, { type: 'application/json' })
   // Phones that can share the file (iPhones) let the learner choose where to keep it; an app on their home screen cannot download.
   if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file] })
-      return
+      return true
     } catch (e) {
-      if ((e as Error).name === 'AbortError') return // the learner changed their mind
+      if ((e as Error).name === 'AbortError') return false
     }
   }
   const link = document.createElement('a')
@@ -21,6 +22,7 @@ async function saveFile(text: string) {
   link.download = file.name
   link.click()
   setTimeout(() => URL.revokeObjectURL(link.href), 60_000)
+  return true
 }
 
 const facts = (s: BackupSummary) => `${s.lessonsDone} ${s.lessonsDone === 1 ? 'lesson' : 'lessons'}, ${s.xp} XP, ${s.streak} day streak`
@@ -73,6 +75,22 @@ export function RestoreButton({ progress, className, children }: { progress: Pro
   )
 }
 
+/** Shown while a damaged save is set aside. It can be deleted only once it is saved as a file. */
+export function DamagedSave({ progress }: { progress: Progress }) {
+  const [saved, setSaved] = useState(false)
+  const { original } = progress
+  if (!original) return null
+  return (
+    <div className="rounded-2xl bg-[#fff0c2] p-4 text-left text-[15px] font-semibold leading-snug">
+      <p>Part of your saved progress was damaged. Ahoj kept everything it could read. The original is still here, in case something is missing.</p>
+      <div className="mt-1 flex flex-wrap gap-x-6 font-display font-bold text-sky-deep">
+        <button type="button" className="py-1" onClick={() => void saveFile(original, 'original').then(setSaved)}>Save the original as a file</button>
+        {saved && <button type="button" className="py-1" onClick={progress.deleteOriginal}>Delete it from this device</button>}
+      </div>
+    </div>
+  )
+}
+
 const small = 'tile rounded-2xl px-4 py-2.5 font-display text-lg font-bold text-sky-deep'
 
 export function BackupCard({ progress }: { progress: Progress }) {
@@ -86,6 +104,7 @@ export function BackupCard({ progress }: { progress: Progress }) {
         <button type="button" className={small} onClick={() => void saveFile(progress.backup())}>Save a backup</button>
         <RestoreButton progress={progress} className={small}>Restore</RestoreButton>
       </div>
+      {progress.original && <div className="mt-4"><DamagedSave progress={progress} /></div>}
     </section>
   )
 }

@@ -82,6 +82,8 @@ The app is local-first (no server yet), so everything below runs on the device f
 ### 14. Backup
 - The learner can save all progress to a file and restore it. Restoring replaces everything, so it first shows what the
   file and the device hold. A damaged or foreign file is refused. Also offered on the welcome screen, for a new device.
+- When the save on the device itself is damaged, only the damaged part starts over. The original text is kept and offered
+  as a file on the profile and the welcome screen, until the learner deletes it.
 
 ## Not adopted (and why)
 - **Energy / hearts**: exists to limit free practice and sell a subscription; its rewards are tuned

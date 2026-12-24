@@ -37,7 +37,7 @@ export type PathNode =
   | { kind: 'practice'; id: string; lessons: number }
   /** Unit practice: a mix of every level in this unit. */
   | { kind: 'review'; id: string; lessons: number }
-  /** Chest: no exercises; opening it awards bonus XP. One slot. */
+  /** Chest: no exercises; opening it awards gems. One slot. */
   | { kind: 'chest'; id: string }
   /** Unit trophy: one harder lesson over the whole unit. One slot. */
   | { kind: 'trophy'; id: string }
@@ -153,4 +153,6 @@ export interface Progress {
   backup(): string // everything saved, as the text of a backup file
   checkBackup(text: string): BackupSummary | null // what a backup file holds; null when it is not one
   restore(text: string): void // replaces all progress with the backup; does nothing when it is not one
+  original: string | null // the text of a damaged save, set aside until the learner deletes it
+  deleteOriginal(): void
 }
