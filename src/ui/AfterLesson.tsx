@@ -30,7 +30,8 @@ export function AfterLesson(props: {
   }, [steps.length, onDone])
 
   // A lesson or a long postcard may have left the page scrolled down.
-  useEffect(() => window.scrollTo(0, 0), [index])
+  // The braces matter: newer browsers return a promise here, and React would call it as a cleanup and crash.
+  useEffect(() => { window.scrollTo(0, 0) }, [index])
 
   const current = steps[index]
   if (!current) return null
