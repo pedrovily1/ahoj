@@ -58,6 +58,10 @@ There is no account to create. Your progress stays in your browser, separately f
 
 Still in development. All 88 units are playable. See the [changelog](CHANGELOG.md), the [releases](https://github.com/pedrovily1/ahoj/releases) and [what comes next](TODO.md).
 
-Found a mistake in the Slovak? [Tell us](https://github.com/pedrovily1/ahoj/issues/new/choose). To work on the code, read [CONTRIBUTING.md](CONTRIBUTING.md).
+Found a mistake in the Slovak? [Tell us](https://github.com/pedrovily1/ahoj/issues/new/choose).
 
 Built with React, TypeScript, Vite and Tailwind.
+
+## License
+
+Free to use, not open source. You may use Ahoj for free, but not copy, change or republish it. See [LICENSE](LICENSE).

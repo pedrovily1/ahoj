@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.6.2 (2026-12-24)
 
 - The browser now blocks any code or connection that is not part of Ahoj
+- License: Ahoj is free to use, but its code, lessons and drawings may not be copied or reused
 
 ## 0.6.1 (2026-12-24)
 

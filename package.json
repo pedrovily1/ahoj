@@ -1,6 +1,7 @@
 {
   "name": "ahoj",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "version": "0.6.1",
   "type": "module",
   "scripts": {
