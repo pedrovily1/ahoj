@@ -7,7 +7,7 @@ The 32 units were proofread by AI on 2026-12-24. These points could not be settl
 3. s3u5: "Chodíš do bazéna?" Would "Chodíš na plaváreň?" be the more natural question?
 4. s3u4: "O týždeň začneme novú prácu." Is "nastúpime do novej práce" clearly better?
 5. s3u1: "Choďme domov." was added next to "Poďme domov." for "Let's go home." Equally natural?
-6. s3u24, "Prosím si dvadsať dekov syra." Is "dekov" fine as standard, or should it be "deka" or "dek"? Left as it was.
+6. s3u24, "Prosím si dvadsať deka syra." Is "deka" right here, or should it be "dek"? It was "dekov" before.
 7. s3u8, "Kvôli počasiu zostaneme doma." Is "kvôli" for a cause fine to teach first, or should "pre počasie" lead? Both are accepted.
 8. s3u24, "pokladničný blok" now stands for the receipt a shop asks for (it was "účet z pokladnice"). Would "bloček" be better?
 9. s3u17, "Poprosím jedálny lístok." is now accepted next to "Prosím si…". Is that right for a course in standard Slovak?

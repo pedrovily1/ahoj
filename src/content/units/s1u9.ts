@@ -15,7 +15,7 @@ const unit: UnitContent = {
   tips: [
     {
       title: 'Verbs: byť (to be) in the plural',
-      text: 'Here are the plural forms of "byť". As with "som" and "si", you can usually drop the pronoun: "Sme kamaráti." "Oni" means "they" for men or a mixed group, "ony" for women only.',
+      text: 'Here are the plural forms of "byť". As with "som" and "si", you can usually drop the pronoun: "Sme kamaráti." "Oni" means "they" for men or a mixed group, "ony" for only women, or for things.',
       table: { head: ['person', 'byť'], rows: [['my', 'sme'], ['vy', 'ste'], ['oni / ony', 'sú']] },
       examples: [
         { sk: 'My sme kamaráti.', en: 'We are friends.' },

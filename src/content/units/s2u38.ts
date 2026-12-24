@@ -40,7 +40,7 @@ const unit: UnitContent = {
       examples: [
         { sk: 'Už si jedol? – Ešte nie.', en: 'Have you eaten yet? – Not yet.' },
         { sk: 'Ešte som nebola v Tatrách.', en: 'I have not been to the Tatras yet.' },
-        { sk: 'Pred rokom sme sa presťahovali a odvtedy bývame tu.', en: 'We moved a year ago and have lived here since then.' },
+        { sk: 'Pred rokom sme sa presťahovali a odvtedy tu bývame.', en: 'We moved a year ago and have lived here since then.' },
       ],
     },
   ],

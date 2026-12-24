@@ -6,7 +6,7 @@ const unit: UnitContent = {
     { sk: 'Robíš nejaký šport?', en: 'Do you play any sport? (informal)' },
     { sk: 'Trénujem dvakrát týždenne.', en: 'I train twice a week.' },
     { sk: 'Kto vyhral zápas?', en: 'Who won the match?' },
-    { sk: 'Naši prehrali dva – tri.', en: 'Our team lost two to three.' },
+    { sk: 'Naši prehrali dva – tri.', en: 'Our team lost three to two.' },
     { sk: 'Fandím Slovensku.', en: 'I support Slovakia.' },
     { sk: 'Rád behám.', en: 'I like running. (a man speaking)' },
     { sk: 'Hokej je na Slovensku veľmi populárny.', en: 'Ice hockey is very popular in Slovakia.' },

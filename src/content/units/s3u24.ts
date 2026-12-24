@@ -27,7 +27,7 @@ const unit: UnitContent = {
         ],
       },
       examples: [
-        { sk: 'Prosím si dvadsať dekov syra.', en: 'Two hundred grams of cheese, please.' },
+        { sk: 'Prosím si dvadsať deka syra.', en: 'Two hundred grams of cheese, please.' },
       ],
     },
     {

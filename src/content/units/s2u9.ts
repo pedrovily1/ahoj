@@ -9,7 +9,7 @@ const unit: UnitContent = {
     { sk: 'Som doma, lebo pracujem.', en: 'I am at home because I am working.' },
     { sk: 'Pijem vodu, pretože mám smäd.', en: 'I am drinking water because I am thirsty.' },
     { sk: 'Keď som doma, čítam knihu.', en: 'When I am at home, I read a book.' },
-    { sk: 'Ak máš čas, pijeme kávu.', en: 'If you have time, we drink coffee.' },
+    { sk: 'Ak máš čas, dáme si kávu.', en: "If you have time, we'll have a coffee." },
   ],
   tips: [
     {
@@ -75,7 +75,7 @@ const unit: UnitContent = {
       { kind: 'choice', prompt: 'Which word means "if"?', choices: ['ak', 'keď', 'lebo'], answer: 0 },
       { kind: 'choice', prompt: 'Which word means "so / then"?', choices: ['tak', 'ak', 'ale'], answer: 0 },
       { kind: 'choice', prompt: 'Complete: "___ som doma, čítam knihu." (When I am at home)', choices: ['Keď', 'Ale', 'Alebo'], answer: 0 },
-      { kind: 'choice', prompt: 'Complete: "___ chceš, pijeme čaj." (If you want)', choices: ['Ak', 'Lebo', 'Ale'], answer: 0 },
+      { kind: 'choice', prompt: 'Complete: "___ chceš, dáme si čaj." (If you want)', choices: ['Ak', 'Lebo', 'Ale'], answer: 0 },
       { kind: 'choice', prompt: 'Complete: "Som doma, ___ varím." (so I am cooking)', choices: ['tak', 'ak', 'alebo'], answer: 0 },
       { kind: 'choice', prompt: '"Ak si doma, vidíme sa" means…', choices: ['If you are at home, we see each other', 'When you are at home, we work', 'Because you are at home, we read'], answer: 0 },
       { kind: 'choice', prompt: 'Which sentence means "When he works, he drinks coffee"?', choices: ['Keď pracuje, pije kávu.', 'Ak pracuje, pije kávu.', 'Pracuje, lebo pije kávu.'], answer: 0 },
@@ -83,7 +83,7 @@ const unit: UnitContent = {
       { kind: 'match', pairs: [['keď som doma', 'when I am at home'], ['ak chceš', 'if you want'], ['tak idem', 'so I go'], ['lebo pracujem', 'because I work']] },
       { kind: 'match', pairs: [['a', 'and'], ['ale', 'but'], ['alebo', 'or'], ['keď', 'when']] },
       { kind: 'listen', sk: 'Keď som doma, čítam knihu.', answers: ['Keď som doma, čítam knihu.'] },
-      { kind: 'listen', sk: 'Ak chceš, pijeme kávu.', answers: ['Ak chceš, pijeme kávu.'] },
+      { kind: 'listen', sk: 'Ak chceš, dáme si kávu.', answers: ['Ak chceš, dáme si kávu.'] },
       { kind: 'listen', sk: 'Dnes nepracujem, tak som doma.', answers: ['Dnes nepracujem, tak som doma.'] },
       { kind: 'listen', sk: 'Keď pracuje, pije čaj.', answers: ['Keď pracuje, pije čaj.'] },
       { kind: 'translate', prompt: 'Keď som doma, čítam.', from: 'sk', answers: ['When I am at home, I read.', "When I'm at home, I read."] },
