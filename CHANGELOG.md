@@ -1,10 +1,18 @@
 # Changelog
 
-## Unreleased
+## 0.6.0 (2026-12-24)
+
+Words now come back before you forget them, and every postcard tells a story.
 
 - Review tab: words come back after 1, 3, 7, 16, 35 and 90 days, just before you would forget them. Missed words return the next day. Below it, every word you have learned, with search and how well you know it
 - Words from units you have already finished are added for you, spread over two weeks
 - Every postcard tells a short Slovak story, on the postcard after a unit and in the album
+- The 32 newest units are proofread: about 1,900 more right answers are accepted, and wrong options that were also right are fixed
+- About 375 word meanings corrected
+- Answers typed with a phone's curly apostrophe no longer count as mistakes
+- Developer mode opens every postcard
+
+No fluent speaker has checked the Slovak yet.
 
 ## 0.4.0 (2026-12-24)
 
