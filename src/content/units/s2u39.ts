@@ -43,6 +43,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Veľký Rozsutec je krásna hora.', en: 'Veľký Rozsutec is a beautiful mountain.' },
+    { sk: 'Rastú tu krásne kvety.', en: 'Beautiful flowers grow here.' },
+    { sk: 'Chcem jeden kvet do hniezda.', en: 'I want one flower for my nest.' },
+    { sk: 'Ale toto je národný park. Kvety tu netrháme!', en: 'But this is a national park. We don’t pick flowers here!' },
+    { sk: 'Pozerám sa na hory, na les a na oblohu.', en: 'I look at the mountains, the forest, and the sky.' },
+    { sk: 'Príroda je krásna. Aj ja som príroda!', en: 'Nature is beautiful. I’m nature, too!' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['hory', 'mountains'], ['les', 'forest'], ['rieka', 'river'], ['jazero', 'lake'], ['more', 'sea']] },

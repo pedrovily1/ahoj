@@ -52,6 +52,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Morské oko nie je more. Je to jazero v lese.', en: 'Morské oko, the “Sea Eye,” is not a sea. It is a lake in the forest.' },
+    { sk: 'Umývam sa a češem sa. Chcem byť pekný.', en: 'I wash and comb my feathers. I want to look handsome.' },
+    { sk: 'Vo vode vidím vtáka. Je krásny!', en: 'In the water I see a bird. He is beautiful!' },
+    { sk: 'Dlho sa na seba pozeráme.', en: 'We look at each other for a long time.' },
+    { sk: 'Ja mám rybu. Pozri, aj on má rybu!', en: 'I have a fish. Look, he has a fish too!' },
+    { sk: 'Nepoznáme sa dlho, ale rozumieme si.', en: 'We haven’t known each other long, but we get along.' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['umývať sa', 'to wash oneself'], ['obliekať sa', 'to get dressed'], ['sprchovať sa', 'to take a shower'], ['holiť sa', 'to shave'], ['česať sa', "to comb one's hair"]] },

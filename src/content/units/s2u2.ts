@@ -50,6 +50,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Modrý dom, biely dom, ružový dom… To je Vlkolínec!', en: 'A blue house, a white house, a pink house… This is Vlkolínec!' },
+    { sk: 'Domy sú veľmi pekné. A ja? Čierny a biely…', en: 'The houses are very pretty. And me? Black and white…' },
+    { sk: 'Aj ja chcem byť modrý!', en: 'I want to be blue, too!' },
+    { sk: 'Tu je modrý dom. Farba je mokrá!', en: 'Here is a blue house. The paint is wet!' },
+    { sk: 'Teraz som modrý bocian. Vidíš ma?', en: 'Now I am a blue stork. Do you see me?' },
+    { sk: 'Nie? Tu som! Modrý dom, modrý bocian…', en: 'No? Here I am! A blue house, a blue stork…' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'Which word means "color"?', choices: ['farba', 'kniha', 'taška'], answer: 0 },

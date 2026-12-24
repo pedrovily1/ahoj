@@ -35,6 +35,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Hrad Devín je starý. Aj legenda je stará.', en: 'Devín Castle is old. The legend is old, too.' },
+    { sk: 'Mladá Margaréta, mladý Mikuláš a svadba!', en: 'Young Margaréta, young Mikuláš, and a wedding!' },
+    { sk: 'Ona je šťastná. On je šťastný.', en: 'She’s happy. He’s happy.' },
+    { sk: 'Ahoj! Ja som bocian!', en: 'Hi! I’m a stork!' },
+    { sk: 'Mikuláš: „Bocian?! Dieťa?!“', en: 'Mikuláš: “A stork?! A baby?!”' },
+    { sk: 'Mikuláš nie je šťastný.', en: 'Mikuláš is not happy.' },
+    { sk: 'To nie je dieťa! To je moja taška!', en: 'That’s not a baby! That’s my bag!' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'What does "Kto je to?" mean?', choices: ['Who is it?', 'What is it?', 'How are you?', 'Where is it?'], answer: 0 },

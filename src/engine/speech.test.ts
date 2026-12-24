@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { bestVoice, canRecognise, recognise, saidIt } from './speech'
+import { bestVoice, canRecognise, readAloud, recognise, saidIt, speak } from './speech'
 
 const voice = (lang: string, name: string) => ({ lang, name })
 
@@ -50,4 +50,30 @@ it('reports guesses once, silence as no guesses, and stops offering a blocked mi
   Fake.last.onerror?.({ error: 'not-allowed' })
   expect(denied).toHaveBeenCalledWith(null)
   expect(canRecognise()).toBe(false)
+})
+
+it('reads line by line, and another sound ends the reading without being cut off', async () => {
+  const said: string[] = []
+  let current: { text: string; onend?(): void; onerror?(): void } | undefined
+  vi.stubGlobal('SpeechSynthesisUtterance', class { text: string; constructor(text: string) { this.text = text } })
+  vi.stubGlobal('speechSynthesis', {
+    getVoices: () => [voice('sk-SK', 'Laura')],
+    speak: (u: typeof current) => { said.push(u!.text); current = u },
+    cancel: () => { current?.onerror?.(); current = undefined },
+  })
+  const next = async () => { current?.onend?.(); await new Promise((r) => setTimeout(r)) }
+
+  const marks: number[] = []
+  readAloud(['a', 'b'], (i) => marks.push(i))
+  await next()
+  await next()
+  expect([said, marks]).toEqual([['a', 'b'], [0, 1, -1]])
+
+  const stop = readAloud(['c', 'd'], (i) => marks.push(i))
+  stop()
+  void speak('word')
+  await new Promise((r) => setTimeout(r))
+  expect(said).toEqual(['a', 'b', 'c', 'word'])
+  expect(current?.text).toBe('word')
+  expect(marks.slice(3)).toEqual([0, -1])
 })

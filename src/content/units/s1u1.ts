@@ -37,6 +37,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Ahoj! Som bocian.', en: 'Hi! I’m a stork.' },
+    { sk: 'To je Bratislavský hrad.', en: 'This is Bratislava Castle.' },
+    { sk: 'To je muž! Ahoj!', en: 'That’s a man! Hi!' },
+    { sk: 'Nie, to nie je muž. To je veža.', en: 'No, that’s not a man. That’s a tower.' },
+    { sk: 'To je žena! Ahoj!', en: 'That’s a woman! Hi!' },
+    { sk: 'Nie, to je veža.', en: 'No, that’s a tower.' },
+    { sk: 'Veža, veža, veža, veža. A ty? Si veža?', en: 'Tower, tower, tower, tower. And you? Are you a tower?' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'What does "Ahoj" mean?', choices: ['Hi', 'Thank you', 'Please'], answer: 0 },

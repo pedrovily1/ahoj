@@ -43,6 +43,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Manínska tiesňava je úzka a ja som vnútri.', en: 'Manín Gorge is narrow, and I am inside it.' },
+    { sk: 'Tento vrch je Veľký Manín a tamten je Malý Manín.', en: 'This mountain is Big Manín, and that one over there is Little Manín.' },
+    { sk: 'Volám: „Kto je tu pekný?“', en: 'I call out: “Who is handsome here?”' },
+    { sk: '„Pekný!“ volá tento vrch. „Pekný!“ volá tamten vrch.', en: '“Handsome!” calls this mountain. “Handsome!” calls that mountain.' },
+    { sk: 'Ďakujem, ďakujem!', en: 'Thank you, thank you!' },
+    { sk: 'Veľký Manín, Malý Manín a ja, Pekný Manín.', en: 'Big Manín, Little Manín and me, Handsome Manín.' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'Choose the right demonstrative: "___ dom je veľký." (That house)', choices: ['Ten', 'Tá', 'To'], answer: 0 },

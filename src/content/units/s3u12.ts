@@ -48,6 +48,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Toto je pamätník na Dukle. Je tu ticho.', en: 'This is the Dukla memorial. It is quiet here.' },
+    { sk: 'Na jeseň 1944 tu boli boje.', en: 'In the autumn of 1944, there was fighting here.' },
+    { sk: 'Vedľa mňa stojí starý muž. Je smutný.', en: 'An old man is standing next to me. He is sad.' },
+    { sk: 'Chcem ho objať, ale nemám ruky.', en: 'I want to hug him, but I have no arms.' },
+    { sk: 'Tak ho objímem krídlami.', en: 'So I’ll hug him with my wings.' },
+    { sk: '„Ďakujem, bocian,“ hovorí a usmieva sa.', en: '“Thank you, stork,” he says with a smile.' },
+    { sk: 'Ja neplačem! To len prší.', en: 'I’m not crying! It’s just raining.' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['šťastný', 'happy'], ['smutný', 'sad'], ['nahnevaný', 'angry'], ['unavený', 'tired'], ['prekvapený', 'surprised']] },

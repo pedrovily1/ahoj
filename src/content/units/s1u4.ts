@@ -39,6 +39,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Hore, hore, hore!', en: 'Up, up, up!' },
+    { sk: 'Toto je Michalská brána a ja som hore.', en: 'This is Michael’s Gate, and I’m at the top.' },
+    { sk: 'Žena je malá. Taška je malá. Škola je malá.', en: 'The woman is small. The bag is small. The school is small.' },
+    { sk: 'A ja? Ja som veľký!', en: 'And me? I’m big!' },
+    { sk: 'Dole, dole, dole. Žena je veľká. Taška je veľká.', en: 'Down, down, down. The woman is big. The bag is big.' },
+    { sk: 'A ja? Ja som malý.', en: 'And me? I’m small.' },
+    { sk: 'Hore, hore, hore!', en: 'Up, up, up!' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'Which word means "sister"?', choices: ['sestra', 'mama', 'dcéra'], answer: 0 },

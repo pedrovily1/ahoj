@@ -40,6 +40,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Sobášny palác bol iba na svadby.', en: 'The Wedding Palace was just for weddings.' },
+    { sk: 'Aj dnes je tu svadba a ja chcem tortu!', en: 'There is a wedding here today too, and I want cake!' },
+    { sk: 'Strýko: „Kto si?“', en: 'An uncle: “Who are you?”' },
+    { sk: 'Ja: „Som bratranec z Bratislavy.“', en: 'Me: “I am a cousin from Bratislava.”' },
+    { sk: 'Teta: „Áno, áno! Aj jeho otec má dlhé nohy.“', en: 'An aunt: “Yes, yes! His father has long legs too.”' },
+    { sk: 'Teraz mám tortu a veľa príbuzných.', en: 'Now I have cake and a lot of relatives.' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'Which word means "aunt"?', choices: ['teta', 'sestra', 'sesternica'], answer: 0 },

@@ -32,6 +32,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Gerlachovský štít je najvyšší na Slovensku.', en: 'Gerlach Peak is the highest in Slovakia.' },
+    { sk: 'Idem na štít a počítam kroky.', en: 'I’m climbing the peak and counting my steps.' },
+    { sk: '„Tridsaťšesť, tridsaťsedem, tridsaťosem…“', en: '“Thirty-six, thirty-seven, thirty-eight…”' },
+    { sk: '„Koľko máš rokov?“ pýta sa dievča.', en: '“How old are you?” a girl asks.' },
+    { sk: '„Mám päť rokov.“', en: '“I’m five years old.”' },
+    { sk: 'A počítam: „Šesť, sedem, osem…“', en: 'And I count: “Six, seven, eight…”' },
+    { sk: 'Nie, nie, nie! Jeden, dva, tri…', en: 'No, no, no! One, two, three…' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['dvadsať', '20'], ['tridsať', '30'], ['štyridsať', '40'], ['päťdesiat', '50'], ['šesťdesiat', '60']] },

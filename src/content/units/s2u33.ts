@@ -40,6 +40,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Kam cestujem? Na dovolenku!', en: 'Where am I going? On vacation!' },
+    { sk: 'Z Popradu ide do hôr elektrický vlak.', en: 'An electric train runs from Poprad to the mountains.' },
+    { sk: 'Mám veľký kufor, spiatočný lístok a dobré miesto.', en: 'I have a big suitcase, a round-trip ticket, and a good seat.' },
+    { sk: 'Čakám na hory, ale je tu teplo a ticho…', en: 'I’m waiting for the mountains, but it’s warm and quiet in here…' },
+    { sk: 'Kde som? Kde sú hory? To je zase Poprad!', en: 'Where am I? Where are the mountains? It’s Poprad again!' },
+    { sk: 'Zajtra chcem jednosmerný lístok!', en: 'Tomorrow I want a one-way ticket!' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['cestovať', 'to travel'], ['dovolenka', 'holiday, vacation'], ['letisko', 'airport'], ['lietadlo', 'plane']] },

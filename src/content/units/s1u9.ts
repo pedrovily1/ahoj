@@ -44,6 +44,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Kde je Rím?', en: 'Where is Rome?' },
+    { sk: 'Deti: „Tu! Trnava je Malý Rím!“', en: 'Some children: “Here! Trnava is Little Rome!”' },
+    { sk: 'Prečo?', en: 'Why?' },
+    { sk: '„Kostoly sú tu, tu, tu a tam!“', en: '“There are churches here, here, here, and there!”' },
+    { sk: 'Áno, veže sú vysoké a pekné.', en: 'Yes, the towers are tall and pretty.' },
+    { sk: 'Dobre, toto je Malý Rím.', en: 'OK, this is Little Rome.' },
+    { sk: 'A kde je malá pizza?', en: 'And where is the little pizza?' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['muži', 'men'], ['ženy', 'women'], ['chlapci', 'boys'], ['dievčatá', 'girls'], ['deti', 'children']] },

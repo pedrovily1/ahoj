@@ -49,6 +49,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Hľadám nový dom.', en: 'I am looking for a new home.' },
+    { sk: 'Štiavnická kalvária má 22 kaplniek a 3 kostoly!', en: 'The Calvary in Banská Štiavnica has 22 chapels and 3 churches!' },
+    { sk: 'Čia je to kaplnka? Je voľná?', en: 'Whose chapel is this? Is it free?' },
+    { sk: 'Tu je malá myš: „Kaplnka je moja!“', en: 'Here is a little mouse: “The chapel is mine!”' },
+    { sk: 'A čie sú kostoly? „Aj kostoly sú moje!“', en: 'And whose are the churches? “The churches are mine, too!”' },
+    { sk: 'Som bocian a mám hlad. Čia je to myš?', en: 'I am a stork, and I am hungry. Whose mouse is this?' },
+    { sk: '„Kaplnka je tvoja! Kostoly sú tvoje! Dovidenia!“', en: '“The chapel is yours! The churches are yours! Goodbye!”' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: '___ je to pes? (Whose dog is this?)', choices: ['Čí', 'Čia', 'Čie'], answer: 0 },

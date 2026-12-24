@@ -42,6 +42,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Dnes večer nebudem spať. Budem pozerať na oblohu.', en: 'Tonight I won’t sleep. I’ll be looking at the sky.' },
+    { sk: 'Toto sú Poloniny. Obloha je tu veľmi tmavá.', en: 'This is Poloniny. The sky is very dark here.' },
+    { sk: 'Je tu veľký ďalekohľad, ale musím dlho čakať.', en: 'There is a big telescope here, but I have to wait a long time.' },
+    { sk: 'Nebudem čakať! Letím hore.', en: 'I won’t wait! I’m flying up.' },
+    { sk: 'Niekto hovorí: „Pozri, nová hviezda! Má dlhé nohy.“', en: 'Somebody says, “Look, a new star! It has long legs.”' },
+    { sk: 'To som ja! Vždy hovorím, že raz budem hviezda.', en: 'That’s me! I always say that one day I will be a star.' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['budem', 'I will be'], ['budeš', 'you will be'], ['bude', 'he/she/it will be'], ['budeme', 'we will be'], ['budú', 'they will be']] },

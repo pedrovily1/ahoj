@@ -47,6 +47,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Vždy veľa hovorím, ale včera nie.', en: 'I always talk a lot, but not yesterday.' },
+    { sk: 'Bol som v múzeu. Volá sa Múzeum SNP.', en: 'I was at a museum. It’s called the SNP Museum.' },
+    { sk: 'Čítal som tam, ako Slováci bojovali v roku 1944.', en: 'There I read about how Slovaks fought in 1944.' },
+    { sk: 'Vrátil som sa domov a nič som nepovedal.', en: 'I came back home and didn’t say a word.' },
+    { sk: '„Si chorý?“ pýtal sa brat.', en: '“Are you sick?” my brother asked.' },
+    { sk: 'Nebol som chorý. Myslel som na nich.', en: 'I wasn’t sick. I was thinking about them.' },
+    { sk: 'Ale zajtra o nich budem hovoriť. Veľa!', en: 'But tomorrow I’m going to talk about them. A lot!' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'I wasn’t there. (a man speaking)', choices: ['Nebol som tam.', 'Bol som tam.', 'Neboli sme tam.'], answer: 0 },

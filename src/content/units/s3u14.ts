@@ -47,6 +47,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Mám nový zošit, slovník a pero.', en: 'I have a new notebook, a dictionary and a pen.' },
+    { sk: 'Idem do školy! Toto je Gymnázium v Revúcej.', en: 'I’m going to school! This is the high school in Revúca.' },
+    { sk: 'Otvorili ho v roku 1862.', en: 'It opened in 1862.' },
+    { sk: 'Ale nevidím tu žiakov a nepočujem učiteľa.', en: 'But I don’t see any students here, and I can’t hear a teacher.' },
+    { sk: '„Dnes je tu múzeum,“ hovorí jeden pán.', en: '“Today it’s a museum,” a man says.' },
+    { sk: 'Meškám viac ako stopäťdesiat rokov!', en: 'I’m more than a hundred and fifty years late!' },
+    { sk: 'Som smutný? Nie! Dnes nebude test.', en: 'Am I sad? No! There won’t be a test today.' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['škola', 'school'], ['trieda', 'classroom, class'], ['učiteľ', 'teacher'], ['žiak', 'pupil'], ['úloha', 'homework, task']] },

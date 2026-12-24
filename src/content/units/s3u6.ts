@@ -46,6 +46,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: '„Haló, mama? Haló?“ Nemám signál.', en: '“Hello, Mom? Hello?” I have no signal.' },
+    { sk: 'Kráľova hoľa! Tam bude dobrý signál.', en: 'Kráľova hoľa! There will be a good signal there.' },
+    { sk: 'Televízny vysielač tam stojí od roku 1960.', en: 'A TV transmitter has stood there since 1960.' },
+    { sk: 'Som hore a volám ešte raz.', en: 'I’m at the top, and I call one more time.' },
+    { sk: '„Mama, som pri televíznom vysielači!“', en: '“Mom, I’m at the TV transmitter!”' },
+    { sk: '„Počkaj,“ hovorí mama. „Pozerám televíziu, ale nevidím ťa!“', en: '“Wait,” says Mom. “I’m watching TV, but I don’t see you!”' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['telefón', 'phone'], ['číslo', 'number'], ['správa', 'message'], ['hovor', 'call'], ['heslo', 'password']] },

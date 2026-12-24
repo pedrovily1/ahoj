@@ -7,6 +7,7 @@ import { LandmarkFigure } from './Landmark'
 import { QuestRow } from './QuestsScreen'
 import { Confetti } from './Scenery'
 import { Stork } from './Stork'
+import { Story } from './Story'
 
 function weekday(day: string) {
   const [y, m, d] = day.split('-').map(Number)
@@ -28,6 +29,9 @@ export function AfterLesson(props: {
     if (steps.length === 0) onDone()
   }, [steps.length, onDone])
 
+  // A lesson or a long postcard may have left the page scrolled down.
+  useEffect(() => window.scrollTo(0, 0), [index])
+
   const current = steps[index]
   if (!current) return null
 
@@ -46,8 +50,9 @@ export function AfterLesson(props: {
           <Confetti />
           <h1 className="text-4xl font-extrabold leading-tight">New postcard!</h1>
           <p className="mb-5 mt-1 text-lg font-bold">You finished the unit. Find it in your album on the Profile tab.</p>
-          <div className="mx-auto max-w-sm animate-pop overflow-hidden rounded-3xl border-4 border-white text-left shadow-[0_6px_24px_rgb(35_54_74/0.25)]">
+          <div className="mx-auto max-w-sm animate-pop overflow-clip rounded-3xl border-4 border-white text-left shadow-[0_6px_24px_rgb(35_54_74/0.25)]">
             <LandmarkFigure unitId={before.postcard} />
+            <Story unitId={before.postcard} />
           </div>
         </div>
       )}
@@ -111,16 +116,19 @@ export function AfterLesson(props: {
         </div>
       )}
 
-      <button
-        type="button"
-        onClick={() => (index + 1 < steps.length ? setIndex(index + 1) : onDone())}
-        className={`${bigKey} relative z-20 mt-8`}
-        style={color
-          ? { ...face('#fff', `var(--color-${color}-deep)`), color: `var(--color-${color}-deep)` }
-          : paint('leaf')}
-      >
-        Continue
-      </button>
+      {/* A postcard is longer than the screen, so there the button stays in view. */}
+      <div className={`z-20 mt-8 ${current === 'postcard' ? 'sticky bottom-0 -mx-4 -mb-8 border-t-2 border-line bg-white px-4 pb-8 pt-4' : 'relative'}`}>
+        <button
+          type="button"
+          onClick={() => (index + 1 < steps.length ? setIndex(index + 1) : onDone())}
+          className={bigKey}
+          style={color
+            ? { ...face('#fff', `var(--color-${color}-deep)`), color: `var(--color-${color}-deep)` }
+            : paint('leaf')}
+        >
+          Continue
+        </button>
+      </div>
     </section>
   )
 }

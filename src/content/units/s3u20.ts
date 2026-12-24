@@ -45,6 +45,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Zaľúbil som sa. Volá sa Eva a má dlhé červené nohy.', en: 'I fell in love. Her name is Eva, and she has long red legs.' },
+    { sk: 'Kúpil som jej medovníkové srdce.', en: 'I bought her a gingerbread heart.' },
+    { sk: 'Také srdce dávali mladí muži dievčatám na jarmoku.', en: 'Young men used to give hearts like this to girls at the fair.' },
+    { sk: 'Eva mešká a ja mám hlad.', en: 'Eva is late, and I’m hungry.' },
+    { sk: 'Srdce je také sladké…', en: 'The heart is so sweet…' },
+    { sk: 'Konečne prišla! „Čo máš pre mňa?“', en: 'She’s finally here! “What do you have for me?”' },
+    { sk: '„Medovníkové srdce som zjedol. Ale moje srdce je tvoje!“', en: '“I ate the gingerbread heart. But my heart is yours!”' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['rande', 'date'], ['láska', 'love'], ['pár', 'couple'], ['bozk', 'kiss'], ['srdce', 'heart']] },

@@ -38,7 +38,7 @@ describe('loading', () => {
   it('keeps exercises out of the path and loads them one unit at a time', async () => {
     expect(units.every((u) => u.nodes.every((n) => n.kind !== 'level' || n.pool.length === 0))).toBe(true)
     const unit = await loadUnit('s1u2')
-    expect(unit).toMatchObject({ id: 's1u2', ready: true, description: content.s1u2.description })
+    expect(unit).toMatchObject({ id: 's1u2', ready: true, description: content.s1u2.description, story: content.s1u2.story ?? [] })
     expect(unit.nodes.flatMap((n) => (n.kind === 'level' ? [n.pool] : []))).toEqual(content.s1u2.levels)
     await expect(loadUnit('s9u9')).rejects.toThrow()
   })
@@ -103,11 +103,18 @@ describe.each(units.filter((u) => u.ready).map((u) => [u.id, u] as const))('unit
     })
   })
 
+  it.runIf(c.story)('tells a story of 5 to 7 lines, each in Slovak and English', () => {
+    expect(c.story!.length).toBeGreaterThanOrEqual(5)
+    expect(c.story!.length).toBeLessThanOrEqual(7)
+    for (const { sk, en } of c.story!) expect(sk.trim() && en.trim(), `${sk} / ${en}`).not.toBe('')
+  })
+
   it('has a meaning in words.ts for every Slovak word', () => {
     const vocab = buildVocab(c.levels.flat())
     const sk = [
       landmarks[id].sk,
       ...c.guidebook.map((g) => g.sk),
+      ...(c.story ?? []).map((line) => line.sk),
       ...(c.tips ?? []).flatMap((t) => t.examples?.map((x) => x.sk) ?? []),
       ...c.levels.flat().flatMap((e) => e.kind === 'match' ? e.pairs.map(([word]) => word)
         : e.kind === 'choice' ? (isSlovak(e.choices, vocab) && !/[-+(]/.test(e.choices.join()) ? e.choices : []) // not "-om", "v (in)"

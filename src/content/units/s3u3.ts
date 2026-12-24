@@ -60,6 +60,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Som v Košiciach a som veľmi hladný.', en: 'I am in Košice, and I am very hungry.' },
+    { sk: 'Toto je Dóm svätej Alžbety. Alžbeta dávala chlieb chudobným.', en: 'This is St. Elisabeth’s Cathedral. Elisabeth used to give bread to the poor.' },
+    { sk: 'Jedna milá pani mi dala chlieb.', en: 'A kind lady gave me some bread.' },
+    { sk: 'Chutí mi! Ale vidím malého vtáka. Aj on je hladný.', en: 'It tastes good! But I see a little bird. He is hungry too.' },
+    { sk: 'Dobre, dám mu trochu chleba.', en: 'All right, I’ll give him a little bread.' },
+    { sk: 'Som ako Alžbeta! Kde je môj dóm?', en: 'I’m just like Elisabeth! So where is my cathedral?' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['dať', 'to give'], ['poslať', 'to send'], ['ukázať', 'to show'], ['povedať', 'to tell'], ['pomáhať', 'to help']] },

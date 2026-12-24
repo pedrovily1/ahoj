@@ -19,7 +19,7 @@ function buildUnit(spec: UnitSpec, c: UnitContent | undefined): Unit {
     { kind: 'review', id: `${spec.id}-review`, lessons: 1 },
     { kind: 'trophy', id: `${spec.id}-trophy` },
   ]
-  return { id: spec.id, title: spec.title, description: c?.description ?? '', guidebook: c?.guidebook ?? [], tips: c?.tips ?? [], nodes, ready: !!file(spec.id) }
+  return { id: spec.id, title: spec.title, description: c?.description ?? '', guidebook: c?.guidebook ?? [], tips: c?.tips ?? [], story: c?.story ?? [], nodes, ready: !!file(spec.id) }
 }
 
 /** The whole course without exercises, descriptions or guidebooks: enough to draw the path and track progress. */

@@ -35,6 +35,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: '„Som na hrade,“ píše kamarát.', en: '“I’m at the castle,” my friend writes.' },
+    { sk: 'Ale kde? Oravský hrad má dolný, stredný a horný hrad!', en: 'But where? Orava Castle has a lower, a middle, and an upper castle!' },
+    { sk: 'Idem na dolný hrad. Nie je tam.', en: 'I go to the lower castle. He’s not there.' },
+    { sk: 'Idem na stredný hrad. Nie je tam.', en: 'I go to the middle castle. He’s not there.' },
+    { sk: 'Idem na horný hrad. Je tam!', en: 'I go to the upper castle. He’s there!' },
+    { sk: '„Ahoj! Bolia ma nohy.“', en: '“Hi! My legs hurt.”' },
+    { sk: '„Nohy? Ty si vták!“', en: '“Your legs? You’re a bird!”' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['škola', 'school'], ['pošta', 'post office'], ['mesto', 'town'], ['námestie', 'square'], ['obchod', 'shop']] },

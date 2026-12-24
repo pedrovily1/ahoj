@@ -54,6 +54,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Keď som bol malý, chcel som spievať.', en: 'When I was little, I wanted to sing.' },
+    { sk: 'Ale môj zobák nevie spievať, vie len klepotať.', en: 'But my beak can’t sing, it can only clatter.' },
+    { sk: 'Toto je Synagóga v Lučenci. Má viac ako sto rokov.', en: 'This is the synagogue in Lučenec. It is more than a hundred years old.' },
+    { sk: 'Dnes tu hrá kapela. A hrá aj môj zobák!', en: 'A band is playing here today. And my beak is playing too!' },
+    { sk: '„Kto hrá na bubnoch?“ spýtal sa jeden pán.', en: '“Who is playing the drums?” a man asked.' },
+    { sk: 'Už nechcem spievať. Som hudobník!', en: 'I don’t want to sing anymore. I’m a musician!' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['kedysi', 'once, in the old days'], ['predtým', 'before'], ['vtedy', 'back then'], ['nemali sme', 'we didn’t have'], ['ešte', 'still']] },

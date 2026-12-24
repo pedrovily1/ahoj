@@ -40,6 +40,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Kriváň je krásna hora a je aj na minci.', en: 'Kriváň is a beautiful mountain, and it’s even on a coin.' },
+    { sk: 'Aj ja som pekný! Chcem byť na minci.', en: 'I’m handsome, too! I want to be on a coin.' },
+    { sk: '„Smiem sa opýtať? Čo musím robiť?“', en: '“May I ask something? What do I have to do?”' },
+    { sk: '„Musíš tu stáť,“ hovorí hora.', en: '“You have to stand here,” says the mountain.' },
+    { sk: '„Nesmieš spať a nesmieš odísť. Nikdy!“', en: '“You’re not allowed to sleep or leave. Ever!”' },
+    { sk: 'Čakám. Prší. Čakám.', en: 'I wait. It rains. I wait.' },
+    { sk: '„Môžem už ísť?“', en: '“Can I go now?”' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'Ja ___ pracovať. (must)', choices: ['musím', 'musíš', 'musí'], answer: 0 },

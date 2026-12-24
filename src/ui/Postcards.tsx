@@ -6,6 +6,7 @@ import { bigKey, unitPaint } from './colors'
 import { BackIcon, LockIcon } from './Icons'
 import { LandmarkArt, LandmarkFigure } from './Landmark'
 import { Modal } from './Modal'
+import { Story } from './Story'
 
 const card = 'overflow-hidden rounded-2xl border-2 border-line bg-white p-1.5 text-center'
 
@@ -76,7 +77,8 @@ export function PostcardAlbum({ sections, completed, onBack }: { sections: Secti
       {open && (
         <Modal label={landmarks[open.id].en} style={unitPaint(open.index, true)} onClose={() => setOpen(null)}>
           <LandmarkFigure unitId={open.id} />
-          <form method="dialog" className="p-4"><button className={bigKey}>Close</button></form>
+          <Story unitId={open.id} />
+          <form method="dialog" className="sticky bottom-0 z-10 border-t-2 border-line bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"><button className={bigKey}>Close</button></form>
         </Modal>
       )}
     </div>

@@ -39,6 +39,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Haló, haló, tu je tvoj bocian!', en: 'Hello, hello, this is your stork speaking!' },
+    { sk: 'Toto je Slovenský rozhlas, pyramída hore nohami.', en: 'This is the Slovak Radio building, an upside-down pyramid.' },
+    { sk: 'Mám dve správy. Dobrá: videli sme spolu celé Slovensko!', en: 'I have two pieces of news. The good one: we’ve seen all of Slovakia together!' },
+    { sk: 'A smutná: letím na juh.', en: 'And the sad one: I’m flying south.' },
+    { sk: 'Neplač, na jar sa vrátim.', en: 'Don’t cry, I’ll be back in spring.' },
+    { sk: 'Naše prvé slovo bolo „ahoj“.', en: 'Our first word was “ahoj”: hi!' },
+    { sk: 'Dovidenia! Aj naše posledné slovo je „ahoj“!', en: 'Goodbye! Our last word is “ahoj” too: bye!' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['správy', 'news'], ['noviny', 'newspaper'], ['časopis', 'magazine'], ['rádio', 'radio'], ['televízia', 'television']] },

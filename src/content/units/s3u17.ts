@@ -47,6 +47,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'V reštaurácii hovorím: „Stôl pre dvoch, prosím.“', en: 'At the restaurant I say, “A table for two, please.”' },
+    { sk: '„Dám si dvakrát bryndzové halušky.“', en: '“I’ll have two orders of bryndza dumplings.”' },
+    { sk: 'Čašník čaká. „A kde je váš kamarát?“', en: 'The waiter waits. “And where is your friend?”' },
+    { sk: '„Aký kamarát? Druhý tanier je pre moje brucho.“', en: '“What friend? The second plate is for my belly.”' },
+    { sk: 'Malé halušky, ovčí syr a slanina. Výborné!', en: 'Little dumplings, sheep’s cheese, and bacon. Delicious!' },
+    { sk: 'Zjedol som všetko a teraz nemôžem letieť.', en: 'I ate everything, and now I can’t fly.' },
+    { sk: 'Zaplatím, prosím. Domov idem pešo!', en: 'The check, please. I’m walking home!' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['polievka', 'soup'], ['mäso', 'meat'], ['ryba', 'fish'], ['šalát', 'salad'], ['koláč', 'cake']] },

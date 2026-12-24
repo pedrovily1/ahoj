@@ -39,6 +39,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Poznáš legendu? Omar má rád Fatimu.', en: 'Do you know the legend? Omar loves Fatima.' },
+    { sk: 'Kope a kope. Trenčiansky hrad má studňu!', en: 'He digs and digs. Trenčín Castle has a well!' },
+    { sk: 'A ja? Mám smäd. Hľadám vodu.', en: 'And me? I am thirsty. I am looking for water.' },
+    { sk: 'Vidím studňu. Kto je tam?', en: 'I see the well. Who is in there?' },
+    { sk: 'Vidím ho. Aj on ma vidí.', en: 'I see him. He sees me, too.' },
+    { sk: 'Je vysoký a veľmi pekný.', en: 'He is tall and very handsome.' },
+    { sk: 'Poznám ho! To som ja!', en: 'I know him! It is me!' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['ja', 'I'], ['ty', 'you (informal)'], ['on', 'he'], ['ona', 'she'], ['ono', 'it']] },

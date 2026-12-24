@@ -47,6 +47,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Danubiana je múzeum pri Dunaji.', en: 'Danubiana is a museum by the Danube.' },
+    { sk: 'Pozerám na obraz: čiary, štvorce a tri farby.', en: 'I’m looking at a painting: lines, squares and three colors.' },
+    { sk: 'Čo to znamená? Nemá to zmysel!', en: 'What does it mean? It makes no sense!' },
+    { sk: '„To závisí od teba,“ hovorí jedna žena.', en: '“That depends on you,” a woman says.' },
+    { sk: 'Pozerám ešte raz: biela, čierna, červená…', en: 'I look once more: white, black, red…' },
+    { sk: 'To som predsa ja! Teraz to má zmysel.', en: 'But that’s me! Now it makes sense.' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['čas', 'time'], ['život', 'life'], ['smrť', 'death'], ['pravda', 'truth'], ['šťastie', 'happiness']] },

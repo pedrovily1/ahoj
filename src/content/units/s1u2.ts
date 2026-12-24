@@ -44,6 +44,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Toto je Čumil.', en: 'This is Čumil.' },
+    { sk: 'Ahoj! Ja som bocian. Teší ma!', en: 'Hi! I’m a stork. Nice to meet you!' },
+    { sk: 'Nič. Čumil, si z Ameriky?', en: 'Nothing. Čumil, are you from America?' },
+    { sk: 'Nič. Si z Nemecka?', en: 'Nothing. Are you from Germany?' },
+    { sk: 'Nič. Si z Kanady?', en: 'Nothing. Are you from Canada?' },
+    { sk: 'Aha! Nie z Kanady. Z kanála!', en: 'Aha! Not from Canada. From a manhole!' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: '"Volám sa Eva" means…', choices: ['My name is Eva', 'This is Eva', 'Eva is a friend'], answer: 0 },

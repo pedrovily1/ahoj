@@ -36,6 +36,13 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Aká je Demänovská jaskyňa slobody? Dlhá, tmavá a zaujímavá.', en: 'What is the Demänovská Cave of Liberty like? Long, dark and interesting.' },
+    { sk: 'Má jedenásť kilometrov a ja mám iba dve nohy.', en: 'It is eleven kilometers long, and I have only two legs.' },
+    { sk: 'Idem, idem, idem a bolia ma nohy.', en: 'I walk and walk and walk, and my legs hurt.' },
+    { sk: 'Kde je východ? Tu nie. Tam nie.', en: 'Where is the exit? Not here. Not there.' },
+    { sk: 'Volá sa jaskyňa slobody, ale moja sloboda je vonku!', en: 'It is called the Cave of Liberty, but my liberty is outside!' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['dlhý', 'long'], ['krátky', 'short'], ['široký', 'wide'], ['úzky', 'narrow'], ['okrúhly', 'round']] },

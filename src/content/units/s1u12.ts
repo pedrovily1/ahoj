@@ -35,6 +35,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Mám rád zvieratá. Kde je zoo?', en: 'I like animals. Where is the zoo?' },
+    { sk: 'Tu! Je to najstaršia zoo na Slovensku.', en: 'Here! It is the oldest zoo in Slovakia.' },
+    { sk: 'A čo je tam? Bojnický zámok!', en: 'And what is over there? Bojnice Castle!' },
+    { sk: 'Zvieratá majú zámok!', en: 'The animals have a castle!' },
+    { sk: 'Ja som vták a mám malé hniezdo.', en: 'I am a bird, and I have a small nest.' },
+    { sk: 'Prosím, aj ja som zviera!', en: 'Please, I am an animal, too!' },
+    { sk: 'Máte voľnú izbu?', en: 'Do you have a free room?' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['pes', 'dog'], ['mačka', 'cat'], ['kôň', 'horse'], ['vták', 'bird']] },

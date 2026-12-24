@@ -39,6 +39,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Slovensko má iba jeden orloj a ja ho chcem vidieť.', en: 'Slovakia has only one astronomical clock, and I want to see it.' },
+    { sk: 'V pondelok mám hlad a v utorok mám smäd.', en: 'On Monday I am hungry, and on Tuesday I am thirsty.' },
+    { sk: 'V stredu ma bolí noha a vo štvrtok druhá noha.', en: 'On Wednesday my leg hurts, and on Thursday my other leg.' },
+    { sk: 'V piatok čakám na víkend.', en: 'On Friday I wait for the weekend.' },
+    { sk: 'V sobotu a v nedeľu mám voľno.', en: 'On Saturday and Sunday I have time off.' },
+    { sk: 'Teraz som tu! Aký je dnes deň?', en: 'Now I am here! What day is it today?' },
+    { sk: 'Pondelok? V pondelok mám hlad. Dovidenia!', en: 'Monday? On Monday I am hungry. Goodbye!' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['pondelok', 'Monday'], ['utorok', 'Tuesday'], ['streda', 'Wednesday'], ['štvrtok', 'Thursday']] },

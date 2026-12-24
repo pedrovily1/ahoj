@@ -40,6 +40,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Tu je stred Európy. To je moje miesto!', en: 'Here is the center of Europe. That is my place!' },
+    { sk: 'Ale na kameni je mačka.', en: 'But there is a cat on the stone.' },
+    { sk: 'Čakám. Čítam knihu. Potom pijem kávu.', en: 'I wait. I read a book. Then I drink coffee.' },
+    { sk: 'Prepáčte, pani mačka. Kedy ste doma?', en: 'Excuse me, Mrs. Cat. When are you at home?' },
+    { sk: '„Nikdy nie som doma. Vždy som tu!“', en: '“I am never at home. I am always here!”' },
+    { sk: '„Stred Európy som ja,“ hovorí mačka.', en: '“I am the center of Europe,” says the cat.' },
+    { sk: 'Dnes ona, zajtra ja!', en: 'Her today, me tomorrow!' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'Which word means "here"?', choices: ['tu', 'tam', 'teraz'], answer: 0 },

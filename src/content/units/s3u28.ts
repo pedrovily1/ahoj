@@ -48,6 +48,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Oltár Majstra Pavla je vysoký 18,6 metra a je z dreva.', en: 'Master Paul’s altar is 18.6 meters tall and made of wood.' },
+    { sk: 'Chcem vidieť, čo je hore, ale nesmiem tu lietať.', en: 'I want to see what’s at the top, but I’m not allowed to fly here.' },
+    { sk: 'Mám dlhý krk, ale hore nič nevidím.', en: 'I have a long neck, but I can’t see anything up there.' },
+    { sk: 'Hodinu stojím a pozerám hore.', en: 'For an hour I stand there and look up.' },
+    { sk: '„Aká krásna socha!“ hovorí pani vedľa mňa.', en: '“What a beautiful statue!” says the lady next to me.' },
+    { sk: 'Nie som socha, ale ďakujem!', en: 'I’m not a statue, but thank you!' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['obraz', 'picture, painting'], ['socha', 'statue'], ['fotografia', 'photograph'], ['výstava', 'exhibition'], ['galéria', 'gallery']] },

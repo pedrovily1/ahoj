@@ -46,6 +46,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Na Lomnický štít ide červená lanovka.', en: 'A red cable car goes up Lomnický Peak.' },
+    { sk: 'Koľko stojí lístok? Čo? To je príliš drahé!', en: 'How much is a ticket? What? That’s too expensive!' },
+    { sk: 'Ale ja som vták. Nemusím platiť!', en: 'But I’m a bird. I don’t have to pay!' },
+    { sk: 'Sto, dvesto, tisíc, dvetisíc… 2634 metrov!', en: 'One hundred, two hundred, one thousand, two thousand… 2,634 meters!' },
+    { sk: 'Je tu zima, ale každý chce vidieť mňa.', en: 'It’s cold up here, but everybody wants to see me.' },
+    { sk: 'Chcete fotku? Päť eur, prosím!', en: 'You want a photo? Five euros, please!' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['sto', '100'], ['dvesto', '200'], ['tristo', '300'], ['štyristo', '400'], ['päťsto', '500']] },

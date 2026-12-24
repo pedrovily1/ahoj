@@ -50,6 +50,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Herliansky gejzír! Tu sa budem sprchovať.', en: 'The Herľany Geyser! This is where I will take a shower.' },
+    { sk: 'Prišiel som pešo a čakám na teplú vodu.', en: 'I came on foot, and I’m waiting for warm water.' },
+    { sk: 'Čakám dlho. Nič. Idem preč.', en: 'I wait a long time. Nothing. I’m leaving.' },
+    { sk: 'Zrazu voda letí hore ako vták!', en: 'Suddenly the water flies up like a bird!' },
+    { sk: 'Je studená! Bežím preč.', en: 'It’s cold! I’m running away.' },
+    { sk: 'Mama, prines mi kabát!', en: 'Mom, bring me a coat!' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['idem', 'I am going (now)'], ['chodím', 'I go (regularly)'], ['bežím', 'I am running (now)'], ['behám', 'I run (regularly)']] },

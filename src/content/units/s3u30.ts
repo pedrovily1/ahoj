@@ -54,6 +54,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Toto je Mohyla M. R. Štefánika.', en: 'This is the tomb of M. R. Štefánik.' },
+    { sk: 'Muž, o ktorom hovorím, pomohol založiť Československo.', en: 'The man I’m talking about helped found Czechoslovakia.' },
+    { sk: 'Na kopci je ticho. Aj ja sedím ticho ako socha.', en: 'It’s quiet on the hill. I’m sitting as still as a statue, too.' },
+    { sk: 'Jeden chlapec počíta obelisky: „Jeden, dva, tri, štyri, päť!“', en: 'A boy is counting the obelisks: “One, two, three, four, five!”' },
+    { sk: '„Sú len štyri,“ hovorí jeho mama.', en: '“There are only four,” says his mom.' },
+    { sk: 'Ten piaty som ja.', en: 'The fifth one is me.' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['dom, v ktorom bývam', 'the house I live in'], ['škola, do ktorej chodím', 'the school I go to'], ['kolega, s ktorým pracujem', 'the colleague I work with'], ['film, o ktorom hovorím', 'the film I am talking about']] },

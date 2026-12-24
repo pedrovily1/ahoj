@@ -39,6 +39,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Mincovňa Kremnica je veľmi stará, ale má nové mince.', en: 'The Kremnica Mint is very old, but it has new coins.' },
+    { sk: 'Mám rád mince. Koľko ich je?', en: 'I like coins. How many are there?' },
+    { sk: 'Jedna, dve, tri, štyri…', en: 'One, two, three, four…' },
+    { sk: 'Sedemnásť, osemnásť, devätnásť…', en: 'Seventeen, eighteen, nineteen…' },
+    { sk: '„Prepáčte,“ hovorí muž, „máte päť eur?“', en: '“Excuse me,” says a man, “do you have five euros?”' },
+    { sk: 'Päť? Nie, nemám. Šesť, sedem, osem…', en: 'Five? No, I don’t. Six, seven, eight…' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'Which number is "tri"?', choices: ['3', '2', '4'], answer: 0 },

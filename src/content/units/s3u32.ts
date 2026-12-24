@@ -35,6 +35,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Toto je Lipa kráľa Mateja.', en: 'This is King Matthias’s Linden.' },
+    { sk: 'Hovorí sa, že kráľ tu veľa jedol a pil.', en: 'They say the king ate and drank a lot here.' },
+    { sk: 'Aj ja čakám pod stromom na koláče.', en: 'I’m waiting under the tree for cakes, too.' },
+    { sk: 'Trpezlivosť ruže prináša, tak čakám ďalej.', en: 'Patience brings roses, so I keep waiting.' },
+    { sk: 'Jedna hodina, dve hodiny… nič.', en: 'One hour, two hours… nothing.' },
+    { sk: '„Bez práce nie sú koláče,“ smeje sa vrabec.', en: '“Without work there are no cakes,” a sparrow laughs.' },
+    { sk: 'Ale ja pracujem! Čakať je ťažká práca.', en: 'But I am working! Waiting is hard work.' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['práca', 'work'], ['koláč', 'cake'], ['strom', 'tree'], ['ruža', 'rose'], ['lož', 'lie']] },

@@ -35,6 +35,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Práve počúvam hudbu. Toto je Festival Východná!', en: 'Right now I’m listening to music. This is the Východná Folk Festival!' },
+    { sk: 'Muži hrajú a ženy tancujú.', en: 'The men are playing, and the women are dancing.' },
+    { sk: 'Vidím aj Vysoké Tatry.', en: 'I can see the High Tatras, too.' },
+    { sk: 'Teraz tancujem aj ja!', en: 'Now I’m dancing, too!' },
+    { sk: 'Som bocian. Mám veľmi dlhé a pekné nohy.', en: 'I’m a stork. I have very long, pretty legs.' },
+    { sk: 'Prepáčte! To bola vaša noha?', en: 'Sorry! Was that your foot?' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['varím', "I'm cooking"], ['čítam', "I'm reading"], ['píšem', "I'm writing"], ['spím', "I'm sleeping"], ['pracujem', "I'm working"]] },

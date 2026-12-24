@@ -52,6 +52,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Chcem ísť na Slávnosti pod Poľanou, ale nemám s kým.', en: 'I want to go to the Podpoľanie Folk Festival, but I have no one to go with.' },
+    { sk: 'Brat je s manželkou, sestra je doma s deťmi.', en: 'My brother is with his wife, and my sister is at home with the kids.' },
+    { sk: 'Ale ja idem! V Detve hrá hudba a všetci tancujú.', en: 'But I’m going! In Detva the music is playing and everyone is dancing.' },
+    { sk: 'Dedko s babkou, mama s otcom. A s kým ja?', en: 'Grandpa with Grandma, Mom with Dad. And who will dance with me?' },
+    { sk: 'Malé dievča hovorí: „Poď so mnou!“', en: 'A little girl says, “Come with me!”' },
+    { sk: 'Teraz sme spolu. Dievča má krásne šaty, ja mám krásne nohy.', en: 'Now we are together. The girl has a beautiful dress, and I have beautiful legs.' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['s kým?', 'with whom?'], ['s bratom', 'with (my) brother'], ['so sestrou', 'with (my) sister'], ['s mamou', 'with (my) mom']] },

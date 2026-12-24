@@ -46,6 +46,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'O desiatej mám veľkú poradu.', en: 'I have a big meeting at ten.' },
+    { sk: 'Radnica v Levoči je na to dobré miesto.', en: 'The town hall in Levoča is a good place for it.' },
+    { sk: 'Kedysi tu mali porady šéfovia mesta.', en: 'Long ago, the town’s bosses had their meetings here.' },
+    { sk: 'Čakám už hodinu, ale nikto neprišiel.', en: 'I’ve been waiting for an hour, but nobody has come.' },
+    { sk: '„Dobre, začnem sám. Ja som nový šéf. Kto je proti?“', en: '“Fine, I’ll start by myself. I’m the new boss. Who is against it?”' },
+    { sk: 'Ticho. Nikto nie je proti!', en: 'Silence. Nobody is against it!' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['kancelária', 'office'], ['šéf', 'boss'], ['kolega', 'colleague (a man)'], ['kolegyňa', 'colleague (a woman)'], ['porada', 'meeting']] },

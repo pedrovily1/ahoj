@@ -35,6 +35,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Bolí ma noha. Idem k lekárovi.', en: 'My leg hurts. I am going to the doctor.' },
+    { sk: 'Lekár hovorí: „Modrý kúpeľ!“', en: 'The doctor says, “The Blue Bath!”' },
+    { sk: 'Kúpeľ je starý, ale voda je teplá.', en: 'The bath is old, but the water is warm.' },
+    { sk: 'Moje nohy sú šťastné. Nič ma nebolí!', en: 'My legs are happy. Nothing hurts!' },
+    { sk: '„Ste zdravý,“ hovorí lekár. „Dovidenia!“', en: '“You are healthy,” says the doctor. “Goodbye!”' },
+    { sk: 'Nie, nie! Teraz ma bolí chrbát!', en: 'No, no! Now my back hurts!' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['hlava', 'head'], ['ruka', 'hand, arm'], ['noha', 'leg, foot'], ['oko', 'eye'], ['ucho', 'ear']] },

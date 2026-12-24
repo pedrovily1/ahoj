@@ -53,6 +53,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Dnes som vedec a chcem urobiť veľký objav.', en: 'Today I’m a scientist, and I want to make a big discovery.' },
+    { sk: 'Toto je Ochtinská aragonitová jaskyňa.', en: 'This is the Ochtiná Aragonite Cave.' },
+    { sk: 'Jeden kryštál je ako biela ihla, druhý je ako špirála.', en: 'One crystal is like a white needle, another is like a spiral.' },
+    { sk: 'A čo je toto? Je to biele a veľmi ľahké.', en: 'And what is this? It’s white and very light.' },
+    { sk: '„Vedci, objavil som nový kryštál!“', en: '“Scientists, I’ve discovered a new crystal!”' },
+    { sk: '„To nie je kryštál,“ hovorí jedna vedkyňa. „To je tvoje pierko!“', en: '“That’s not a crystal,” one scientist says. “That’s your feather!”' },
+    { sk: 'Aj tak je to krásny objav.', en: 'It’s a beautiful discovery anyway.' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['veda', 'science'], ['vedec', 'scientist (a man)'], ['vedkyňa', 'scientist (a woman)'], ['pokus', 'experiment'], ['výskum', 'research']] },

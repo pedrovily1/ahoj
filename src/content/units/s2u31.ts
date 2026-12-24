@@ -49,6 +49,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Chcel by som spať, ale nemôžem.', en: 'I’d like to sleep, but I can’t.' },
+    { sk: 'Sitno je krásna hora. Legenda hovorí: „Vnútri spia rytieri.“', en: 'Sitno is a beautiful mountain. Legend says, “Knights are sleeping inside.”' },
+    { sk: 'A ako chrápu!', en: 'And how they snore!' },
+    { sk: 'Dobrý deň! Mohli by ste byť ticho?', en: 'Hello! Could you be quiet?' },
+    { sk: 'Prídu, keď ich Slovensko zavolá.', en: 'They’ll come when Slovakia calls them.' },
+    { sk: 'Slovensko, prosím, zavolaj ich! Ja chcem spať!', en: 'Slovakia, please call them! I want to sleep!' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['chcel by som', 'I would like (a man)'], ['chcela by som', 'I would like (a woman)'], ['mohol by si', 'you could (to a man)'], ['bolo by', 'it would be']] },

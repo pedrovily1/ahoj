@@ -48,6 +48,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Je mi zima na nohy, tak si chcem kúpiť nohavice.', en: 'My legs are cold, so I want to buy some pants.' },
+    { sk: 'Domy na námestí v Bardejove sú úzke a pekné ako ja.', en: 'The houses on the square in Bardejov are narrow and pretty, like me.' },
+    { sk: '„Môžem si vyskúšať tieto nohavice?“', en: '“Can I try on these pants?”' },
+    { sk: 'Sú príliš krátke. Ja mám veľmi dlhé nohy!', en: 'They’re too short. I have very long legs!' },
+    { sk: '„Máte ich vo väčšej veľkosti?“ „Nie, väčšie nemáme.“', en: '“Do you have them in a bigger size?” “No, we don’t have any bigger ones.”' },
+    { sk: 'Dobre, vezmem si ich. Teraz mám krátke nohavice!', en: 'Okay, I’ll take them. Now I have shorts!' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['obchod', 'shop'], ['pokladnica', 'checkout'], ['košík', 'basket'], ['o deviatej', "at nine o'clock"], ['zákazník', 'customer']] },

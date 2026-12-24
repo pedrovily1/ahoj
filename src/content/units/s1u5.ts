@@ -35,6 +35,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Slovenské národné divadlo je veľké a pekné. Aj ja!', en: 'The Slovak National Theater is big and beautiful. So am I!' },
+    { sk: 'A to je fontána. Moje malé more!', en: 'And that’s a fountain. My own little sea!' },
+    { sk: 'Hop! Och, moje more je studené!', en: 'Hop! Oh, my sea is cold!' },
+    { sk: 'Dieťa: „Mama, bocian!“', en: 'A child: “Mom, a stork!”' },
+    { sk: 'Ďakujem, ďakujem!', en: 'Thank you, thank you!' },
+    { sk: 'Námestie je moje divadlo!', en: 'The square is my theater!' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'Which word is neuter?', choices: ['auto', 'brat', 'mama', 'stôl'], answer: 0 },

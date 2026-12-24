@@ -35,6 +35,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Prosím vás, je tu hotel?', en: 'Excuse me, is there a hotel here?' },
+    { sk: 'Žena: „Nie. Toto je Čachtický hrad.“', en: 'A woman: “No. This is Čachtice Castle.”' },
+    { sk: 'Hrad? Nemáte voľnú izbu?', en: 'A castle? Would you have a free room?' },
+    { sk: '„Áno, izba je voľná.“', en: '“Yes, the room is free.”' },
+    { sk: '„Alžbeta Báthoryová tu už nie je.“', en: '“Elizabeth Báthory isn’t here anymore.”' },
+    { sk: 'Alžbeta Báthoryová?!', en: 'Elizabeth Báthory?!' },
+    { sk: 'Ďakujem. Prosím vás, kde je stanica?', en: 'Thank you. Excuse me, where is the station?' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['stanica', 'station'], ['banka', 'bank'], ['obchod', 'shop'], ['pošta', 'post office'], ['toaleta', 'toilet']] },

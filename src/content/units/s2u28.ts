@@ -41,6 +41,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Bača hrá na fujare. Je dlhá ako on!', en: 'A shepherd is playing the fujara. It is as long as he is tall!' },
+    { sk: 'Aj ja chcem hrať, ale neviem.', en: 'I want to play too, but I don’t know how.' },
+    { sk: 'Viem spievať? Nie, to neviem.', en: 'Can I sing? No, I can’t.' },
+    { sk: 'Ale viem hrať na zobáku: klep, klep, klep!', en: 'But I can play my beak: clack, clack, clack!' },
+    { sk: 'Bača hovorí: „Výborne!“ Teraz hráme spolu.', en: 'The shepherd says, “Excellent!” Now we are playing together.' },
+    { sk: 'Je to krásne. Ale kde sú ovce?', en: 'It is beautiful. But where are the sheep?' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'Which verb means "to know how to" (a learned skill)?', choices: ['vedieť', 'môcť', 'musieť'], answer: 0 },

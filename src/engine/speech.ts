@@ -21,18 +21,35 @@ export function lacksSlovakVoice(): boolean {
 // Some browsers load voices only after the first request, so ask early.
 synth()?.getVoices()
 
-export function speak(sk: string, rate = 0.9): void {
+/** Resolves when the sentence has been said, was stopped, or cannot be said on this device. */
+export function speak(sk: string, rate = 0.9): Promise<void> {
   const s = synth()
-  if (!s || lacksSlovakVoice()) return // Another language's voice would teach the wrong sounds.
+  if (!s || lacksSlovakVoice()) return Promise.resolve() // Another language's voice would teach the wrong sounds.
   const utterance = new SpeechSynthesisUtterance(sk)
   utterance.lang = 'sk-SK'
   utterance.rate = rate
   utterance.voice = bestVoice(s.getVoices()) ?? null
-  s.cancel()
-  s.speak(utterance)
+  return new Promise((done) => {
+    utterance.onend = utterance.onerror = () => done()
+    s.cancel()
+    s.speak(utterance)
+  })
 }
 
 export const hush = () => synth()?.cancel()
+
+/** Says lines one after another; `onLine` gets the line being said, and -1 at the end. Returns a function that lets no further line start. */
+export function readAloud(lines: string[], onLine: (line: number) => void): () => void {
+  let on = true
+  void (async () => {
+    for (let i = 0; on && i < lines.length; i++) {
+      onLine(i)
+      await speak(lines[i])
+    }
+    onLine(-1)
+  })()
+  return () => { on = false }
+}
 
 /** Call from a tap: iPhones allow speech later only after one utterance started by the learner. */
 export function unlockSpeech() {

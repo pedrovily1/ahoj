@@ -43,6 +43,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'V Kežmarku vidím veľký dom. Všetko je z dreva!', en: 'In Kežmarok I see a big house. It’s all made of wood!' },
+    { sk: 'Býva tu bocian?', en: 'Does a stork live here?' },
+    { sk: 'Nemec hovorí niečo po nemecky. Nerozumiem.', en: 'A German man says something in German. I don’t understand.' },
+    { sk: 'Poľka hovorí niečo po poľsky. Rozumiem trochu.', en: 'A Polish woman says something in Polish. I understand a little.' },
+    { sk: 'Slovenka hovorí: „Nie, to je drevený kostol!“', en: 'A Slovak woman says, “No, it’s a wooden church!”' },
+    { sk: 'Prepáčte! A je hore voľné miesto?', en: 'Sorry! And is there a free spot up top?' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['Slovák', 'Slovak man'], ['Slovenka', 'Slovak woman'], ['Čech', 'Czech man'], ['Češka', 'Czech woman']] },

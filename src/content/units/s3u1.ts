@@ -58,6 +58,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Volá sa Suchá Belá, ale suchá nie je!', en: 'It’s called Suchá Belá, “Dry White,” but it isn’t dry at all!' },
+    { sk: 'Je tu vodopád, dlhý rebrík a malá žaba.', en: 'There’s a waterfall here, a long ladder, and a little frog.' },
+    { sk: 'Žaba, poď sem! Neboj sa!', en: 'Frog, come here! Don’t be afraid!' },
+    { sk: 'Počkaj! Nechoď na rebrík!', en: 'Wait! Don’t go up the ladder!' },
+    { sk: 'Idem tam aj ja. Pomaly, pomaly…', en: 'I’m going up, too. Slowly, slowly…' },
+    { sk: 'A kde je teraz žaba?', en: 'And where is the frog now?' },
+    { sk: 'Dole. A volá: „Poď sem! Neboj sa!“', en: 'Down below. And she’s calling, “Come here! Don’t be afraid!”' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['počkaj', 'wait'], ['počúvaj', 'listen'], ['čítaj', 'read'], ['píš', 'write'], ['povedz', 'tell, say']] },

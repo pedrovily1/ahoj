@@ -42,6 +42,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Trojmedzie je jedno miesto a tri krajiny.', en: 'Trojmedzie is one place and three countries.' },
+    { sk: 'Mám hlad. Na Slovensku je žaba!', en: 'I am hungry. There is a frog in Slovakia!' },
+    { sk: 'Hop! Žaba je v Česku.', en: 'Hop! The frog is in Czechia.' },
+    { sk: 'Idem tam aj ja. Hop! Žaba je v Poľsku.', en: 'I go there too. Hop! The frog is in Poland.' },
+    { sk: 'Hop! Žaba je doma, na Slovensku.', en: 'Hop! The frog is back home in Slovakia.' },
+    { sk: 'A ja? Mám hlad na Slovensku, v Česku aj v Poľsku.', en: 'And me? I am hungry in Slovakia, in Czechia and in Poland.' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'How do you say "in Slovakia"?', choices: ['na Slovensku', 'v Slovensku', 'v Slovenska'], answer: 0 },

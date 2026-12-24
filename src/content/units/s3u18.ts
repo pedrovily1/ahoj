@@ -46,6 +46,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Dnes mám rande. Čaká na mňa Moravianska venuša.', en: 'I have a date today. The Venus of Moravany is waiting for me.' },
+    { sk: 'Umyl som si tvár aj zobák a kúpil som jej ruže.', en: 'I washed my face and my beak, and I bought her roses.' },
+    { sk: 'Konečne ju vidím na vlastné oči!', en: 'At last I see her with my own eyes!' },
+    { sk: 'Je krásna, ale má len sedem a pol centimetra.', en: 'She’s beautiful, but she’s only seven and a half centimeters tall.' },
+    { sk: 'Jedna ruža je väčšia ako ona!', en: 'One rose is bigger than she is!' },
+    { sk: 'Nevadí. Malá žena, veľká láska.', en: 'Never mind. Small woman, big love.' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['ruky', 'hands, arms'], ['nohy', 'legs, feet'], ['oči', 'eyes'], ['uši', 'ears'], ['plecia', 'shoulders']] },

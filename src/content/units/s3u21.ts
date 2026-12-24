@@ -47,6 +47,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Chcem vidieť Spišský hrad, ale je už zatvorený.', en: 'I want to see Spiš Castle, but it’s already closed.' },
+    { sk: 'Ľudia idú domov. Ja nie, ja viem lietať!', en: 'People are going home. Not me. I can fly!' },
+    { sk: 'Pod sebou vidím kopec a dlhé múry.', en: 'Below me I see a hill and long walls.' },
+    { sk: 'V roku 1780 tu bol veľký požiar, ale múry stále stoja.', en: 'In 1780 there was a big fire here, but the walls are still standing.' },
+    { sk: 'Nikto tu nie je. Teraz som kráľ!', en: 'Nobody is here. Now I’m the king!' },
+    { sk: 'Ale kráľ má hlad. Kto mu uvarí večeru?', en: 'But the king is hungry. Who will cook him dinner?' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['Tu sa nefajčí.', 'No smoking here.'], ['Ako sa to píše?', 'How is it written?'], ['Predáva sa dom.', 'House for sale.'], ['Hľadá sa pes.', 'Lost dog. (on a poster)']] },

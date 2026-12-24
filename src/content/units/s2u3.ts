@@ -52,6 +52,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Som na plti a vidím hrad Strečno.', en: 'I am on a raft, and I can see Strečno Castle.' },
+    { sk: 'Muži pracujú a ja som pekný.', en: 'The men are working, and I am being handsome.' },
+    { sk: 'Deti, vidíte ma?', en: 'Children, can you see me?' },
+    { sk: '„Nie! Vidíme hrad. Stojí vysoko na skale.“', en: '“No! We can see the castle. It stands high up on a cliff.”' },
+    { sk: 'Idem na hrad a volám: „Vidíte ma teraz?“', en: 'I go to the castle and call out: “Can you see me now?”' },
+    { sk: '„Áno! Vidíme hrad a niečo malé a biele.“', en: '“Yes! We can see the castle and something small and white.”' },
+    { sk: 'To som ja! Veľký a pekný!', en: 'That is me! Big and handsome!' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'Ja ___ knihu. (read)', choices: ['čítam', 'čítaš', 'číta'], answer: 0 },

@@ -47,6 +47,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Slovenský betlehem je veľký a je z dreva.', en: 'The Slovak Nativity is big, and it is made of wood.' },
+    { sk: 'Muž z dreva sa hýbe! Žena z dreva sa hýbe!', en: 'A wooden man is moving! A wooden woman is moving!' },
+    { sk: 'Toto je moja nová rodina: mama, otec, dieťa a ja.', en: 'This is my new family: a mom, a dad, a child and me.' },
+    { sk: 'Jedno dievča volá: „Mama, aj bocian sa hýbe!“', en: 'A girl calls out: “Mom, the stork is moving too!”' },
+    { sk: 'Áno, lebo ja nie som z dreva.', en: 'Yes, because I am not made of wood.' },
+    { sk: 'Mám hlad, ale moja nová rodina nikdy neje.', en: 'I am hungry, but my new family never eats.' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'Which word means "family"?', choices: ['rodina', 'dcéra', 'sestra'], answer: 0 },

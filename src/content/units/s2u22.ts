@@ -48,6 +48,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Toto je Martin. Nie je to chlapec, je to mesto.', en: 'This is Martin. It is not a boy, it is a town.' },
+    { sk: 'Dnes je štvrtého augusta a Matica slovenská má narodeniny!', en: 'Today is August fourth, and it is Matica slovenská’s birthday!' },
+    { sk: 'Som tu prvý?', en: 'Am I the first one here?' },
+    { sk: 'Nie. Prvý je učiteľ, druhá je babka, tretí je pes.', en: 'No. A teacher is first, a grandma is second, a dog is third.' },
+    { sk: 'Ja som dvadsiaty a som smutný.', en: 'I am twentieth, and I am sad.' },
+    { sk: 'Ale kto je tu prvý bocian?', en: 'But who is the first stork here?' },
+    { sk: 'Ja, samozrejme!', en: 'Me, of course!' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'Which word means “first”?', choices: ['prvý', 'jeden', 'piaty'], answer: 0 },

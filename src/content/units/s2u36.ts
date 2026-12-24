@@ -47,6 +47,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Celé popoludnie som si pozeral obrazy.', en: 'I spent the whole afternoon looking at paintings.' },
+    { sk: 'Zvolenský zámok je dnes galéria.', en: 'Today, Zvolen Castle is an art gallery.' },
+    { sk: 'Muž, žena, kôň, pes… A kde som ja?', en: 'A man, a woman, a horse, a dog… And where am I?' },
+    { sk: 'Celý večer som písal list.', en: 'I spent the whole evening writing a letter.' },
+    { sk: 'Konečne som ho napísal: „Kde je môj obraz?“', en: 'At last I finished it: “Where is the painting of me?”' },
+    { sk: 'Teraz čakám. Už som si kúpil nový kabát!', en: 'Now I’m waiting. I’ve already bought myself a new coat!' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['robiť', 'to do'], ['písať', 'to write'], ['čítať', 'to read'], ['variť', 'to cook'], ['piť', 'to drink']] },

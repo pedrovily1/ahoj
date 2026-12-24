@@ -44,6 +44,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Mám hlad.', en: 'I’m hungry.' },
+    { sk: 'Skalický trdelník! Dobrú chuť!', en: 'Skalica chimney cake! Enjoy!' },
+    { sk: 'Prečo je tu diera?', en: 'Why is there a hole here?' },
+    { sk: 'Áno! Diera je pre môj zobák!', en: 'Yes! The hole is for my beak!' },
+    { sk: 'Zobák je tam.', en: 'My beak is in there.' },
+    { sk: 'Zobák je stále tam.', en: 'My beak is still in there.' },
+    { sk: 'Mám rád trdelník a trdelník má rád mňa!', en: 'I like chimney cake, and chimney cake likes me!' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['chlieb', 'bread'], ['voda', 'water'], ['káva', 'coffee'], ['čaj', 'tea'], ['mlieko', 'milk']] },

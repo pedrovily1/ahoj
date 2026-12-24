@@ -47,6 +47,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Dnes cestujem vlakom a mám miesto pri okne.', en: 'Today I’m traveling by train, and I have a window seat.' },
+    { sk: 'Ideme cez Chmarošský viadukt.', en: 'We are going over the Chmaroš Viaduct.' },
+    { sk: 'Má deväť kamenných oblúkov a pod nami je údolie.', en: 'It has nine stone arches, and there is a valley below us.' },
+    { sk: 'Pozerám dole a bojím sa.', en: 'I look down and I’m scared.' },
+    { sk: '„Prečo sa bojíš? Ty vieš lietať!“ hovorí jedna pani.', en: '“Why are you scared? You can fly!” a lady says.' },
+    { sk: '„Ja áno,“ hovorím. „Ale vlak nie!“', en: '“I can,” I say. “But the train can’t!”' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['autobus', 'bus'], ['vlak', 'train'], ['električka', 'tram'], ['lietadlo', 'plane'], ['loď', 'ship']] },

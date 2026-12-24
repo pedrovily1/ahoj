@@ -56,6 +56,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Mám novú prácu! Pracujem na salaši.', en: 'I have a new job! I work on a mountain sheep farm.' },
+    { sk: 'Bača robí ovčí syr. Volá sa bryndza.', en: 'The head shepherd makes sheep’s milk cheese. It’s called bryndza.' },
+    { sk: 'Je biela a mäkká. Ako ja!', en: 'It’s white and soft. Just like me!' },
+    { sk: 'Moja práca je ľahká: strážim syr.', en: 'My job is easy: I guard the cheese.' },
+    { sk: 'Včera tu bola bryndza. Dnes tu nie je.', en: 'Yesterday there was bryndza here. Today there isn’t.' },
+    { sk: 'Bola veľmi dobrá!', en: 'It was very good!' },
+    { sk: 'Teraz hľadám novú prácu.', en: 'Now I’m looking for a new job.' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['učiteľ', 'teacher'], ['lekár', 'doctor'], ['kuchár', 'cook'], ['vodič', 'driver'], ['predavač', 'shop assistant']] },

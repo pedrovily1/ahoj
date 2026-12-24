@@ -50,6 +50,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Vždy mám na sebe bielu košeľu a čierny kabát.', en: 'I always wear a white shirt and a black coat.' },
+    { sk: 'Dnes chcem modrotlač. Je modrá a má biele vzory.', en: 'Today I want blueprint cloth. It is blue and has white patterns.' },
+    { sk: 'Tu je pekná sukňa. Chcem si ju obliecť.', en: 'Here is a pretty skirt. I want to put it on.' },
+    { sk: 'Teraz ju mám na sebe. Som pekný?', en: 'Now I am wearing it. Do I look good?' },
+    { sk: '„Prepáčte,“ hovorí stará pani.', en: '“Excuse me,” says an old lady.' },
+    { sk: '„To nie je sukňa. To je obrus!“', en: '“That is not a skirt. That is a tablecloth!”' },
+    { sk: 'Obrus? Dobrú chuť!', en: 'A tablecloth? Enjoy your meal!' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'Which word means "clothing"?', choices: ['oblečenie', 'auto', 'mlieko'], answer: 0 },

@@ -50,6 +50,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Štrbské pleso je krásne jazero v horách.', en: 'Štrbské pleso is a beautiful mountain lake.' },
+    { sk: 'Muž a žena o niečom hovoria.', en: 'A man and a woman are talking about something.' },
+    { sk: '„O kom hovoríte? O mne?“', en: '“Who are you talking about? Me?”' },
+    { sk: '„Nie. Hovoríme o jazere.“', en: '“No. We’re talking about the lake.”' },
+    { sk: 'Idem k jazeru. V jazere je krásny vták!', en: 'I go to the lake. There’s a beautiful bird in the lake!' },
+    { sk: 'To som ja! Hovoria o mne!', en: 'That’s me! They are talking about me!' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'Bývame v ___. (house)', choices: ['dome', 'dom', 'domu'], answer: 0 },

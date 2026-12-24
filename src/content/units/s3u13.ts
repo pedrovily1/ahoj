@@ -48,6 +48,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Drevené plte na Dunajci vozia ľudí a dnes aj mňa.', en: 'The wooden rafts on the Dunajec carry people, and today they’re carrying me too.' },
+    { sk: 'Mám mapu a chcem im ukázať cestu.', en: 'I have a map, and I want to show them the way.' },
+    { sk: '„Choď rovno!“ hovorím rieke.', en: '“Go straight!” I tell the river.' },
+    { sk: 'Ale rieka tečie doľava.', en: 'But the river flows left.' },
+    { sk: '„Dobre, tak choď doľava!“', en: '“Fine, then go left!”' },
+    { sk: 'A rieka tečie doľava. Vidíte? Počúva ma!', en: 'And the river flows left. See? It listens to me!' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['rovno', 'straight on'], ['doľava', 'to the left'], ['doprava', 'to the right'], ['späť', 'back'], ['ďalej', 'further']] },

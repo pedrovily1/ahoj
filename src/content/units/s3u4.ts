@@ -58,6 +58,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Pri Múzeu Andyho Warhola stojí muž z bronzu.', en: 'By the Andy Warhol Museum stands a man made of bronze.' },
+    { sk: 'Má otvorený dáždnik, ale neprší.', en: 'He has an open umbrella, but it isn’t raining.' },
+    { sk: 'Hovorím mu: „Dnes bude určite pekne!“', en: 'I tell him, “The weather will definitely be nice today!”' },
+    { sk: 'O hodinu už prší.', en: 'An hour later, it is raining.' },
+    { sk: '„Prepáč,“ hovorím, „mal si pravdu.“', en: '“Sorry,” I say, “you were right.”' },
+    { sk: 'Zostanem tu chvíľu. Dáždnik je dosť veľký pre dvoch.', en: 'I’ll stay here for a while. The umbrella is big enough for two.' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['urobím', 'I will do'], ['napíšem', 'I will write'], ['prečítam', 'I will read'], ['kúpim', 'I will buy'], ['zavolám', 'I will call']] },

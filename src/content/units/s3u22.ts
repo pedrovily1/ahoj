@@ -47,6 +47,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Pracujem na veži od ôsmej do piatej.', en: 'I work on a tower from eight to five.' },
+    { sk: 'Veža v Spišskej Novej Vsi je najvyššia kostolná veža na Slovensku.', en: 'The tower in Spišská Nová Ves is the tallest church tower in Slovakia.' },
+    { sk: 'O druhej prišiel malý vták a chcel moje miesto.', en: 'At two, a little bird came and wanted my spot.' },
+    { sk: '„Počkaj do piatej,“ povedal som.', en: '“Wait until five,” I said.' },
+    { sk: '„A čo tu robíš?“ spýtal sa.', en: '“And what do you do here?” he asked.' },
+    { sk: '„Veža má 87 metrov. So mnou má 88!“', en: '“The tower is 87 meters tall. With me, it’s 88!”' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['dvom deťom', 'to two children'], ['trom sestrám', 'to three sisters'], ['štyrom ľuďom', 'to four people'], ['piatim študentom', 'to five students'], ['do druhej', "until two o'clock"]] },

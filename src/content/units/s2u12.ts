@@ -52,6 +52,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Včera som išiel na Havránok.', en: 'Yesterday I went to Havránok.' },
+    { sk: 'Kedysi tu bývali Kelti.', en: 'Celts once lived here.' },
+    { sk: 'Mal som hlad. „Dobrý deň! Kde je obed?“', en: 'I was hungry. “Hello! Where is lunch?”' },
+    { sk: 'Kelti neboli doma. Bol to archeoskanzen!', en: 'The Celts weren’t home. It was an open-air museum!' },
+    { sk: 'Dom bol voľný. Obed som varil ja.', en: 'The house was vacant. I cooked lunch myself.' },
+    { sk: 'Teraz tu bývam ja!', en: 'Now I live here!' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['bol som', 'I was (man)'], ['bola som', 'I was (woman)'], ['bol si', 'you were (to a man)'], ['bola si', 'you were (to a woman)']] },

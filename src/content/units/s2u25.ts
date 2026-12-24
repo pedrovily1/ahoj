@@ -49,6 +49,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: '„Dobrý deň! Je tu niekto?“', en: '“Hello! Is anyone here?”' },
+    { sk: 'Nič nepočujem, ale niekto tu stojí.', en: 'I can’t hear anything, but someone is standing here.' },
+    { sk: 'Je to veľká socha: Juraj Jánošík, zbojník z Terchovej.', en: 'It’s a big statue: Juraj Jánošík, the outlaw from Terchová.' },
+    { sk: 'Jem tu chlieb a syr.', en: 'I’m eating bread and cheese here.' },
+    { sk: 'Chlieb je tu, ale kde je môj syr?', en: 'The bread is here, but where is my cheese?' },
+    { sk: 'Nikto nič nevidel. Ani Juraj!', en: 'Nobody saw anything. Not even Juraj!' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'Which word means “someone”?', choices: ['niekto', 'niečo', 'niekedy'], answer: 0 },

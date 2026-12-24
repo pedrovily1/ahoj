@@ -40,6 +40,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Môj tréner je veľmi prísny a nikdy nehovorí.', en: 'My coach is very strict and never talks.' },
+    { sk: 'Volá sa Košický maratónec, ale vždy stojí.', en: 'He is called the Košice Marathon Runner, but he always stands still.' },
+    { sk: 'V Košiciach je najstarší maratón v Európe a ja chcem vyhrať.', en: 'Košice has the oldest marathon in Europe, and I want to win.' },
+    { sk: 'Trénujem dvakrát týždenne a bolia ma nohy.', en: 'I train twice a week, and my legs hurt.' },
+    { sk: 'Opýtal som sa ho: „Môžem letieť?“', en: 'I asked him, “Can I fly?”' },
+    { sk: 'Nepovedal nie!', en: 'He didn’t say no!' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['futbal', 'football'], ['hokej', 'ice hockey'], ['plávanie', 'swimming'], ['beh', 'running'], ['lyžovanie', 'skiing']] },

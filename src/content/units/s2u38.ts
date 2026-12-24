@@ -44,6 +44,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Hronský Beňadik je starý kláštor. Je tu od roku 1075.', en: 'Hronský Beňadik is an old abbey. It has been here since 1075.' },
+    { sk: 'Ja som prišiel pred dvoma dňami.', en: 'I came two days ago.' },
+    { sk: 'Odvtedy tu bývam. Už som tu doma!', en: 'I’ve lived here ever since. I already feel at home!' },
+    { sk: 'Pred chvíľou prišiel malý vták.', en: 'A little bird arrived a moment ago.' },
+    { sk: 'Pýta sa: „Aké to tu bolo kedysi?“', en: 'He asks, “What was it like here in the old days?”' },
+    { sk: 'Hovorím: „Sadni si a počúvaj!“', en: 'I say, “Sit down and listen!”' },
+    { sk: '„Pred dvoma dňami tu bolo krásne ticho…“', en: '“Two days ago it was beautifully quiet here…”' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['pred minútou', 'a minute ago'], ['pred hodinou', 'an hour ago'], ['pred týždňom', 'a week ago'], ['pred mesiacom', 'a month ago'], ['pred rokom', 'a year ago']] },

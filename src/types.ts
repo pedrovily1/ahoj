@@ -59,6 +59,7 @@ export interface Unit {
   description: string // what the learner can do afterwards, plain English
   guidebook: GuideTip[] // key phrases with translations, shown from the unit banner
   tips: GuideSection[] // grammar tips, shown in the guidebook under the key phrases
+  story: GuideTip[] // told on the unit's postcard, line by line; empty = none yet
   nodes: PathNode[]
   ready: boolean // false = content not written yet: shown on the path, locked
 }

@@ -58,6 +58,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Toto je Symbolický cintorín. Je tu ticho.', en: 'This is the Symbolic Cemetery. It’s quiet here.' },
+    { sk: 'Títo ľudia sa z hôr nevrátili.', en: 'These people never came back from the mountains.' },
+    { sk: 'Chcem ísť hore, ale prší.', en: 'I want to go up, but it’s raining.' },
+    { sk: 'Mal by som ísť? Mal by som počkať?', en: 'Should I go? Should I wait?' },
+    { sk: 'Treba počkať. Hory tu budú aj zajtra.', en: 'I need to wait. The mountains will still be here tomorrow.' },
+    { sk: 'Dnes budem oddychovať. Aj to je dobrý deň v horách.', en: 'Today I’ll rest. That’s a good day in the mountains, too.' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['mal by som', 'I should (a man)'], ['mala by som', 'I should (a woman)'], ['mali by sme', 'we should'], ['mal by si', 'you should (to a man)']] },

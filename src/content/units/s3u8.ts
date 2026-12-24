@@ -58,6 +58,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Mariánska hora je moja hora. Bývam hore pri bazilike.', en: 'Marian Hill is my hill. I live at the top, by the basilica.' },
+    { sk: 'Pútnici chodia hore pešo. Myslím, že chodia ku mne.', en: 'Pilgrims walk all the way up. I think they come to see me.' },
+    { sk: 'Dnes som sa ich opýtal: „Prišli ste ku mne?“', en: 'Today I asked them, “Did you come to see me?”' },
+    { sk: '„Nie, k bazilike,“ povedali.', en: '“No, the basilica,” they said.' },
+    { sk: 'Bol som smutný. Potom malá Jana povedala: „Mama, bocian! Poďme k nemu!“', en: 'I was sad. Then little Jana said, “Mom, a stork! Let’s go see him!”' },
+    { sk: 'Vidíte? Prišli aj ku mne!', en: 'See? They came to see me too!' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['k lekárovi', 'to the doctor'], ['k babke', "to Grandma's"], ['k moru', 'to the seaside'], ['k oknu', 'to the window'], ['k stolu', 'to the table']] },

@@ -39,6 +39,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Toto je Grassalkovičov palác a za ním je krásna záhrada.', en: 'This is Grassalkovich Palace, and behind it is a beautiful garden.' },
+    { sk: 'Pracuje tu prezident Slovenska. Aj ja chcem byť prezidentom!', en: 'The president of Slovakia works here. I want to be president too!' },
+    { sk: 'Môj plán je jednoduchý: každý deň žaby na obed.', en: 'My plan is simple: frogs for lunch every day.' },
+    { sk: '„Nesúhlasíme!“ hovoria žaby v záhrade.', en: '“We disagree!” say the frogs in the garden.' },
+    { sk: 'Voľby som prehral.', en: 'I lost the election.' },
+    { sk: 'Nevadí. Politika ma už nezaujíma.', en: 'Never mind. I’m not interested in politics anymore.' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['vláda', 'government'], ['prezident', 'president'], ['zákon', 'law'], ['voľby', 'elections'], ['minister', 'minister']] },

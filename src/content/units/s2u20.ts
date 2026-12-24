@@ -38,6 +38,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Je zima. Vidím veľký oheň.', en: 'It’s winter. I see a big fire.' },
+    { sk: 'Je tu Maruška a dvanásť mesiacov.', en: 'Maruška and the Twelve Months are here.' },
+    { sk: 'Január sa pýta: „Kedy máš narodeniny?“', en: 'January asks, “When is your birthday?”' },
+    { sk: '„V januári!“ Ďakujem, to je pekný darček.', en: '“In January!” Thank you, that’s a nice present.' },
+    { sk: 'Február sa pýta. „Vo februári!“', en: 'February asks. “In February!”' },
+    { sk: 'Teraz mám dvanásť darčekov.', en: 'Now I have twelve presents.' },
+    { sk: 'Ale narodeniny mám v máji.', en: 'But my birthday is in May.' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['január', 'January'], ['február', 'February'], ['marec', 'March'], ['apríl', 'April']] },

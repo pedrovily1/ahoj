@@ -44,6 +44,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Môj bicykel je modrý.', en: 'My bicycle is blue.' },
+    { sk: 'Toto je Modrý kostolík.', en: 'This is the Blue Church.' },
+    { sk: 'Čo je to? Modrá strecha.', en: 'What’s that? A blue roof.' },
+    { sk: 'A to? Modrá lavica.', en: 'And that? A blue pew.' },
+    { sk: 'Pekné, ale kde je môj bicykel?', en: 'Pretty, but where’s my bicycle?' },
+    { sk: 'Môj starý bicykel je modrý, ale nový je červený!', en: 'My old bicycle is blue, but my new one is red!' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'What does "Čo je to?" mean?', choices: ['What is it?', 'Who is it?', 'Where is it?', 'How are you?'], answer: 0 },

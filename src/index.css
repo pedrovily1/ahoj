@@ -2,7 +2,8 @@
 @import "@fontsource-variable/baloo-2";
 @import "@fontsource-variable/nunito";
 
-@theme {
+/* static: colors.ts puts colour names together at run time, so Tailwind would drop the ones it cannot see. */
+@theme static {
   --font-sans: "Nunito Variable", system-ui, sans-serif;
   --font-display: "Baloo 2 Variable", "Nunito Variable", system-ui, sans-serif;
 

@@ -48,6 +48,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Po obede chcem spať.', en: 'After lunch I want to sleep.' },
+    { sk: 'Toto sú Mlyny Oblazy. Voda tu pracuje aj dnes.', en: 'These are the Oblazy water mills. The water still works here today.' },
+    { sk: 'Ja nie! Idem spať na veľké koleso.', en: 'Not me! I’m going to sleep on a big wheel.' },
+    { sk: 'Najprv som hore, potom som dole.', en: 'First I’m up, then I’m down.' },
+    { sk: 'Nakoniec som veľmi mokrý. Deti ma vidia!', en: 'In the end I’m very wet. The children see me!' },
+    { sk: '„Čo je? Po obede sa vždy sprchujem!“', en: '“What? I always take a shower after lunch!”' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'Which word means "first"?', choices: ['najprv', 'potom', 'nakoniec'], answer: 0 },

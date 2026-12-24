@@ -64,6 +64,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Krásna Hôrka je krásna ako ja.', en: 'Krásna Hôrka is beautiful, just like me.' },
+    { sk: 'Andrássyovci tu mali domov.', en: 'The Andrássy family had a home here.' },
+    { sk: 'Aj ja chcem mať svoj vlastný hrad.', en: 'I want to have a castle of my own, too.' },
+    { sk: 'Dvere sú zatvorené a nemám kľúč.', en: 'The door is closed, and I don’t have a key.' },
+    { sk: 'Nevadí. Idem na strechu!', en: 'Never mind. I’m going up on the roof!' },
+    { sk: 'Hrad bol ich, ale strecha je moja.', en: 'The castle was theirs, but the roof is mine.' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['svoj', "one's own"], ['jeho', 'his'], ['jej', 'her'], ['ich', 'their'], ['náš', 'our']] },

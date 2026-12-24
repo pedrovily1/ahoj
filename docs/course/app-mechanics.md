@@ -80,6 +80,8 @@ The app is local-first (no server yet), so everything below runs on the device f
 ### 13. Postcards
 - Finishing a unit collects its landmark as a postcard, shown first in the after-lesson sequence. The album is on the
   profile; landmarks still to come are shadows. It is worked out from the finished lessons, so nothing extra is saved.
+- The postcard tells a story of 5 to 7 lines (`story` in the unit file). Its English is hidden until asked for. It can be
+  read aloud line by line on a device with a Slovak voice; any other sound, or leaving the postcard, ends the reading.
 
 ### 14. Backup
 - The learner can save all progress to a file and restore it. Restoring replaces everything, so it first shows what the

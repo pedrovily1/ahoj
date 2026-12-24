@@ -36,6 +36,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Toto je Nitriansky hrad a mesto Nitra.', en: 'This is Nitra Castle and the city of Nitra.' },
+    { sk: 'Nitra má aj staré meno: Nitrava.', en: 'Nitra has an old name, too: Nitrava.' },
+    { sk: 'Vidím psa. „Volám sa Novák! A ty?“', en: 'I see a dog. “My name is Novák! And you?”' },
+    { sk: 'Ja? Ja som bocian. Nemám meno.', en: 'Me? I am a stork. I have no name.' },
+    { sk: 'Nemám krstné meno. Nemám priezvisko. Som smutný.', en: 'I have no first name. I have no surname. I am sad.' },
+    { sk: 'Kto chce staré meno? Ja ho chcem!', en: 'Who wants the old name? I want it!' },
+    { sk: 'Dnes sa volám Nitrava. Teší ma, Novák!', en: 'Today my name is Nitrava. Nice to meet you, Novák!' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['meno', 'name'], ['priezvisko', 'surname'], ['Volám sa…', 'My name is…'], ['Ako sa voláš?', 'What is your name? (informal)']] },

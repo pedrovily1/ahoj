@@ -46,6 +46,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Chrám v Bodružali je z dreva.', en: 'The church in Bodružal is made of wood.' },
+    { sk: 'Je to miesto, ktoré poznajú aj ľudia z UNESCO.', en: 'It is a place that even the people at UNESCO know.' },
+    { sk: 'Aj ja mám dom, ktorý je z dreva.', en: 'I have a house that is made of wood, too.' },
+    { sk: 'Je to hniezdo, ktoré som urobil sám.', en: 'It is a nest that I made myself.' },
+    { sk: 'Čakám na človeka, ktorý príde z UNESCO.', en: 'I am waiting for the person who will come from UNESCO.' },
+    { sk: 'Zatiaľ prišla len mačka.', en: 'So far, only a cat has come.' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['muž, ktorý spieva', 'the man who is singing'], ['žena, ktorá spieva', 'the woman who is singing'], ['dieťa, ktoré spieva', 'the child who is singing'], ['ľudia, ktorí spievajú', 'the people who are singing']] },

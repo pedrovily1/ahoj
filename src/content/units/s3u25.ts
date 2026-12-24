@@ -54,6 +54,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Mám veľký smäd a hľadám vodu.', en: 'I am very thirsty, and I’m looking for water.' },
+    { sk: 'Toto je Solivar. Kedysi tu kone ťahali vodu.', en: 'This is Solivar. Horses once drew water here.' },
+    { sk: 'Ďakujem vám, kone! Želám vám veľa šťastia.', en: 'Thank you, horses! I wish you lots of luck.' },
+    { sk: 'Pijem… Fuj! Voda je slaná!', en: 'I drink… Yuck! The water is salty!' },
+    { sk: 'Kiež by to bol džús!', en: 'If only it were juice!' },
+    { sk: 'Dobre, uvarím polievku. Dobrú chuť!', en: 'All right, I’ll make soup. Enjoy your meal!' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['Veľa šťastia!', 'Good luck!'], ['Šťastnú cestu!', 'Have a good trip!'], ['Dobrú chuť!', 'Enjoy your meal!'], ['Veselé Vianoce!', 'Merry Christmas!'], ['Šťastný nový rok!', 'Happy New Year!']] },

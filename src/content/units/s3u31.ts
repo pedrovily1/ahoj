@@ -47,6 +47,14 @@ const unit: UnitContent = {
       },
     },
   ],
+  story: [
+    { sk: 'Bača je môj kamarát a má veľa oviec.', en: 'The shepherd is my friend, and he has a lot of sheep.' },
+    { sk: '„Čau! Mám hlad ako vlk!“ hovorím mu.', en: '“Hi! I’m as hungry as a wolf!” I tell him.' },
+    { sk: '„Vlk? Preboha, kde?“ kričí bača.', en: '“A wolf? Oh my God, where?” the shepherd shouts.' },
+    { sk: '„V pohode, to som len ja!“', en: '“No worries, it’s only me!”' },
+    { sk: 'Teraz pijem mlieko. Pohár je z dreva a volá sa črpák.', en: 'Now I’m drinking milk. The cup is made of wood, and it’s called a črpák.' },
+    { sk: '„Ešte jeden, prosím! Vlk má stále hlad.“', en: '“One more, please! The wolf is still hungry.”' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['No jasné!', 'Sure!'], ['Fakt?', 'Really?'], ['To nevadí.', 'Never mind.'], ['To je jedno.', "It's all the same."], ['V pohode.', "It's fine."]] },

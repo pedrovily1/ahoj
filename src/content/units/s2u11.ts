@@ -36,6 +36,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Toto sú Čičmany. Na dome sú veľké biele vzory.', en: 'This is Čičmany. There are big white patterns on the house.' },
+    { sk: 'Dvere sú zatvorené, ale okno je otvorené.', en: 'The door is closed, but the window is open.' },
+    { sk: 'Kreslo je malé, stolička je malá, ale posteľ je pohodlná!', en: 'The armchair is small, the chair is small, but the bed is comfortable!' },
+    { sk: 'Dobrú noc!', en: 'Good night!' },
+    { sk: 'Babka volá: „Kto je tam?“', en: 'A grandma calls out: “Who is there?”' },
+    { sk: 'Nikto! Som iba biely vzor.', en: 'Nobody! I am only a white pattern.' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['byt', 'flat'], ['dom', 'house'], ['izba', 'room'], ['kuchyňa', 'kitchen'], ['kúpeľňa', 'bathroom']] },

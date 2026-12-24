@@ -34,6 +34,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'UFO! Áno, to je UFO!', en: 'A UFO! Yes, that’s a UFO!' },
+    { sk: 'Nie, to je Most SNP.', en: 'No, that’s the SNP Bridge.' },
+    { sk: 'A to je môj nový dom!', en: 'And that’s my new house!' },
+    { sk: 'Je veľký, je dobrý a je môj!', en: 'It’s big, it’s good, and it’s mine!' },
+    { sk: 'Muž: „Nie, bocian. To je reštaurácia.“', en: 'A man: “No, stork. That’s a restaurant.”' },
+    { sk: 'Reštaurácia? Dobre.', en: 'A restaurant? OK.' },
+    { sk: 'Toto je môj nový stôl!', en: 'This is my new table!' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'Which word means "brother"?', choices: ['brat', 'otec', 'syn'], answer: 0 },

@@ -8,6 +8,8 @@ export interface UnitContent {
   guidebook: GuideTip[]
   /** 1–3 grammar tips for the guidebook (optional while content is being written). */
   tips?: GuideSection[]
+  /** The stork's story on the unit's postcard: 5–7 short lines. */
+  story?: GuideTip[]
   /** The exercises of the unit's two levels, in path order. ./syllabus.ts names them and sets how many lessons share them out. */
   levels: Exercise[][]
 }

@@ -40,6 +40,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Vartovka je stará veža.', en: 'Vartovka is an old tower.' },
+    { sk: 'Keď tu bol dym, každý vedel, že je zle.', en: 'When there was smoke here, everyone knew there was trouble.' },
+    { sk: 'Včera som tu bol ja a videl som dym!', en: 'Yesterday I was the one up here, and I saw smoke!' },
+    { sk: 'Volal som: „Je zle!“', en: 'I called out, “Trouble!”' },
+    { sk: 'Muž v záhrade odpovedal, že varí obed.', en: 'A man in a garden answered that he was cooking lunch.' },
+    { sk: 'Spýtal sa, či som hladný.', en: 'He asked if I was hungry.' },
+    { sk: 'Povedal som, že je veľmi zle!', en: 'I told him there was very serious trouble!' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['povedal', 'he said'], ['povedala', 'she said'], ['spýtal sa', 'he asked'], ['spýtala sa', 'she asked'], ['odpovedal', 'he answered']] },

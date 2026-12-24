@@ -35,6 +35,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'V lete tu bývali prezidenti. Dnes som tu ja!', en: 'Presidents used to live here in the summer. Today I am here!' },
+    { sk: 'Kaštieľ Topoľčianky je veľmi pekný. Aj ja!', en: 'Topoľčianky Chateau is very pretty. So am I!' },
+    { sk: 'Vidí ma chlapec. „Ahoj! Chceš syr?“', en: 'A boy sees me. “Hi! Do you want some cheese?”' },
+    { sk: '„Ahoj“? Nie, nie! Ja som pán bocian.', en: '“Hi”? No, no! I am Mr. Stork.' },
+    { sk: '„Prepáčte, pán bocian. Dovidenia!“', en: '“Excuse me, Mr. Stork. Goodbye!”' },
+    { sk: 'Dovidenia? A kde je môj syr?', en: 'Goodbye? And where is my cheese?' },
+    { sk: 'Ahoj! Ahoj! Mám hlad!', en: 'Hi! Hi! I am hungry!' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['pán', 'Mr'], ['pani', 'Mrs / Ms'], ['ty', 'you (informal)'], ['vy', 'you (formal)'], ['prepáčte', 'excuse me (formal)']] },

@@ -38,6 +38,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Idem na futbal autobusom.', en: 'I’m taking the bus to a soccer game.' },
+    { sk: 'Chlapci hrajú a ja pijem čaj s citrónom.', en: 'The boys are playing, and I’m drinking tea with lemon.' },
+    { sk: 'Počujem niečo. Čo je to?', en: 'I hear something. What is it?' },
+    { sk: 'Vlak! Ide cez štadión!', en: 'A train! It’s going right through the stadium!' },
+    { sk: 'Chlapci hrajú ďalej. Tu je to normálne.', en: 'The boys keep playing. That’s normal here.' },
+    { sk: 'A čím idem na futbal zajtra? Vlakom!', en: 'And how am I getting to the game tomorrow? By train!' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'What is the instrumental ending for masculine and neuter nouns?', choices: ['-om', '-ou', '-e'], answer: 0 },

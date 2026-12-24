@@ -41,6 +41,13 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Chcem ísť na Chopok, ale je veľmi vysoký.', en: 'I want to go up Chopok, but it is very high.' },
+    { sk: 'Je ťažké lietať, ale je ľahké kúpiť lístok na lanovku.', en: 'It is hard to fly, but it is easy to buy a cable car ticket.' },
+    { sk: 'Teraz mám čas jesť, piť a spať.', en: 'Now I have time to eat, drink and sleep.' },
+    { sk: 'Jeden chlapec volá: „Prečo ten vták ide lanovkou?“', en: 'A boy calls out: “Why is that bird taking the cable car?”' },
+    { sk: 'Lietať je práca a ja mám dnes voľno.', en: 'Flying is work, and today I have the day off.' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'Which word is the infinitive "to eat"?', choices: ['jesť', 'jem', 'ješ'], answer: 0 },

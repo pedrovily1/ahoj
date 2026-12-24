@@ -36,6 +36,14 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Smolenický zámok. Dnes je tu konferencia.', en: 'Smolenice Castle. There’s a conference here today.' },
+    { sk: 'Profesor: „Kto sme? Odkiaľ sme?“', en: 'A professor: “Who are we? Where are we from?”' },
+    { sk: '„Prečo sme tu?“', en: '“Why are we here?”' },
+    { sk: 'Prosím, prosím! Ja!', en: 'Please, please! Me!' },
+    { sk: '„Kedy je obed?“', en: '“When is lunch?”' },
+    { sk: 'Profesor: „Dobrá otázka! Obed je teraz!“', en: 'The professor: “Good question! Lunch is now!”' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'What does "kde" mean?', choices: ['where', 'who', 'what', 'how'], answer: 0 },

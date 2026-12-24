@@ -41,6 +41,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Železnica Vychylovka je stará a ja som vo vlaku.', en: 'The Vychylovka railway is old, and I am on the train.' },
+    { sk: 'Mám dobré miesto, ale nemám lístok.', en: 'I have a good seat, but I do not have a ticket.' },
+    { sk: 'Teraz ideme späť! Prečo? Lebo nemám lístok?', en: 'Now we are going back! Why? Because I do not have a ticket?' },
+    { sk: 'Prepáčte, nemám lístok!', en: 'I am sorry, I do not have a ticket!' },
+    { sk: 'Pán vo vlaku: „Ideme cikcak, pretože kopec je vysoký.“', en: 'A man on the train: “We are going in zigzags because the hill is high.”' },
+    { sk: '„Ale prečo nemáte lístok?“', en: '“But why do you not have a ticket?”' },
+    { sk: 'Lebo som vták…', en: 'Because I am a bird…' },
+  ],
   levels: [
     [
       { kind: 'choice', prompt: 'Which word means "but"?', choices: ['ale', 'alebo', 'a'], answer: 0 },

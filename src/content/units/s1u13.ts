@@ -44,6 +44,15 @@ const unit: UnitContent = {
       ],
     },
   ],
+  story: [
+    { sk: 'Vidím muža. Kto je to?', en: 'I see a man. Who is he?' },
+    { sk: 'To je Barlolámač. Láme barlu.', en: 'That is the Crutch Breaker. He is breaking a crutch.' },
+    { sk: 'Chcem barlu na nové hniezdo!', en: 'I want the crutch for my new nest!' },
+    { sk: 'Čakám na barlu. Čakám a čakám.', en: 'I am waiting for the crutch. I wait and wait.' },
+    { sk: 'Som pekný. Vidí ma? Nie!', en: 'I am handsome. Does he see me? No!' },
+    { sk: 'Prečo? Muž je z bronzu!', en: 'Why not? The man is made of bronze!' },
+    { sk: 'Dobré hniezdo nie je z bronzu.', en: 'A good nest is not made of bronze.' },
+  ],
   levels: [
     [
       { kind: 'match', pairs: [['vidím', 'I see'], ['mám', 'I have'], ['chcem', 'I want'], ['hľadám', 'I am looking for'], ['čakám', 'I am waiting']] },
