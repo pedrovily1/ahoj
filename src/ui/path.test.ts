@@ -16,6 +16,8 @@ const sections: Section[] = [
     id: 's1',
     title: 'Section 1',
     description: 'Essentials',
+    land: 'hills',
+    art: 's1u1',
     units: [
       {
         id: 's1u1',
@@ -42,6 +44,8 @@ const sections: Section[] = [
     id: 's2',
     title: 'Section 2',
     description: 'Basics',
+    land: 'peaks',
+    art: 's2u1',
     units: [
       {
         id: 's2u1',

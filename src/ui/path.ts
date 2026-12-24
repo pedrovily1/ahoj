@@ -102,7 +102,6 @@ export function computeSectionPath(sections: Section[], section: Section, comple
 export function nodeLabel(node: PathNode): string {
   switch (node.kind) {
     case 'level': return node.title
-    case 'practice': return 'Personal practice'
     case 'review': return 'Unit review'
     case 'chest': return 'Chest'
     case 'trophy': return 'Unit trophy'

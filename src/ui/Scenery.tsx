@@ -1,4 +1,5 @@
 /** Original Slovak scenery. Landscapes tint themselves from the unit colour in --c. */
+import type { Land } from '../types'
 
 const mix = (pct: number, base = 'white') => `color-mix(in srgb, var(--c) ${pct}%, ${base})`
 
@@ -49,11 +50,11 @@ function Highlands({ className = '' }: { className?: string }) {
   )
 }
 
-/** Each section crosses another part of the country, and the land changes with it. */
-const TERRAIN = [Vineyards, Tatras, Highlands]
-export function Terrain({ section, className }: { section: number; className?: string }) {
-  const Land = TERRAIN[section % TERRAIN.length]
-  return <Land className={className} />
+/** Each region crosses another part of the country, and the land changes with it. */
+const TERRAIN = { vineyards: Vineyards, peaks: Tatras, hills: Highlands }
+export function Terrain({ land, className }: { land: Land; className?: string }) {
+  const Drawing = TERRAIN[land]
+  return <Drawing className={className} />
 }
 
 /** Painted log cottage from Čičmany. */

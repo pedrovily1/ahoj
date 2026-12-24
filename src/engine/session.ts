@@ -1,4 +1,4 @@
-// Turns a path node into a playable Lesson by sampling exercise pools.
+// Turns a path node into a playable Lesson.
 import { unitPool } from '../course'
 import type { Exercise, Lesson, PathNode, Unit } from '../types'
 import { buildVocab, tokens } from './vocab'
@@ -22,15 +22,18 @@ const groupOf = (e: Exercise): Group => (e.kind === 'translate' ? (e.from === 's
 /** Easy to hard: recognise, understand, hear, say, then build Slovak yourself. */
 const ORDER: Group[] = ['match', 'choice', 'read', 'listen', 'speak', 'write']
 
-/** Which kinds to draw, in turn, for the start, middle and end of a level. */
+/** Which kinds to take, in turn, for the start, middle and end of a level. */
 const MIX: Record<'start' | 'middle' | 'end', Group[]> = {
   start: ['match', 'read', 'choice', 'listen', 'choice', 'write', 'match', 'read'],
   middle: ['match', 'read', 'listen', 'write', 'choice', 'read', 'listen', 'write'],
   end: ['write', 'read', 'listen', 'write', 'match', 'read', 'listen', 'write'],
 }
 
+/** The exercises of a lesson, and what is left over for spares and a spoken one. */
+interface Share { chosen: Exercise[]; left: Exercise[] }
+
 /** Keeps `first`, then fills up to n from `rest` following the mix. No repeats. */
-function pick(n: number, first: Exercise[], rest: Exercise[], mix: Group[], random: () => number) {
+function pick(n: number, first: Exercise[], rest: Exercise[], mix: Group[], random: () => number): Share {
   const seen = new Set<string>()
   const fresh = (e: Exercise) => {
     const key = JSON.stringify(e)
@@ -43,6 +46,21 @@ function pick(n: number, first: Exercise[], rest: Exercise[], mix: Group[], rand
     chosen.push(...left.splice(Math.max(wanted, 0), 1))
   }
   return { chosen, left }
+}
+
+/**
+ * One lesson's share of a level. Together the lessons use every exercise once, easy kinds first and each kind in the
+ * order it was written.
+ */
+function deal(pool: Exercise[], lesson: number, lessons: number, random: () => number): Share {
+  let share: Share = { chosen: [], left: pool }
+  for (let i = 0; i <= lesson; i++) {
+    const done = i / lessons
+    const mix = MIX[done < 1 / 3 ? 'start' : done < 2 / 3 ? 'middle' : 'end']
+    share = pick(Math.ceil(share.left.length / (lessons - i)), [], share.left, mix, () => 0.999999) // no shuffling
+  }
+  const { chosen } = share
+  return { chosen, left: shuffle(pool, random).filter((e) => !chosen.includes(e)) }
 }
 
 const inOrder = (exercises: Exercise[]) => [...exercises].sort((a, b) => ORDER.indexOf(groupOf(a)) - ORDER.indexOf(groupOf(b)))
@@ -66,53 +84,51 @@ export function arrange(exercises: Exercise[], random = Math.random): Exercise[]
   return out.map((x) => x.exercise)
 }
 
-/** Swaps one exercise for a spoken one, made from a sentence the lesson does not use yet. */
-function addSpeaking(chosen: Exercise[], left: Exercise[]): Exercise[] {
+/** A spoken exercise, made from a sentence the lesson does not use yet. */
+function speaking({ chosen, left }: Share): Exercise[] {
   const used = new Set(chosen.flatMap((e) => (e.kind === 'listen' ? [e.sk] : e.kind === 'translate' ? [e.prompt, ...e.answers] : [])))
   const source = left.find((e) => {
     if (e.kind !== 'translate' || e.from !== 'sk' || used.has(e.prompt)) return false
     const length = tokens(e.prompt).length
     return length >= 2 && length <= 7
   })
-  if (source?.kind !== 'translate') return chosen
-  const count = (g: Group) => chosen.filter((e) => groupOf(e) === g).length
-  const group = count('listen') > 1 ? 'listen' : count('read') > 1 ? 'read' : undefined
-  const at = chosen.findLastIndex((e) => groupOf(e) === group)
-  return at < 0 ? chosen : chosen.with(at, { kind: 'speak', sk: source.prompt, en: source.answers[0] })
+  return source?.kind === 'translate' ? [{ kind: 'speak', sk: source.prompt, en: source.answers[0] }] : []
 }
 
 export function buildLesson(args: {
   slotId: string
   node: PathNode
   unit: Unit
+  again?: boolean // playing a finished lesson once more: draws at random instead of repeating the same exercises
   mistakes: Exercise[] // learner's recent mistakes, newest first
-  earlier: Exercise[] // pools of levels before this node
+  earlier: Exercise[] // pools of the units before this one, for the words the learner knows
   canListen?: boolean // the device can speak Slovak
   canSpeak?: boolean // the browser can recognise Slovak speech
   random?: () => number
 }): Lesson {
-  const { slotId, node, unit, mistakes, earlier, canListen = true, canSpeak = false, random = Math.random } = args
+  const { slotId, node, unit, again = false, mistakes, earlier, canListen = true, canSpeak = false, random = Math.random } = args
   const pool = unitPool(unit)
   const vocab = buildVocab([...(node.kind === 'level' ? node.pool : []), ...pool, ...earlier])
   const usable = (e: Exercise) => (e.kind === 'listen' ? canListen : e.kind === 'speak' ? canSpeak : true)
 
-  function make(title: string, size: number, mix: Group[], rest: Exercise[], first: Exercise[] = []): Lesson {
-    const { chosen, left } = pick(size, first.filter(usable), rest.filter(usable), mix, random)
-    const exercises = canSpeak && !chosen.some((e) => e.kind === 'speak') ? addSpeaking(chosen, left) : chosen
+  const draw = (size: number, mix: Group[], rest: Exercise[], first: Exercise[] = []) =>
+    pick(size, first.filter(usable), rest.filter(usable), mix, random)
+
+  function make(title: string, share: Share): Lesson {
+    const { chosen, left } = share
+    const spoken = canSpeak && !chosen.some((e) => e.kind === 'speak') ? speaking(share) : []
     const spare = inOrder(left.filter((e) => e.kind === 'translate' || e.kind === 'choice').slice(0, 4))
-    return { id: slotId, title, exercises: arrange(exercises, random), spare, vocab }
+    return { id: slotId, title, exercises: arrange([...chosen, ...spoken], random), spare, vocab }
   }
 
   switch (node.kind) {
     case 'level': {
-      const done = (Number(slotId.split('-').pop()) - 1) / node.lessons // 0 at the first lesson of the level
-      return make(node.title, LESSON_SIZE, MIX[done < 1 / 3 ? 'start' : done < 2 / 3 ? 'middle' : 'end'], node.pool)
+      const lesson = Number(slotId.split('-').pop()) - 1
+      return make(node.title, again ? draw(LESSON_SIZE, MIX.end, node.pool) : deal(node.pool.filter(usable), lesson, node.lessons, random))
     }
-    case 'practice':
-      return make('Personal practice', LESSON_SIZE, MIX.middle, [...pool, ...earlier], mistakes.slice(0, MAX_RECENT_MISTAKES))
-    case 'review': return make('Unit review', LESSON_SIZE, MIX.middle, pool)
-    case 'trophy': return make('Unit trophy', TROPHY_SIZE, MIX.end, pool)
-    case 'chest': return make('Chest', 0, MIX.start, [])
+    case 'review': return make('Unit review', draw(LESSON_SIZE, MIX.middle, pool, mistakes.slice(0, MAX_RECENT_MISTAKES)))
+    case 'trophy': return make('Unit trophy', draw(TROPHY_SIZE, MIX.end, pool))
+    case 'chest': return make('Chest', { chosen: [], left: [] })
   }
 }
 

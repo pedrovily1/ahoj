@@ -315,6 +315,37 @@ it('keeps saved speaking mistakes', () => {
   expect(load(now, store)).toMatchObject({ xp: 5, mistakes })
 })
 
+describe('lessons finished before 0.4.0', () => {
+  const stop = (id: string, lessons: number) => Array.from({ length: lessons }, (_, i) => `${id}-${i + 1}`)
+  const unit = (id: string, ...lessons: number[]) => lessons.flatMap((n, i) => stop(`${id}-n${i + 1}`, n))
+  const translated = (completed: string[]) => {
+    const old = { ...start(), xp: 69, gems: 40, streak: 2, best: 2, lastDay: '2026-01-10', lessonsDone: 3, completed }
+    const fromBackup = readBackup(serialize(old), now)!
+    expect(load(now, memStore({ [STORAGE_KEY]: serialize(old) }))).toEqual(fromBackup)
+    expect(fromBackup).toMatchObject({ xp: 69, gems: 40, streak: 2, lessonsDone: 3 })
+    return fromBackup.completed
+  }
+  const finished = (id: string, a: number, b: number) =>
+    [...stop(`${id}-a`, a), `${id}-chest-1`, ...stop(`${id}-b`, b), `${id}-review-1`, `${id}-trophy-1`]
+
+  it('keeps finished units finished, whichever number their trophy had', () => {
+    expect(translated(unit('s1u1', 4, 4, 2, 1, 1))).toEqual(finished('s1u1', 3, 3))
+    expect(translated(unit('s1u8', 6, 6, 1, 2, 3, 1))).toEqual(finished('s1u8', 3, 4))
+    expect(translated(unit('s3u19', 10, 1, 10, 3, 5, 1, 1))).toEqual(finished('s3u19', 4, 4))
+  })
+  it('keeps finished levels and starts a half-finished one over', () => {
+    expect(translated(unit('s1u8', 5))).toEqual([])
+    expect(translated(unit('s1u8', 6))).toEqual(stop('s1u8-a', 3))
+    expect(translated(unit('s1u8', 6, 5))).toEqual(stop('s1u8-a', 3))
+    expect(translated(unit('s1u8', 6, 6, 1))).toEqual([...stop('s1u8-a', 3), ...stop('s1u8-b', 4)])
+    expect(translated(unit('s1u9', 6, 1, 6))).toEqual([...stop('s1u9-a', 3), ...stop('s1u9-b', 3)])
+  })
+  it('leaves new names alone, but finishes a won unit that has grown', () => {
+    expect(translated(['s1u1-a-1', 's1u1-a-2'])).toEqual(['s1u1-a-1', 's1u1-a-2'])
+    expect(translated(['s1u1-trophy-1']).sort()).toEqual(finished('s1u1', 3, 3).sort())
+  })
+})
+
 describe('backup', () => {
   const played = applyResult({ ...start(), streakGoal: 7 }, r('a', 5, 5), now)
   it('restores exactly what was saved', () => {

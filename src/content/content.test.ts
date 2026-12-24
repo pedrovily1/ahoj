@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { unitsBefore } from '../course'
+import { slotIds, unitsBefore } from '../course'
 import { loadUnit, sections } from './index'
 import { grade } from '../engine/check'
+import { buildLesson } from '../engine/session'
 import { buildTiles } from '../engine/tiles'
 import { landmarks } from './landmarks'
 import { syllabus } from './syllabus'
@@ -14,9 +15,16 @@ const units = sections.flatMap((s) => s.units)
 const specIds = new Set(syllabus.flatMap((s) => s.units.map((u) => u.id)))
 
 describe('syllabus', () => {
-  it('has 3 sections and 88 units', () => {
-    expect(sections).toHaveLength(3)
+  it('has 12 regions and 88 units, all with their own names', () => {
+    expect(sections).toHaveLength(12)
     expect(units).toHaveLength(88)
+    expect(specIds.size).toBe(88)
+    const titles = syllabus.flatMap((s) => [s.title, ...s.units.map((u) => u.title)])
+    expect(new Set(titles).size).toBe(titles.length)
+    for (const u of syllabus.flatMap((s) => s.units)) expect(u.levels[0][0], u.id).not.toBe(u.levels[1][0])
+  })
+  it('shows each region with a landmark from one of its units', () => {
+    for (const s of syllabus) expect(s.units.map((u) => u.id), s.title).toContain(s.art)
   })
   it('only has content files named after syllabus units', () => {
     for (const id of Object.keys(content)) expect(specIds.has(id), `${id}.ts is not a syllabus unit`).toBe(true)
@@ -32,7 +40,7 @@ describe('loading', () => {
     await expect(loadUnit('s9u9')).rejects.toThrow()
   })
   it('finds the units before one, nearest first, across sections', () => {
-    expect(unitsBefore(sections, 's2u2', 3).map((u) => u.id)).toEqual(['s2u1', 's1u16', 's1u15'])
+    expect(unitsBefore(sections, 's2u2', 3).map((u) => u.id)).toEqual(['s2u7', 's2u1', 's1u14'])
     expect(unitsBefore(sections, 's1u1', 3)).toEqual([])
   })
 })
@@ -43,6 +51,11 @@ describe('landmarks', () => {
     expect(new Set(Object.values(landmarks).map((l) => l.sk)).size).toBe(units.length)
     const drawn = Object.keys(import.meta.glob('/public/landmarks/*.svg')).map((path) => path.slice(18, -4))
     expect(new Set(drawn), 'run npm run art').toEqual(specIds)
+  })
+  it('puts every place on the map of Slovakia, and leaves six symbols beside it', () => {
+    const places = Object.entries(landmarks).flatMap(([id, l]) => (l.at ? [[id, ...l.at] as const] : []))
+    expect(places).toHaveLength(82)
+    for (const [id, lat, lon] of places) expect(lat > 47.7 && lat < 49.65 && lon > 16.8 && lon < 22.6, id).toBe(true)
   })
 })
 
@@ -75,6 +88,16 @@ describe.each(units.filter((u) => u.ready).map((u) => [u.id, u] as const))('unit
         expect(e.answers.every((a) => a.trim() !== ''), where).toBe(true)
       }
     }
+  })
+
+  it('uses every exercise of a level once, in lessons of seven to ten', () => {
+    levels.forEach((level, i) => {
+      const node = { ...level, pool: c.levels[i] }
+      const lessons = slotIds(node).map((slotId) => buildLesson({ slotId, node, unit, mistakes: [], earlier: [] }).exercises)
+      expect(lessons.flat()).toHaveLength(c.levels[i].length)
+      expect(new Set(lessons.flat())).toEqual(new Set(c.levels[i]))
+      for (const l of lessons) expect(l.length >= 7 && l.length <= 10, `${level.title}: change its number of lessons in syllabus.ts`).toBe(true)
+    })
   })
 
   it('can be answered with word tiles', () => {

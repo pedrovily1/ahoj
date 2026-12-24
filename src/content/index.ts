@@ -1,4 +1,4 @@
-// Builds the course: the generated syllabus (structure) + one content file per unit in ./units/<unitId>.ts.
+// Builds the course: the outline (./syllabus.ts) + one content file per unit in ./units/<unitId>.ts.
 // The path needs only the structure, so a unit's content is downloaded when a lesson or guidebook asks for it.
 // Units without a content file are listed but not ready (locked, "coming soon").
 import type { PathNode, Section, Unit } from '../types'
@@ -8,28 +8,22 @@ import type { UnitContent } from './unitContent'
 const files = import.meta.glob<{ default: UnitContent }>('./units/*.ts')
 const file = (id: string) => files[`./units/${id}.ts`]
 
+/** Stops are named by what they are, not by their position, so changing the path never breaks saved progress. */
 function buildUnit(spec: UnitSpec, c: UnitContent | undefined): Unit {
-  let level = 0
-  const nodes = spec.nodes.map((n, i): PathNode => {
-    const id = `${spec.id}-n${i + 1}`
-    switch (n[0]) {
-      case 'level': return { kind: 'level', id, title: n[2], lessons: n[1], pool: c?.levels[level++] ?? [] }
-      case 'practice': return { kind: 'practice', id, lessons: n[1] }
-      case 'review': return { kind: 'review', id, lessons: n[1] }
-      case 'chest': return { kind: 'chest', id }
-      case 'trophy': return { kind: 'trophy', id }
-    }
-  })
+  const [a, b] = spec.levels.map(([title, lessons], i): PathNode =>
+    ({ kind: 'level', id: `${spec.id}-${'ab'[i]}`, title, lessons, pool: c?.levels[i] ?? [] }))
+  const nodes: PathNode[] = [
+    a,
+    { kind: 'chest', id: `${spec.id}-chest` },
+    b,
+    { kind: 'review', id: `${spec.id}-review`, lessons: 1 },
+    { kind: 'trophy', id: `${spec.id}-trophy` },
+  ]
   return { id: spec.id, title: spec.title, description: c?.description ?? '', guidebook: c?.guidebook ?? [], tips: c?.tips ?? [], nodes, ready: !!file(spec.id) }
 }
 
 /** The whole course without exercises, descriptions or guidebooks: enough to draw the path and track progress. */
-export const sections: Section[] = syllabus.map((s) => ({
-  id: s.id,
-  title: s.title,
-  description: s.description,
-  units: s.units.map((u) => buildUnit(u, undefined)),
-}))
+export const sections: Section[] = syllabus.map((s) => ({ ...s, units: s.units.map((u) => buildUnit(u, undefined)) }))
 
 /** One unit with everything in it. Rejects when the download fails. */
 export async function loadUnit(id: string): Promise<Unit> {

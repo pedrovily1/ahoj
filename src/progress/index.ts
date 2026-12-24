@@ -12,7 +12,7 @@ export { isUnlocked } from './progress'
 
 const nodes = sections.flatMap(s => s.units.flatMap(u => u.nodes))
 const trophies = nodes.filter(n => n.kind === 'trophy').flatMap(slotIds)
-const practice = new Set(nodes.filter(n => n.kind === 'review' || n.kind === 'practice').flatMap(slotIds))
+const reviews = new Set(nodes.filter(n => n.kind === 'review').flatMap(slotIds))
 
 export function useProgress(): Progress {
   const [saved] = useState(() => openProgress(new Date()))
@@ -46,7 +46,10 @@ export function useProgress(): Progress {
 
   return {
     ...snapshot(state, asOf, trophies),
-    record(result) { update((s, now) => applyResult(s, result, now, practice.has(result.lessonId))) },
+    record(result) {
+      // Playing a finished lesson again is practice too.
+      update((s, now) => applyResult(s, result, now, reviews.has(result.lessonId) || s.completed.includes(result.lessonId)))
+    },
     openChest(id) { update((s, now) => applyChest(s, id, now)) },
     setDailyGoal(xp) { update((s, now) => setGoal(s, 'dailyGoal', xp, now)) },
     setStreakGoal(days) { update((s, now) => setGoal(s, 'streakGoal', days, now)) },

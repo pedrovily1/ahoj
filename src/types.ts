@@ -1,5 +1,5 @@
 // Shared contract. Owned by Claude (lead). Other agents: do not edit; request changes in docs/requests/.
-// Course shape follows docs/course/syllabus.md: Section > Unit > PathNode > lesson slots.
+// Course shape: Section (a region of Slovakia) > Unit > PathNode > lesson slots. The outline is src/content/syllabus.ts.
 
 export type Exercise =
   /** Pick the right option. `answer` is the index into `choices`. */
@@ -15,7 +15,7 @@ export type Exercise =
 
 /** A playable session: what LessonPlayer runs. Built from a node by the engine's buildLesson. */
 export interface Lesson {
-  id: string // the lesson slot id, e.g. "s1u1-n1-2"
+  id: string // the lesson slot id, e.g. "s1u1-a-2"
   title: string
   exercises: Exercise[]
   spare: Exercise[] // silent exercises that stand in when the learner can't listen or speak right now
@@ -29,13 +29,11 @@ export interface Vocab {
   en: Set<string>
 }
 
-/** A stop on the path. level/practice/review hold `lessons` slots played one after another. */
+/** A stop on the path. level and review hold `lessons` slots played one after another. */
 export type PathNode =
-  /** Teaches new material: each lesson samples ~8 exercises from `pool`. */
+  /** Teaches new material: its lessons share out the exercises in `pool`. */
   | { kind: 'level'; id: string; title: string; lessons: number; pool: Exercise[] }
-  /** Personalized practice: the learner's recent mistakes, topped up from levels already done. */
-  | { kind: 'practice'; id: string; lessons: number }
-  /** Unit practice: a mix of every level in this unit. */
+  /** The learner's recent mistakes, topped up with a mix of both levels. */
   | { kind: 'review'; id: string; lessons: number }
   /** Chest: no exercises; opening it awards gems. One slot. */
   | { kind: 'chest'; id: string }
@@ -65,10 +63,16 @@ export interface Unit {
   ready: boolean // false = content not written yet: shown on the path, locked
 }
 
+/** The landscape under a section's units. */
+export type Land = 'vineyards' | 'peaks' | 'hills'
+
+/** One region of the journey through Slovakia. */
 export interface Section {
-  id: string // "s1"
+  id: string // "r1"
   title: string
   description: string
+  land: Land
+  art: string // the unit whose landmark stands for the region
   units: Unit[]
 }
 

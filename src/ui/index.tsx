@@ -8,7 +8,6 @@ import {
   BookIcon,
   CheckIcon,
   ChestIcon,
-  DumbbellIcon,
   FlameIcon,
   GemIcon,
   LearnIcon,
@@ -180,7 +179,7 @@ export function Shell(props: {
   )
 }
 
-const GLYPHS = { level: StarIcon, practice: DumbbellIcon, review: ReviewArrowsIcon, trophy: TrophyIcon }
+const GLYPHS = { level: StarIcon, review: ReviewArrowsIcon, trophy: TrophyIcon }
 
 function NodeButton({ view, isSelected, onToggle }: { view: NodeView; isSelected: boolean; onToggle(): void }) {
   const { node, state, done, total } = view
@@ -312,7 +311,7 @@ function PathNodeItem({ view, unit, isSelected, currentRef, landmark, decor, dev
   )
 }
 
-/** What stands beside the path further down long units, in rotation. */
+/** What stands beside the trophy at the end of each unit, in rotation. */
 const DECOR: ReactNode[] = [
   <Stork key="read" pose="read" className="h-32" />,
   <Sheep key="sheep" className="h-24" />,
@@ -342,6 +341,7 @@ export function Home(props: {
   const summaries = computeSectionSummaries(sections, progress.completed)
   const section = sections[sectionIndex]
   const units = section ? computeSectionPath(sections, section, progress.completed) : []
+  const returning = units.some(({ nodes }) => nodes.some((v) => v.node.id === returnTo))
 
   // Bring the current node into view on load, unless the top of the page already shows it.
   useEffect(() => {
@@ -378,6 +378,7 @@ export function Home(props: {
     <>
       <SectionPicker
         summaries={summaries}
+        completed={progress.completed}
         selectedIndex={sectionIndex}
         isOpen={pickerOpen}
         onToggle={() => {
@@ -433,14 +434,14 @@ export function Home(props: {
                       view={view}
                       unit={unit}
                       isSelected={selectedNodeId === view.node.id}
-                      currentRef={(returnTo?.startsWith(section.id + 'u') ? view.node.id === returnTo : view.state === 'current') ? currentNodeRef : undefined}
+                      currentRef={(returning ? view.node.id === returnTo : view.state === 'current') ? currentNodeRef : undefined}
                       dev={dev}
                       landmark={
                         i === 2 && (
                           <PathLandmark unitId={unit.id} onOpen={unit.ready ? () => openGuidebook(unit, unitNumber) : undefined} />
                         )
                       }
-                      decor={i > 2 && i % 4 === 2 ? DECOR[unitIndex % DECOR.length] : undefined}
+                      decor={i === nodes.length - 1 ? DECOR[unitIndex % DECOR.length] : undefined}
                       onToggle={() => setSelectedNodeId((prev) => (prev === view.node.id ? null : view.node.id))}
                       onStart={(devSlot) => {
                         setSelectedNodeId(null)
@@ -449,7 +450,7 @@ export function Home(props: {
                     />
                   ))}
                 </ol>
-                <Terrain section={sectionIndex} />
+                <Terrain land={section.land} />
               </div>
             </section>
           )

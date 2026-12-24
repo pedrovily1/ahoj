@@ -1,4 +1,6 @@
-﻿import type { Exercise } from '../types'
+﻿import { sections } from '../content'
+import { slotIds } from '../course'
+import type { Exercise } from '../types'
 import { advance, dailyGoals, freshState, MAX_MISTAKES, shift, streakGoals, type ProgressState } from './progress'
 
 export const STORAGE_KEY = 'ahoj.progress.v2'
@@ -83,6 +85,33 @@ function attempt<T>(ask: () => T): T | undefined {
   }
 }
 
+/** How many lessons each of a unit's two levels had until 0.3.0, in the order of that time: s1u1 to s1u16, s2u1 to s2u40, s3u1 to s3u32. */
+const OLD_LESSONS = [
+  4,5,4,4,4,5,6,6,6,5,7,7,5,5,6,5,
+  9,4,6,9,4,7,9,6,4,7,6,9,5,6,7,4,7,5,6,5,9,5,6,4,4,6,5,5,4,5,5,7,5,8,4,6,6,4,6,4,
+  7,6,7,6,4,9,9,6,6,6,4,4,6,7,8,9,7,5,10,5,4,4,4,4,4,4,4,9,4,8,8,5,
+]
+
+/**
+ * Finished lessons under their current names. Until 0.3.0 a unit had five to seven numbered stops, such as s2u19-n1;
+ * now they are named by what they are. Finished levels stay finished, and a won trophy keeps its whole unit finished,
+ * also when the unit gets more lessons later.
+ */
+export function currentLessons(completed: string[]) {
+  const done = new Set(completed.filter(id => !/-n\d+-\d+$/.test(id)))
+  for (const unit of sections.flatMap(s => s.units)) {
+    const [, section, n] = unit.id.match(/^s(\d)u(\d+)$/)!.map(Number)
+    const number = [0, 16, 56][section - 1] + n // 1 to 88, in the old order
+    const long = number > 3 && number % 3 === 0 // a chest between the levels, and another before the trophy
+    const had = (stop: number, lesson: number) => completed.includes(`${unit.id}-n${stop}-${lesson}`)
+    const won = had(number <= 3 ? 5 : long ? 7 : 6, 1) || done.has(`${unit.id}-trophy-1`)
+    const levels = unit.nodes.filter(node => node.kind === 'level')
+    const finished = won ? unit.nodes : levels.filter((_, i) => had(i && long ? 3 : i + 1, OLD_LESSONS[number - 1]))
+    for (const id of finished.flatMap(slotIds)) done.add(id)
+  }
+  return [...done]
+}
+
 /**
  * Saved text (version 2, or the older version 1) as progress. Every good part is kept and a damaged one starts over,
  * in which case `intact` is false. Null when nothing in it is readable.
@@ -112,7 +141,7 @@ function parse(text: string, version: 1 | 2, now: Date): { state: ProgressState;
     intact = false
   }
 
-  s.completed = [...new Set(s.completed)]
+  s.completed = currentLessons(s.completed)
   s.mistakes = s.mistakes.slice(0, MAX_MISTAKES)
   if (version === 1) {
     // v1 had consecutive lesson days but no itemized XP history.

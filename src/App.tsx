@@ -15,7 +15,7 @@ interface AfterLessonSnapshot {
   postcard?: string // the unit this lesson finished
 }
 
-/** How many earlier units a lesson draws on for practice and known words. */
+/** How many earlier units a lesson looks back on for the words the learner knows. */
 const LOOK_BACK = 3
 
 export default function App() {
@@ -64,6 +64,7 @@ export default function App() {
       const canListen = !lacksSlovakVoice()
       const lesson = buildLesson({
         slotId, node: full.nodes.find((n) => n.id === node.id) ?? node, unit: full, mistakes: progress.mistakes,
+        again: !devSlot && progress.completed.includes(slotId),
         earlier: before.flatMap(unitPool), canListen, canSpeak: canListen && canRecognise() && navigator.onLine,
       })
       setPlaying({ lesson, devNode: devSlot && node.id })

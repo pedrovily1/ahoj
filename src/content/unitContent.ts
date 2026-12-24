@@ -8,6 +8,6 @@ export interface UnitContent {
   guidebook: GuideTip[]
   /** 1–3 grammar tips for the guidebook (optional while content is being written). */
   tips?: GuideSection[]
-  /** One exercise pool per 'level' node of the unit, in path order (see docs/course/syllabus.md). */
+  /** The exercises of the unit's two levels, in path order. ./syllabus.ts names them and sets how many lessons share them out. */
   levels: Exercise[][]
 }

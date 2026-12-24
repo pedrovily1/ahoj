@@ -16,7 +16,8 @@ const count = (list: Exercise[], kind: string) => kinds(list).filter((k) => k ==
 
 const first = pool('a', 5)
 const second = pool('b', 5)
-const level: PathNode = { kind: 'level', id: 'a', title: 'Greetings', lessons: 6, pool: first }
+const level: PathNode = { kind: 'level', id: 'a', title: 'Greetings', lessons: 3, pool: first }
+const review: PathNode = { kind: 'review', id: 'r', lessons: 1 }
 const unit: Unit = {
   id: 'u', title: 'Basics', description: '', ready: true, guidebook: [], tips: [],
   nodes: [level, { ...level, id: 'b', pool: second }],
@@ -24,28 +25,34 @@ const unit: Unit = {
 const mistakes = pool('m', 2)
 const args = { slotId: 'a-1', unit, mistakes, earlier: pool('e', 4), random: () => 0 }
 
-it('samples eight from the level, the same for the same random function', () => {
-  const input = { ...args, node: level }
-  const lesson = buildLesson(input)
-  expect(lesson).toMatchObject({ id: 'a-1', title: 'Greetings' })
-  expect(lesson.exercises).toHaveLength(8)
-  for (const item of lesson.exercises) expect(first).toContain(item)
-  expect(buildLesson(input)).toEqual(lesson)
-  expect(buildLesson({ ...input, random: () => 0.99 })).not.toEqual(lesson)
+it.each([true, false])('shares out a whole level, with or without listening (%s)', (canListen) => {
+  const lessons = ['a-1', 'a-2', 'a-3'].map((slotId) => buildLesson({ ...args, node: level, slotId, canListen, random: Math.random }))
+  expect(lessons[0]).toMatchObject({ id: 'a-1', title: 'Greetings' })
+  expect(lessons.map((l) => l.exercises.length)).toEqual(canListen ? [9, 8, 8] : [7, 7, 6])
+  const all = lessons.flatMap((l) => l.exercises)
+  expect(new Set(all)).toEqual(new Set(first.filter((e) => canListen || e.kind !== 'listen')))
+  expect(new Set(all).size).toBe(all.length)
 })
 
 it('asks for more Slovak later in the level', () => {
   const early = buildLesson({ ...args, node: level }).exercises
-  const late = buildLesson({ ...args, node: level, slotId: 'a-6' }).exercises
-  expect([count(early, 'match'), count(early, 'choice'), count(early, 'en')]).toEqual([2, 2, 1])
-  expect([count(late, 'match'), count(late, 'choice'), count(late, 'en')]).toEqual([1, 0, 3])
+  const late = buildLesson({ ...args, node: level, slotId: 'a-3' }).exercises
+  expect([count(early, 'match'), count(early, 'en')]).toEqual([3, 1])
+  expect([count(late, 'match'), count(late, 'en')]).toEqual([1, 2])
+})
+
+it('draws eight at random from the whole level when it is played again', () => {
+  const again = (random: () => number) => buildLesson({ ...args, node: level, again: true, random }).exercises
+  expect(again(() => 0)).toHaveLength(8)
+  expect(again(() => 0)).toEqual(again(() => 0))
+  expect(new Set(again(() => 0))).not.toEqual(new Set(again(() => 0.99)))
 })
 
 it('varies how lessons open and never repeats a kind back to back', () => {
   const openers = new Set<string>()
   for (let i = 0; i < 300; i++) {
     for (const node of [level, { kind: 'trophy', id: 't' } as PathNode]) {
-      const slotId = node.kind === 'level' ? `a-${(i % 6) + 1}` : 't-1'
+      const slotId = node.kind === 'level' ? `a-${(i % 3) + 1}` : 't-1'
       const order = kinds(buildLesson({ ...args, node, slotId, canSpeak: i % 2 === 0, random: Math.random }).exercises)
       if (slotId === 'a-1') openers.add(order[0])
       expect(['match', 'choice', 'sk']).toContain(order[0])
@@ -57,39 +64,37 @@ it('varies how lessons open and never repeats a kind back to back', () => {
 
 it('returns only distinct exercises even when the pool is too small', () => {
   const few = second.slice(0, 6)
-  const { exercises } = buildLesson({ ...args, node: { ...level, pool: [...few, ...structuredClone(few)] } })
+  const { exercises } = buildLesson({ ...args, node: { ...level, pool: [...few, ...structuredClone(few)] }, again: true })
   expect(exercises).toHaveLength(6)
   expect(exercises).toEqual(expect.arrayContaining(few))
 })
 
-it('brings back the five newest mistakes in practice and skips duplicate top-ups', () => {
-  const node = { kind: 'practice', id: 'p', lessons: 1 } as const
-  const { exercises } = buildLesson({ ...args, node, earlier: structuredClone(mistakes.slice(0, 5)) })
+it('starts the review with the five newest mistakes, and never repeats one from this unit', () => {
+  const { exercises } = buildLesson({ ...args, node: review, mistakes: [...structuredClone(first.slice(0, 2)), ...mistakes] })
   expect(exercises).toHaveLength(8)
-  expect(exercises).toEqual(expect.arrayContaining(mistakes.slice(0, 5)))
-  expect(exercises).not.toContainEqual(mistakes[5])
+  expect(exercises).toEqual(expect.arrayContaining([...first.slice(0, 2), ...mistakes.slice(0, 3)]))
+  expect(exercises).not.toContainEqual(mistakes[3])
+  expect(new Set(exercises.map((e) => JSON.stringify(e))).size).toBe(8)
 })
 
-it.each(['review', 'trophy'] as const)('uses only this unit for %s', (kind) => {
-  const { exercises } = buildLesson({ ...args, node: { kind, id: 'r', lessons: 1 }, random: () => 0.5 })
+it.each(['review', 'trophy'] as const)('uses only this unit for %s when there are no mistakes', (kind) => {
+  const { exercises } = buildLesson({ ...args, node: { kind, id: 'r', lessons: 1 }, mistakes: [], random: () => 0.5 })
   expect(exercises).toHaveLength(kind === 'review' ? 8 : 10)
   for (const item of exercises) expect([...first, ...second]).toContain(item)
 })
 
 it('leaves out listening without a Slovak voice, including in mistakes', () => {
-  const node = { kind: 'practice', id: 'p', lessons: 1 } as const
-  const { exercises } = buildLesson({ ...args, node, mistakes: [make.listen('x')], canListen: false })
+  const { exercises } = buildLesson({ ...args, node: review, mistakes: [make.listen('x')], canListen: false })
   expect(exercises).toHaveLength(8)
   expect(count(exercises, 'listen')).toBe(0)
 })
 
 it('adds one speaking exercise, from a sentence the lesson does not use, only when speech works', () => {
   const said: Exercise = { kind: 'speak', sk: 'Ahoj', en: 'Hi' }
-  const practice = { kind: 'practice', id: 'p', lessons: 1 } as const
-  expect(count(buildLesson({ ...args, node: practice, mistakes: [said] }).exercises, 'speak')).toBe(0)
-  for (const slotId of ['a-1', 'a-3', 'a-6']) {
+  expect(count(buildLesson({ ...args, node: review, mistakes: [said] }).exercises, 'speak')).toBe(0)
+  for (const [slotId, size] of [['a-1', 9], ['a-2', 8], ['a-3', 8]] as const) {
     const { exercises } = buildLesson({ ...args, node: level, slotId, canSpeak: true })
-    expect(exercises).toHaveLength(8)
+    expect(exercises).toHaveLength(size + 1)
     expect(count(exercises, 'speak')).toBe(1)
     const spoken = exercises.find((e) => e.kind === 'speak')
     expect(exercises.some((e) => e.kind === 'translate' && e.prompt === spoken?.sk)).toBe(false)
