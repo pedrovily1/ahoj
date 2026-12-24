@@ -22,8 +22,7 @@ const unit: Unit = {
   id: 'u', title: 'Basics', description: '', ready: true, guidebook: [], tips: [], story: [],
   nodes: [level, { ...level, id: 'b', pool: second }],
 }
-const mistakes = pool('m', 2)
-const args = { slotId: 'a-1', unit, mistakes, earlier: pool('e', 4), random: () => 0 }
+const args = { slotId: 'a-1', unit, earlier: pool('e', 4), random: () => 0 }
 
 it.each([true, false])('shares out a whole level, with or without listening (%s)', (canListen) => {
   const lessons = ['a-1', 'a-2', 'a-3'].map((slotId) => buildLesson({ ...args, node: level, slotId, canListen, random: Math.random }))
@@ -69,29 +68,20 @@ it('returns only distinct exercises even when the pool is too small', () => {
   expect(exercises).toEqual(expect.arrayContaining(few))
 })
 
-it('starts the review with the five newest mistakes, and never repeats one from this unit', () => {
-  const { exercises } = buildLesson({ ...args, node: review, mistakes: [...structuredClone(first.slice(0, 2)), ...mistakes] })
-  expect(exercises).toHaveLength(8)
-  expect(exercises).toEqual(expect.arrayContaining([...first.slice(0, 2), ...mistakes.slice(0, 3)]))
-  expect(exercises).not.toContainEqual(mistakes[3])
-  expect(new Set(exercises.map((e) => JSON.stringify(e))).size).toBe(8)
-})
-
-it.each(['review', 'trophy'] as const)('uses only this unit for %s when there are no mistakes', (kind) => {
-  const { exercises } = buildLesson({ ...args, node: { kind, id: 'r', lessons: 1 }, mistakes: [], random: () => 0.5 })
-  expect(exercises).toHaveLength(kind === 'review' ? 8 : 10)
+it('takes a trophy from this unit only', () => {
+  const { exercises } = buildLesson({ ...args, node: { kind: 'trophy', id: 'r' }, random: () => 0.5 })
+  expect(exercises).toHaveLength(10)
   for (const item of exercises) expect([...first, ...second]).toContain(item)
 })
 
-it('leaves out listening without a Slovak voice, including in mistakes', () => {
-  const { exercises } = buildLesson({ ...args, node: review, mistakes: [make.listen('x')], canListen: false })
-  expect(exercises).toHaveLength(8)
+it('leaves out listening without a Slovak voice', () => {
+  const { exercises } = buildLesson({ ...args, node: review, canListen: false })
+  expect(exercises.length).toBeGreaterThanOrEqual(8)
   expect(count(exercises, 'listen')).toBe(0)
 })
 
 it('adds one speaking exercise, from a sentence the lesson does not use, only when speech works', () => {
-  const said: Exercise = { kind: 'speak', sk: 'Ahoj', en: 'Hi' }
-  expect(count(buildLesson({ ...args, node: review, mistakes: [said] }).exercises, 'speak')).toBe(0)
+  expect(count(buildLesson({ ...args, node: review }).exercises, 'speak')).toBe(0)
   for (const [slotId, size] of [['a-1', 9], ['a-2', 8], ['a-3', 8]] as const) {
     const { exercises } = buildLesson({ ...args, node: level, slotId, canSpeak: true })
     expect(exercises).toHaveLength(size + 1)

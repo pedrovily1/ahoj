@@ -96,7 +96,7 @@ describe.each(units.filter((u) => u.ready).map((u) => [u.id, u] as const))('unit
   it('uses every exercise of a level once, in lessons of seven to ten', () => {
     levels.forEach((level, i) => {
       const node = { ...level, pool: c.levels[i] }
-      const lessons = slotIds(node).map((slotId) => buildLesson({ slotId, node, unit, mistakes: [], earlier: [] }).exercises)
+      const lessons = slotIds(node).map((slotId) => buildLesson({ slotId, node, unit, earlier: [] }).exercises)
       expect(lessons.flat()).toHaveLength(c.levels[i].length)
       expect(new Set(lessons.flat())).toEqual(new Set(c.levels[i]))
       for (const l of lessons) expect(l.length >= 7 && l.length <= 10, `${level.title}: change its number of lessons in syllabus.ts`).toBe(true)

@@ -1,6 +1,8 @@
-﻿import type { Achievement, Exercise, LessonResult, Progress, Quest, ShopItem, TimedChest } from '../types'
+﻿import { REVIEW_ID } from '../course'
+import type { Achievement, LessonResult, Progress, Quest, ShopItem, TimedChest, WordPlan } from '../types'
 
-export const MAX_MISTAKES = 50
+/** Days until a word comes back, by how often it was remembered in time. */
+export const INTERVALS = [1, 3, 7, 16, 35, 90]
 const milestones = [7, 14, 30, 50, 100, 200, 365]
 export const dailyGoals = [10, 20, 30, 50]
 export const streakGoals = [7, 14, 30]
@@ -27,7 +29,7 @@ export function freshState(now: Date) {
   return {
     xp: 0, streak: 0, best: 0, lastDay: null as string | null, usedFreeze: false,
     repair: null as { lost: number; firstMiss: string; until: string; lessonsLeft: number } | null,
-    completed: [] as string[], mistakes: [] as Exercise[],
+    completed: [] as string[], words: {} as Record<string, WordPlan>, wordsAdded: true,
     days: {} as Record<string, number>, // XP per active day, -1 for a freeze
     today: daily(localDay(now)), freezes: 1, gems: 0, boost: 0,
     dailyGoal: 20, streakGoal: null as number | null,
@@ -108,14 +110,9 @@ export function applyResult(state: ProgressState, result: LessonResult, now: Dat
       grantFreeze(s)
     }
   }
-  if (!s.completed.includes(result.lessonId)) s.completed = [...s.completed, result.lessonId]
-  const seen = new Set<string>()
-  s.mistakes = [...result.mistakes, ...s.mistakes].filter(e => {
-    const key = JSON.stringify(e)
-    if (seen.has(key)) return false
-    seen.add(key)
-    return true
-  }).slice(0, MAX_MISTAKES)
+  if (result.lessonId !== REVIEW_ID && !s.completed.includes(result.lessonId)) s.completed = [...s.completed, result.lessonId]
+  s.words = { ...s.words }
+  for (const [key, right] of Object.entries(result.words)) s.words[key] = plan(s.words[key], right, day)
 
   const t = s.today = { ...s.today }
   t.lessons++
@@ -132,6 +129,29 @@ function hash(key: string) {
   let value = 0
   for (const c of key) value = (value * 31 + c.charCodeAt(0)) >>> 0
   return value
+}
+
+/** Right when due: the next, longer wait. Right too early changes nothing, so cramming can't push words away. */
+function plan(old: WordPlan | undefined, right: boolean, today: string): WordPlan {
+  if (old && right && old.due > today) return old
+  const step = old && right ? Math.min(old.step + 1, INTERVALS.length - 1) : 0
+  return { step, due: shift(today, INTERVALS[step]) }
+}
+
+/** The words of lessons finished before words were tracked. Spread over two weeks, so they don't all come at once. */
+export function addWords(state: ProgressState, keys: string[], now: Date) {
+  const s = advance(state, now)
+  const missing = [...new Set(keys)].filter(key => !(key in s.words))
+  const added = missing.map((key, i) => [key, { step: 1, due: shift(s.today.day, i % 14) }])
+  return { ...s, words: { ...s.words, ...Object.fromEntries(added) }, wordsAdded: true }
+}
+
+/** Words that no lesson has any more, after the course changed, must not stay due forever. */
+export function postpone(state: ProgressState, keys: string[], now: Date) {
+  const s = advance(state, now)
+  const due = shift(s.today.day, INTERVALS[INTERVALS.length - 1])
+  const later = keys.filter(key => key in s.words).map(key => [key, { ...s.words[key], due }])
+  return { ...s, words: { ...s.words, ...Object.fromEntries(later) } }
 }
 
 export function applyChest(state: ProgressState, id: string, now: Date) {
@@ -238,7 +258,9 @@ export function snapshot(state: ProgressState, now: Date, trophies: string[]) {
     streakGoal: s.streakGoal, freezes: s.freezes, gems: s.gems, dailyGoal: s.dailyGoal,
     todayXp: s.days[today] ?? 0, quests: quests(s), timedChest: timedChest(s, now),
     boostUntil: s.boost ? localTime(new Date(s.boost)) : null,
-    completed: s.completed, mistakes: s.mistakes,
+    completed: s.completed, words: s.words, wordsAdded: s.wordsAdded,
+    due: Object.keys(s.words).filter(key => s.words[key].due <= today)
+      .sort((a, b) => s.words[a].due.localeCompare(s.words[b].due)),
     history: calendar.map(({day}) => ({ day, xp: Math.max(0, s.days[day] ?? 0) })),
     lessonsDone: s.lessonsDone, perfectLessons: s.perfectLessons, achievements: achievements(s, trophies),
   }

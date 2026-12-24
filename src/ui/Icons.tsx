@@ -26,6 +26,18 @@ export function LearnIcon(p: IconProps) {
   )
 }
 
+/** Word cards, the front one marked as known. */
+export function CardsIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <rect x="9" y="3" width="19" height="22" rx="3.500" fill="#0a9f63" transform="rotate(9 18 14)" />
+      <rect x="4" y="6" width="19" height="23" rx="3.500" fill="#fff" stroke="#bfe1fb" strokeWidth="1.500" />
+      <path d="M8.500 12h10" stroke="#23364a" strokeWidth="2.400" strokeLinecap="round" />
+      <path d="m9 20.500 3.200 3.200 6-6.500" fill="none" stroke="#0a9f63" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    </Svg>
+  )
+}
+
 export function QuestsIcon(p: IconProps) {
   return <ChestIcon {...p} open={false} />
 }

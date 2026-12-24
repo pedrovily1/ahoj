@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Review tab: words come back after 1, 3, 7, 16, 35 and 90 days, just before you would forget them. Missed words return the next day. Below it, every word you have learned, with search and how well you know it
+- Words from units you have already finished are added for you, spread over two weeks
+- Every postcard tells a short Slovak story, on the postcard after a unit and in the album
+
 ## 0.4.0 (2026-12-24)
 
 The course is now a round trip through Slovakia, and you can tap any Slovak word to see what it means.

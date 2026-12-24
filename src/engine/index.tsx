@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import type { Exercise, Lesson, LessonResult, Verdict } from '../types'
+import type { Exercise, Lesson, LessonResult, Progress, Verdict } from '../types'
 import { grade } from './check'
 import { Choice, Listen, Match, Prompt, Speak, Written } from './exercises'
+import { practised, wordsOf } from './review'
 import { withoutKind } from './session'
 import { play } from './sounds'
 import { hush, lacksSlovakVoice, speak } from './speech'
@@ -16,7 +17,7 @@ import { Tappable } from '../ui/Tappable'
 
 export { checkAnswer } from './check'
 export { canRecognise, lacksSlovakVoice, speak, unlockSpeech } from './speech'
-export { buildLesson, LESSON_SIZE } from './session'
+export { buildLesson, buildReview, LESSON_SIZE } from './session'
 
 const PRAISE = ['Výborne!', 'Super!', 'Skvelé!', 'Presne tak!', 'Paráda!'] // each word is in content/words.ts
 
@@ -37,11 +38,12 @@ function solutions(e: Exercise): string {
 }
 
 function Step({ exercise, lesson, dev, keyboard, toggle, cannot, advance }: {
-  exercise: Exercise; lesson: Lesson; dev: boolean; keyboard: boolean; toggle(): void; cannot(): void; advance(right: boolean): void
+  exercise: Exercise; lesson: Lesson; dev: boolean; keyboard: boolean; toggle(): void; cannot(): void; advance(right: boolean, missed?: string[]): void
 }) {
   const [selected, pick] = useState(-1)
   const [text, setText] = useState('')
   const [result, setResult] = useState<{ verdict: Verdict; answer: string } | null>(null)
+  const [missed, setMissed] = useState<string[]>([]) // words of wrong pairs
   const [praise] = useState(() => PRAISE[Math.floor(Math.random() * PRAISE.length)])
   const ready = exercise.kind === 'choice' ? selected >= 0
     : exercise.kind === 'match' || exercise.kind === 'speak' ? !!result : !!text.trim()
@@ -60,7 +62,7 @@ function Step({ exercise, lesson, dev, keyboard, toggle, cannot, advance }: {
   useEffect(() => () => window.clearTimeout(later.current), [])
 
   function submit() {
-    if (result) return advance(result.verdict !== 'wrong')
+    if (result) return advance(result.verdict !== 'wrong', missed)
     if (!ready) return
     switch (exercise.kind) {
       case 'choice':
@@ -92,7 +94,7 @@ function Step({ exercise, lesson, dev, keyboard, toggle, cannot, advance }: {
         keyboard={keyboard} toggle={toggle} value={text} onChange={setText} />}
       {exercise.kind === 'listen' && <Listen exercise={exercise} lesson={lesson} cannot={cannot}
         keyboard={keyboard} toggle={toggle} value={text} onChange={setText} />}
-      {exercise.kind === 'match' && <Match pairs={exercise.pairs} onDone={() => settle('correct', '')} />}
+      {exercise.kind === 'match' && <Match pairs={exercise.pairs} onDone={(missed) => { setMissed(missed); settle('correct', '') }} />}
       {exercise.kind === 'speak' && <Speak exercise={exercise} cannot={cannot}
         onDone={right => settle(right ? 'correct' : 'wrong', exercise.sk, right ? undefined : exercise.sk)} />}
       </fieldset>
@@ -130,15 +132,16 @@ function Step({ exercise, lesson, dev, keyboard, toggle, cannot, advance }: {
   </>
 }
 
-export function LessonPlayer(props: { lesson: Lesson; dev?: boolean; onFinish(r: LessonResult): void; onExit(): void }) {
-  const { lesson, dev = false, onFinish, onExit } = props
+export function LessonPlayer(props: { lesson: Lesson; plans: Progress['words']; dev?: boolean; onFinish(r: LessonResult): void; onExit(): void }) {
+  const { lesson, plans, dev = false, onFinish, onExit } = props
   const [keyboard, setKeyboard] = useState(false)
   const [started] = useState(() => performance.now())
   const [seconds, setSeconds] = useState(0)
   const [queue, setQueue] = useState(lesson.exercises)
   const [index, setIndex] = useState(0)
   const [correct, setCorrect] = useState(0)
-  const [mistakes, setMistakes] = useState<Exercise[]>([])
+  const [words, setWords] = useState<LessonResult['words']>({})
+  const [taught] = useState(() => new Set(wordsOf(lesson.exercises).map((w) => w.key)))
   const [run, setRun] = useState(0)
   const [swaps, setSwaps] = useState(0)
   const exercise = queue[index]
@@ -163,11 +166,14 @@ export function LessonPlayer(props: { lesson: Lesson; dev?: boolean; onFinish(r:
     go(index, next.length)
   }
 
-  function advance(right: boolean) {
+  function advance(right: boolean, missed: string[] = []) {
     setRun(right ? run + 1 : 0)
     if (right) setCorrect(correct + 1)
-    else {
-      if (!mistakes.includes(exercise)) setMistakes([...mistakes, exercise])
+    // Only the first try counts: an exercise that comes back at the end can't turn a miss into a hit.
+    if (index < planned) {
+      const next = { ...words }
+      for (const [key, ok] of Object.entries(practised(exercise, right, missed, { plans, taught, vocab: lesson.vocab }))) next[key] = ok && next[key] !== false
+      setWords(next)
     }
     const again = !right && index < planned
     if (again) setQueue([...queue, exercise])
@@ -216,7 +222,7 @@ export function LessonPlayer(props: { lesson: Lesson; dev?: boolean; onFinish(r:
       <div className="relative z-20 bg-[color-mix(in_srgb,var(--c)_82%,white)] px-4 pb-8 pt-2">
         <button autoFocus data-action className={bigKey}
           style={{ ...face('#fff', 'var(--color-leaf-deep)'), color: 'var(--color-leaf-deep)' }}
-          onClick={() => onFinish({ lessonId: lesson.id, correct, total, mistakes })}>Continue</button>
+          onClick={() => onFinish({ lessonId: lesson.id, correct, total, words })}>Continue</button>
       </div>
     </section>
   }

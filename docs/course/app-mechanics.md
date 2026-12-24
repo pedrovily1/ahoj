@@ -70,7 +70,7 @@ The app is local-first (no server yet), so everything below runs on the device f
 ### 12. Lessons
 - The lessons of a level share out all its exercises, 7 to 10 each, in their written order. Within a lesson they go roughly from easy
   to hard (match, choose, read, listen, speak, write), and the same kind never comes twice in a row. Replaying a finished level draws
-  8 at random. A unit trophy has 10. A review starts with the five newest mistakes. A mistake comes back once at the end.
+  8 at random. A unit trophy has 10. A mistake comes back once at the end.
 - Every Slovak word can be tapped to hear it and see its meaning. Answer options show meanings only after the answer is checked.
 - Slovak plays when it appears, when tapped, and after the answer. A device with no Slovak voice stays silent and
   gets no listening exercises, because another language's voice would teach the wrong sounds.
@@ -98,3 +98,13 @@ The app is local-first (no server yet), so everything below runs on the device f
 - **Guilt mechanics**: passive-aggressive notifications, an app icon that rotates "absence" faces, model-decided freezes.
 - **Reminders**: deferred to the mobile app. When built, a reminder must re-check at delivery time whether it is still
   needed and stay silent if the streak is already extended or already lost.
+
+### 13. Smart review
+- A word is the Slovak side of a match pair. It gets a day to come back: 1, 3, 7, 16, 35, then 90 days after it was last right.
+  Right before that day changes nothing. A miss sets it back to tomorrow.
+- In a match round every pair counts. A right sentence counts for every known word in it, a wrong one only against the least known.
+  Only the first try in a lesson counts.
+- The Review tab: up to 12 words that are due, longest overdue first, each in a match round, plus up to 5 sentences with them. It gives
+  XP, streak and quest credit, but is no stop on the path. Below it, every word learned, with search, sound and strength.
+- A unit's review takes up to 6 due words from that unit and the three before it, then the unit's own words, least known first.
+- Lessons finished before 0.6.0 add their words once, due over the next 14 days.

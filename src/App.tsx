@@ -1,8 +1,9 @@
 // Owned by Claude (lead): wires the modules together.
 import { useEffect, useState } from 'react'
 import { loadUnit, sections } from './content'
-import { slotIds, unitFinishedBy, unitPool, unitsBefore } from './course'
-import { buildLesson, canRecognise, lacksSlovakVoice, LessonPlayer, unlockSpeech } from './engine'
+import { begunPool, begunUnits, slotIds, unitFinishedBy, unitPool, unitsBefore } from './course'
+import { buildLesson, buildReview, canRecognise, lacksSlovakVoice, LessonPlayer, unlockSpeech } from './engine'
+import { wordsOf } from './engine/review'
 import { useProgress } from './progress'
 import { useSetting } from './settings'
 import { AfterLesson, Home, Loading, Onboarding, Shell } from './ui'
@@ -17,6 +18,12 @@ interface AfterLessonSnapshot {
 
 /** How many earlier units a lesson looks back on for the words the learner knows. */
 const LOOK_BACK = 3
+
+/** What this device can do right now. */
+function device() {
+  const canListen = !lacksSlovakVoice()
+  return { canListen, canSpeak: canListen && canRecognise() && navigator.onLine }
+}
 
 export default function App() {
   const progress = useProgress()
@@ -36,6 +43,18 @@ export default function App() {
     for (const u of written.slice(current, current + 2)) loadUnit(u.id).catch(() => {}) // tried again when opened
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `written` never changes
   }, [current])
+
+  // Lessons finished before 0.6.0, or in an older backup, bring their words along once.
+  const { completed, wordsAdded } = progress
+  useEffect(() => {
+    if (wordsAdded) return
+    let gone = false
+    Promise.all(begunUnits(sections, completed).map((u) => loadUnit(u.id)))
+      .then((units) => { if (!gone) progress.addWords(wordsOf(begunPool(units, completed, true)).map((w) => w.key)) })
+      .catch(() => {}) // tried again at the next start
+    return () => { gone = true }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `progress` is new on every render
+  }, [wordsAdded, completed])
 
   /** Downloads units, then hands them over; shows the loading screen meanwhile and a retry if it fails. */
   async function withUnits(ids: string[], onReady: (units: Unit[]) => void) {
@@ -61,13 +80,20 @@ export default function App() {
     unlockSpeech()
     const ids = [unit, ...unitsBefore(sections, unit.id, LOOK_BACK)].map((u) => u.id)
     void withUnits(ids, ([full, ...before]) => {
-      const canListen = !lacksSlovakVoice()
       const lesson = buildLesson({
-        slotId, node: full.nodes.find((n) => n.id === node.id) ?? node, unit: full, mistakes: progress.mistakes,
+        slotId, node: full.nodes.find((n) => n.id === node.id) ?? node, unit: full, plans: progress.words, due: progress.due,
         again: !devSlot && progress.completed.includes(slotId),
-        earlier: before.flatMap(unitPool), canListen, canSpeak: canListen && canRecognise() && navigator.onLine,
+        earlier: before.flatMap(unitPool), ...device(),
       })
       setPlaying({ lesson, devNode: devSlot && node.id })
+    })
+  }
+
+  function startReview() {
+    unlockSpeech()
+    void withUnits(begunUnits(sections, progress.completed).map((u) => u.id), (units) => {
+      const lesson = buildReview({ due: progress.due, plans: progress.words, pool: begunPool(units, progress.completed), ...device() })
+      if (lesson.exercises.length) setPlaying({ lesson })
     })
   }
 
@@ -106,13 +132,14 @@ export default function App() {
   const hideNav = Boolean(needsOnboarding || playing || afterLesson)
 
   return (
-    <Shell progress={progress} sections={sections} hideNav={hideNav}>
+    <Shell progress={progress} sections={sections} hideNav={hideNav} onReview={startReview}>
       {needsOnboarding ? (
         <Onboarding progress={progress} onDone={startFirstLesson} />
       ) : playing ? (
         <LessonPlayer
           key={playing.lesson.id}
           lesson={playing.lesson}
+          plans={progress.words}
           dev={playing.devNode !== undefined}
           onFinish={finishLesson}
           onExit={closeLesson}

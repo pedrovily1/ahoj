@@ -168,3 +168,12 @@ export function computeCalendarRows(
   }
   return rows
 }
+
+export const countWords = (n: number) => `${n} ${n === 1 ? 'word' : 'words'}`
+
+/** When the next words come back, in the learner's own days. */
+export function nextReview(days: string[], today: string): string {
+  const next = days.reduce((a, b) => (a < b ? a : b))
+  const wait = Math.round((Date.parse(next) - Date.parse(today)) / 86400000)
+  return `${countWords(days.filter((d) => d === next).length)} ${wait <= 1 ? 'tomorrow' : `in ${wait} days`}`
+}

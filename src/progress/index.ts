@@ -1,9 +1,9 @@
 ﻿import { useCallback, useEffect, useState } from 'react'
 import { sections } from '../content'
-import { slotIds } from '../course'
+import { REVIEW_ID, slotIds } from '../course'
 import type { Progress } from '../types'
 import {
-  advance, applyChest, applyResult, buy, claimQuest, claimTimedChest, setGoal,
+  addWords, advance, applyChest, applyResult, buy, claimQuest, claimTimedChest, postpone, setGoal,
   snapshot, type ProgressState,
 } from './progress'
 import { deleteOriginal, load, openProgress, readBackup, readOriginal, serialize, STORAGE_KEY } from './storage'
@@ -12,7 +12,7 @@ export { isUnlocked } from './progress'
 
 const nodes = sections.flatMap(s => s.units.flatMap(u => u.nodes))
 const trophies = nodes.filter(n => n.kind === 'trophy').flatMap(slotIds)
-const reviews = new Set(nodes.filter(n => n.kind === 'review').flatMap(slotIds))
+const reviews = new Set([...nodes.filter(n => n.kind === 'review').flatMap(slotIds), REVIEW_ID])
 
 export function useProgress(): Progress {
   const [saved] = useState(() => openProgress(new Date()))
@@ -50,6 +50,8 @@ export function useProgress(): Progress {
       // Playing a finished lesson again is practice too.
       update((s, now) => applyResult(s, result, now, reviews.has(result.lessonId) || s.completed.includes(result.lessonId)))
     },
+    addWords(keys) { update((s, now) => addWords(s, keys, now)) },
+    postpone(keys) { update((s, now) => postpone(s, keys, now)) },
     openChest(id) { update((s, now) => applyChest(s, id, now)) },
     setDailyGoal(xp) { update((s, now) => setGoal(s, 'dailyGoal', xp, now)) },
     setStreakGoal(days) { update((s, now) => setGoal(s, 'streakGoal', days, now)) },

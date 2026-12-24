@@ -5,7 +5,8 @@ import { paint } from '../ui/colors'
 import { MicIcon, SnailIcon, SpeakerIcon } from '../ui/Icons'
 import { StorkSays } from '../ui/Stork'
 import { Tappable } from '../ui/Tappable'
-import { shuffle } from './session'
+import { normalize } from './check'
+import { shuffle } from './shuffle'
 import { play } from './sounds'
 import { hush, recognise, saidIt, speak } from './speech'
 import { buildTiles } from './tiles'
@@ -204,10 +205,11 @@ export function Speak({ exercise, cannot, onDone }: {
 }
 
 /** Tap a word and its meaning, in either order. Each pair is checked straight away. */
-export function Match({ pairs, onDone }: { pairs: Kind<'match'>['pairs']; onDone(): void }) {
+export function Match({ pairs, onDone }: { pairs: Kind<'match'>['pairs']; onDone(missed: string[]): void }) {
   const [picked, setPicked] = useState<{ side: 0 | 1; i: number } | null>(null)
   const [solved, setSolved] = useState<[number[], number[]]>([[], []])
   const [wrong, setWrong] = useState<{ pair: [number, number]; id: number } | null>(null)
+  const [missed, setMissed] = useState<string[]>([])
   const [orders] = useState(() => [shuffle(pairs.map((_, i) => i)), shuffle(pairs.map((_, i) => i))])
 
   function tap(side: 0 | 1, i: number) {
@@ -220,11 +222,12 @@ export function Match({ pairs, onDone }: { pairs: Kind<'match'>['pairs']; onDone
     // Two words can share a meaning, so compare the text and not the position.
     if (pairs[left][1] !== pairs[right][1]) {
       play('wrong')
+      setMissed([...missed, normalize(pairs[left][0]), normalize(pairs[right][0])])
       return setWrong({ pair: [left, right], id: (wrong?.id ?? 0) + 1 })
     }
     const next: typeof solved = [[...solved[0], left], [...solved[1], right]]
     setSolved(next)
-    if (next[0].length === pairs.length) onDone()
+    if (next[0].length === pairs.length) onDone(missed)
     else play('pair')
   }
 

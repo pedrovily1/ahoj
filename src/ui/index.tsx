@@ -7,6 +7,7 @@ import { GuidebookDialog } from './GuidebookDialog'
 import { formatRemainingTime } from './helpers'
 import {
   BookIcon,
+  CardsIcon,
   CheckIcon,
   ChestIcon,
   FlameIcon,
@@ -33,6 +34,7 @@ import {
 import { PathLandmark } from './Landmark'
 import { ProfileScreen } from './ProfileScreen'
 import { QuestsScreen } from './QuestsScreen'
+import { ReviewScreen } from './ReviewScreen'
 import { Sheep, Terrain } from './Scenery'
 import { SectionPicker } from './SectionPicker'
 import { ShopScreen } from './ShopScreen'
@@ -44,10 +46,11 @@ export { AfterLesson } from './AfterLesson'
 export { Loading } from './Loading'
 export { Onboarding } from './Onboarding'
 
-type Tab = 'learn' | 'quests' | 'shop' | 'profile'
+type Tab = 'learn' | 'review' | 'quests' | 'shop' | 'profile'
 
 const TABS: { id: Tab; label: string; Icon: (p: { className?: string }) => ReactNode }[] = [
   { id: 'learn', label: 'Learn', Icon: LearnIcon },
+  { id: 'review', label: 'Review', Icon: CardsIcon },
   { id: 'quests', label: 'Quests', Icon: QuestsIcon },
   { id: 'shop', label: 'Shop', Icon: ShopIcon },
   { id: 'profile', label: 'Profile', Icon: ProfileIcon },
@@ -77,9 +80,10 @@ export function Shell(props: {
   progress: Progress
   sections: Section[]
   hideNav?: boolean
+  onReview(): void
   children: ReactNode
 }) {
-  const { progress, sections, hideNav = false, children } = props
+  const { progress, sections, hideNav = false, onReview, children } = props
   const [tab, setTab] = useState<Tab>('learn')
   const [streakOpen, setStreakOpen] = useState(false)
   const [now, setNow] = useState(() => Date.now())
@@ -111,7 +115,7 @@ export function Shell(props: {
           <Stork className="h-16" />
           <span className="font-display text-4xl font-extrabold text-leaf">Ahoj</span>
         </div>
-        <div className="mx-auto grid max-w-lg grid-cols-4 gap-1 px-3 py-2 lg:grid-cols-1 lg:gap-2 lg:px-0">
+        <div className="mx-auto grid max-w-lg grid-cols-5 gap-1 px-2 py-2 lg:grid-cols-1 lg:gap-2 lg:px-0">
           {TABS.map(({ id, label, Icon }) => {
             const active = tab === id
             return (
@@ -126,11 +130,11 @@ export function Shell(props: {
               >
                 <Icon className="h-9 w-9" />
                 <span>{label}</span>
-                {id === 'quests' && rewardReady && (
+                {((id === 'quests' && rewardReady) || (id === 'review' && progress.due.length > 0)) && (
                   <span
                     role="img"
-                    aria-label="Rewards ready"
-                    className="absolute right-5 top-1 h-3.5 w-3.5 rounded-full border-2 border-white bg-berry"
+                    aria-label={id === 'quests' ? 'Rewards ready' : 'Words to review'}
+                    className="absolute right-[calc(50%-1.375rem)] top-1 lg:right-5 h-3.5 w-3.5 rounded-full border-2 border-white bg-berry"
                   />
                 )}
               </button>
@@ -170,6 +174,7 @@ export function Shell(props: {
 
         <main className="mx-auto w-full max-w-lg pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-0">
           {tab === 'learn' && children}
+          {tab === 'review' && <ReviewScreen progress={progress} sections={sections} onStart={onReview} />}
           {tab === 'quests' && <QuestsScreen progress={progress} />}
           {tab === 'shop' && <ShopScreen progress={progress} />}
           {tab === 'profile' && <ProfileScreen progress={progress} sections={sections} />}

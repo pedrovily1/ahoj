@@ -1,6 +1,6 @@
 ﻿import { describe, expect, it } from 'vitest'
 import {
-  advance, applyChest, applyResult, buy, claimQuest, claimTimedChest, freshState, MAX_MISTAKES,
+  advance, applyChest, applyResult, buy, claimQuest, claimTimedChest, freshState, addWords, INTERVALS, postpone, shift,
   isUnlocked, setGoal, snapshot, type ProgressState,
 } from './progress'
 import { load, openProgress, ORIGINAL_KEY, readBackup, save, serialize, STORAGE_KEY } from './storage'
@@ -9,7 +9,7 @@ const date = (d: string, time = '10:00') => new Date(d + 'T' + time)
 const now = date('2026-01-10')
 const start = () => freshState(now)
 const view = (s: ProgressState, when = now) => snapshot(s, when, ['trophy'])
-const r = (lessonId: string, correct: number, total: number) => ({ lessonId, correct, total, mistakes: [] })
+const r = (lessonId: string, correct: number, total: number) => ({ lessonId, correct, total, words: {} })
 
 const memStore = (init: Record<string, string> = {}) => {
   const data = { ...init }
@@ -95,15 +95,7 @@ describe('isUnlocked', () => {
   it('unknown id is locked', () => expect(isUnlocked('x', ids, ids)).toBe(false))
 })
 
-describe('mistakes and chests', () => {
-  const ex = (prompt: string) => ({ kind: 'choice' as const, prompt, choices: ['a', 'b'], answer: 0 })
-  it('keeps mistakes newest first, unique, capped', () => {
-    let s = applyResult(start(), { lessonId: 'a', correct: 0, total: 2, mistakes: [ex('1'), ex('2')] }, date('2026-01-01'))
-    s = applyResult(s, { lessonId: 'b', correct: 0, total: 1, mistakes: [ex('2')] }, date('2026-01-01'))
-    expect(s.mistakes.map((e) => (e as { prompt: string }).prompt)).toEqual(['2', '1'])
-    const many = Array.from({ length: MAX_MISTAKES + 5 }, (_, i) => ex(String(i)))
-    expect(applyResult(s, { lessonId: 'c', correct: 0, total: 1, mistakes: many }, date('2026-01-01')).mistakes).toHaveLength(MAX_MISTAKES)
-  })
+describe('chests', () => {
   it('opens a chest once for deterministic gems', () => {
     const once = applyChest(start(), 's1u1-n4-1', now)
     expect(once.xp).toBe(0)
@@ -220,16 +212,15 @@ it('levels all six badges, counting weekends and trophies once', () => {
 })
 
 it('migrates v1 and prefers v2', () => {
-  const old = { xp: 123, streak: 2, completed: ['a'], lastDay: '2026-01-10',
-    mistakes: [{ kind: 'listen', sk: 'Ahoj', answers: ['Ahoj'] }] }
-  const store = memStore({ 'ahoj.progress.v1': JSON.stringify({ ...old, v: 1 }) })
+  const old = { xp: 123, streak: 2, completed: ['a'], lastDay: '2026-01-10' }
+  const store = memStore({ 'ahoj.progress.v1': JSON.stringify({ ...old, v: 1, mistakes: [] }) })
   expect(load(now, store)).toMatchObject(old)
   save(play(start()), store)
   expect(load(now, store).xp).toBe(20)
 })
 
 describe('a damaged save', () => {
-  const good = { ...play(play(start())), streakGoal: 7, mistakes: [{ kind: 'speak' as const, sk: 'Ahoj', en: 'Hi' }] }
+  const good = { ...play(play(start())), streakGoal: 7, words: { ahoj: { step: 1, due: '2026-01-12' } } }
   const text = (change: object) => JSON.stringify({ ...good, v: 2, ...change })
 
   it.each<[string, object, Partial<ProgressState>]>([
@@ -238,9 +229,9 @@ describe('a damaged save', () => {
     ['too many freezes', { freezes: 3 }, { freezes: 1 }],
     ['a broken today', { today: {} }, { today: start().today }],
     ['one bad finished lesson', { completed: ['trophy', 7] }, {}],
-    ['one bad mistake', { mistakes: [null, ...good.mistakes, { kind: 'choice' }] }, {}],
+    ['some bad words', { words: { ...good.words, a: null, b: { step: 6, due: '2026-01-12' }, c: { step: 0, due: 'soon' } } }, {}],
     ['one bad day', { days: { ...good.days, bad: 2, '2026-99-99': 5 } }, {}],
-    ['lists that are not lists', { completed: 'trophy', mistakes: null, days: '' }, { completed: [], mistakes: [], days: {} }],
+    ['lists that are not lists', { completed: 'trophy', words: [], days: '' }, { completed: [], words: {}, wordsAdded: false, days: {} }],
     ['a streak without its last day', { lastDay: 'yesterday' }, { lastDay: null, streak: 0 }],
     ['fewer lessons than perfect ones', { lessonsDone: 1 }, {}],
   ])('loses only %s', (_, change, expected) => {
@@ -308,11 +299,58 @@ describe('several windows', () => {
   })
 })
 
-it('keeps saved speaking mistakes', () => {
-  const mistakes = [{ kind: 'speak' as const, sk: 'Ahoj', en: 'Hi' }]
-  const store = memStore()
-  save({ ...start(), xp: 5, mistakes }, store)
-  expect(load(now, store)).toMatchObject({ xp: 5, mistakes })
+describe('words', () => {
+  const day = (n: number) => date(shift('2026-01-10', n))
+  const lesson = (s: ProgressState, words: Record<string, boolean>, when = now, id = 'a') =>
+    applyResult(s, { lessonId: id, correct: 1, total: 1, words }, when)
+
+  it('come back after 1, 3, 7, 16, 35 and 90 days, over 120 days', () => {
+    let s = lesson(start(), { pes: true, dom: true })
+    const seen: number[] = []
+    for (let n = 1; n <= 160; n++) {
+      if (!view(s, day(n)).due.includes('pes')) continue
+      seen.push(n)
+      s = lesson(s, { pes: true }, day(n))
+    }
+    expect(seen).toEqual([1, 4, 11, 27, 62, 152])
+    expect(seen.map((n, i) => n - (seen[i - 1] ?? 0))).toEqual(INTERVALS)
+    expect(view(s, day(160)).due).toEqual(['dom']) // never practised again
+  })
+  it('come back the next day after a miss, and stay put when right too early', () => {
+    let s = lesson(start(), { pes: true })
+    s = lesson(s, { pes: true }, day(1))
+    expect(s.words.pes).toEqual({ step: 1, due: '2026-01-14' })
+    s = lesson(s, { pes: true }, day(2))
+    expect(s.words.pes).toEqual({ step: 1, due: '2026-01-14' })
+    expect(lesson(s, { pes: true }, day(9)).words.pes).toEqual({ step: 2, due: '2026-01-26' }) // late still counts
+    s = lesson(s, { pes: false }, day(2))
+    expect(s.words.pes).toEqual({ step: 0, due: '2026-01-13' })
+  })
+  it('are not a stop on the path when reviewed from the tab', () => {
+    const s = lesson(start(), { pes: true }, now, 'review')
+    expect(s).toMatchObject({ completed: [], xp: 16, streak: 1 })
+  })
+  it('of earlier lessons are added once, over two weeks, also after an old backup', () => {
+    const { words: _, wordsAdded: __, ...before } = { ...play(start()), mistakes: [{ kind: 'choice' }] }
+    const text = JSON.stringify({ ...before, v: 2 })
+    const store = memStore({ [STORAGE_KEY]: text })
+    const old = load(now, store)
+    expect(old).toMatchObject({ xp: 20, words: {}, wordsAdded: false })
+    expect(old).not.toHaveProperty('mistakes')
+    expect(store.data[ORIGINAL_KEY]).toBeUndefined() // not damage
+    expect(readBackup(text, now)).toEqual(old)
+    const s = addWords(lesson(old, { w3: false }), Array.from({ length: 28 }, (_, i) => `w${i}`), now)
+    expect(s.wordsAdded).toBe(true)
+    expect(s.words.w3).toEqual({ step: 0, due: '2026-01-11' }) // an existing plan stays
+    expect(view(s).due).toEqual(['w0', 'w15'])
+    expect(Object.keys(s.words)).toHaveLength(28)
+    save(s, store)
+    expect(load(now, store)).toEqual(s)
+  })
+  it('that left the course do not stay due', () => {
+    const s = postpone(lesson(start(), { pes: true }), ['pes', 'x'], day(3))
+    expect(s.words).toEqual({ pes: { step: 0, due: '2026-04-13' } })
+  })
 })
 
 describe('lessons finished before 0.4.0', () => {

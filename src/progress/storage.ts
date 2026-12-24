@@ -1,7 +1,7 @@
 ﻿import { sections } from '../content'
 import { slotIds } from '../course'
-import type { Exercise } from '../types'
-import { advance, dailyGoals, freshState, MAX_MISTAKES, shift, streakGoals, type ProgressState } from './progress'
+import type { WordPlan } from '../types'
+import { advance, dailyGoals, freshState, INTERVALS, shift, streakGoals, type ProgressState } from './progress'
 
 export const STORAGE_KEY = 'ahoj.progress.v2'
 /** The untouched text of a damaged save, kept until the learner deletes it. */
@@ -41,16 +41,7 @@ const flag = (v: boolean) => typeof v === 'boolean'
 const day = (v: string) => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) && shift(v, 0) === v
 const activeDay = ([d, xp]: [string, number]) => day(d) && (xp === -1 || count(xp))
 
-function exercise(e: Exercise) {
-  switch (e.kind) {
-    case 'choice': return typeof e.prompt === 'string' && strings(e.choices) && count(e.answer) && e.answer < e.choices.length
-    case 'match': return Array.isArray(e.pairs) && e.pairs.length > 0 && e.pairs.every(p => strings(p) && p.length === 2)
-    case 'translate': return typeof e.prompt === 'string' && ['sk','en'].includes(e.from) && strings(e.answers) && e.answers.length > 0
-    case 'listen': return typeof e.sk === 'string' && strings(e.answers) && e.answers.length > 0
-    case 'speak': return typeof e.sk === 'string' && typeof e.en === 'string'
-    default: return false
-  }
-}
+const wordPlan = ([, w]: [string, WordPlan]) => count(w.step) && w.step < INTERVALS.length && day(w.due)
 
 /** What each saved field must look like. */
 const checks: { [K in keyof ProgressState]: (v: ProgressState[K]) => boolean } = {
@@ -62,7 +53,8 @@ const checks: { [K in keyof ProgressState]: (v: ProgressState[K]) => boolean } =
   dailyGoal: v => dailyGoals.includes(v),
   streakGoal: v => v === null || streakGoals.includes(v),
   completed: strings,
-  mistakes: v => Array.isArray(v) && v.every(exercise),
+  words: v => typeof v === 'object' && !Array.isArray(v) && Object.entries(v).every(wordPlan),
+  wordsAdded: flag,
   days: v => typeof v === 'object' && !Array.isArray(v) && Object.entries(v).every(activeDay),
   today: t => day(t.day) && count(t.lessons) && strings(t.claimed) && [t.high, t.flawless, t.practice, t.morning, t.evening].every(flag),
   repair: r => r === null || (count(r.lost) && r.lost > 0 && day(r.firstMiss) && r.until === shift(r.firstMiss, 3)
@@ -72,7 +64,7 @@ const checks: { [K in keyof ProgressState]: (v: ProgressState[K]) => boolean } =
 /** A damaged list loses only its bad entries. */
 const goodEntries: { [K in keyof ProgressState]?: (v: ProgressState[K]) => ProgressState[K] } = {
   completed: v => v.filter(id => typeof id === 'string'),
-  mistakes: v => v.filter(e => attempt(() => exercise(e))),
+  words: v => Object.fromEntries(Object.entries(v).filter(w => attempt(() => wordPlan(w)))),
   days: v => Object.fromEntries(Object.entries(v).filter(d => attempt(() => activeDay(d)))),
 }
 
@@ -117,10 +109,12 @@ export function currentLessons(completed: string[]) {
  * in which case `intact` is false. Null when nothing in it is readable.
  */
 function parse(text: string, version: 1 | 2, now: Date): { state: ProgressState; intact: boolean } | null {
-  const saved = attempt(() => JSON.parse(text) as ProgressState & { v: number })
+  const saved = attempt(() => JSON.parse(text) as ProgressState & { v: number; mistakes?: unknown })
   if (saved?.v !== version) return null
   const fresh = freshState(now)
-  const { v: _, ...s } = saved
+  const { v: _, mistakes: __, ...s } = saved // 0.6.0 replaced the list of mistakes by `words`
+  // Without a list of words, the app adds those of the finished lessons (App.tsx).
+  if (!attempt(() => typeof s.words === 'object' && !Array.isArray(s.words) && !!s.words)) s.wordsAdded = false
   // Later versions add fields, so a missing one is not damage. These were always there.
   let intact = s.xp !== undefined && s.streak !== undefined && s.lastDay !== undefined && s.completed !== undefined
 
@@ -142,7 +136,6 @@ function parse(text: string, version: 1 | 2, now: Date): { state: ProgressState;
   }
 
   s.completed = currentLessons(s.completed)
-  s.mistakes = s.mistakes.slice(0, MAX_MISTAKES)
   if (version === 1) {
     // v1 had consecutive lesson days but no itemized XP history.
     s.best = s.streak

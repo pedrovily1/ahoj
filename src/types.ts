@@ -33,7 +33,7 @@ export interface Vocab {
 export type PathNode =
   /** Teaches new material: its lessons share out the exercises in `pool`. */
   | { kind: 'level'; id: string; title: string; lessons: number; pool: Exercise[] }
-  /** The learner's recent mistakes, topped up with a mix of both levels. */
+  /** Words that are due, then this unit's words, least known first. */
   | { kind: 'review'; id: string; lessons: number }
   /** Chest: no exercises; opening it awards gems. One slot. */
   | { kind: 'chest'; id: string }
@@ -77,11 +77,24 @@ export interface Section {
   units: Unit[]
 }
 
+/** A word the course teaches. `key` is its normalized Slovak and names it in the learner's progress. */
+export interface Word {
+  key: string
+  sk: string
+  en: string
+}
+
+/** When a word comes back: `step` counts how often in a row it was remembered in time (0 to 5). */
+export interface WordPlan {
+  step: number
+  due: string // YYYY-MM-DD local
+}
+
 export interface LessonResult {
   lessonId: string // slot id
   correct: number
   total: number
-  mistakes: Exercise[] // exercises answered wrong at least once
+  words: Record<string, boolean> // key of each word practised -> right on the first try
 }
 
 export type Verdict = 'correct' | 'typo' | 'wrong'
@@ -142,13 +155,17 @@ export interface Progress {
   timedChest: TimedChest | null // claimable now
   boostUntil: string | null // local ISO datetime while double XP is active
   completed: string[] // slot ids
-  mistakes: Exercise[] // most recent first, capped
+  words: Record<string, WordPlan> // every word learned, by key
+  due: string[] // keys of the words to review today, longest overdue first
+  wordsAdded: boolean // false while the words of lessons finished before 0.6.0 are missing
   history: { day: string; xp: number }[] // last 35 days, oldest first, for the weekly chart
   lessonsDone: number
   perfectLessons: number
   achievements: Achievement[]
 
   record(result: LessonResult): void
+  addWords(keys: string[]): void // words of lessons finished before 0.6.0, due over the next two weeks
+  postpone(keys: string[]): void // words the course no longer has
   openChest(slotId: string): void // path chest: completes the slot, awards gems
   setDailyGoal(xp: number): void
   setStreakGoal(days: number): void // also marks onboarding done

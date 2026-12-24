@@ -1,6 +1,6 @@
 import type { Exercise, Vocab } from '../types'
 import { normalize } from './check'
-import { shuffle } from './session'
+import { shuffle } from './shuffle'
 
 type Written = Extract<Exercise, { kind: 'translate' | 'listen' }>
 
