@@ -29,8 +29,18 @@ function offline(): Plugin {
   }
 }
 
+/** The browser loads nothing but Ahoj's own files, so foreign code can neither run nor send anything out. */
+function contentPolicy(): Plugin {
+  const content = "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+  return {
+    name: 'ahoj-content-policy',
+    apply: 'build', // the dev server needs inline scripts
+    transformIndexHtml: () => [{ tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content }, injectTo: 'head-prepend' }],
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), offline()],
+  plugins: [react(), tailwindcss(), contentPolicy(), offline()],
   // Browsers tie saved progress to the exact address, so it must never move to another port by itself.
   preview: { port: 2465, strictPort: true },
 })

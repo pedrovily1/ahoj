@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The browser now blocks any code or connection that is not part of Ahoj
+
 ## 0.6.1 (2026-12-24)
 
 - Removed the note under each postcard story
