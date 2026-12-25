@@ -1,5 +1,5 @@
 // Gems on their way to the counter. Progress has them already; this only decides what the screen shows meanwhile.
-import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent as Press } from 'react'
 import { play } from '../engine/sounds'
 import type { Progress } from '../types'
 
@@ -62,6 +62,8 @@ export function flyGems(from: number, to: number, x: number, y: number) {
 
 const middle = (box: DOMRect) => ({ x: box.x + box.width / 2, y: box.y + box.height / 2 })
 
+const chestOf = (button: Element) => button.closest('li, section')?.querySelector('[data-chest]') ?? null
+
 /** Lets the gems of a chest or quest fly out of its chest. Nothing else that changes gems does this. */
 export function useGemFlights(progress: Progress): Progress {
   const tapped = useRef({ x: 0, y: 0, chest: null as Element | null })
@@ -71,7 +73,7 @@ export function useGemFlights(progress: Progress): Progress {
   useEffect(() => {
     function remember(e: MouseEvent) {
       const button = (e.target as Element).closest('button')
-      if (button) tapped.current = { ...middle(button.getBoundingClientRect()), chest: button.closest('li, section')?.querySelector('[data-chest]') ?? null }
+      if (button) tapped.current = { ...middle(button.getBoundingClientRect()), chest: chestOf(button) }
     }
     document.addEventListener('click', remember, true)
     return () => document.removeEventListener('click', remember, true)
@@ -95,5 +97,24 @@ export function useGemFlights(progress: Progress): Progress {
     openChest(id) { collect(); progress.openChest(id) },
     claimQuest(id) { collect(); progress.claimQuest(id) },
     claimTimedChest() { collect(); progress.claimTimedChest() },
+  }
+}
+
+/** Developer mode: opens a chest for a moment and plays its gems, as often as you like. Nothing is saved. */
+export function useGemTest(gems: number) {
+  const [presses, setPresses] = useState(0)
+  useEffect(() => {
+    if (!presses) return
+    const timer = setTimeout(() => setPresses(0), LAND + COUNT + STAY)
+    return () => clearTimeout(timer)
+  }, [presses])
+  return {
+    testing: presses > 0,
+    test(e: Press, amount: number) {
+      const { x, y } = middle((chestOf(e.currentTarget) ?? e.currentTarget).getBoundingClientRect())
+      const from = state.flights.length ? state.total : gems
+      flyGems(from, from + amount, x, y)
+      setPresses((n) => n + 1)
+    },
   }
 }

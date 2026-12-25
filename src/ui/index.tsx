@@ -4,6 +4,7 @@ import { mixedHints } from '../engine/vocab'
 import type { PathNode, Progress, Section, Unit } from '../types'
 import { face, paint, unitPaint } from './colors'
 import { GemCount, GemFlights } from './GemFlight'
+import { useGemTest } from './gems'
 import { GuidebookDialog } from './GuidebookDialog'
 import { formatRemainingTime } from './helpers'
 import {
@@ -243,7 +244,7 @@ function NodeButton({ view, isSelected, onToggle }: { view: NodeView; isSelected
   )
 }
 
-function PathNodeItem({ view, unit, isSelected, currentRef, landmark, decor, dev, onToggle, onStart }: {
+function PathNodeItem({ view, unit, isSelected, currentRef, landmark, decor, dev, gems, onToggle, onStart }: {
   view: NodeView
   unit: Unit
   isSelected: boolean
@@ -251,14 +252,17 @@ function PathNodeItem({ view, unit, isSelected, currentRef, landmark, decor, dev
   landmark?: ReactNode
   decor?: ReactNode
   dev: boolean
+  gems: number
   onToggle(): void
   onStart(devSlot?: string): void
 }) {
   const { state, node, offset } = view
   const popover = getNodePopoverContent(view, unit)
-  // Developer mode opens every written lesson; chests hold nothing to check.
+  const { testing, test } = useGemTest(gems)
+  const devChest = dev && node.kind === 'chest'
+  // Developer mode opens every written lesson.
   const devSlots = dev && unit.ready && node.kind !== 'chest' ? slotIds(node) : []
-  const canOpen = popover.actionLabel !== null || devSlots.length > 0
+  const canOpen = popover.actionLabel !== null || devSlots.length > 0 || devChest
 
   return (
     <li ref={currentRef} className="relative flex w-full flex-col items-center">
@@ -275,7 +279,7 @@ function PathNodeItem({ view, unit, isSelected, currentRef, landmark, decor, dev
             {node.kind === 'chest' ? 'Open' : 'Start'}
           </span>
         )}
-        <NodeButton view={view} isSelected={isSelected} onToggle={onToggle} />
+        <NodeButton view={testing ? { ...view, state: 'completed' } : view} isSelected={isSelected} onToggle={onToggle} />
       </div>
 
       {isSelected && (
@@ -309,6 +313,15 @@ function PathNodeItem({ view, unit, isSelected, currentRef, landmark, decor, dev
                   ))}
                 </div>
               </div>
+            )}
+            {devChest && (
+              <button
+                type="button"
+                onClick={(e) => test(e, 30)}
+                className="mt-3 w-full rounded-xl border-2 border-white py-2.5 font-display text-lg font-extrabold leading-6"
+              >
+                Test opening (not saved)
+              </button>
             )}
             {popover.actionLabel && (
               <button
@@ -452,6 +465,7 @@ export function Home(props: {
                       isSelected={selectedNodeId === view.node.id}
                       currentRef={(returning ? view.node.id === returnTo : view.state === 'current') ? currentNodeRef : undefined}
                       dev={dev}
+                      gems={progress.gems}
                       landmark={
                         i === 2 && (
                           <PathLandmark unitId={unit.id} onOpen={unit.ready ? () => openGuidebook(unit, unitNumber) : undefined} />

@@ -2,14 +2,19 @@ import { useEffect, useState } from 'react'
 import type { Progress, Quest } from '../types'
 import { Bar } from './Bar'
 import { paint } from './colors'
+import { useSetting } from '../settings'
+import { useGemTest } from './gems'
 import { formatRemainingTime } from './helpers'
 import { CheckIcon, ChestIcon, GemIcon, TargetIcon } from './Icons'
 import { Stork } from './Stork'
 
 const claimKey = 'key shrink-0 rounded-xl px-4 py-2 font-display text-base font-extrabold text-[#5a3b00]'
 
-/** One quest: its bar runs into the chest that holds the reward. */
-export function QuestRow({ quest: q, onClaim }: { quest: Quest; onClaim(): void }) {
+const testKey = 'shrink-0 rounded-xl border-2 border-ink px-3 py-1.5 font-display text-base font-extrabold'
+
+/** One quest: its bar runs into the chest that holds the reward. `testGems` (developer mode) adds a button that only plays the reward. */
+export function QuestRow({ quest: q, onClaim, testGems }: { quest: Quest; onClaim(): void; testGems?: number }) {
+  const { testing, test } = useGemTest(testGems ?? 0)
   const ready = q.progress >= q.goal && !q.claimed
   return (
     <li className="flex items-center gap-3 p-4">
@@ -22,10 +27,14 @@ export function QuestRow({ quest: q, onClaim }: { quest: Quest; onClaim(): void 
               {Math.min(q.progress, q.goal)} / {q.goal}
             </span>
           </div>
-          <ChestIcon open={q.claimed} className="relative -ml-3 h-12 w-12 shrink-0" />
+          <ChestIcon open={q.claimed || testing} className="relative -ml-3 h-12 w-12 shrink-0" />
         </div>
       </div>
-      {q.claimed ? (
+      {testGems !== undefined && !ready ? (
+        <button type="button" onClick={(e) => test(e, q.reward)} className={testKey}>
+          Test {q.reward}
+        </button>
+      ) : q.claimed ? (
         <span className="grid h-9 w-9 place-items-center rounded-full bg-leaf text-white">
           <CheckIcon className="h-5 w-5" />
           <span className="sr-only">Claimed</span>
@@ -46,6 +55,8 @@ export function QuestRow({ quest: q, onClaim }: { quest: Quest; onClaim(): void 
 }
 
 export function QuestsScreen({ progress }: { progress: Progress }) {
+  const dev = useSetting('dev')
+  const { testing, test } = useGemTest(progress.gems)
   const [now, setNow] = useState(() => Date.now())
 
   useEffect(() => {
@@ -95,15 +106,16 @@ export function QuestsScreen({ progress }: { progress: Progress }) {
           <h2 id="daily-quests-heading" className="mb-2 text-2xl font-extrabold">Today&apos;s quests</h2>
           <ul className="divide-y-2 divide-line rounded-3xl border-2 border-line">
             {progress.quests.map((q) => (
-              <QuestRow key={q.id} quest={q} onClaim={() => progress.claimQuest(q.id)} />
+              <QuestRow key={q.id} quest={q} onClaim={() => progress.claimQuest(q.id)} testGems={dev ? progress.gems : undefined} />
             ))}
           </ul>
+          {dev && <p className="mt-2 text-[15px] font-bold">Developer mode: Test plays a reward without saving it.</p>}
         </section>
 
         <section aria-labelledby="timed-chest-heading">
           <h2 id="timed-chest-heading" className="mb-2 text-2xl font-extrabold">Bonus chest</h2>
           <div className="flex items-center gap-4 rounded-3xl bg-[#fff0c2] p-4">
-            <ChestIcon open={false} dim={!chest} className={`h-20 w-20 shrink-0 ${chest ? 'animate-bob' : ''}`} />
+            <ChestIcon open={testing} dim={!chest && !testing} className={`h-20 w-20 shrink-0 ${chest ? 'animate-bob' : ''}`} />
             {chest ? (
               <div>
                 <p className="font-display text-xl font-bold leading-tight">
@@ -115,9 +127,12 @@ export function QuestsScreen({ progress }: { progress: Progress }) {
                 </button>
               </div>
             ) : (
-              <p className="text-base font-bold leading-snug">
-                Do a lesson in the morning (6:00 to 12:00) or evening (18:00 to midnight) to win 30 gems.
-              </p>
+              <div>
+                <p className="text-base font-bold leading-snug">
+                  Do a lesson in the morning (6:00 to 12:00) or evening (18:00 to midnight) to win 30 gems.
+                </p>
+                {dev && <button type="button" onClick={(e) => test(e, 30)} className={`mt-2 ${testKey}`}>Test 30</button>}
+              </div>
             )}
           </div>
         </section>
