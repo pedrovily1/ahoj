@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New chest drawing: a painted Slovak chest with gold bands, a heart lock and a carved pattern, full of gems when open
 - Opening a chest on the path fills the screen: it drops in, rattles harder and harder with light leaking out, then bursts open and pours out gems. Tap to open it sooner
 - Gems fly out of the chest and into your gem counter when you collect them, with a new sound. This works for path chests, quests, bonus chests and streak rewards
 - Developer mode: open any path chest, quest reward or bonus chest to test the animation, as often as you like. No gems are saved

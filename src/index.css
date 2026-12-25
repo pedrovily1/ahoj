@@ -100,8 +100,7 @@
 /* The full-screen chest (ChestOpening.tsx): 2.1s until it bursts, with rattles at 25%, 48% and 71%. */
 .chest-dusk { background: radial-gradient(circle at 50% 48%, var(--color-plum), var(--color-plum-deep) 45%, #2c1662 100%); }
 .chest-fuse { transform-origin: 50% 90%; animation: chest-fuse 2.1s linear both; }
-.chest-lid { animation: chest-lid 2.1s linear both; }
-.chest-leak { animation: chest-leak 2.1s linear both; }
+.chest-fuse .chest-lid { transform-box: fill-box; transform-origin: 50% 100%; animation: chest-lid 2.1s linear both; }
 .chest-open { transform-origin: 50% 90%; animation: chest-open 0.7s ease-out both; }
 .chest-glow {
   position: absolute; inset: -45%; border-radius: 50%;
@@ -136,10 +135,9 @@
 }
 @keyframes chest-lid {
   0%, 24%, 34%, 46%, 58%, 70%, 94%, 100% { transform: none; }
-  28% { transform: translateY(-1px); } 52% { transform: translateY(-2px) rotate(-2deg); }
-  76%, 86% { transform: translateY(-3.5px) rotate(2deg); } 81% { transform: translateY(-2px) rotate(-3deg); }
+  28% { transform: translateY(-7px); } 52% { transform: translateY(-13px) rotate(-2deg); }
+  76%, 86% { transform: translateY(-22px) rotate(2deg); } 81% { transform: translateY(-15px) rotate(-3deg); }
 }
-@keyframes chest-leak { 0%, 22% { opacity: 0; } 28%, 100% { opacity: 1; } }
 @keyframes chest-glow { 0%, 20% { opacity: 0; transform: scale(0.4); } 50% { opacity: 0.35; } 100% { opacity: 1; transform: scale(1); } }
 @keyframes chest-open { 0% { transform: scale(1.25, 0.72); } 25% { transform: translateY(-14%) scale(0.92, 1.18); } 55% { transform: scale(1.06, 0.94); } 100% { transform: none; } }
 @keyframes chest-rays { to { rotate: 360deg; } }

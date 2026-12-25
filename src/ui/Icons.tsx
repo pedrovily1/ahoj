@@ -1,11 +1,12 @@
 /** Original filled, multicolour icons for Ahoj. Pass `dim` for the greyed-out version. */
 import type { ReactNode } from 'react'
+import { Chest } from './Chest'
 
 type IconProps = { className?: string; dim?: boolean }
 
-function Svg({ className = 'h-7 w-7', dim, children, ...rest }: IconProps & { children: ReactNode; 'data-chest'?: boolean }) {
+function Svg({ className = 'h-7 w-7', dim, children }: IconProps & { children: ReactNode }) {
   return (
-    <svg viewBox="0 0 32 32" className={`${className} ${dim ? 'opacity-45 grayscale' : ''}`} aria-hidden="true" {...rest}>
+    <svg viewBox="0 0 32 32" className={`${className} ${dim ? 'opacity-45 grayscale' : ''}`} aria-hidden="true">
       {children}
     </svg>
   )
@@ -39,7 +40,7 @@ export function CardsIcon(p: IconProps) {
 }
 
 export function QuestsIcon(p: IconProps) {
-  return <ChestIcon {...p} open={false} />
+  return <Chest {...p} open={false} />
 }
 
 /** Market stall. */
@@ -192,27 +193,6 @@ export function ShieldIcon(p: IconProps) {
     <Svg {...p}>
       <path d="M16 2 4 6.500V15c0 8 5 13 12 15 7-2 12-7 12-15V6.500Z" fill="#e23d6d" />
       <path d="m10.500 16 4 4 7.500-8" fill="none" stroke="#fff" strokeWidth="3.500" strokeLinecap="round" strokeLinejoin="round" />
-    </Svg>
-  )
-}
-
-export function ChestIcon({ open, ...p }: IconProps & { open: boolean }) {
-  return (
-    <Svg {...p} data-chest>
-      {open ? (
-        <>
-          <path d="M5 4h22l2 8H3Z" fill="#8a4b22" />
-          <path d="M6 14c2-6 18-6 20 0Z" fill="#ffd95e" />
-          <circle cx="12" cy="11" r="2.500" fill="#e23d6d" /><circle cx="19" cy="10" r="2.500" fill="#1c8ee8" />
-        </>
-      ) : (
-        <path d="M3 14v-3a7 7 0 0 1 7-7h12a7 7 0 0 1 7 7v3Z" fill="#c97a3d" />
-      )}
-      <path d="M3 14h26v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3Z" fill="#a85f2c" />
-      <path d="M3 13h26v4H3Z" fill="#ffbe0b" />
-      <path d={open ? 'M7 17h4v12H7ZM21 17h4v12h-4Z' : 'M7 5h4v24H7ZM21 5h4v24h-4Z'} fill="#ffbe0b" />
-      <rect x="12.500" y="12" width="7" height="9" rx="2" fill="#fff3c9" stroke="#d99100" strokeWidth="1.500" />
-      <circle cx="16" cy="16" r="1.600" fill="#8a4b22" />
     </Svg>
   )
 }

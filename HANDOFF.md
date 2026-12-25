@@ -17,7 +17,7 @@ State on 24 December 2026. Everything is in this folder and on GitHub (`main`). 
 | Android app | `android/`: the web app in one screen (`MainActivity.java`), with the phone's voice, microphone and files (`phone.js`) |
 | Backup and restore, postcards | `src/ui/Backup.tsx`, `src/ui/Postcards.tsx` |
 | Device settings, developer mode | `src/settings.ts`, `src/ui/ExerciseList.tsx` |
-| Chest opening, gems flying to the counter | `src/ui/ChestOpening.tsx`, `src/ui/gems.ts`, `src/ui/GemFlight.tsx` |
+| Chest opening, gems flying to the counter | `src/ui/Chest.tsx`, `src/ui/ChestOpening.tsx`, `src/ui/gems.ts`, `src/ui/GemFlight.tsx` |
 | XP, streak, gems, quests, saved progress | `src/progress/`, rules in `docs/course/app-mechanics.md` |
 | Screens | `src/ui/` (`index.tsx` holds the shell and the path) |
 | Journey map | `src/ui/JourneyMap.tsx`, outline of Slovakia in `src/ui/slovakia.ts` |

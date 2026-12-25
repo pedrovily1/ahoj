@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Progress, Quest, StreakStatus } from '../types'
+import { Chest } from './Chest'
 import { bigKey, face, paint } from './colors'
 import { flyGems } from './gems'
 import { computeAfterLessonSteps, milestoneRewardGems } from './helpers'
-import { CheckIcon, ChestIcon, FlameIcon, FreezeIcon, GemIcon } from './Icons'
+import { CheckIcon, FlameIcon, FreezeIcon, GemIcon } from './Icons'
 import { LandmarkFigure } from './Landmark'
 import { QuestRow } from './QuestsScreen'
 import { Confetti } from './Scenery'
@@ -104,7 +105,7 @@ export function AfterLesson(props: {
       {current === 'milestone' && (
         <div className="relative my-auto flex flex-col items-center text-center">
           <Confetti />
-          <ChestIcon open className="h-48 w-48 animate-pop" />
+          <Chest open className="h-48 w-48 animate-pop" />
           <h1 className="mt-4 text-4xl font-extrabold leading-tight">{progress.streak} days in a row!</h1>
           <p className="mt-1 text-lg font-bold">That earns you a present.</p>
           <div className="mt-6 flex gap-3 font-display text-xl font-extrabold text-ink">

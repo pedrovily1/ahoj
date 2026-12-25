@@ -3,6 +3,7 @@ import { slotIds } from '../course'
 import { mixedHints } from '../engine/vocab'
 import type { PathNode, Progress, Section, Unit } from '../types'
 import { face, paint, unitPaint } from './colors'
+import { Chest } from './Chest'
 import { GemCount, GemFlights } from './GemFlight'
 import { showChest } from './gems'
 import { GuidebookDialog } from './GuidebookDialog'
@@ -11,7 +12,6 @@ import {
   BookIcon,
   CardsIcon,
   CheckIcon,
-  ChestIcon,
   FlameIcon,
   LearnIcon,
   LightningIcon,
@@ -210,7 +210,7 @@ function NodeButton({ view, isSelected, onToggle }: { view: NodeView; isSelected
   if (node.kind === 'chest') {
     return (
       <button {...common} className="rounded-2xl transition-transform active:scale-95">
-        <ChestIcon
+        <Chest
           open={state === 'completed'}
           dim={state === 'locked'}
           className={`h-22 w-22 ${state === 'current' ? 'animate-bob' : ''}`}

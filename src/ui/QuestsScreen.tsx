@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import type { Progress, Quest } from '../types'
 import { Bar } from './Bar'
+import { Chest } from './Chest'
 import { paint } from './colors'
 import { useSetting } from '../settings'
 import { useGemTest } from './gems'
 import { formatRemainingTime } from './helpers'
-import { CheckIcon, ChestIcon, GemIcon, TargetIcon } from './Icons'
+import { CheckIcon, GemIcon, TargetIcon } from './Icons'
 import { Stork } from './Stork'
 
 const claimKey = 'key shrink-0 rounded-xl px-4 py-2 font-display text-base font-extrabold text-[#5a3b00]'
@@ -27,7 +28,7 @@ export function QuestRow({ quest: q, onClaim, testGems }: { quest: Quest; onClai
               {Math.min(q.progress, q.goal)} / {q.goal}
             </span>
           </div>
-          <ChestIcon open={q.claimed || testing} className="relative -ml-3 h-12 w-12 shrink-0" />
+          <Chest open={q.claimed || testing} className="relative -ml-3 h-12 w-12 shrink-0" />
         </div>
       </div>
       {testGems !== undefined && !ready ? (
@@ -78,7 +79,7 @@ export function QuestsScreen({ progress }: { progress: Progress }) {
             <p className="mt-2 max-w-52 text-[17px] font-bold leading-snug">Three new ones every day. Finish them for gems.</p>
           </div>
           <div className="relative mr-6 shrink-0 pt-6">
-            <ChestIcon open className="absolute -left-10 top-0 h-18 w-18 -rotate-12 max-[359px]:hidden" />
+            <Chest open className="absolute -left-10 top-0 h-18 w-18 -rotate-12 max-[359px]:hidden" />
             <Stork pose="cheer" className="-mb-1 h-40" />
           </div>
         </div>
@@ -115,7 +116,7 @@ export function QuestsScreen({ progress }: { progress: Progress }) {
         <section aria-labelledby="timed-chest-heading">
           <h2 id="timed-chest-heading" className="mb-2 text-2xl font-extrabold">Bonus chest</h2>
           <div className="flex items-center gap-4 rounded-3xl bg-[#fff0c2] p-4">
-            <ChestIcon open={testing} dim={!chest && !testing} className={`h-20 w-20 shrink-0 ${chest ? 'animate-bob' : ''}`} />
+            <Chest open={testing} dim={!chest && !testing} className={`h-20 w-20 shrink-0 ${chest ? 'animate-bob' : ''}`} />
             {chest ? (
               <div>
                 <p className="font-display text-xl font-bold leading-tight">
