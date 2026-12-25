@@ -4,7 +4,7 @@ import { mixedHints } from '../engine/vocab'
 import type { PathNode, Progress, Section, Unit } from '../types'
 import { face, paint, unitPaint } from './colors'
 import { GemCount, GemFlights } from './GemFlight'
-import { useGemTest } from './gems'
+import { showChest } from './gems'
 import { GuidebookDialog } from './GuidebookDialog'
 import { formatRemainingTime } from './helpers'
 import {
@@ -258,7 +258,6 @@ function PathNodeItem({ view, unit, isSelected, currentRef, landmark, decor, dev
 }) {
   const { state, node, offset } = view
   const popover = getNodePopoverContent(view, unit)
-  const { testing, test } = useGemTest(gems)
   const devChest = dev && node.kind === 'chest'
   // Developer mode opens every written lesson.
   const devSlots = dev && unit.ready && node.kind !== 'chest' ? slotIds(node) : []
@@ -279,7 +278,7 @@ function PathNodeItem({ view, unit, isSelected, currentRef, landmark, decor, dev
             {node.kind === 'chest' ? 'Open' : 'Start'}
           </span>
         )}
-        <NodeButton view={testing ? { ...view, state: 'completed' } : view} isSelected={isSelected} onToggle={onToggle} />
+        <NodeButton view={view} isSelected={isSelected} onToggle={onToggle} />
       </div>
 
       {isSelected && (
@@ -317,7 +316,7 @@ function PathNodeItem({ view, unit, isSelected, currentRef, landmark, decor, dev
             {devChest && (
               <button
                 type="button"
-                onClick={(e) => test(e, 30)}
+                onClick={() => showChest(gems, gems + 30)}
                 className="mt-3 w-full rounded-xl border-2 border-white py-2.5 font-display text-lg font-extrabold leading-6"
               >
                 Test opening (not saved)

@@ -97,6 +97,57 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' fill='none' stroke='%23fff' stroke-width='3'%3E%3Cpath d='M0 12 12 0l12 12L36 0l12 12M24 18l9 9-9 9-9-9zM0 18l9 9-9 9M48 18l-9 9 9 9M0 47l12-7 12 7 12-7 12 7'/%3E%3C/svg%3E");
 }
 
+/* The full-screen chest (ChestOpening.tsx): 2.1s until it bursts, with rattles at 25%, 48% and 71%. */
+.chest-dusk { background: radial-gradient(circle at 50% 48%, var(--color-plum), var(--color-plum-deep) 45%, #2c1662 100%); }
+.chest-fuse { transform-origin: 50% 90%; animation: chest-fuse 2.1s linear both; }
+.chest-lid { animation: chest-lid 2.1s linear both; }
+.chest-leak { animation: chest-leak 2.1s linear both; }
+.chest-open { transform-origin: 50% 90%; animation: chest-open 0.7s ease-out both; }
+.chest-glow {
+  position: absolute; inset: -45%; border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 224 120 / 0.95), rgb(255 190 11 / 0.4) 40%, transparent 68%);
+  animation: chest-glow 2.1s ease-in both;
+}
+.chest-glow-open { animation: none; }
+.chest-rays {
+  position: absolute; left: 50%; top: 40%; width: 220vmax; height: 220vmax; margin: -110vmax;
+  background: repeating-conic-gradient(rgb(255 232 150 / 0.5) 0 9deg, transparent 9deg 24deg);
+  mask-image: radial-gradient(circle, #000 8%, transparent 42%);
+  animation: chest-rays 24s linear infinite, late 0.3s both;
+}
+.chest-beam {
+  position: absolute; left: 50%; bottom: 58%; width: 150%; height: 100vh; margin-left: -75%;
+  background: linear-gradient(to top, rgb(255 250 220 / 0.95), rgb(255 226 120 / 0.45) 45%, transparent);
+  clip-path: polygon(24% 100%, 76% 100%, 100% 0, 0 0); transform-origin: 50% 100%;
+  animation: chest-beam 1.5s ease-out both;
+}
+.chest-flash { position: absolute; inset: 0; pointer-events: none; background: #fffbe6; opacity: 0; animation: chest-flash 0.55s ease-out; }
+.chest-continue { animation: chest-continue 0.3s 1.5s both; }
+
+@keyframes chest-fuse {
+  0% { transform: translateY(-80vh); animation-timing-function: ease-in; }
+  13% { transform: scale(1.14, 0.84); }
+  18% { transform: scale(0.96, 1.05); }
+  22%, 34%, 45%, 58%, 69% { transform: none; }
+  25%, 30% { transform: rotate(-3deg); } 27.5%, 32% { transform: rotate(3deg); }
+  47%, 51%, 55% { transform: rotate(-6deg) scale(1.05); } 49%, 53%, 57% { transform: rotate(6deg) scale(1.05); }
+  71%, 74%, 77%, 80%, 83%, 86% { transform: rotate(-8deg) scale(1.12); } 72.5%, 75.5%, 78.5%, 81.5%, 84.5%, 87.5% { transform: rotate(8deg) scale(1.12); }
+  94%, 100% { transform: scale(1.25, 0.72); }
+}
+@keyframes chest-lid {
+  0%, 24%, 34%, 46%, 58%, 70%, 94%, 100% { transform: none; }
+  28% { transform: translateY(-1px); } 52% { transform: translateY(-2px) rotate(-2deg); }
+  76%, 86% { transform: translateY(-3.5px) rotate(2deg); } 81% { transform: translateY(-2px) rotate(-3deg); }
+}
+@keyframes chest-leak { 0%, 22% { opacity: 0; } 28%, 100% { opacity: 1; } }
+@keyframes chest-glow { 0%, 20% { opacity: 0; transform: scale(0.4); } 50% { opacity: 0.35; } 100% { opacity: 1; transform: scale(1); } }
+@keyframes chest-open { 0% { transform: scale(1.25, 0.72); } 25% { transform: translateY(-14%) scale(0.92, 1.18); } 55% { transform: scale(1.06, 0.94); } 100% { transform: none; } }
+@keyframes chest-rays { to { rotate: 360deg; } }
+@keyframes chest-beam { 0% { transform: scale(0.3, 0); } 20% { transform: none; opacity: 1; } 100% { opacity: 0.35; } }
+/* Not tappable until it shows, so a double tap does not skip the gems. */
+@keyframes chest-continue { from { opacity: 0; pointer-events: none; } }
+@keyframes chest-flash { from { opacity: 1; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
