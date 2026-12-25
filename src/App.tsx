@@ -6,7 +6,7 @@ import { buildLesson, buildReview, canRecognise, lacksSlovakVoice, LessonPlayer,
 import { wordsOf } from './engine/review'
 import { useProgress } from './progress'
 import { useSetting } from './settings'
-import { AfterLesson, Home, Loading, Onboarding, Shell } from './ui'
+import { AfterLesson, Home, Loading, Onboarding, Shell, useGemFlights } from './ui'
 import type { Lesson, LessonResult, PathNode, Quest, StreakStatus, Unit } from './types'
 
 interface AfterLessonSnapshot {
@@ -26,7 +26,7 @@ function device() {
 }
 
 export default function App() {
-  const progress = useProgress()
+  const progress = useGemFlights(useProgress())
   const dev = useSetting('dev')
   // devNode: set when the lesson was opened from developer mode, which saves nothing.
   const [playing, setPlaying] = useState<{ lesson: Lesson; devNode?: string } | null>(null)

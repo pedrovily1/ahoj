@@ -3,9 +3,9 @@ import type { ReactNode } from 'react'
 
 type IconProps = { className?: string; dim?: boolean }
 
-function Svg({ className = 'h-7 w-7', dim, children }: IconProps & { children: ReactNode }) {
+function Svg({ className = 'h-7 w-7', dim, children, ...rest }: IconProps & { children: ReactNode; 'data-chest'?: boolean }) {
   return (
-    <svg viewBox="0 0 32 32" className={`${className} ${dim ? 'opacity-45 grayscale' : ''}`} aria-hidden="true">
+    <svg viewBox="0 0 32 32" className={`${className} ${dim ? 'opacity-45 grayscale' : ''}`} aria-hidden="true" {...rest}>
       {children}
     </svg>
   )
@@ -198,7 +198,7 @@ export function ShieldIcon(p: IconProps) {
 
 export function ChestIcon({ open, ...p }: IconProps & { open: boolean }) {
   return (
-    <Svg {...p}>
+    <Svg {...p} data-chest>
       {open ? (
         <>
           <path d="M5 4h22l2 8H3Z" fill="#8a4b22" />

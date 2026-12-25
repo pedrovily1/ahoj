@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Gems fly out of the chest and into your gem counter when you collect them, with a new sound. This works for path chests, quests, bonus chests and streak rewards
 - Android app: the whole course in one file, using the phone's own Slovak voice and speech recognition. It works without internet and asks for no internet access
 
 ## 0.6.2 (2026-12-24)

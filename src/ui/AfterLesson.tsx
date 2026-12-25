@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Progress, Quest, StreakStatus } from '../types'
 import { bigKey, face, paint } from './colors'
+import { flyGems } from './gems'
 import { computeAfterLessonSteps, milestoneRewardGems } from './helpers'
 import { CheckIcon, ChestIcon, FlameIcon, FreezeIcon, GemIcon } from './Icons'
 import { LandmarkFigure } from './Landmark'
@@ -34,6 +35,19 @@ export function AfterLesson(props: {
   useEffect(() => { window.scrollTo(0, 0) }, [index])
 
   const current = steps[index]
+
+  // A milestone's gems were counted with the lesson, so here they only need to be seen arriving.
+  const present = useRef<HTMLSpanElement>(null)
+  const { gems, streak } = progress
+  useEffect(() => {
+    if (current !== 'milestone') return
+    const timer = setTimeout(() => {
+      const box = present.current?.getBoundingClientRect()
+      if (box) flyGems(gems - milestoneRewardGems(streak), gems, box.x + box.width / 2, box.y + box.height / 2)
+    }, 500)
+    return () => clearTimeout(timer)
+  }, [current, gems, streak])
+
   if (!current) return null
 
   const color = current === 'streak' ? 'ember' : current === 'milestone' ? 'plum' : null
@@ -94,7 +108,7 @@ export function AfterLesson(props: {
           <h1 className="mt-4 text-4xl font-extrabold leading-tight">{progress.streak} days in a row!</h1>
           <p className="mt-1 text-lg font-bold">That earns you a present.</p>
           <div className="mt-6 flex gap-3 font-display text-xl font-extrabold text-ink">
-            <span className="flex items-center gap-2 rounded-2xl bg-white px-4 py-3">
+            <span ref={present} className="flex items-center gap-2 rounded-2xl bg-white px-4 py-3">
               <GemIcon className="h-9 w-9" />
               {milestoneRewardGems(progress.streak)} gems
             </span>

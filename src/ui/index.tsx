@@ -3,6 +3,7 @@ import { slotIds } from '../course'
 import { mixedHints } from '../engine/vocab'
 import type { PathNode, Progress, Section, Unit } from '../types'
 import { face, paint, unitPaint } from './colors'
+import { GemCount, GemFlights } from './GemFlight'
 import { GuidebookDialog } from './GuidebookDialog'
 import { formatRemainingTime } from './helpers'
 import {
@@ -11,7 +12,6 @@ import {
   CheckIcon,
   ChestIcon,
   FlameIcon,
-  GemIcon,
   LearnIcon,
   LightningIcon,
   LockIcon,
@@ -43,6 +43,7 @@ import { StreakPanel } from './StreakPanel'
 import { Tappable } from './Tappable'
 
 export { AfterLesson } from './AfterLesson'
+export { useGemFlights } from './gems'
 export { Loading } from './Loading'
 export { Onboarding } from './Onboarding'
 
@@ -94,7 +95,6 @@ export function Shell(props: {
     return () => window.clearInterval(id)
   }, [progress.boostUntil])
 
-  if (hideNav) return <main className="mx-auto min-h-dvh max-w-lg">{children}</main>
 
   const boostRemaining = formatRemainingTime(progress.boostUntil, now)
   const rewardReady = progress.quests.some((q) => q.progress >= q.goal && !q.claimed) || progress.timedChest !== null
@@ -103,6 +103,15 @@ export function Shell(props: {
   function open(next: Tab) {
     setTab(next)
     window.scrollTo(0, 0)
+  }
+
+  if (hideNav) {
+    return (
+      <>
+        <main className="mx-auto min-h-dvh max-w-lg">{children}</main>
+        <GemFlights gems={progress.gems} counter />
+      </>
+    )
   }
 
   return (
@@ -156,8 +165,7 @@ export function Shell(props: {
               {progress.streak}
             </button>
             <button type="button" onClick={() => open('shop')} aria-label={`${progress.gems} gems. Open shop`} className={stat}>
-              <GemIcon className="h-8 w-8" />
-              {progress.gems}
+              <GemCount gems={progress.gems} />
             </button>
             <span role="img" aria-label={`Daily goal: ${progress.todayXp} of ${progress.dailyGoal} XP`} className={stat}>
               <Ring done={progress.todayXp} total={progress.dailyGoal} size={28} width={5} track="rgb(255 255 255 / 0.4)" />
@@ -182,6 +190,7 @@ export function Shell(props: {
       </div>
 
       {streakOpen && <StreakPanel progress={progress} onClose={() => setStreakOpen(false)} />}
+      <GemFlights gems={progress.gems} counter={tab !== 'learn'} />
     </div>
   )
 }
