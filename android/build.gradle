@@ -40,6 +40,12 @@ def web = tasks.register('web', Sync) {
   into "$buildDir/web/www"
   from('../dist') { exclude 'sw.js', 'manifest.webmanifest', 'icons/**', '**/*devanagari*', '**/*vietnamese*', '**/*cyrillic*' }
   from 'phone.js'
+  from('../LICENSE') { rename { 'LICENSE.txt' } }
+  // The licenses of what the app contains travel with it, as in release.yml.
+  doLast {
+    def used = ['react', 'react-dom', 'scheduler', '@fontsource-variable/baloo-2', '@fontsource-variable/nunito']
+    new File("$buildDir/web/www/THIRD-PARTY-LICENSES.txt").text = used.collect { "==> $it <==\n" + file("../node_modules/$it/LICENSE").text }.join('\n')
+  }
   doFirst { if (!file('../dist/index.html').exists()) throw new GradleException('Run "npm run build" first.') }
 }
 tasks.named('preBuild') { dependsOn web }

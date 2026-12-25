@@ -32,3 +32,5 @@ npm run build
 3. Run `git push --follow-tags`.
 
 GitHub then runs the checks, builds the app and publishes the release with those notes.
+
+4. The owner builds the Android app (see `HANDOFF.md`, Android app), names it `ahoj-v0.2.0.apk` and adds it to the release. GitHub cannot build it, because the signing key stays with the owner.

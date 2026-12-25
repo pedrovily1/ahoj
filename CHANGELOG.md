@@ -1,12 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.7.0 (2026-12-25)
+
+Ahoj comes to Android, and collecting gems is now a show.
 
 - New chest drawing: a painted Slovak chest with gold bands, a heart lock and a carved pattern, full of gems when open
 - Opening a chest on the path fills the screen: it drops in, rattles harder and harder with light leaking out, then bursts open and pours out gems. Tap to open it sooner
 - Gems fly out of the chest and into your gem counter when you collect them, with a new sound. This works for path chests, quests, bonus chests and streak rewards
 - Developer mode: open any path chest, quest reward or bonus chest to test the animation, as often as you like. No gems are saved
-- Android app: the whole course in one file, using the phone's own Slovak voice and speech recognition. It works without internet and asks for no internet access
+- Android app (`ahoj-v0.7.0.apk`, Android 8 or newer): the whole course in one file, using the phone's own Slovak voice and speech recognition. The app itself asks for no internet access. It is new and has not been tested on a real phone yet
 
 ## 0.6.2 (2026-12-24)
 
