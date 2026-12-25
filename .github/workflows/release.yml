@@ -37,4 +37,10 @@ jobs:
           cp LICENSE dist/LICENSE.txt
           tail -n +1 node_modules/{react,react-dom,scheduler,@fontsource-variable/baloo-2,@fontsource-variable/nunito}/LICENSE > dist/THIRD-PARTY-LICENSES.txt
       - run: cd dist && zip -qr "../ahoj-$TAG.zip" .
-      - run: gh release create "$TAG" "ahoj-$TAG.zip" --title "Ahoj $TAG" --notes-file notes.md --verify-tag
+      - name: Publish, or add the web app to a release made on the website
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "ahoj-$TAG.zip"
+          else
+            gh release create "$TAG" "ahoj-$TAG.zip" --title "Ahoj $TAG" --notes-file notes.md --verify-tag
+          fi
