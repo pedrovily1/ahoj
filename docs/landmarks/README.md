@@ -111,7 +111,7 @@ Every unit has its own Slovak landmark, natural wonder or cultural symbol, and n
 
 ## The journey map
 
-`public/neighbours.webp` is a shaded relief of 2100 by 960 map units, from -850,-170 on the map of `src/ui/slovakia.ts`, with drawn clouds. It was made once, from free data:
+`public/neighbours.webp` is a drawing of 2100 by 960 map units, from -850,-170 on the map of `src/ui/slovakia.ts`. Its source is `art/neighbours.svg` (render at twice its size, then save as WebP). Mountains stand where the real ones are; the ones nearest Slovakia, some rivers and all clouds are placed by hand. It was made once, from free data:
 
 - Borders, coasts and rivers: Natural Earth (public domain).
 - Heights: Terrain Tiles on AWS (Mapzen), which combine several sources. Within this area: SRTM and GMTED2010 courtesy of the U.S. Geological Survey; ETOPO1 by U.S. National Oceanic and Atmospheric Administration; EU-DEM, produced using Copernicus data and information funded by the European Union.
