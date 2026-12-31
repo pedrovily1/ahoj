@@ -5,8 +5,9 @@ import { begunPool, begunUnits, slotIds, unitFinishedBy, unitPool, unitsBefore }
 import { buildLesson, buildReview, canRecognise, lacksSlovakVoice, LessonPlayer, unlockSpeech } from './engine'
 import { wordsOf } from './engine/review'
 import { useProgress } from './progress'
+import { noteLesson, useReminderPlan } from './reminders'
 import { useSetting } from './settings'
-import { AfterLesson, Home, Loading, Onboarding, Shell, useGemFlights } from './ui'
+import { AfterLesson, Home, Loading, Onboarding, Shell, StorkVisit, useGemFlights } from './ui'
 import type { Lesson, LessonResult, PathNode, Quest, StreakStatus, Unit } from './types'
 
 interface AfterLessonSnapshot {
@@ -28,6 +29,7 @@ function device() {
 export default function App() {
   const progress = useGemFlights(useProgress())
   const dev = useSetting('dev')
+  useReminderPlan(progress, sections)
   // devNode: set when the lesson was opened from developer mode, which saves nothing.
   const [playing, setPlaying] = useState<{ lesson: Lesson; devNode?: string } | null>(null)
   const [returnTo, setReturnTo] = useState<string>()
@@ -124,6 +126,7 @@ export default function App() {
         postcard: unitFinishedBy(sections, progress.completed, result.lessonId)?.id,
       })
       progress.record(result)
+      noteLesson()
     }
     closeLesson()
   }
@@ -154,6 +157,7 @@ export default function App() {
         <Home sections={sections} progress={progress} dev={dev} returnTo={returnTo} onStart={start}
           loadGuidebook={(unit, show) => void withUnits([unit.id], ([full]) => show(full))} />
       )}
+      {!hideNav && <StorkVisit progress={progress} sections={sections} />}
       {loading && <Loading {...loading} onCancel={() => setLoading(null)} />}
       {dev && (
         <span className="pointer-events-none fixed right-0 top-1/2 z-40 rounded-l-lg bg-ink px-1.5 py-1 text-xs font-extrabold text-white">DEV</span>

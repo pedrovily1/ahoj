@@ -47,6 +47,7 @@ export { AfterLesson } from './AfterLesson'
 export { useGemFlights } from './gems'
 export { Loading } from './Loading'
 export { Onboarding } from './Onboarding'
+export { StorkVisit } from './StorkVisit'
 
 type Tab = 'learn' | 'review' | 'quests' | 'shop' | 'profile'
 

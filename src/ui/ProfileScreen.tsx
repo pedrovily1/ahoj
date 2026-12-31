@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { device } from '../reminders'
 import { setSetting, useSetting } from '../settings'
 import { hints } from '../engine/vocab'
 import type { Achievement, Progress, Section } from '../types'
@@ -6,13 +7,16 @@ import { BackupCard } from './Backup'
 import { Bar } from './Bar'
 import { paint, type Color } from './colors'
 import { computeWeeklyChart } from './helpers'
-import { BackIcon, CalendarIcon, CapIcon, CrownIcon, FlameIcon, LearnIcon, LightningIcon, MedalIcon, TargetIcon } from './Icons'
+import { CalendarIcon, CapIcon, CrownIcon, FlameIcon, LearnIcon, LightningIcon, MedalIcon, TargetIcon } from './Icons'
 import { InstallCard } from './InstallCard'
 import { PostcardAlbum, PostcardsPreview } from './Postcards'
 import { Tatras } from './Scenery'
 import { Stork } from './Stork'
 import { StreakCalendar } from './StreakCalendar'
+import { RemindersScreen } from './RemindersScreen'
+import { ReminderTests } from './ReminderTests'
 import { Tappable } from './Tappable'
+import { PageHeading, RowLink, Toggle } from './Toggle'
 
 type Icon = (p: { className?: string }) => ReactNode
 
@@ -55,29 +59,13 @@ function AchievementRow({ item }: { item: Achievement }) {
 
 const achievementList = 'divide-y-2 divide-line rounded-3xl border-2 border-line'
 
-function Switch({ setting, title, detail }: { setting: 'dev' | 'sounds'; title: string; detail: string }) {
-  const on = useSetting(setting)
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={on}
-      onClick={() => setSetting(setting, !on)}
-      className="flex w-full items-center justify-between gap-4 p-4 text-left"
-    >
-      <span>
-        <span className="block font-display text-xl font-bold leading-tight">{title}</span>
-        <span className="block text-[15px] font-semibold leading-snug text-soft">{detail}</span>
-      </span>
-      <span aria-hidden="true" className={`flex h-8 w-14 shrink-0 rounded-full p-1 transition-colors ${on ? 'bg-leaf' : 'bg-[#8fa3b3]'}`}>
-        <span className={`h-6 w-6 rounded-full bg-white transition-transform ${on ? 'translate-x-6' : ''}`} />
-      </span>
-    </button>
-  )
+function Switch({ setting, ...text }: { setting: 'dev' | 'sounds'; title: string; detail: string }) {
+  return <Toggle on={useSetting(setting)} onChange={(on) => setSetting(setting, on)} {...text} />
 }
 
 export function ProfileScreen({ progress, sections }: { progress: Progress; sections: Section[] }) {
-  const [page, setPage] = useState<'achievements' | 'postcards' | null>(null)
+  const [page, setPage] = useState<'achievements' | 'postcards' | 'reminders' | 'tests' | null>(null)
+  const dev = useSetting('dev')
   const chart = computeWeeklyChart(progress.history)
   const last = chart.points[chart.points.length - 1]
 
@@ -88,15 +76,13 @@ export function ProfileScreen({ progress, sections }: { progress: Progress; sect
 
   if (page === 'postcards') return <PostcardAlbum sections={sections} completed={progress.completed} onBack={() => show(null)} />
 
+  if (page === 'reminders') return <RemindersScreen onBack={() => show(null)} />
+  if (page === 'tests' && dev) return <ReminderTests progress={progress} sections={sections} onBack={() => show(null)} />
+
   if (page === 'achievements') {
     return (
       <div className="px-4 py-5">
-        <div className="mb-4 flex items-center gap-3">
-          <button type="button" aria-label="Back to profile" onClick={() => show(null)} className="p-1 text-soft">
-            <BackIcon className="h-7 w-7" />
-          </button>
-          <h1 className="text-3xl font-extrabold leading-none">Achievements</h1>
-        </div>
+        <PageHeading title="Achievements" onBack={() => show(null)} />
         <ul className={achievementList}>
           {progress.achievements.map((a) => <AchievementRow key={a.id} item={a} />)}
         </ul>
@@ -206,8 +192,10 @@ export function ProfileScreen({ progress, sections }: { progress: Progress; sect
         <section aria-labelledby="settings-heading">
           <h2 id="settings-heading" className="mb-2 text-2xl font-extrabold">Settings</h2>
           <div className="divide-y-2 divide-line rounded-3xl border-2 border-line">
+            {device() && <RowLink title="Reminders" detail="When and how your stork calls, the app icon and the widget." onOpen={() => show('reminders')} />}
             <Switch setting="sounds" title="Lesson sounds" detail="Short sounds for right and wrong answers." />
             <Switch setting="dev" title="Developer mode" detail="Open any lesson or postcard, see all answers and test the chests. None of that is saved." />
+            {dev && <RowLink title="Test reminders" detail="Every message, mood, app icon and widget." onOpen={() => show('tests')} />}
           </div>
         </section>
       </div>

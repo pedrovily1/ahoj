@@ -1,0 +1,46 @@
+import { backdrop, drawMood, type Group, type Mood, type Path, type Shape } from '../reminders/moods'
+import type { AppIcon } from '../reminders/plan'
+
+const Line = ({ d, fill = 'none', stroke, width, alpha }: Path) => (
+  <path d={d} fill={fill} stroke={stroke} strokeWidth={width} opacity={alpha} strokeLinecap="round" strokeLinejoin="round" />
+)
+const isGroup = (s: Shape): s is Group => 'children' in s
+
+function Drawing({ mood }: { mood: Mood }) {
+  return drawMood(mood).map((s, i) => (isGroup(s) ? (
+    <g key={i} transform={`translate(${s.x} ${s.y}) rotate(${s.turn}) scale(${s.flip ? -1 : 1} 1)`}>
+      {s.children.map((c, j) => <Line key={j} {...c} />)}
+    </g>
+  ) : <Line key={i} {...s} />))
+}
+
+/** The stork in one of the moods of the reminders. */
+export const MoodStork = ({ mood, className = 'h-32' }: { mood: Mood; className?: string }) => (
+  <svg viewBox="-22 -19 252 252" className={className} aria-hidden="true"><Drawing mood={mood} /></svg>
+)
+
+const ICON_MOODS: Record<Exclude<AppIcon, 'normal'>, Mood> = { happy: 'welcome', worried: 'nervous', frozen: 'frozen', sad: 'sad', asleep: 'silent' }
+
+/** The app icon as a phone shows it. */
+export function AppIconPicture({ icon, className = 'h-16 w-16' }: { icon: AppIcon; className?: string }) {
+  if (icon === 'normal') return <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" className={`rounded-[24%] ${className}`} />
+  const mood = ICON_MOODS[icon]
+  // The middle two thirds of the drawing, as in art/moods.mjs.
+  return (
+    <svg viewBox="37.700 -25.300 174.600 174.600" className={`rounded-[24%] ${className}`} style={{ background: backdrop[mood] }} aria-hidden="true">
+      <Drawing mood={mood} />
+    </svg>
+  )
+}
+
+export function WidgetPicture({ mood, text, streak }: { mood: Mood; text: string; streak: number }) {
+  return (
+    <div className={`flex h-28 items-center gap-1 rounded-3xl pl-1.5 pr-3 ${mood === 'silent' ? 'text-white' : ''}`} style={{ background: backdrop[mood] }}>
+      <MoodStork mood={mood} className="h-26 w-26 shrink-0" />
+      <div className="min-w-0">
+        {streak > 0 && <p className="text-2xl font-extrabold leading-tight">{streak === 1 ? '1 day' : `${streak} days`}</p>}
+        <p className="font-extrabold leading-tight">{text}</p>
+      </div>
+    </div>
+  )
+}
