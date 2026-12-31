@@ -80,11 +80,9 @@ export interface ChartPoint {
   day: string
   label: string
   xp: number
-  /** Rows of stitches, up to CHART_ROWS. Any XP at all shows as one. */
-  rows: number
+  /** Height of the column in percent. Any XP at all can be seen. */
+  height: number
 }
-
-export const CHART_ROWS = 8
 
 const WEEKDAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const
 
@@ -100,7 +98,7 @@ export function computeWeeklyChart(history: readonly { day: string; xp: number }
   const maxXp = Math.max(20, ...slice.map((h) => h.xp))
   return {
     maxXp,
-    points: slice.map(({ day, xp }) => ({ day, xp, label: shortDayLabel(day), rows: Math.ceil((CHART_ROWS * xp) / maxXp) })),
+    points: slice.map(({ day, xp }) => ({ day, xp, label: shortDayLabel(day), height: xp && Math.max(8, Math.round((100 * xp) / maxXp)) })),
   }
 }
 

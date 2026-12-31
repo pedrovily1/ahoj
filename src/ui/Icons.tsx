@@ -173,3 +173,7 @@ export const LockIcon = (p: GlyphProps) => (
 export const CheckIcon = (p: GlyphProps) => <Glyph {...p}><path d="m5 13 5 5L20 7" strokeWidth="4" /></Glyph>
 export const CloseIcon = (p: GlyphProps) => <Glyph {...p}><path d="M5 5l14 14M19 5 5 19" strokeWidth="3.200" /></Glyph>
 export const BackIcon = (p: GlyphProps) => <Glyph {...p}><path d="M20 12H4M11 5l-7 7 7 7" strokeWidth="3.200" /></Glyph>
+/** A folded map. */
+export const MapIcon = (p: GlyphProps) => <Glyph {...p}><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2ZM9 4v14M15 6v14" strokeWidth="2.200" /></Glyph>
+/** An open book. */
+export const BookIcon = (p: GlyphProps) => <Glyph {...p}><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1ZM12 6v14" strokeWidth="2.200" /></Glyph>

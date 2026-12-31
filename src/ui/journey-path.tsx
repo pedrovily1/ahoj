@@ -1,7 +1,7 @@
-/** Finding your way on the journey: the gate into every unit, the thread that shows the whole region, and the cloth between two regions. */
-import { useRef, type CSSProperties, type KeyboardEvent, type PointerEvent, type Ref } from 'react'
+/** Finding your way on the journey: the gate into every unit, the numbers of the units, and the cloth between two regions. */
+import type { CSSProperties, KeyboardEvent } from 'react'
+import type { Unit } from '../types'
 import { INK, RIBBON } from './horizon'
-import { knotAt, type Way } from './journey'
 import { Stitch, StitchIcon } from './JourneyArt'
 import { zigzag } from './stitch'
 
@@ -50,76 +50,39 @@ export const NearPillar = ({ x }: { x: number }) => (
   <svg className="pointer-events-none absolute bottom-10 overflow-visible" style={{ left: x }} width="1" height="1" viewBox="0 -1 1 1" aria-hidden="true"><Pillar x={88} /></svg>
 )
 
-/** The whole region as one thread, a knot for each unit. Pull along it to travel; `frame` marks what is in view and is moved by the scene. */
-export function Thread({ way, unitIndex, doneTo, nextAt, names, frame, onPull, onLetGo, onUnit }: {
-  way: Way
-  unitIndex: number
-  /** How far the ribbon is stitched. */
-  doneTo: number
-  /** Where the next stop is, unless it is in another region. */
-  nextAt?: number
-  names: string[]
-  frame: Ref<HTMLDivElement>
-  onPull(x: number): void
-  onLetGo(): void
+/** The units of the region by number, in the colours of the map: gold where the stork is, red once done. A tap leads to the unit; the ring marks the one in view. */
+export function UnitNumbers({ units, view, stork, done, onUnit }: {
+  units: Unit[]
+  view: number
+  stork?: number
+  done(unit: Unit): boolean
   onUnit(index: number): void
 }) {
-  const at = (x: number) => `${(x / way.width) * 100}%`
-  /** Where the finger came down, until it moves far enough to be more than a tap. */
-  const tap = useRef<number>(undefined)
-  const under = (e: PointerEvent<HTMLDivElement>) => {
-    const { left, width } = e.currentTarget.getBoundingClientRect()
-    return Math.min(1, Math.max(0, (e.clientX - left) / width)) * way.width
-  }
-  const onMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (!e.currentTarget.hasPointerCapture(e.pointerId)) return
-    if (tap.current !== undefined && Math.abs(e.clientX - tap.current) < 6) return
-    tap.current = undefined
-    onPull(under(e))
-  }
-  /** A tap leads to the nearest knot: a finger is too wide to hit a single flag. */
-  const onUp = (e: PointerEvent<HTMLDivElement>) => {
-    if (tap.current === undefined) onLetGo()
-    else onUnit(knotAt(way, under(e)))
-  }
-  const onKeyDown = (e: KeyboardEvent) => {
-    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
-    if (!step || !way.stretches[unitIndex + step]) return
+  /** One stop for Tab; arrows walk along the numbers. */
+  function onKeyDown(e: KeyboardEvent<HTMLElement>) {
+    const to = view + (e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0)
+    if (to === view || !units[to]) return
     e.preventDefault()
-    onUnit(unitIndex + step)
+    e.currentTarget.querySelectorAll('button')[to].focus()
+    onUnit(to)
   }
   return (
-    <div
-      role="slider"
-      tabIndex={0}
-      aria-label="Units of this region"
-      aria-valuemin={1}
-      aria-valuemax={way.stretches.length}
-      aria-valuenow={unitIndex + 1}
-      aria-valuetext={`Unit ${unitIndex + 1} of ${way.stretches.length}, ${names[unitIndex]}`}
-      className="pointer-events-auto relative h-11 cursor-pointer [@media(max-height:600px)_and_(orientation:portrait)]:hidden short:-mt-2 rail:mt-0 touch-none"
-      onKeyDown={onKeyDown}
-      onPointerDown={(e) => { tap.current = e.clientX; e.currentTarget.setPointerCapture(e.pointerId) }}
-      onPointerMove={onMove}
-      onPointerUp={onUp}
-    >
-      <div className="absolute inset-x-0 top-1/2 -mt-px border-t-2 border-dashed border-ochre/60" />
-      <div className="absolute left-0 top-1/2 -mt-0.5 h-1 rounded-full bg-wine" style={{ width: at(doneTo) }} />
-      {way.stretches.map(({ unit, stops }) => (
-        <span key={unit.id} className={`absolute top-1/2 -ml-[9px] -mt-[9px] h-[18px] w-[18px] rounded-full bg-cream ${stops[0].stand <= doneTo ? 'text-wine' : 'text-[#b39a55]'}`} style={{ left: at(stops[0].x) }}>
-          <StitchIcon pattern="diamond" className="h-full w-full" />
-        </span>
+    <div role="group" onKeyDown={onKeyDown} aria-label="Units of this region" className="-mx-1.5 flex max-w-sm [@media(max-height:600px)_and_(orientation:portrait)]:hidden">
+      {units.map((unit, i) => (
+        <button
+          key={unit.id}
+          type="button"
+          aria-label={`Unit ${i + 1}: ${unit.title}`}
+          aria-current={i === view || undefined}
+          tabIndex={i === view ? 0 : -1}
+          onClick={() => onUnit(i)}
+          className="flex h-11 min-w-0 flex-1 items-center justify-center"
+        >
+          <span className={`flex h-7 w-7 items-center justify-center rounded-full text-[14px] font-bold ${i === stork ? 'bg-honey text-ink' : done(unit) ? 'bg-wine text-cream' : 'bg-cream text-soft'} ${i === view ? 'ring-2 ring-ink ring-offset-2 ring-offset-cream' : ''}`}>
+            {i + 1}
+          </span>
+        </button>
       ))}
-      {nextAt !== undefined && (
-        <svg viewBox="-9 -26 18 26" className="absolute bottom-1/2 h-[26px] w-[18px] -translate-x-1/2" style={{ left: at(nextAt) }}>
-          <path d="M0 0V-24" stroke={INK} strokeWidth="2" />
-          <path d="M-7-23H7V-8L3.500-11 0-8-3.500-11-7-8Z" className="fill-honey stroke-wine" strokeWidth="1.500" />
-        </svg>
-      )}
-      {/* As wide as the thread, so that moving it by a part of its own width moves the ring by that part of the region. */}
-      <div ref={frame} className="pointer-events-none absolute inset-0 will-change-transform">
-        <span className="absolute left-0 top-1/2 -ml-[13px] -mt-[13px] h-[26px] w-[26px] rounded-full border-[3px] border-ink" />
-      </div>
     </div>
   )
 }

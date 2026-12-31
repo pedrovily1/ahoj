@@ -7,15 +7,16 @@ import { unitPaint } from './colors'
 import { calm, showChest, useFlights } from './gems'
 import { GuidebookDialog } from './GuidebookDialog'
 import { DEPTH, RIBBON } from './horizon'
-import { LockIcon } from './Icons'
+import { BookIcon, LockIcon, MapIcon } from './Icons'
 import { AHEAD, greeting, lasts, layOut, poseAt, route, stopAt, type Pose, type Stop, type Way } from './journey'
 import { dusk, FRONT, LANDS, noon } from './journey-lands'
 import { mouseDrag, parallax, restAt, whenStill } from './journey-motion'
-import { Cloth, Gate, NearPillar, Thread } from './journey-path'
+import { Cloth, Gate, NearPillar, UnitNumbers } from './journey-path'
 import { Flag, FolkChest, Path, Post, StitchIcon, Sun, Town } from './JourneyArt'
 import { Life, Villagers } from './JourneyLife'
 import { Front } from './JourneyWorld'
 import { Shapes } from './MoodStork'
+import { Stork } from './Stork'
 import { computeSectionSummaries, initialSectionIndex, nextSlot, stopContent, stopState } from './path'
 import { SectionPicker } from './SectionPicker'
 import { Tappable } from './Tappable'
@@ -126,7 +127,6 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
   const [turned, setTurned] = useState<string>()
   /** The unit the stork is walking to: its gate opens when the stork comes through. */
   const [arriving, setArriving] = useState<{ unit: number; there: boolean }>()
-  const frameMark = useRef<HTMLDivElement>(null)
   /** Where a swipe began at an end of the region. A swipe on from there leads into the next one. */
   const edge = useRef<{ x: number; step: 1 | -1 }>(undefined)
   const opening = useFlights().chest !== null
@@ -167,7 +167,6 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
     const aside = middle.current - AHEAD - way.stops[Math.max(0, here)].stand
     bird.current!.toggleAttribute('data-back', aside < -40 && arrived())
     if (Math.abs(aside) > half / scale + 80) missed.current = true
-    frameMark.current!.style.transform = `translateX(${clamp(middle.current / way.width, 0, 1) * 100}%)`
     const reach = half / scale / DEPTH.town + 300
     const from = way.stretches.findIndex((s) => s.end > middle.current - reach)
     const to = way.stretches.findLastIndex((s) => s.start < middle.current + reach)
@@ -409,6 +408,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
     stop.focus({ preventScroll: true })
   }
 
+  const storkLeft = here < 0 ? storkBehind : focus > here
   const shown = way.stretches.slice(near.from, near.to + 1)
   const layer = 'absolute bottom-0 left-0 h-0 origin-bottom-left will-change-transform'
   const horizon = (depth: number, { image, width }: { image: string; width: number }) => (
@@ -424,7 +424,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
 
   return (
     <div ref={box} className="relative min-h-0 min-w-0 flex-1 overflow-hidden">
-      <div ref={sun} className="[@media(max-height:660px)]:hidden absolute left-0 will-change-transform top-[max(10.5rem,24%)] -ml-9" aria-hidden="true"><Sun className="sun h-18 w-18" /></div>
+      <div ref={sun} className="[@media(max-height:660px)]:hidden absolute left-0 will-change-transform top-[max(14.5rem,28%)] -ml-9" aria-hidden="true"><Sun className="sun h-18 w-18" /></div>
       <div ref={layers} className="absolute inset-0" aria-hidden="true">
         {horizon(DEPTH.far, scenery.far)}
         {/* The evening glow, over the sky and the mountains but behind the hills. */}
@@ -521,20 +521,17 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
         <button
           type="button"
           onClick={() => (here < 0 ? onStork() : goTo(here))}
-          className="ml-auto h-11 animate-pop whitespace-nowrap rounded-xl border-2 border-ink bg-cream px-3 text-[15px] font-bold text-ink"
+          className={`flex h-10 w-fit animate-pop items-center gap-2 rounded-full border-2 border-honey bg-cream text-[15px] font-bold ${storkLeft ? 'pl-1 pr-3' : 'pl-3 pr-1 ml-auto flex-row-reverse'}`}
         >
-          {(here < 0 ? storkBehind : focus > here) ? '← To the stork' : 'To the stork →'}
+          <span className="relative h-7 w-7 overflow-hidden rounded-full bg-honey"><Stork className="absolute -left-[21px] top-0 h-16 max-w-none" /></span>
+          {storkLeft ? '← Back to the stork' : 'On to the stork →'}
         </button>
       ), (
-        <Thread
-          way={way}
-          unitIndex={way.stops[focus].unitIndex}
-          doneTo={next === undefined ? way.width : here >= 0 ? way.stops[here].stand : stitchedAll ? way.width : 0}
-          nextAt={next !== undefined && here >= 0 ? way.stops[here].x : undefined}
-          names={section.units.map((u) => u.title)}
-          frame={frameMark}
-          onPull={(x) => { take(); look(x); onScroll() }}
-          onLetGo={() => goTo(stopAt(way.stops, middle.current))}
+        <UnitNumbers
+          units={section.units}
+          view={way.stops[focus].unitIndex}
+          stork={way.stops[here]?.unitIndex}
+          done={(unit) => way.stops.every((s) => section.units[s.unitIndex] !== unit || done.has(s.slot))}
           onUnit={(i) => goTo(way.stops[here]?.unitIndex === i ? here : way.stops.indexOf(way.stretches[i].stops[0]))}
         />
       ))}
@@ -624,7 +621,7 @@ export function Home(props: {
   const state = stopState(stop.slot, unit, next, done)
   const { heading, title, action, note } = stopContent(stop, unit, state, done)
   const chest = stop.node.kind === 'chest'
-  const link = 'inline-flex h-11 items-center text-[15px] font-bold text-wine underline decoration-2 underline-offset-4'
+  const link = 'inline-flex h-10 items-center gap-1.5 rounded-full border-2 border-line bg-cream px-3 text-[15px] font-bold'
 
   return (
     <div className="mx-[calc(50%-50vw)] flex h-[calc(100dvh-5rem-env(safe-area-inset-bottom))] min-h-[30rem] flex-col bg-cream text-ink lg:mx-[calc(50%-50vw+7.5rem)] lg:h-dvh rail:mx-[calc(50%-50vw+2.75rem+env(safe-area-inset-left)/2)] rail:h-dvh rail:min-h-0 rail:flex-row">
@@ -642,7 +639,7 @@ export function Home(props: {
         onRegion={(step) => (calm() ? visit(sectionIndex + step, step < 0) : setCloth({ to: sectionIndex + step, step, only: false }))}
         onStork={() => visit(home)}
         storkBehind={home < sectionIndex}
-        header={(toStork, thread) => (
+        header={(toStork, numbers) => (
           <header className="pointer-events-none absolute inset-x-0 top-0 mx-auto max-w-lg px-5 pt-4 short:pt-2 rail:pt-4 [&_button]:pointer-events-auto">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
@@ -651,14 +648,14 @@ export function Home(props: {
               </div>
               {children}
             </div>
-            <div className="flex flex-wrap items-center gap-x-4">
-              <button type="button" onClick={() => setMapOpen(true)} className={link}>Journey map</button>
+            {numbers}
+            <div className="mb-2 mt-1 flex items-center gap-2">
+              <button type="button" onClick={() => setMapOpen(true)} aria-label="Map of the journey" className={link}><MapIcon className="h-5 w-5 text-wine" />Map</button>
               {unit.ready && (
-                <button type="button" onClick={() => loadGuidebook(unit, setGuidebook)} aria-label={`Open guidebook for ${unit.title}`} className={link}>Guidebook</button>
+                <button type="button" onClick={() => loadGuidebook(unit, setGuidebook)} aria-label={`Phrases & tips for ${unit.title}`} className={link}><BookIcon className="h-5 w-5 text-wine" />Phrases & tips</button>
               )}
-              {toStork}
             </div>
-            {thread}
+            {toStork}
           </header>
         )}
       />

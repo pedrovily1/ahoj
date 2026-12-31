@@ -6,7 +6,7 @@ import type { Achievement, Progress, Section } from '../types'
 import { BackupCard } from './Backup'
 import { Bar } from './Bar'
 import { paint, type Color } from './colors'
-import { CHART_ROWS, closestAchievement, computeWeeklyChart } from './helpers'
+import { closestAchievement, computeWeeklyChart } from './helpers'
 import { CalendarIcon, CapIcon, CrownIcon, FlameIcon, LearnIcon, MedalIcon, TargetIcon } from './Icons'
 import { InstallCard } from './InstallCard'
 import { Numbers, PageScene } from './LessonArt'
@@ -120,7 +120,7 @@ export function ProfileScreen({ progress, sections }: { progress: Progress; sect
 
         <PostcardsPreview sections={sections} completed={progress.completed} onOpen={() => show('postcards')} />
 
-        <section aria-labelledby="weekly-xp-heading" >
+        <section aria-labelledby="weekly-xp-heading" className="pb-7">
           <div className="mb-3 flex items-baseline justify-between gap-3">
             <h2 id="weekly-xp-heading" className="text-2xl font-extrabold">Last 7 days</h2>
             <span className="mr-auto font-mono text-[15px] text-soft">
@@ -129,16 +129,19 @@ export function ProfileScreen({ progress, sections }: { progress: Progress; sect
             <button type="button" onClick={() => setStreakOpen(true)} className="-my-2 min-h-11 text-lg font-bold text-wine">Calendar</button>
           </div>
           {chart.points.length ? (
-            <div role="img" aria-label={`XP per day: ${chart.points.map((p) => `${p.label} ${p.xp}`).join(', ')}`} className="flex justify-between">
-              {chart.points.map((p, i) => (
-                <span key={p.day} className="flex flex-col items-center gap-1 font-mono text-[13px] text-soft">
-                  <span className="relative w-[30px]" style={{ height: CHART_ROWS * 10 }}>
-                    <span className="crosses absolute inset-0 bg-line" />
-                    <span className={`crosses absolute inset-x-0 bottom-0 ${i === chart.points.length - 1 ? 'bg-ochre' : 'bg-wine'}`} style={{ height: p.rows * 10 }} />
+            <div role="img" aria-label={`XP per day: ${chart.points.map((p) => `${p.label} ${p.xp}`).join(', ')}`} className="grid grid-cols-7 border-b-2 border-line text-center text-[13px]">
+              {chart.points.map((p, i) => {
+                const today = i === chart.points.length - 1
+                return (
+                  <span key={p.day} className="flex flex-col items-center">
+                    <span className="flex h-28 w-full flex-col items-center justify-end gap-1">
+                      {p.xp > 0 && <b className={today ? 'text-ink' : 'text-soft'}>{p.xp}</b>}
+                      <span className={`w-6 rounded-t-md ${today ? 'bg-ochre' : 'bg-wine'}`} style={{ height: `${p.height * 0.8}%` }} />
+                    </span>
+                    <span className={`-mb-7 mt-1.5 ${today ? 'font-bold text-ink' : 'text-soft'}`}>{today ? 'Today' : p.label}</span>
                   </span>
-                  {p.label}
-                </span>
-              ))}
+                )
+              })}
             </div>
           ) : (
             <p className="py-6 text-center font-semibold text-soft">Finish a lesson to start your chart.</p>

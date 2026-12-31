@@ -12,13 +12,11 @@ import { PageScene } from './LessonArt'
 
 const plain = (text: string) => stripMarks(normalize(text))
 
-/** Six stitches, from new to known for good. */
+/** Six steps, from new to known for good. */
 function Strength({ step }: { step: number }) {
   return (
-    <span role="img" aria-label={`Strength ${step + 1} of 6`} className="relative h-5 w-[30px] shrink-0">
-      <span className="crosses absolute inset-0 bg-seam" />
-      <span className="crosses absolute inset-x-0 bottom-0 h-2.5 bg-leaf" style={{ width: Math.min(step + 1, 3) * 10 }} />
-      <span className="crosses absolute inset-x-0 top-0 h-2.5 bg-leaf" style={{ width: Math.max(step - 2, 0) * 10 }} />
+    <span role="img" aria-label={`Strength ${step + 1} of 6`} className="h-2 w-10 shrink-0 overflow-hidden rounded-full bg-seam/70">
+      <span className="block h-full rounded-full bg-leaf" style={{ width: `${((step + 1) / 6) * 100}%` }} />
     </span>
   )
 }

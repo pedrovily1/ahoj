@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { sections } from '../content'
 import { courseSlots } from '../course'
-import { AHEAD, crossingKind, greeting, knotAt, lasts, layOut, poseAt, route, stopAt } from './journey'
+import { AHEAD, crossingKind, greeting, lasts, layOut, poseAt, route, stopAt } from './journey'
 import { restAt } from './journey-motion'
 
 const ways = sections.map(layOut)
@@ -83,7 +83,6 @@ describe('journey', () => {
       way.stretches.forEach(({ gate, stops, index }) => {
         expect(gate + 88).toBeLessThan(stops[0].stand - 40)
         if (index > 0) expect(gate - 118).toBeGreaterThan(way.stretches[index - 1].stops.at(-1)!.x + 200)
-        expect(knotAt(way, stops[0].x + 300)).toBe(index)
       })
     }
   })

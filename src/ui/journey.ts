@@ -103,10 +103,6 @@ export function stopAt(stops: Stop[], middle: number): number {
   return best
 }
 
-/** The unit whose first flag is nearest to a place on the way. */
-export const knotAt = (way: Way, x: number) =>
-  way.stretches.reduce((best, { stops, index }) => (Math.abs(stops[0].x - x) < Math.abs(way.stretches[best].stops[0].x - x) ? index : best), 0)
-
 interface Leg { kind: 'walk' | 'hop' | 'glide' | 'land'; from: { x: number; y: number }; to: { x: number; y: number }; time: number }
 export interface Pose { kind: 'stand' | Leg['kind']; x: number; y: number; done: number; x0: number }
 

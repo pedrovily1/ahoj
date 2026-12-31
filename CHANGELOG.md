@@ -15,7 +15,7 @@ Ahoj's new look, inspired by Slovak embroidery.
 - Gems now show in the Shop, and the daily goal on Quests
 - Lessons have a new layout: a band of embroidery that fills as you go, questions on a cloth beside the stork, and a sun to tap for listening and speaking
 - Review, Quests, Shop and Profile open with the stork and a cloth that shows what matters there: words to review, daily goal, gems or streak
-- Progress bars, word strength and the weekly XP chart are cross-stitched. Achievements are hanging cloths, and postcards hang on a line
+- Progress bars, word strength and the weekly XP chart are plain and easy to read, and the chart shows the XP of each day. Achievements are hanging cloths, and postcards hang on a line
 - After a lesson, the stork celebrates in the mountains, and your week is a row of flags
 - Small phones show more of each exercise without scrolling
 - New app icon: the stork in front of an embroidery sun, on wine red. The happy, worried, frozen, sad and sleeping icons match
@@ -31,7 +31,7 @@ Ahoj's new look, inspired by Slovak embroidery.
 - Journey map: one clear route through 12 numbered regions, with lines that never cross. Tap a region to read about it and go there, or choose it from a short list. The countries around Slovakia have soft cartoon mountains, rivers, stitched borders and their Slovak names, under shadowy clouds, and the drawings wear the new colours
 - On a phone held sideways the navigation stands at the left, so the start button is always in view
 - Journey: each of the 12 regions has its own land, houses and trees, with plants passing in front of the path. A region is one day, from morning sun to a warm evening
-- Journey: every unit begins with a carved gate that opens as the stork walks through. A thread under the title shows the whole region: pull it to rush through, or tap a knot
+- Journey: every unit begins with a carved gate that opens as the stork walks through. The units of the region stand under the title by number, in the colours of the map: tap one to go there. Below them are clear buttons for the map, the phrases and tips, and the way to the stork
 - Journey: an embroidered cloth sweeps by between regions. Keep swiping at the end of a region to go on to the next
 - Journey: swipes settle on a flag, and a mouse can drag the scene. The stork glides down from mountains, looks back when you do, and hurries when you tap
 - Journey: tap a villager, an animal or a landmark to hear and read its Slovak name. A little train crosses at rivers and mountains
