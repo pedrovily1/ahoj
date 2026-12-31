@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Made by art/moods.mjs from src/reminders/moods.ts. -->
 <resources>
-  <color name="mood_happy">#8fd0ff</color>
-  <color name="mood_encouraging">#a8e6c4</color>
-  <color name="mood_concerned">#ffe1a3</color>
-  <color name="mood_sad">#a9bfd4</color>
-  <color name="mood_disappointed">#d3c8e8</color>
-  <color name="mood_angry">#ff9d8a</color>
-  <color name="mood_desperate">#ffb27a</color>
-  <color name="mood_giving_up">#cfd8e0</color>
-  <color name="mood_silent">#5a6fa8</color>
-  <color name="mood_welcome">#ffd84d</color>
-  <color name="mood_studying">#d9c7ff</color>
-  <color name="mood_watching">#bfe3d0</color>
-  <color name="mood_nervous">#ffd08a</color>
-  <color name="mood_crying">#8fb4e0</color>
-  <color name="mood_panicking">#ff7f6b</color>
-  <color name="mood_relaxed">#7fdcc0</color>
-  <color name="mood_frozen">#c4ecff</color>
+  <color name="mood_happy">#fbe6a6</color>
+  <color name="mood_encouraging">#d3e3bf</color>
+  <color name="mood_concerned">#f7dcbb</color>
+  <color name="mood_sad">#b9c9d6</color>
+  <color name="mood_disappointed">#e3cdd3</color>
+  <color name="mood_angry">#e58a70</color>
+  <color name="mood_desperate">#eeb07a</color>
+  <color name="mood_giving_up">#e6dcbc</color>
+  <color name="mood_silent">#4d1934</color>
+  <color name="mood_welcome">#ffc917</color>
+  <color name="mood_studying">#f9d9cf</color>
+  <color name="mood_watching">#d3e3bf</color>
+  <color name="mood_nervous">#f5c876</color>
+  <color name="mood_crying">#a3b8ca</color>
+  <color name="mood_panicking">#df7257</color>
+  <color name="mood_relaxed">#c5dab2</color>
+  <color name="mood_frozen">#dbe5ec</color>
 </resources>

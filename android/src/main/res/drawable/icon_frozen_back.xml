@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Behind the stork on the app icon. Made by art/moods.mjs from src/reminders/. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+<path android:pathData="M0 0h108v108H0Z" android:fillColor="#dbe5ec" />
+<path android:pathData="M28.62 54a25.38 25.38 0 1 0 50.76 0a25.38 25.38 0 1 0 -50.76 0Z" android:fillColor="#fffdf6" />
+<path android:pathData="M81.1 49.9L88.52 54L81.1 58.1ZM80.61 60.59L85.89 67.21L77.47 68.16ZM76.06 70.27L78.41 78.41L70.27 76.06ZM68.16 77.47L67.21 85.89L60.59 80.61ZM58.1 81.1L54 88.52L49.9 81.1ZM47.41 80.61L40.79 85.89L39.84 77.47ZM37.73 76.06L29.59 78.41L31.94 70.27ZM30.53 68.16L22.11 67.21L27.39 60.59ZM26.9 58.1L19.48 54L26.9 49.9ZM27.39 47.41L22.11 40.79L30.53 39.84ZM31.94 37.73L29.59 29.59L37.73 31.94ZM39.84 30.53L40.79 22.11L47.41 27.39ZM49.9 26.9L54 19.48L58.1 26.9ZM60.59 27.39L67.21 22.11L68.16 30.53ZM70.27 31.94L78.41 29.59L76.06 37.73ZM77.47 39.84L85.89 40.79L80.61 47.41Z" android:fillColor="#2f5585" />
+</vector>

@@ -1,6 +1,7 @@
 // Drawing kit for the landmark illustrations. Everything is a plain SVG string on a 240×200 canvas.
 // House style: flat shapes, light from the left (right side one step darker), no outlines, ground at y≈184.
 
+import { recolor } from '../src/folk.ts'
 export const C = {
   white: '#ffffff', whiteD: '#d5e2ec', cream: '#fff1d6', creamD: '#ecd3a2', sand: '#e9cf9f', sandD: '#cfae74',
   stone: '#c3ccd3', stoneD: '#9aa8b4', rock: '#a9b4bd', rockD: '#83919d', rockL: '#c9d2d9',
@@ -76,14 +77,7 @@ export const person = (x, y, s, o = {}) => g(`translate(${x} ${y}) scale(${s})`,
 export const svg = (body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200">${[body].flat(9).join('')}</svg>\n`
   .replace(/(\d+\.\d{2})\d+/g, '$1')
 
-const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
-const FOLK = ['#1a0b0a', '#5e0000', '#c4161c', '#cd8417', '#f0cf8a', '#fbf2d3', '#fffdf2'].map(rgb)
 /** A drawing in the colours of the Journey screen: each colour becomes the folk colour of the same brightness. Without its shadow, because there it stands on the ribbon. */
 export const folk = (drawing) => drawing
   .replace(/<ellipse[^>]*fill="#23364a" opacity="\.13"\/>/, '')
-  .replace(/#[0-9a-f]{6}\b|#[0-9a-f]{3}\b/gi, (hex) => {
-    const [r, g, b] = rgb(hex.length === 4 ? hex.replace(/[0-9a-f]/gi, '$&$&') : hex)
-    const at = Math.min(0.999, (0.3 * r + 0.59 * g + 0.11 * b) / 255) * (FOLK.length - 1)
-    const i = Math.floor(at)
-    return `#${FOLK[i].map((v, k) => Math.round(v + (FOLK[i + 1][k] - v) * (at - i)).toString(16).padStart(2, '0')).join('')}`
-  })
+  .replace(/#[0-9a-f]{6}\b|#[0-9a-f]{3}\b/gi, (hex) => recolor(hex))

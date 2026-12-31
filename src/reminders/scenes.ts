@@ -1,7 +1,10 @@
 // A Slovak landmark behind the stork for every moment of the widget. 300 × 200, as plain paths, so the web app and Android
 // (art/moods.mjs) draw the same thing. The widget cuts off the edges to fit its size, the stork stands on the left and the
 // text on the upper right, so the landmark stays between x 140 and 262 and colours stay light (dark for `silent`).
-import type { Mood, Path } from './moods'
+// The colours below are natural ones; sceneOf() turns them into embroidery colours.
+import { NIGHT, recolor } from '../folk.ts'
+import { stitches } from '../ui/stitch.ts'
+import { backdrop, type Mood, type Path } from './moods.ts'
 
 const WHITE = '#ffffff', SHADE = '#dbe6ee', TILE = '#f58e75', TILE_D = '#ea7b63', PANE = '#8ea4b8', GOLD = '#ffd45e', GOLD_D = '#f2b93b'
 const GRASS = '#94db8b', GRASS_D = '#7ccb80', FIR = '#6cbf8d', COPPER = '#8ad9bf', COPPER_D = '#6cc4a7'
@@ -193,5 +196,20 @@ const drawings = {
 
 export type SceneMood = keyof typeof drawings
 export const sceneMoods = Object.keys(drawings) as SceneMood[]
+/** Colours that don't follow their brightness: red roofs, and the night that cuts the moon behind Bojnice Castle. */
+const OWN: Record<string, string> = { [TILE]: '#cf4a38', [TILE_D]: '#b03426', '#5a6fa8': backdrop.silent }
 /** The landmark for a mood; moods the widget never shows get Bratislava Castle. */
-export const sceneOf = (mood: Mood): { name: string; paths: Path[] } => drawings[mood in drawings ? (mood as SceneMood) : 'happy']
+export function sceneOf(mood: Mood): { name: string; paths: Path[] } {
+  const { name, paths } = drawings[mood in drawings ? (mood as SceneMood) : 'happy']
+  const dye = (hex?: string) => hex && (OWN[hex] ?? recolor(hex, mood === 'silent' ? NIGHT : undefined))
+  return { name, paths: (paths as Path[]).map((s) => ({ ...s, fill: dye(s.fill), stroke: dye(s.stroke) })) }
+}
+
+const edge = (y: number): Path => ({ d: `M0 ${y}H600v2H0Z`, fill: '#8c0000' })
+/** The stitched ribbon the stork stands on. 600 × 16, cut to the width of the widget. */
+export const ribbon: Path[] = [
+  { d: 'M0 0H600v16H0Z', fill: '#fffdf6' }, edge(0), edge(14),
+  ...(['star', 'diamond'] as const).map((name, k): Path => ({
+    d: Array.from({ length: 15 }, (_, i) => stitches(name, 0.8, 10 + 40 * i + 20 * k, 8)).join(''), stroke: k ? '#1a0b0a' : '#c4161c', width: 0.35,
+  })),
+]

@@ -28,7 +28,7 @@ public class StreakWidget extends AppWidgetProvider {
     views.setInt(R.id.fade, "setColorFilter", Reminders.backdrop(context, mood));
     views.setTextViewText(R.id.streak, streak == 0 ? "Ahoj!" : streak == 1 ? "1 day" : streak + " days");
     views.setTextViewText(R.id.text, look.optString("text", "Open me to begin."));
-    int ink = mood.equals("silent") ? 0xffffffff : 0xff23364a;
+    int ink = mood.equals("silent") ? 0xffffffff : 0xff1a0b0a;
     views.setTextColor(R.id.streak, ink);
     views.setTextColor(R.id.text, ink);
     views.setOnClickPendingIntent(R.id.widget, PendingIntent.getActivity(context, 0, new Intent(context, HomeActivity.class), PendingIntent.FLAG_IMMUTABLE));

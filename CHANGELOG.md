@@ -18,6 +18,9 @@ Ahoj's new look, inspired by Slovak embroidery.
 - Progress bars, word strength and the weekly XP chart are cross-stitched. Achievements are hanging cloths, and postcards hang on a line
 - After a lesson, the stork celebrates in the mountains, and your week is a row of flags
 - Small phones show more of each exercise without scrolling
+- New app icon: the stork in front of an embroidery sun, on wine red. The happy, worried, frozen, sad and sleeping icons match
+- Android widget: the landmarks and skies wear the new colours, and the stork stands on a stitched ribbon
+- The Android opening screen is linen, like the app
 
 ## 0.8.2 (2026-12-31)
 

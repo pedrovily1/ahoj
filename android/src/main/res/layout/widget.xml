@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Filled in from the start, because Android also shows this as the preview before the widget is added.
-  From back to front: a landmark, a fade in the colour of the sky that keeps the text readable, the stork and the text. -->
+  From back to front: a landmark, a fade in the colour of the sky that keeps the text readable, the ribbon, the stork and the text. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
   android:id="@+id/widget" android:layout_width="match_parent" android:layout_height="match_parent"
   android:background="@drawable/widget_back" android:clipToOutline="true">
@@ -8,17 +8,19 @@
     android:src="@drawable/scene_happy" android:scaleType="centerCrop" android:importantForAccessibility="no" />
   <ImageView android:id="@+id/fade" android:layout_width="match_parent" android:layout_height="96dp"
     android:src="@drawable/widget_fade" android:scaleType="fitXY" android:importantForAccessibility="no" />
+  <ImageView android:layout_width="match_parent" android:layout_height="14dp" android:layout_gravity="bottom"
+    android:src="@drawable/widget_ribbon" android:scaleType="centerCrop" android:importantForAccessibility="no" />
   <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="horizontal" android:paddingStart="4dp" android:paddingEnd="10dp">
     <ImageView android:id="@+id/stork" android:src="@drawable/mood_happy" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
-      android:layout_marginVertical="4dp" android:scaleType="fitEnd" android:importantForAccessibility="no" />
+      android:layout_marginTop="4dp" android:layout_marginBottom="7dp" android:scaleType="fitEnd" android:importantForAccessibility="no" />
     <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1.200"
       android:orientation="vertical" android:paddingTop="5dp">
       <TextView android:id="@+id/streak" android:text="Ahoj!" android:layout_width="match_parent" android:layout_height="34dp"
-        android:gravity="bottom" android:maxLines="1" android:textColor="#23364a" android:textStyle="bold"
+        android:gravity="bottom" android:maxLines="1" android:textColor="#1a0b0a" android:textStyle="bold" android:fontFamily="sans-serif-condensed"
         android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12sp" android:autoSizeMaxTextSize="26sp" />
       <TextView android:id="@+id/text" android:text="Ready to learn?" android:layout_width="match_parent" android:layout_height="38dp"
-        android:gravity="top" android:maxLines="2" android:textColor="#23364a" android:textStyle="bold"
+        android:gravity="top" android:maxLines="2" android:textColor="#1a0b0a" android:textStyle="bold"
         android:autoSizeTextType="uniform" android:autoSizeMinTextSize="9sp" android:autoSizeMaxTextSize="15sp" />
     </LinearLayout>
   </LinearLayout>

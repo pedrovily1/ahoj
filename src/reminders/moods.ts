@@ -16,11 +16,28 @@ export type Shape = Path | Group
 const INK = '#23364a', EDGE = '#c9d9e6', WHITE = '#ffffff', RED = '#ef4b3c', LEAF = '#079a5c', LEAF_DEEP = '#067647'
 const SKY = '#1c8ee8', TEAR = '#5bb8ff', GOLD = '#ffc531', EMBER = '#ff7a1a', BERRY = '#e23d6d', BLUSH = '#ffb9ae'
 
-/** The colour behind the stork in the widget and on the app icon. */
+/** The colour behind the stork in the widget, on app icons and in notifications. */
 export const backdrop: Record<Mood, string> = {
-  happy: '#8fd0ff', encouraging: '#a8e6c4', concerned: '#ffe1a3', sad: '#a9bfd4', disappointed: '#d3c8e8', angry: '#ff9d8a',
-  desperate: '#ffb27a', 'giving-up': '#cfd8e0', silent: '#5a6fa8', welcome: '#ffd84d', studying: '#d9c7ff', watching: '#bfe3d0',
-  nervous: '#ffd08a', crying: '#8fb4e0', panicking: '#ff7f6b', relaxed: '#7fdcc0', frozen: '#c4ecff',
+  happy: '#fbe6a6', encouraging: '#d3e3bf', concerned: '#f7dcbb', sad: '#b9c9d6', disappointed: '#e3cdd3', angry: '#e58a70',
+  desperate: '#eeb07a', 'giving-up': '#e6dcbc', silent: '#4d1934', welcome: '#ffc917', studying: '#f9d9cf', watching: '#d3e3bf',
+  nervous: '#f5c876', crying: '#a3b8ca', panicking: '#df7257', relaxed: '#c5dab2', frozen: '#dbe5ec',
+}
+
+/** The sun behind the stork on app icons: [disc, rays], by mood. The normal icon wears honey on wine. */
+export const suns = { normal: ['#ffc917', '#ffc917'], welcome: ['#fbf2d3', '#c4161c'], nervous: ['#fbe6a6', '#b9520c'], frozen: ['#fffdf6', '#2f5585'], sad: ['#dbe5ec', '#2f5585'], silent: ['#722a4c', '#94506d'] } as const
+export const WINE = '#8c0000'
+
+/** An embroidery sun around the middle of an icon, `size` across. */
+export function sun([disc, rays]: readonly [string, string], size: number): Path[] {
+  const c = size / 2, r = size * 0.235
+  const at = (turn: number, far: number) => `${n(c + far * Math.cos(turn))} ${n(c + far * Math.sin(turn))}`
+  return [
+    { d: oval(c, c, r), fill: disc },
+    { d: Array.from({ length: 16 }, (_, i) => {
+      const turn = (i * Math.PI) / 8
+      return `M${at(turn - 0.15, r * 1.08)}L${at(turn, r * 1.36)}L${at(turn + 0.15, r * 1.08)}Z`
+    }).join(''), fill: rays },
+  ]
 }
 
 const n = (v: number) => String(Math.round(v * 100) / 100)

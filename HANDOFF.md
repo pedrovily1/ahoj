@@ -48,7 +48,7 @@ Several windows can share one save. Every change starts from the newest save (`o
 - **Buttons.** `bigKey` is the stitched main button, `key` a flat coloured one, `tile` a linen answer card.
 - **The stork, chests and icons keep their own colours**, written in their drawings, whatever the screens wear.
 - **Layouts.** A page opens with `PageScene`: its name, then the stork beside a cloth with the one thing that matters there. Lists are `seamed` (dashed lines, no boxes), and progress is cross-stitch (`Bar`, `crosses`). Screens after a lesson use `Finale`. `short:` styles are for small phones.
-- **Still in the old style:** the Android app icon, widget and opening screen.
+- **Outside the app.** `npm run art` makes the Android icons, widget drawings and `public/icon.svg`. `src/folk.ts` turns natural colours into embroidery colours by brightness. The PNG icons in `public/icons/` are pictures of `icon.svg`, made by hand when it changes.
 - **Calm scenes.** Cream sky, one river or mountain per unit and at most one animal per unit.
 - **The course is a journey.** It starts in Bratislava, runs through the west, the Tatras and the east, and comes back. The journey map shows the route so far. The land under each region is one of three: vineyards, high peaks, or rounded hills with a wooden church.
 - **Slovak without the flag.** Identity comes from places, folk pattern and craft. Flags appear only where they belong, such as the three-country border.

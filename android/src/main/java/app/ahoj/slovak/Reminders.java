@@ -141,7 +141,7 @@ public class Reminders extends BroadcastReceiver {
     String text = push.getString("text"), mood = push.getString("mood");
     PendingIntent open = PendingIntent.getActivity(context, 0, new Intent(context, HomeActivity.class), PendingIntent.FLAG_IMMUTABLE);
     manager.notify(id, new Notification.Builder(context, push.getString("group"))
-        .setSmallIcon(R.drawable.notify).setColor(0xff079a5c).setLargeIcon(portrait(context, mood))
+        .setSmallIcon(R.drawable.notify).setColor(0xff8c0000).setLargeIcon(portrait(context, mood))
         .setContentTitle(push.getString("title")).setContentText(text).setStyle(new Notification.BigTextStyle().bigText(text))
         .setContentIntent(open).setAutoCancel(true).setGroup(String.valueOf(id)).build());
   }
