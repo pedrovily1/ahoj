@@ -65,3 +65,5 @@ Built with React, TypeScript, Vite and Tailwind.
 ## License
 
 Free to use, not open source. You may use Ahoj for free, but not copy, change or republish it. See [LICENSE](LICENSE).
+
+Heights on the journey map: Terrain Tiles on AWS (SRTM and GMTED2010 courtesy of the U.S. Geological Survey, ETOPO1 by NOAA, EU-DEM produced using Copernicus data and information funded by the European Union). Borders and rivers: Natural Earth.

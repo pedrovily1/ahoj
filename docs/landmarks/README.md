@@ -108,3 +108,10 @@ Every unit has its own Slovak landmark, natural wonder or cultural symbol, and n
 | s3u30 | Use relative pronouns | **Mohyla M. R. Štefánika** (Štefánik’s Tomb), Bradlo, Brezová pod Bradlom | <img src="../../public/landmarks/s3u30.svg" width="110" alt=""> | Introduce him with “muž, ktorý pomohol založiť Československo”. | [1](https://www.bradlo.sk/) [2](https://slovakia.travel/en/things-to-see-and-do/discovering-slovakia-from-home/the-barrow-of-milan-rastislav-stefanik-on-the-bradlo) |
 | s3u31 | Talk like the locals | **Črpák** (Carved Shepherd’s Cup), Sheep farms across Slovakia | <img src="../../public/landmarks/s3u31.svg" width="110" alt=""> | Ask for a local drink with “Dáte mi za črpák žinčice?” | [1](https://www.ludovakultura.sk/en/polozka-encyklopedie/crpak/) [2](https://www.ludovakultura.sk/zoznam-nkd/crpaky/) |
 | s3u32 | Use common proverbs | **Lipa kráľa Mateja** (King Matthias’s Linden), Bojnice | <img src="../../public/landmarks/s3u32.svg" width="110" alt=""> | The tree can cue the proverb “Jablko ďaleko od stromu nepadá” (the apple doesn’t fall far from the tree). | [1](https://slovakia.travel/kam-ist/skryte-zakutia-slovenska/lipa-krala-mateja) [2](https://zlatyfond.sme.sk/dielo/1433/Zaturecky_Slovenske-prislovia-porekadla-a-uslovia-Clovek/7) |
+
+## The journey map
+
+`public/neighbours.webp` is a shaded relief of 2100 by 960 map units, from -850,-170 on the map of `src/ui/slovakia.ts`, with drawn clouds. It was made once, from free data:
+
+- Borders, coasts and rivers: Natural Earth (public domain).
+- Heights: Terrain Tiles on AWS (Mapzen), which combine several sources. Within this area: SRTM and GMTED2010 courtesy of the U.S. Geological Survey; ETOPO1 by U.S. National Oceanic and Atmospheric Administration; EU-DEM, produced using Copernicus data and information funded by the European Union.

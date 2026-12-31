@@ -29,7 +29,7 @@ export function SectionPicker({ summaries, completed, selectedIndex, onClose, on
       {/* The shadow carries the colour to the edges of a wide screen. */}
       <div className="bg-gold-pale px-4 pb-5 pt-4 shadow-[0_0_0_100vmax_var(--color-gold-pale)] [clip-path:inset(0_-100vmax)]">
         <div className="relative z-10 flex items-start justify-between gap-3">
-          <div>
+          <div className="-ml-1 rounded-xl bg-cream px-3 pb-2 pt-2.5">
             <h1 className="text-3xl font-extrabold leading-none text-wine">Your journey</h1>
             <p className="mt-1.5 text-[17px] font-bold leading-snug">
               {units.filter((u) => unitDone(u, completed)).length} of {units.length} places visited

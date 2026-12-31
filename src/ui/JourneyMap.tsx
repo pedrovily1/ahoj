@@ -41,7 +41,7 @@ export function JourneyMap({ regions, completed, chosen, onChoose }: {
     <div role="img" aria-label={`Map of Slovakia. You have been to ${visited} of ${units.length} places.`} className="relative cursor-pointer" onClick={onClick}>
       {/* The countries around, far beyond the map on every side: 2100 by 960 units, from -850,-170. The panel cuts them off. */}
       <img
-        src={`${import.meta.env.BASE_URL}neighbours.svg`}
+        src={`${import.meta.env.BASE_URL}neighbours.webp`}
         alt=""
         className="pointer-events-none absolute max-w-none"
         style={{ width: `${(2100 / 382) * 100}%`, left: `${(-850 / 382) * 100}%`, top: `${((SKY - 170) / HEIGHT) * 100}%` }}

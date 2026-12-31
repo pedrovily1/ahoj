@@ -44,7 +44,8 @@ def web = tasks.register('web', Sync) {
   // The licenses of what the app contains travel with it, as in release.yml.
   doLast {
     def used = ['react', 'react-dom', 'scheduler', '@fontsource-variable/host-grotesk', '@fontsource/anton', '@fontsource/dm-mono']
-    new File("$buildDir/web/www/THIRD-PARTY-LICENSES.txt").text = used.collect { "==> $it <==\n" + file("../node_modules/$it/LICENSE").text }.join('\n')
+    new File("$buildDir/web/www/THIRD-PARTY-LICENSES.txt").text = used.collect { "==> $it <==\n" + file("../node_modules/$it/LICENSE").text }.join('\n') +
+      '\n==> The journey map <==\nHeights: Terrain Tiles on AWS (SRTM and GMTED2010 courtesy of the U.S. Geological Survey, ETOPO1 by NOAA, EU-DEM produced using Copernicus data and information funded by the European Union). Borders and rivers: Natural Earth.\n'
   }
   doFirst { if (!file('../dist/index.html').exists()) throw new GradleException('Run "npm run build" first.') }
 }
