@@ -2,12 +2,14 @@ import { useEffect, useState, type MouseEvent } from 'react'
 import { unitDone } from '../course'
 import { fog, lessonsSeen, lumps, rememberLessonsSeen, type Cloud } from './fog'
 import type { SectionSummary } from './path'
-import { BORDER, legs, regionSpots } from './slovakia'
+import { BORDER, legs, SPOTS } from './slovakia'
 import { Stork } from './Stork'
 
 /** The view is 382 by 206 units, with this much sky above the border for the stork. */
 const SKY = 36
 const HEIGHT = 206 + SKY
+
+const way = legs(SPOTS)
 
 /** Slovakia with the way from region to region. A tap chooses the region nearest to it; the list below does the same for keyboards and screen readers. */
 export function JourneyMap({ regions, completed, chosen, onChoose }: {
@@ -17,20 +19,18 @@ export function JourneyMap({ regions, completed, chosen, onChoose }: {
   onChoose(index: number): void
 }) {
   const sections = regions.map((r) => r.section)
-  const spots = regionSpots(sections)
-  const way = legs(spots)
   const [seen] = useState(lessonsSeen)
   useEffect(() => rememberLessonsSeen(completed.length), [completed.length])
   const { lying, lifting } = fog(sections, completed, seen)
   const here = regions.findIndex((r) => r.isCurrent)
-  const [x, y] = spots[Math.max(0, here)]
+  const [x, y] = SPOTS[Math.max(0, here)]
   const units = regions.flatMap((r) => r.section.units)
   const visited = units.filter((u) => unitDone(u, completed)).length
 
   function onClick(e: MouseEvent<HTMLDivElement>) {
     const box = e.currentTarget.getBoundingClientRect()
     const at = [((e.clientX - box.left) / box.width) * 382, ((e.clientY - box.top) / box.height) * HEIGHT - SKY]
-    const far = spots.map((s) => Math.hypot(s[0] - at[0], s[1] - at[1]))
+    const far = SPOTS.map((s) => Math.hypot(s[0] - at[0], s[1] - at[1]))
     onChoose(far.indexOf(Math.min(...far)))
   }
 
@@ -61,7 +61,7 @@ export function JourneyMap({ regions, completed, chosen, onChoose }: {
         </g>
         {/* The chosen one is larger, and last, so that nothing covers it. */}
         {regions.toSorted((a, b) => Number(a.index === chosen) - Number(b.index === chosen)).map((r) => (
-          <g key={r.section.id} transform={`translate(${spots[r.index]})`}>
+          <g key={r.section.id} transform={`translate(${SPOTS[r.index]})`}>
             <Knot region={r} chosen={r.index === chosen} />
           </g>
         ))}

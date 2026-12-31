@@ -1,6 +1,3 @@
-import { landmarks } from '../content/landmarks'
-import type { Section } from '../types'
-
 /** Where a place lies on the map, which is 382 by 194 units. At this latitude a degree east is 0.66 of a degree north. */
 export const project = ([lat, lon]: readonly [number, number]) => [(lon - 16.8) * 66, (49.65 - lat) * 100] as const
 
@@ -9,15 +6,22 @@ export const BORDER = 'M378.8 57.8L377.6 65.7L372.8 67.9L370.4 76.2L367.5 79.4L3
 
 export type Spot = readonly [x: number, y: number]
 
-/** Bends in the way to a region (by its index), which keep the line clear of the other signs and of itself. */
+/** Where the signs of the regions stand: each among its own places, with room for the way between them. */
+export const SPOTS: readonly Spot[] = [
+  [19, 150], [72, 104], [143, 84], [128, 43], [175, 54], [218, 56],
+  [158, 113], [338, 98], [304, 63], [266, 71], [228, 108], [48, 128],
+]
+
+/** Bends in the way to a region (by its index), which keep the lines clear of the other signs and of each other. */
 const BENDS: Record<number, Spot[]> = {
   1: [[36, 110]],
-  7: [[218, 122], [262, 97]],
-  11: [[160, 138], [104, 145]],
+  6: [[182, 82]],
+  7: [[200, 100], [234, 72], [262, 42], [310, 36], [344, 54]],
+  11: [[164, 142], [104, 146]],
 }
 
 /** The way from the first region to the last, as one leg to each region: a soft line in Bézier curves. */
-export function legs(spots: Spot[]): string[] {
+export function legs(spots: readonly Spot[]): string[] {
   const all = spots.flatMap((spot, i) => [...(BENDS[i] ?? []), spot])
   let at = 0
   return spots.map((spot, i) => {
@@ -28,21 +32,4 @@ export function legs(spots: Spot[]): string[] {
     }
     return i ? d : ''
   })
-}
-
-const mean = (values: number[]) => values.reduce((a, b) => a + b, 0) / values.length
-
-/** Where the regions stand on the map: each in the middle of its places, but never so close that their signs touch. */
-export function regionSpots(sections: Section[]): Spot[] {
-  const spots: Spot[] = []
-  for (const { units } of sections) {
-    const places = units.flatMap((u) => { const { at } = landmarks[u.id]; return at ? [project(at)] : [] })
-    let spot: Spot = [mean(places.map((p) => p[0])), mean(places.map((p) => p[1]))]
-    for (const [x, y] of spots) {
-      const away = Math.hypot(spot[0] - x, spot[1] - y)
-      if (away < 33) spot = [x + ((spot[0] - x) * 33) / away, y + ((spot[1] - y) * 33) / away]
-    }
-    spots.push(spot)
-  }
-  return spots
 }
