@@ -23,4 +23,4 @@ jobs:
       - run: npm test
       - run: npm run build
       - name: Drawings match their source
-        run: npm run art && git diff --exit-code public/landmarks
+        run: npm run art && git diff --exit-code public/landmarks android/src/main/res

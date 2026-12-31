@@ -2,7 +2,7 @@
   "name": "ahoj",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,7 +11,7 @@
     "preview": "vite preview",
     "test": "vitest run --passWithNoTests",
     "start": "vite build && vite preview --host --open",
-    "art": "node art/build.mjs"
+    "art": "node art/build.mjs && node art/moods.mjs"
   },
   "dependencies": {
     "@fontsource-variable/baloo-2": "^5.3.1",
