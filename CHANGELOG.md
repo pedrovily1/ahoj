@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.1 (2026-12-31)
+
+- The Android widget now shows the stork in the preview before you add it, instead of an empty white box
+
 ## 0.8.0 (2026-12-31)
 
 The stork now keeps you company outside the app. All of this is in the Android app; the website stays the same.
