@@ -32,6 +32,8 @@ export interface Stretch {
   end: number
   stops: Stop[]
   crossing?: Crossing
+  /** The middle of the gate into the unit. */
+  gate: number
 }
 
 export interface Way {
@@ -40,11 +42,14 @@ export interface Way {
   stops: Stop[]
 }
 
-const LEAD = 450
+const LEAD = 570
 const TAIL = 230
 /** Room for a tree between a river or mountain and the stork at the next flag. */
 const SHORE = 125
 const GAP = 180
+/** Room for the gate between two units, and how far before the first flag it stands. */
+const GATE = 190
+const GATE_REACH = 255
 const FLAG_REACH = 105
 const CHEST_REACH = 95
 /** The view centres a little ahead of the stork, so both it and its flag show. */
@@ -63,6 +68,8 @@ export function layOut(section: Section): Way {
   let x = LEAD
   const stretches = section.units.map((unit, index): Stretch => {
     const start = index === 0 ? 0 : x - GAP / 2
+    if (index > 0) x += GATE
+    const gate = x - GATE_REACH
     let lesson = 0
     let crossing: Crossing | undefined
     const stops = unit.nodes.flatMap((node) => slotIds(node).map((slot): Stop => {
@@ -82,7 +89,7 @@ export function layOut(section: Section): Way {
       return stop
     }))
     x += TAIL
-    return { unit, index, start, end: x - GAP / 2, stops, crossing }
+    return { unit, index, start, end: x - GAP / 2, stops, crossing, gate }
   })
   return { width: x + 60, stretches, stops: stretches.flatMap((s) => s.stops) }
 }
@@ -95,6 +102,10 @@ export function stopAt(stops: Stop[], middle: number): number {
   })
   return best
 }
+
+/** The unit whose first flag is nearest to a place on the way. */
+export const knotAt = (way: Way, x: number) =>
+  way.stretches.reduce((best, { stops, index }) => (Math.abs(stops[0].x - x) < Math.abs(way.stretches[best].stops[0].x - x) ? index : best), 0)
 
 interface Leg { kind: 'walk' | 'hop' | 'glide' | 'land'; from: { x: number; y: number }; to: { x: number; y: number }; time: number }
 export interface Pose { kind: 'stand' | Leg['kind']; x: number; y: number; done: number; x0: number }

@@ -1,4 +1,4 @@
-import { memo, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type KeyboardEvent } from 'react'
+import { memo, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type KeyboardEvent, type TouchEvent } from 'react'
 import { landmarks } from '../content/landmarks'
 import { mixedHints } from '../engine/vocab'
 import { drawMood } from '../reminders/moods'
@@ -11,6 +11,7 @@ import { LockIcon } from './Icons'
 import { AHEAD, greeting, lasts, layOut, poseAt, route, stopAt, type Pose, type Stop, type Way } from './journey'
 import { dusk, FRONT, LANDS, noon } from './journey-lands'
 import { mouseDrag, parallax, restAt, whenStill } from './journey-motion'
+import { Cloth, Gate, NearPillar, Thread } from './journey-path'
 import { Flag, FolkChest, Path, Post, StitchIcon, Sun, Town } from './JourneyArt'
 import { Life, Villagers } from './JourneyLife'
 import { Front } from './JourneyWorld'
@@ -93,7 +94,7 @@ interface SceneProps {
   onStork(): void
   storkBehind: boolean
   /** The place and its links. The button back to the stork goes among them. */
-  header(toStork: ReactNode): ReactNode
+  header(toStork: ReactNode, thread: ReactNode): ReactNode
 }
 
 function Scene({ way, section, next, done, start, focus, onFocus, before, after, onRegion, onStork, storkBehind, header }: SceneProps) {
@@ -123,6 +124,11 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
   const [size, setSize] = useState<{ width: number; scale: number }>()
   const [near, setNear] = useState({ from: 0, to: 0 })
   const [turned, setTurned] = useState<string>()
+  /** The unit the stork is walking to: its gate opens when the stork comes through. */
+  const [arriving, setArriving] = useState<{ unit: number; there: boolean }>()
+  const frameMark = useRef<HTMLDivElement>(null)
+  /** Where a swipe began at an end of the region. A swipe on from there leads into the next one. */
+  const edge = useRef<{ x: number; step: 1 | -1 }>(undefined)
   const opening = useFlights().chest !== null
 
   const nextAt = way.stops.findIndex((s) => s.slot === next)
@@ -161,6 +167,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
     const aside = middle.current - AHEAD - way.stops[Math.max(0, here)].stand
     bird.current!.toggleAttribute('data-back', aside < -40 && arrived())
     if (Math.abs(aside) > half / scale + 80) missed.current = true
+    frameMark.current!.style.transform = `translateX(${clamp(middle.current / way.width, 0, 1) * 100}%)`
     const reach = half / scale / DEPTH.town + 300
     const from = way.stretches.findIndex((s) => s.end > middle.current - reach)
     const to = way.stretches.findLastIndex((s) => s.start < middle.current + reach)
@@ -235,6 +242,8 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
     let last = 0
     let frame = 0
     let follow = true
+    const gate = way.stops[at]?.unitIndex === goal.unitIndex ? undefined : way.stretches[goal.unitIndex].gate
+    let through = gate === undefined
     const el = scroller.current!
     const leave = () => { follow = steering.current = false; walk.current = undefined }
     walk.current = { hurry: () => { pace = 3 }, leave }
@@ -247,6 +256,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
       if (!last) {
         last = now
         setTurned(way.stops[at]?.slot)
+        setArriving(gate === undefined ? undefined : { unit: goal.unitIndex, there: false })
         onFocus(here)
       }
       // It gets going and slows down again. A page that was hidden goes on where it was.
@@ -257,6 +267,10 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
       // After the very last lesson there is nowhere left to walk: only the flag turns.
       const p = time <= 0 || !legs.length ? { kind: 'stand' as const, x: from, y: 0, done: 1, x0: from } : poseAt(legs, time)
       place(p, leg?.from.y, leg?.to.y)
+      if (!through && p.x > gate!) {
+        through = true
+        setArriving({ unit: goal.unitIndex, there: true })
+      }
       if (follow) {
         view += (p.x + AHEAD - view) * (1 - Math.exp((last - now) / 110))
         look(view)
@@ -281,6 +295,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
     return () => {
       cancelAnimationFrame(frame)
       if (follow) leave()
+      setArriving(undefined)
       el.removeEventListener('pointercancel', leave)
       el.removeEventListener('wheel', leave)
     }
@@ -332,6 +347,13 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
     steering.current = false
   }
 
+  /** Takes the view, from a walk too, to pull it along. */
+  function take() {
+    walk.current?.leave()
+    free()
+    holdSnap(true)
+  }
+
   const still = useEffectEvent(() => {
     const el = scroller.current!
     layGlass()
@@ -341,7 +363,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
     if (el.style.scrollSnapType) glideTo(el.scrollLeft)
     if (missed.current && here >= 0 && stopAt(way.stops, middle.current) === here && arrived() && !calm()) greet()
   })
-  const grab = useEffectEvent(() => { walk.current?.leave(); free(); holdSnap(true) })
+  const grab = useEffectEvent(take)
   const release = useEffectEvent(glideTo)
   useLayoutEffect(() => {
     const el = scroller.current!
@@ -354,10 +376,22 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
     onFocus(index)
     const el = scroller.current!
     const left = leftOf(way.stops[index])
-    if (Math.abs(el.scrollLeft - left) < 2) return
+    if (Math.abs(el.scrollLeft - left) < 2) return holdSnap(false)
     steering.current = true // until the view is there
     aim.current = index
-    el.scrollTo({ left, behavior: calm() ? 'auto' : 'smooth' })
+    // A long way is one jump: Chrome sometimes drops a smooth scroll across a region.
+    const far = Math.abs(el.scrollLeft - left) > 3 * el.clientWidth
+    el.scrollTo({ left, behavior: far || calm() ? 'auto' : 'smooth' })
+  }
+
+  function onTouchStart(e: TouchEvent) {
+    const { scrollLeft, scrollWidth, clientWidth } = scroller.current!
+    const step = scrollLeft < 2 ? -1 : scrollLeft > scrollWidth - clientWidth - 2 ? 1 : 0
+    edge.current = step && (step > 0 ? after : before) ? { x: e.touches[0].clientX, step } : undefined
+  }
+  function onTouchEnd(e: TouchEvent) {
+    const from = edge.current
+    if (from && (from.x - e.changedTouches[0].clientX) * from.step > 70) onRegion(from.step)
   }
 
   /** The path is one stop for Tab, or it would take a whole region of flags to reach the button below. Arrows walk along it, up to the signposts. */
@@ -384,7 +418,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
 
   return (
     <div ref={box} className="relative min-h-0 min-w-0 flex-1 overflow-hidden">
-      <div ref={sun} className="[@media(max-height:660px)]:hidden absolute left-0 will-change-transform top-[max(7.5rem,24%)] -ml-9" aria-hidden="true"><Sun className="sun h-18 w-18" /></div>
+      <div ref={sun} className="[@media(max-height:660px)]:hidden absolute left-0 will-change-transform top-[max(10.5rem,24%)] -ml-9" aria-hidden="true"><Sun className="sun h-18 w-18" /></div>
       <div ref={layers} className="absolute inset-0" aria-hidden="true">
         {horizon(DEPTH.far, scenery.far)}
         {/* The evening glow, over the sky and the mountains but behind the hills. */}
@@ -393,7 +427,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
         <div data-depth={DEPTH.town} className={layer}>{shown.map((s) => <Behind key={s.unit.id} stretch={s} look={scenery} />)}{shown.map((s) => <Villagers key={s.unit.id} stretch={s} land={land} />)}</div>
       </div>
 
-      <div ref={scroller} data-margin={margin} onScroll={onScroll} onPointerDown={free} onWheel={free} onClickCapture={() => walk.current?.hurry()} className="journey-scroll absolute inset-0 overflow-x-auto overflow-y-hidden">
+      <div ref={scroller} data-margin={margin} onScroll={onScroll} onPointerDown={free} onWheel={free} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onClickCapture={() => walk.current?.hurry()} className="journey-scroll absolute inset-0 overflow-x-auto overflow-y-hidden">
         <div className="relative h-full" style={{ width: (way.width + 2 * margin) * scale }}>
           {/* Where a swipe likes to end. */}
           {way.stops.map((s) => <i key={s.slot} className="journey-rest" style={{ left: (s.stand + AHEAD + margin) * scale }} />)}
@@ -407,6 +441,18 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
             />
             <Life shown={shown} land={land} focus={way.stops[focus]} unitId={section.units[way.stops[focus].unitIndex].id} middle={middle} scale={scale} viewWidth={size?.width ?? 0} margin={margin} glass={glass} />
             {shown.map((s) => <Along key={s.unit.id} stretch={s} look={scenery} />)}
+            {shown.map(({ unit, index, gate, stops }) => (
+              <Gate
+                key={unit.id}
+                x={gate}
+                open={(done.has(stops[0].slot) || stops[0].slot === next) && (arriving?.unit !== index || arriving.there)}
+                turn={arriving?.unit === index && arriving.there}
+                over={`Unit ${index + 1}`}
+                title={unit.title}
+                place={landmarks[unit.id].place.split(',')[0]}
+              />
+            ))}
+            {!after && <Gate x={way.width - 115} open={next === undefined} over="The end" title="Home again" place="Slovakia, all the way round" />}
             {before && (
               <div className={sign} style={{ left: 110 }}>
                 <Post />
@@ -455,6 +501,8 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
                 <div className="journey-stork absolute" style={{ left: -59, bottom: -6 }}><Traveller /></div>
               </div>
             </div>
+            {shown.map((s) => <NearPillar key={s.unit.id} x={s.gate} />)}
+            {!after && <NearPillar x={way.width - 115} />}
           </div>
         </div>
       </div>
@@ -471,6 +519,18 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
         >
           {(here < 0 ? storkBehind : focus > here) ? '← To the stork' : 'To the stork →'}
         </button>
+      ), (
+        <Thread
+          way={way}
+          unitIndex={way.stops[focus].unitIndex}
+          doneTo={next === undefined ? way.width : here >= 0 ? way.stops[here].stand : stitchedAll ? way.width : 0}
+          nextAt={next !== undefined && here >= 0 ? way.stops[here].x : undefined}
+          names={section.units.map((u) => u.title)}
+          frame={frameMark}
+          onPull={(x) => { take(); look(x); onScroll() }}
+          onLetGo={() => goTo(stopAt(way.stops, middle.current))}
+          onUnit={(i) => goTo(way.stops[here]?.unitIndex === i ? here : way.stops.indexOf(way.stretches[i].stops[0]))}
+        />
       ))}
     </div>
   )
@@ -517,6 +577,11 @@ export function Home(props: {
   const [focus, setFocus] = useState(start)
   const [mapOpen, setMapOpen] = useState(false)
   const [guidebook, setGuidebook] = useState<Unit | null>(null)
+
+  /** The cloth between two regions. Coming from the last lesson of the region before, it already covers the screen. */
+  const [cloth, setCloth] = useState<{ to: number; step: 1 | -1; only: boolean } | undefined>(() =>
+    lastSeen && next === way.stops[0].slot && sectionIndex > 0 && layOut(sections[sectionIndex - 1]).stops.at(-1)!.slot === lastSeen && !calm()
+      ? { to: sectionIndex, step: 1, only: true } : undefined)
 
   // The panel moves on with the stork when a chest has been opened.
   const [shownNext, setShownNext] = useState(next)
@@ -568,11 +633,11 @@ export function Home(props: {
         onFocus={setFocus}
         before={sections[sectionIndex - 1]}
         after={sections[sectionIndex + 1]}
-        onRegion={(step) => visit(sectionIndex + step, step < 0)}
+        onRegion={(step) => (calm() ? visit(sectionIndex + step, step < 0) : setCloth({ to: sectionIndex + step, step, only: false }))}
         onStork={() => visit(home)}
         storkBehind={home < sectionIndex}
-        header={(toStork) => (
-          <header className="pointer-events-none absolute inset-x-0 top-0 mx-auto max-w-lg px-5 pt-4 [&_button]:pointer-events-auto">
+        header={(toStork, thread) => (
+          <header className="pointer-events-none absolute inset-x-0 top-0 mx-auto max-w-lg px-5 pt-4 short:pt-2 rail:pt-4 [&_button]:pointer-events-auto">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <h1 className="folk-type text-balance text-[27px] leading-[1.1]">{landmarks[unit.id].place.split(',')[0]}</h1>
@@ -587,6 +652,7 @@ export function Home(props: {
               )}
               {toStork}
             </div>
+            {thread}
           </header>
         )}
       />
@@ -623,6 +689,17 @@ export function Home(props: {
           </button>
         )}
       </section>
+
+      {cloth && (
+        <Cloth
+          title={sections[cloth.to].title}
+          places={sections[cloth.to].units.length}
+          step={cloth.step}
+          only={cloth.only}
+          onCovered={() => visit(cloth.to, cloth.step < 0)}
+          onDone={() => setCloth(undefined)}
+        />
+      )}
 
       {guidebook && (
         <GuidebookDialog

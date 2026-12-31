@@ -43,12 +43,14 @@ export function Flag({ pattern, state, turn }: { pattern: Pattern; state: FlagSt
   return (
     <svg viewBox="-42 -136 84 136" className="block h-full w-full" overflow="visible" aria-hidden="true">
       <path d="M0 0V-132" stroke={INK} strokeWidth="5" />
+      {/* Tassels: the last flag of a unit can be told from afar. */}
+      {pattern === 'cup' && <path d="M-43-128V-84M43-128V-84" stroke={state === 'locked' ? '#d8c78e' : state === 'current' ? CHERRY : HONEY} strokeWidth="7" strokeDasharray="7 2.500 40" />}
       <g className={turn ? 'flag-turn' : undefined}>
         <path d="M-34-128H34V-46L22.700-56 11.300-46 0-56-11.300-46-22.700-56-34-46Z" fill={cloth} />
         <path d="M-34-122H34" stroke={edge} strokeWidth="1.600" />
         <Stitch pattern={pattern} size={3.6} y={-91} color={stitch} />
       </g>
-      <path d="M-37-130.500H37" stroke={INK} strokeWidth="5" strokeLinecap="round" />
+      <path d={pattern === 'cup' ? 'M-46-130.500H46' : 'M-37-130.500H37'} stroke={INK} strokeWidth="5" strokeLinecap="round" />
     </svg>
   )
 }

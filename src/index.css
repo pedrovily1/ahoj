@@ -191,6 +191,12 @@
 [data-back] > .journey-stork { transform: scaleX(-1); }
 /* A finished flag turns round once. */
 .flag-turn { transform-origin: 0 0; animation: flag-turn 0.45s ease-out; }
+.gate-turn { transform-origin: 50% 0; animation: flag-turn 0.5s ease-out; }
+/* The cloth between two regions comes in, stays long enough to read, and goes on out. */
+.cloth-sweep { animation: cloth-in 0.3s ease-out, cloth-out 0.38s 0.85s ease-in forwards; }
+.cloth-leaves { animation: cloth-out 0.38s 0.75s ease-in forwards; }
+@keyframes cloth-in { from { transform: translateX(var(--from)); } }
+@keyframes cloth-out { to { transform: translateX(var(--to)); } }
 .sun { animation: sun-turn 90s linear infinite; }
 .sun-busy { animation: sun-turn 5s linear infinite; }
 /* A train rolls by once; its smoke and wheels go with it. */
