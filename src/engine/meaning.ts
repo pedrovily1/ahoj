@@ -18,7 +18,7 @@ export function lookups(vocab: Vocab, answers: string[] = []): { sk: Lookup; en:
       const key = normalize(text)
       for (const [sk, en] of vocab.meanings) if (normalize(en) === key) return sk
       const words = text.split(/\s+/).filter(Boolean)
-      if (words.length === 1) return slovakFor(text, answers)
+      if (words.length === 1) return slovakFor(text, answers) ?? hints(text, vocab)[0]?.en
       return words.flatMap((word) => { const sk = slovakFor(word, answers); return sk && !sk.startsWith('(') ? `${normalize(word)} = ${sk}` : [] }).join(' · ') || undefined
     },
   }

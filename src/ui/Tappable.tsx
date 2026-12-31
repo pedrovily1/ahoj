@@ -14,7 +14,7 @@ const spoken = (sk: string) => sk.replace(/\(.*\)/, '').trim()
 export function Tappable({ parts, gap, below }: { parts: Hint[]; gap?: ReactNode; below?: boolean }) {
   const [open, setOpen] = useState<number | null>(null)
   const shown = open === null ? undefined : parts[open]
-  const pair = shown && <><span lang={shown.en ? 'sk' : 'en'}>{shown.text.replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, '')}</span> = <span lang={shown.en ? 'en' : 'sk'}>{shown.en ?? shown.sk}</span></>
+  const pair = shown && <><span lang={shown.en ? 'sk' : 'en'}>{shown.of ?? shown.text.replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, '')}</span> = <span lang={shown.en ? 'en' : 'sk'}>{shown.en ?? shown.sk}</span></>
   const foot = below && document.getElementById('meaning')
   return (
     <>
@@ -27,7 +27,7 @@ export function Tappable({ parts, gap, below }: { parts: Hint[]; gap?: ReactNode
               type="button"
               lang={part.en ? 'sk' : 'en'}
               onClick={() => { speak(part.en ? part.text : spoken(part.sk!)); setOpen(i) }}
-              className={`border-b-2 text-left ${open === i ? 'border-solid border-current' : 'border-dotted border-[color-mix(in_srgb,currentColor_45%,transparent)]'}`}
+              className={`border-b-2 text-left ${open === i || (shown?.group !== undefined && shown.group === part.group) ? 'border-solid border-current' : 'border-dotted border-[color-mix(in_srgb,currentColor_45%,transparent)]'}`}
             >
               <Text className={part.mark ? marked : undefined}>{part.text}</Text>
             </button>

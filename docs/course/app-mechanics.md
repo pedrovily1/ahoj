@@ -78,6 +78,8 @@ The app is local-first (no server yet), so everything below runs on the device f
 - Up to 3 mistakes come back in a "Once more" round after the planned questions: different kinds first, writing before the
   rest, speaking last, and at most two tiring ones. The words of the others come back in the Review tab. So a lesson never has more than 11 screens. Words, perfect lessons and their bonus go by the first try.
   XP and accuracy count the answers of both rounds.
+- A tapped word of a sentence shows the words of the first answer that stand for it, so they are among the tiles (`src/engine/align.ts`).
+  Where words don't match one by one, the whole phrase is shown.
 - Every word can be tapped, in both languages, before the answer is checked too: the Slovak is spoken and the word in the other language
   is shown (`src/engine/english.ts`, `src/content/english.ts`). An answer card or word tile shows it in a fixed line. In a match game that takes
   a second tap on the word, because it gives the partner away.

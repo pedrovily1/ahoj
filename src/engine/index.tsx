@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { Exercise, Lesson, LessonResult, Progress, Verdict } from '../types'
 import { compare, grade, type Mark } from './check'
+import { sentenceHints } from './align'
 import { englishHints } from './english'
 import { Choice, FillGap, Listen, Match, Prompt, Speak, Written } from './exercises'
 import { fill, gapOf } from './gap'
@@ -116,7 +117,8 @@ function Step({ exercise, lesson, dev, keyboard, toggle, cannot, advance }: {
   const slovakAnswer = inSlovak || exercise.kind === 'speak'
   /** The right answer. What the learner had otherwise stands out, unless that is most of it. */
   function answerParts({ answer, diff }: { answer: string; diff?: { answer: Mark[] } }) {
-    const parts = slovakAnswer ? hints(answer, lesson.vocab) : englishHints(answer, 'prompt' in exercise && exercise.kind === 'translate' ? [exercise.prompt] : [])
+    const parts = exercise.kind === 'translate' ? sentenceHints(answer, slovakAnswer ? 'sk' : 'en', exercise.prompt)
+      : slovakAnswer ? hints(answer, lesson.vocab) : englishHints(answer)
     return diff && diff.answer.filter((mark) => mark === 'ok').length * 2 >= diff.answer.length ? markParts(parts, (word) => (diff.answer[word] ?? 'ok') !== 'ok') : parts
   }
 

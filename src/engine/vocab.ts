@@ -39,8 +39,8 @@ export function isSlovak(texts: string[], { sk, en }: Vocab): boolean {
   return score > 0
 }
 
-/** A piece of text on screen. With `en` it is a Slovak word that can be tapped, with `sk` an English one; `plain` text brings its own spaces; `mark` points out what the learner had wrong. */
-export interface Hint { text: string; en?: string; sk?: string; plain?: boolean; mark?: boolean }
+/** A piece of text on screen. With `en` it is a Slovak word that can be tapped, with `sk` an English one, `of` which phrase and `group` it belongs to; `plain` text brings its own spaces; `mark` points out what the learner had wrong. */
+export interface Hint { text: string; en?: string; sk?: string; of?: string; group?: number; plain?: boolean; mark?: boolean }
 
 /** Marks the parts that hold a word whose place in the sentence is in `at`. */
 export function markParts(parts: Hint[], at: (word: number) => boolean): Hint[] {
@@ -86,7 +86,7 @@ export function hints(sentence: string, vocab?: Vocab): Hint[] {
 }
 
 /** English text with Slovak in it, such as 'Complete: "Kde je ___?" (Where is the shop?)'. A tap turns each word into the other language. */
-export function mixedHints(text: string, vocab?: Vocab): Hint[] {
+export function mixedHints(text: string, vocab?: Vocab, answers?: string[]): Hint[] {
   const known = (word: string) => vocab?.meanings.get(bare(word)) ?? meaningOf(bare(word))
   // Quotes, brackets, slashes, colons and sentence ends keep the two languages apart.
   return text.split(/(["“”„()/]|:\s|(?<=[.?!])\s)/).flatMap((piece): Hint[] => {
@@ -97,7 +97,7 @@ export function mixedHints(text: string, vocab?: Vocab): Hint[] {
     return piece.split(/(\s+)/).map((word) => {
       const en = hasLetters(word) && !BOTH.has(bare(word)) ? known(word) : undefined
       // Eva and Bratislava are the same in English, so there is nothing to look up.
-      return en && bare(en.split(' ')[0]) !== bare(word) ? { text: word, en } : { text: word, plain: true, sk: slovakFor(word) }
+      return en && bare(en.split(' ')[0]) !== bare(word) ? { text: word, en } : { text: word, plain: true, sk: slovakFor(word, answers) }
     })
   })
 }

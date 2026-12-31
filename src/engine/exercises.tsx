@@ -8,6 +8,7 @@ import { StitchIcon } from '../ui/JourneyArt'
 import { Banner, Scene, SunButton, thread } from '../ui/LessonArt'
 import { Tappable } from '../ui/Tappable'
 import { normalize, type Mark } from './check'
+import { sentenceHints } from './align'
 import { englishHints } from './english'
 import { useFlight } from './flight'
 import { fill, type Gap } from './gap'
@@ -16,7 +17,7 @@ import { shuffle } from './shuffle'
 import { play } from './sounds'
 import { hush, recognise, saidIt, speak } from './speech'
 import { buildTiles, moveTile, nudge, placeAt } from './tiles'
-import { hints, isSlovak, mixedHints } from './vocab'
+import { isSlovak, mixedHints } from './vocab'
 
 type Kind<K extends Exercise['kind']> = Extract<Exercise, { kind: K }>
 type Lookups = ReturnType<typeof lookups>
@@ -42,7 +43,7 @@ const quiet = 'min-h-11 self-center rounded-xl px-3 py-1 text-lg font-bold text-
 const isLong = (text: string) => text.length > 42
 
 /** A Slovak sentence that plays when it appears. */
-function SlovakPrompt({ sk, vocab }: { sk: string; vocab: Vocab }) {
+function SlovakPrompt({ sk, en }: { sk: string; en: string }) {
   useEffect(() => {
     speak(sk)
     return hush
@@ -52,7 +53,7 @@ function SlovakPrompt({ sk, vocab }: { sk: string; vocab: Vocab }) {
       <button type="button" aria-label="Listen" onClick={() => speak(sk)} className="relative mr-2 align-middle text-wine after:absolute after:-inset-2">
         <SpeakerIcon className="h-7 w-7" />
       </button>
-      <span lang="sk"><Tappable below parts={hints(sk, vocab)} /></span>
+      <span lang="sk"><Tappable below parts={sentenceHints(sk, 'sk', en)} /></span>
     </div>
   )
 }
@@ -69,13 +70,13 @@ export function Prompt({ exercise, vocab }: { exercise: Kind<'choice' | 'transla
   return <div className={left}>
     <Ask>{says[exercise.kind]}</Ask>
     <Scene small={long}><Banner><div id="question">
-      {exercise.kind === 'choice' && <p className={text}><Tappable below parts={mixedHints(exercise.prompt, vocab)} /></p>}
+      {exercise.kind === 'choice' && <p className={text}><Tappable below parts={mixedHints(exercise.prompt, vocab, exercise.choices)} /></p>}
       {exercise.kind === 'translate' && (exercise.from === 'sk'
-        ? <SlovakPrompt sk={exercise.prompt} vocab={vocab} />
-        : <p className={text} lang="en"><Tappable below parts={englishHints(exercise.prompt, exercise.answers)} /></p>)}
+        ? <SlovakPrompt sk={exercise.prompt} en={exercise.answers[0]} />
+        : <p className={text} lang="en"><Tappable below parts={sentenceHints(exercise.prompt, 'en', exercise.answers[0])} /></p>)}
       {exercise.kind === 'speak' && <>
-        <SlovakPrompt sk={exercise.sk} vocab={vocab} />
-        <p className="mt-1 text-base font-semibold leading-snug" lang="en"><Tappable below parts={englishHints(exercise.en, [exercise.sk])} /></p>
+        <SlovakPrompt sk={exercise.sk} en={exercise.en} />
+        <p className="mt-1 text-base font-semibold leading-snug" lang="en"><Tappable below parts={sentenceHints(exercise.en, 'en', exercise.sk)} /></p>
       </>}
     </div></Banner></Scene>
   </div>

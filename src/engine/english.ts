@@ -4,18 +4,18 @@ import { always, inSlovak } from '../content/english'
 import { normalize } from './check'
 import type { Hint } from './vocab'
 
-const clean = (word: string) => normalize(word).replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, '')
+export const clean = (word: string) => normalize(word).replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, '')
 
 const WHO = /^(i|you|he|she|it|we|they)( |$)/
 /** The words a meaning stands for. "To go (on foot), walk": go, walk. "He, she wants": wants. */
-function senses(meaning: string) {
+export function senses(meaning: string) {
   const parts = meaning.replace(/\([^)]*\)/g, '').split(/[,;/]/).map((part) => clean(part.trim().replace(/^(to|an?|the) /i, '')))
   const verb = parts.some((part) => WHO.test(part) && part.includes(' '))
   return verb ? parts.map((part) => part.replace(WHO, '')).filter(Boolean) : parts
 }
 
 /** "Reading", "read" and "reads" are one word to look up. */
-function* bases(word: string) {
+export function* bases(word: string) {
   yield word
   for (const [end, instead] of [['ies', ['y']], ['ied', ['y']], ['es', ['', 'e']], ['s', ['']], ['ing', ['', 'e']], ['ed', ['', 'e']], ['ly', ['']]] as const) {
     if (!word.endsWith(end) || word.length < end.length + (end.length > 1 ? 3 : 2)) continue
@@ -28,11 +28,14 @@ function* bases(word: string) {
 /** The form a dictionary would list: malý rather than malého, ísť rather than choďte. */
 const plainness = (sk: string) => (/(ý|ť)$/.test(sk) ? 0 : 10) + sk.length
 
-let reverse: Map<string, string> | undefined
+let reverse = new Map<string, string>()
+let from: Record<string, string> | undefined // the dictionary it was made of: empty until the first unit has been loaded
 function bySense() {
-  if (reverse) return reverse
+  const words = dictionary()
+  if (from === words) return reverse
+  from = words
   reverse = new Map()
-  for (const [sk, en] of Object.entries(dictionary())) {
+  for (const [sk, en] of Object.entries(words)) {
     for (const sense of senses(en)) {
       const known = reverse.get(sense)
       if (sense && (!known || plainness(sk) < plainness(known))) reverse.set(sense, sk)

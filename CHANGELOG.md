@@ -15,7 +15,7 @@ Ahoj's new look, inspired by Slovak embroidery.
 - Gems now show in the Shop, and the daily goal on Quests
 - Lessons have a new layout: a band of embroidery that fills as you go, questions on a cloth beside the stork, and a sun to tap for listening and speaking
 - Lessons are shorter: at most 8 questions, easy and hard ones taking turns. Up to 3 mistakes come back in a short "Once more" round, so a lesson never has more than 11 screens
-- Tap any word, Slovak or English, to see it in the other language, before you answer too. This works in questions, answer cards and word tiles, and in matching with a second tap
+- Tap any word, Slovak or English, to see it in the other language, before you answer too. In sentences you see the words from the answer: "Nice to meet you" is "Teší ma". This works in questions, answer cards and word tiles, and in matching with a second tap
 - Fill the gap: the missing word flies into the sentence
 - Word tiles fly to your answer and back, and can be dragged into another order. Matched pairs are sewn together, and the stork listens, thinks and nods along
 - After a mistake you see what was different: a missing word, another order or only the accents. A Hint button helps when you are stuck, without XP for that question

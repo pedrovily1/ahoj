@@ -1,7 +1,8 @@
 import { expect, it } from 'vitest'
-import { loadUnit, sections } from '../content'
+import { dictionary, loadUnit, sections } from '../content'
 import { unitPool } from '../course'
 import { englishHints, slovakFor } from './english'
+import { mixedHints } from './vocab'
 
 const units = await Promise.all(sections.flatMap((s) => s.units).map((u) => loadUnit(u.id)))
 
@@ -29,6 +30,8 @@ it('knows every English word in the sentences of the course', () => {
     if (e.kind === 'translate' && e.from === 'en') check(e.prompt, e.answers)
     if (e.kind === 'translate' && e.from === 'sk') for (const answer of e.answers) check(answer, [e.prompt])
     if (e.kind === 'speak') check(e.en, [e.sk])
+    // Endings, letters and Slovak words quoted in a question have no translation of their own.
+    if (e.kind === 'choice') for (const part of mixedHints(e.prompt, undefined, e.choices)) if (!part.en && !part.sk && /\p{L}{3}/u.test(part.text) && !dictionary()[part.text.toLowerCase().replace(/[^\p{L}]/gu, '')]) missing.add(part.text)
   }
   expect([...missing]).toEqual([])
 })
