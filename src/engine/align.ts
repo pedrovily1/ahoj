@@ -129,7 +129,7 @@ export function align(english: string, slovak: string): Pair[] {
   const lean = en.map((w, i) => {
     if (skip[i] || ofEn[i] || ARTICLE.test(word(w))) return
     const asked = PRONOUN.test(word(w)) && i > 0 && ofEn[i - 1] && ASKS.test(word(en[i - 1])) // "Are you", "Can you"
-    return beside(ofEn, i, !!asked || /^(be|been|there|up|out|off|back|away)$/.test(word(w)))
+    return beside(ofEn, i, !!asked || /[.,!?]$/.test(w) || /^(be|been|there|up|out|off|back|away)$/.test(word(w)))
   })
   small.forEach((pair, j) => pair && add(pair, 'sk', j))
   lean.forEach((pair, i) => pair && add(pair, 'en', i))

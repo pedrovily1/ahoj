@@ -21,6 +21,7 @@ it('leads each word to the words of the answer', () => {
 
 it('keeps a set phrase together', () => {
   expect(pairs('Nice to meet you.', 'en', 'Teší ma.')).toEqual(['Nice to meet you = Teší ma'])
+  expect(pairs('Nice to meet you, I am Eva.', 'en', 'Teší ma, som Eva.')).toEqual(['Nice to meet you = Teší ma', 'I am = som', 'Eva = Eva'])
   expect(pairs('How are you?', 'en', 'Ako sa máš?')).toEqual(['How are you = Ako sa máš'])
 })
 
