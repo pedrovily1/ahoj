@@ -9,6 +9,27 @@ export const BORDER = 'M378.8 57.8L377.6 65.7L372.8 67.9L370.4 76.2L367.5 79.4L3
 
 export type Spot = readonly [x: number, y: number]
 
+/** Bends in the way to a region (by its index), which keep the line clear of the other signs and of itself. */
+const BENDS: Record<number, Spot[]> = {
+  1: [[36, 110]],
+  7: [[218, 122], [262, 97]],
+  11: [[160, 138], [104, 145]],
+}
+
+/** The way from the first region to the last, as one leg to each region: a soft line in Bézier curves. */
+export function legs(spots: Spot[]): string[] {
+  const all = spots.flatMap((spot, i) => [...(BENDS[i] ?? []), spot])
+  let at = 0
+  return spots.map((spot, i) => {
+    let d = `M${all[at]}`
+    for (const end = all.indexOf(spot); at < end; at++) {
+      const [a, b, c, e] = [all[Math.max(0, at - 1)], all[at], all[at + 1], all[Math.min(all.length - 1, at + 2)]]
+      d += `C${b[0] + (c[0] - a[0]) / 6} ${b[1] + (c[1] - a[1]) / 6} ${c[0] - (e[0] - b[0]) / 6} ${c[1] - (e[1] - b[1]) / 6} ${c[0]} ${c[1]}`
+    }
+    return i ? d : ''
+  })
+}
+
 const mean = (values: number[]) => values.reduce((a, b) => a + b, 0) / values.length
 
 /** Where the regions stand on the map: each in the middle of its places, but never so close that their signs touch. */

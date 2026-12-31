@@ -27,7 +27,8 @@ Ahoj's new look, inspired by Slovak embroidery.
 - Setup fits small phones without scrolling. A streak milestone and its present share one screen
 - The chest stands on the embroidered ribbon, and a folk sun rises behind it when it bursts. Flying gems stop when you move to the next screen
 - Journey: the scene fills tablets and computers, a small pointer marks the flag you are looking at, and locked regions look locked on the map
-- Journey map: one clear route through 12 numbered regions. Tap a region to read about it and go there, or choose it from a short list. The countries around Slovakia have soft cartoon mountains, rivers, stitched borders and their Slovak names, under shadowy clouds, and the drawings wear the new colours
+- Journey map: clouds lie over Slovakia, and every unit you finish lifts one, so its hills and rivers appear as you learn
+- Journey map: one clear route through 12 numbered regions, with lines that keep away from the other signs. Tap a region to read about it and go there, or choose it from a short list. The countries around Slovakia have soft cartoon mountains, rivers, stitched borders and their Slovak names, under shadowy clouds, and the drawings wear the new colours
 - On a phone held sideways the navigation stands at the left, so the start button is always in view
 - Journey: each of the 12 regions has its own land, houses and trees, with plants passing in front of the path. A region is one day, from morning sun to a warm evening
 - Journey: every unit begins with a carved gate that opens as the stork walks through. A thread under the title shows the whole region: pull it to rush through, or tap a knot

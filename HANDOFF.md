@@ -23,7 +23,7 @@ State on 24 December 2026. Everything is in this folder and on GitHub (`main`). 
 | Screens | `src/ui/` (`index.tsx` holds the shell) |
 | The journey, where lessons are chosen | `src/ui/Journey.tsx` (screen and stork), `journey.ts` (where everything stands, how the stork walks), `journey-motion.ts` (swipes, layers), `journey-lands.ts` and `JourneyWorld.tsx` (the look of each region), `journey-life.ts` and `JourneyLife.tsx` (villagers, animals, train), `journey-path.tsx` (gates, thread, cloth), `JourneyArt.tsx` and `horizon.ts` (other drawings), `stitch.ts` (embroidery patterns) |
 | Shared scenes: progress band, stork with a cloth, page tops, screens after a lesson | `src/ui/LessonArt.tsx` |
-| Journey map | `src/ui/SectionPicker.tsx` (the screen), `src/ui/JourneyMap.tsx` (the map), outline of Slovakia in `src/ui/slovakia.ts`, the countries around it in `public/neighbours.webp` (same scale; sources in `docs/landmarks/README.md`) |
+| Journey map | `src/ui/SectionPicker.tsx` (the screen), `src/ui/JourneyMap.tsx` (the map), outline of Slovakia and the bends of the route in `src/ui/slovakia.ts`, one cloud for each unit in `src/ui/fog.ts` (a new unit needs a new cloud; a test says so), the land under them in `public/slovakia.webp`, the countries around it in `public/neighbours.webp` (same scale; sources in `docs/landmarks/README.md`) |
 | Text with tappable words | `src/ui/Tappable.tsx`, split into words by `hints()` and `mixedHints()` in `src/engine/vocab.ts` |
 | Stork, icons, landscapes | `src/ui/Stork.tsx`, `Icons.tsx`, `Scenery.tsx` |
 | Colours, fonts, 3D buttons, animations | `src/index.css`, `src/ui/colors.ts` |

@@ -246,6 +246,10 @@
 @keyframes chest-continue { from { opacity: 0; pointer-events: none; } }
 @keyframes chest-flash { from { opacity: 1; } }
 
+/* On the journey map: a cloud of a unit that was finished since the last look drifts off. */
+.cloud-lift { opacity: 0; animation: cloud-lift 1.8s ease-in backwards; }
+@keyframes cloud-lift { 0% { opacity: 1; } 25% { opacity: 1; transform: translate(4px, -3px); } 100% { opacity: 0; transform: translate(46px, -26px); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
