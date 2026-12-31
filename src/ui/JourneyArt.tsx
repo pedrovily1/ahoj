@@ -1,7 +1,7 @@
 /** Everything drawn along the journey. The ground is y = 0 and up is negative, so pieces stand where they are put. */
-import type { Land } from '../types'
 import { CREAM, DEPTH, INK, WINE } from './horizon'
 import type { Crossing, Stretch } from './journey'
+import type { Beast } from './journey-life'
 import { ROOM, type LandLook } from './journey-lands'
 import { Home, LeafTree } from './JourneyWorld'
 import { stitches, zigzag, type Pattern } from './stitch'
@@ -27,7 +27,7 @@ export const StitchIcon = ({ pattern, className = 'h-7 w-7' }: { pattern: Patter
   <svg viewBox="-7 -7 14 14" className={className} aria-hidden="true"><Stitch pattern={pattern} size={1} color="currentColor" bold={0.4} /></svg>
 )
 
-const Zigzag = ({ from, to, y, step, color, width }: { from: number; to: number; y: number; step: number; color: string; width: number }) => (
+export const Zigzag = ({ from, to, y, step, color, width }: { from: number; to: number; y: number; step: number; color: string; width: number }) => (
   <path d={zigzag(from, to, y, step)} fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" />
 )
 
@@ -56,14 +56,18 @@ export function Flag({ pattern, state, turn }: { pattern: Pattern; state: FlagSt
 export function FolkChest({ state }: { state: FlagState }) {
   const open = state === 'completed'
   return (
-    <svg data-chest viewBox="-36 -66 72 66" className={`block h-full w-full ${state === 'locked' ? 'opacity-55' : ''}`} overflow="visible" aria-hidden="true">
-      {open ? <path d="M-31-30-26-58H26L31-30Z" fill="#5e0000" /> : <path d="M-32-32c0-26 64-26 64 0Z" fill={CHERRY} />}
-      {open && <path d="M-22-30l8-10 7 5 7-11 8 11 7-6 7 11Z" fill={HONEY} />}
-      <path d="M-32-30H32V-2a2 2 0 0 1-2 2H-30a2 2 0 0 1-2-2Z" fill={WINE} />
-      <path d="M-32-35H32v5H-32Z" fill={HONEY} />
-      {!open && <path d="M-7-39H7v17a2 2 0 0 1-2 2H-5a2 2 0 0 1-2-2Z" fill={HONEY} />}
-      <Stitch pattern="heart" size={1.5} x={-19} y={-14} color={LINEN} bold={0.42} />
-      <Stitch pattern="heart" size={1.5} x={19} y={-14} color={LINEN} bold={0.42} />
+    <svg data-chest viewBox="-36 -66 72 66" className="block h-full w-full" overflow="visible" aria-hidden="true">
+      {/* A pale chest on the colour of the hills, so that a passing train does not show through it. */}
+      {state === 'locked' && <path d="M-32 0V-32c0-26 64-26 64 0V0Z" fill="#e8bd6c" />}
+      <g opacity={state === 'locked' ? 0.55 : 1}>
+        {open ? <path d="M-31-30-26-58H26L31-30Z" fill="#5e0000" /> : <path d="M-32-32c0-26 64-26 64 0Z" fill={CHERRY} />}
+        {open && <path d="M-22-30l8-10 7 5 7-11 8 11 7-6 7 11Z" fill={HONEY} />}
+        <path d="M-32-30H32V-2a2 2 0 0 1-2 2H-30a2 2 0 0 1-2-2Z" fill={WINE} />
+        <path d="M-32-35H32v5H-32Z" fill={HONEY} />
+        {!open && <path d="M-7-39H7v17a2 2 0 0 1-2 2H-5a2 2 0 0 1-2-2Z" fill={HONEY} />}
+        <Stitch pattern="heart" size={1.5} x={-19} y={-14} color={LINEN} bold={0.42} />
+        <Stitch pattern="heart" size={1.5} x={19} y={-14} color={LINEN} bold={0.42} />
+      </g>
     </svg>
   )
 }
@@ -106,7 +110,7 @@ function House({ x, width, height, look, pattern }: { x: number; width: number; 
 }
 
 /** Animals look to the left, towards the stork. */
-function Animal({ kind }: { kind: 'chamois' | 'bear' | 'fox' | 'sheep' }) {
+export function Animal({ kind }: { kind: Beast }) {
   const eye = (x: number, y: number, white: string, dot: string) => (
     <g transform={`translate(${x} ${y})`}><path d="M-6 0-2-3.500 3-3.500 6 0 2 3.500-3 3.500Z" fill={white} /><circle r="2" fill={dot} /></g>
   )
@@ -187,25 +191,17 @@ function Mountain({ crossing, rock }: { crossing: Crossing; rock: LandLook['rock
   )
 }
 
-const ANIMALS: Record<Land, ('chamois' | 'bear' | 'fox' | 'sheep')[]> = {
-  peaks: ['chamois', 'bear', 'chamois', 'fox'],
-  hills: ['sheep', 'fox', 'bear'],
-  vineyards: ['fox', 'sheep'],
-}
-
-/** What stands right on the path of one unit: trees, one animal, and the river or mountain in the middle. */
-export function Path({ stretch, land, look }: { stretch: Stretch; land: Land; look: LandLook }) {
+/** What stands right on the path of one unit: trees, and the river or mountain in the middle. */
+export function Path({ stretch, look }: { stretch: Stretch; look: LandLook }) {
   const { stops, crossing, index } = stretch
   const last = stops[stops.length - 1].x
-  const beasts = ANIMALS[land]
   const tree = (x: number, size: number) => (look.tree === 'fir' ? <Fir x={x} size={size} /> : <LeafTree kind={look.tree} x={x} size={size} />)
   return (
-    <svg className="absolute left-0 overflow-visible" style={{ bottom: 40 }} width="1" height="1" viewBox="0 -1 1 1" aria-hidden="true">
+    <svg className="pointer-events-none absolute left-0 overflow-visible" style={{ bottom: 40 }} width="1" height="1" viewBox="0 -1 1 1" aria-hidden="true">
       {index === 0 && tree(62, 0.8)}
       {crossing && <>{tree(crossing.x - 34, 0.85)}{tree(crossing.end + 30, 0.75)}</>}
       {/* Between two units, where the stork never stands, and past the landmark. */}
       {tree(last + 246, 0.95)}
-      <g transform={`translate(${last + 172} 1)`}><Animal kind={beasts[index % beasts.length]} /></g>
       {crossing && (crossing.kind === 'river' ? <River crossing={crossing} /> : <Mountain crossing={crossing} rock={look.rock} />)}
     </svg>
   )
@@ -239,9 +235,11 @@ export function Town({ stretch, look }: { stretch: Stretch; look: LandLook }) {
       <img
         src={`${import.meta.env.BASE_URL}landmarks/folk/${unit.id}.svg`}
         alt=""
+        data-being={`${unit.id}-landmark`}
+        data-kind="landmark"
         width={264}
         height={220}
-        className="absolute max-w-none"
+        className="absolute max-w-none origin-bottom"
         style={{ left: (last.x - AHEAD_OF_FLAG) * DEPTH.town, bottom: 16 }}
       />
     </>

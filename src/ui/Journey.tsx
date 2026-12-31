@@ -12,6 +12,7 @@ import { AHEAD, greeting, lasts, layOut, poseAt, route, stopAt, type Pose, type 
 import { dusk, FRONT, LANDS, noon } from './journey-lands'
 import { mouseDrag, parallax, restAt, whenStill } from './journey-motion'
 import { Flag, FolkChest, Path, Post, StitchIcon, Sun, Town } from './JourneyArt'
+import { Life, Villagers } from './JourneyLife'
 import { Front } from './JourneyWorld'
 import { Shapes } from './MoodStork'
 import { computeSectionSummaries, initialSectionIndex, nextSlot, stopContent, stopState } from './path'
@@ -104,6 +105,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
   const front = useRef<HTMLDivElement>(null)
   const evening = useRef<HTMLDivElement>(null)
   const sun = useRef<HTMLDivElement>(null)
+  const glass = useRef<HTMLDivElement>(null)
   const bird = useRef<HTMLDivElement>(null)
   const shadow = useRef<HTMLDivElement>(null)
   const stitched = useRef<HTMLDivElement>(null)
@@ -165,6 +167,9 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
     setNear((old) => (old.from === from && old.to === to ? old : { from, to }))
   }
 
+  /** Lays the places to tap over what stands behind the path. Only at rest, because nobody taps a moving view. */
+  const layGlass = () => { glass.current!.style.transform = `translateX(${middle.current * (1 - DEPTH.town)}px)` }
+
   /** Centres the view. A walk outlives the render it began in, so it reads the size from the page. */
   function look(at: number) {
     const el = scroller.current!
@@ -191,6 +196,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
     look(aim.current === undefined ? middle.current : way.stops[aim.current].stand + AHEAD)
     tied.current = parallax(scroller.current!, planes(), shift)
     settle()
+    layGlass()
     return () => { tied.current?.(); tied.current = undefined }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only the size matters
   }, [size])
@@ -328,6 +334,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
 
   const still = useEffectEvent(() => {
     const el = scroller.current!
+    layGlass()
     // A second tap ends the first one's scrolling halfway, but the view is not there yet.
     if (walk.current || (aim.current !== undefined && Math.abs(el.scrollLeft - leftOf(way.stops[aim.current])) > 2)) return
     free()
@@ -383,7 +390,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
         {/* The evening glow, over the sky and the mountains but behind the hills. */}
         <div ref={evening} className="absolute inset-0 bg-[#ee8636] opacity-0 will-change-[opacity]" />
         {horizon(DEPTH.hills, scenery.hills)}
-        <div data-depth={DEPTH.town} className={layer}>{shown.map((s) => <Behind key={s.unit.id} stretch={s} look={scenery} />)}</div>
+        <div data-depth={DEPTH.town} className={layer}>{shown.map((s) => <Behind key={s.unit.id} stretch={s} look={scenery} />)}{shown.map((s) => <Villagers key={s.unit.id} stretch={s} land={land} />)}</div>
       </div>
 
       <div ref={scroller} data-margin={margin} onScroll={onScroll} onPointerDown={free} onWheel={free} onClickCapture={() => walk.current?.hurry()} className="journey-scroll absolute inset-0 overflow-x-auto overflow-y-hidden">
@@ -398,7 +405,8 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
               className="absolute bottom-0 left-0 h-10"
               style={{ backgroundImage: RIBBON.done, ...(here < 0 && { width: stitchedAll ? way.width : 0 }) }}
             />
-            {shown.map((s) => <Along key={s.unit.id} stretch={s} land={land} look={scenery} />)}
+            <Life shown={shown} land={land} focus={way.stops[focus]} unitId={section.units[way.stops[focus].unitIndex].id} middle={middle} scale={scale} viewWidth={size?.width ?? 0} margin={margin} glass={glass} />
+            {shown.map((s) => <Along key={s.unit.id} stretch={s} look={scenery} />)}
             {before && (
               <div className={sign} style={{ left: 110 }}>
                 <Post />
