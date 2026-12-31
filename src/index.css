@@ -183,8 +183,12 @@
 }
 
 /* The journey: swiped sideways, so no bar and no bounce into the browser's own back gesture. */
-.journey-scroll { scrollbar-width: none; overscroll-behavior-x: contain; }
+.journey-scroll { scrollbar-width: none; overscroll-behavior-x: contain; scroll-snap-type: x proximity; user-select: none; }
 .journey-scroll::-webkit-scrollbar { display: none; }
+.journey-rest { position: absolute; bottom: 0; width: 1px; height: 1px; scroll-snap-align: center; }
+/* The stork turns round on its feet, like a paper puppet. */
+.journey-stork { transform-origin: 59px 100%; transition: transform 0.24s ease-in-out; }
+[data-back] > .journey-stork { transform: scaleX(-1); }
 /* A finished flag turns round once. */
 .flag-turn { transform-origin: 0 0; animation: flag-turn 0.45s ease-out; }
 .sun { animation: sun-turn 90s linear infinite; }

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { sections } from '../content'
 import { courseSlots } from '../course'
-import { AHEAD, crossingKind, lasts, layOut, poseAt, route, stopAt } from './journey'
+import { AHEAD, crossingKind, greeting, lasts, layOut, poseAt, route, stopAt } from './journey'
+import { restAt } from './journey-motion'
 
 const ways = sections.map(layOut)
 
@@ -49,6 +50,32 @@ describe('journey', () => {
     expect(poseAt(legs, legs[0].time + 0.26).y).toBeGreaterThan(40)
     expect(poseAt(legs, 99)).toMatchObject({ kind: 'stand', x: crossing!.end + 100, y: 0 })
     expect(route(way, 500, 400)).toEqual([])
+  })
+
+  it('sails down from a mountain, clear of its ledges, and ends on the ground', () => {
+    const way = ways.find((w) => w.stretches[0].crossing!.kind === 'mountain')!
+    const { x, end, steps } = way.stretches[0].crossing!
+    const legs = route(way, x - 100, end + 125)
+    const glide = legs.findIndex((l) => l.kind === 'glide')
+    const before = lasts(legs.slice(0, glide))
+    for (let t = 0; t < legs[glide].time; t += 0.02) {
+      const at = poseAt(legs, before + t)
+      for (const ledge of steps) if (Math.abs(ledge.x - at.x) < 36) expect(at.y).toBeGreaterThanOrEqual(ledge.y)
+    }
+    expect(legs[glide].to.y).toBe(0)
+    expect(poseAt(legs, 99)).toMatchObject({ x: end + 125, y: 0 })
+  })
+
+  it('greets on the spot', () => {
+    const legs = greeting(300)
+    for (let t = 0; t < 1; t += 0.05) expect(poseAt(legs, t).x).toBe(300)
+    expect(poseAt(legs, 0.36).y).toBeGreaterThan(40)
+    expect(poseAt(legs, 9)).toMatchObject({ kind: 'stand', y: 0 })
+  })
+
+  it('ends a swipe on a flag nearby, and leaves the land between alone', () => {
+    expect(restAt([100, 300, 1200], 210, 130)).toBe(300)
+    expect(restAt([100, 300, 1200], 700, 130)).toBe(700)
   })
 
   it('finds the stop in the middle of the view', () => {

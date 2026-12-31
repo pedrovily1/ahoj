@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState, type ReactNode, type KeyboardEvent } from 'react'
+import { memo, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type KeyboardEvent } from 'react'
 import { landmarks } from '../content/landmarks'
 import { mixedHints } from '../engine/vocab'
 import { drawMood } from '../reminders/moods'
@@ -8,7 +8,8 @@ import { calm, showChest, useFlights } from './gems'
 import { GuidebookDialog } from './GuidebookDialog'
 import { DEPTH, FAR, HILLS, RIBBON } from './horizon'
 import { LockIcon } from './Icons'
-import { AHEAD, lasts, layOut, poseAt, route, stopAt, type Pose, type Stop, type Way } from './journey'
+import { AHEAD, greeting, lasts, layOut, poseAt, route, stopAt, type Pose, type Stop, type Way } from './journey'
+import { mouseDrag, parallax, restAt, whenStill } from './journey-motion'
 import { Flag, FolkChest, Path, Post, StitchIcon, Sun, Town } from './JourneyArt'
 import { Shapes } from './MoodStork'
 import { computeSectionSummaries, initialSectionIndex, nextSlot, stopContent, stopState } from './path'
@@ -19,6 +20,10 @@ import { Tappable } from './Tappable'
 let lastSeen: string | undefined
 
 const LEG = [84, 112]
+
+/** Big drawings that stay the same while flag after flag passes. */
+const Behind = memo(Town)
+const Along = memo(Path)
 
 /** The stork from the side, with legs that walk and wings that open for a jump. */
 function Traveller() {
@@ -39,25 +44,30 @@ function Traveller() {
 }
 
 /** Puts the stork into a pose, straight in the page: this runs for every frame of a walk. */
-function pose(bird: HTMLElement, shadow: HTMLElement, { kind, x, y, done, x0 }: Pose, from: number, to: number) {
+function pose(bird: HTMLElement, shadow: HTMLElement, { kind, x, y, done, x0 }: Pose, from: number, to: number, hurried = false) {
   const part = (name: string) => bird.querySelectorAll<SVGGElement>(`[data-part=${name}]`)
   const walking = kind === 'walk'
-  const flying = kind === 'hop' && done > 0.06 && done < 0.92
+  const gliding = kind === 'glide'
+  const flying = (kind === 'hop' && done > 0.06 && done < 0.92) || (gliding && done < 0.96)
   const beat = (x - x0) / 15
-  const lean = kind === 'hop' ? -10 * Math.cos(Math.PI * done) : walking ? Math.sin(beat) * 1.5 : 0
-  const press = kind === 'land' ? 0.1 * Math.sin(Math.PI * done) : 0
+  // In a glide the beak goes down with the slope and up again to brake. The wings beat twice, then stay out.
+  const dive = Math.sin(Math.PI * done)
+  const lean = kind === 'hop' ? -10 * Math.cos(Math.PI * done) : gliding ? 42 * dive - 14 : walking ? Math.sin(beat) * 1.5 + (hurried ? 9 : 0) : 0
+  const press = kind === 'land' ? 0.12 * dive : gliding && done < 0.4 ? 0.07 * Math.sin(10 * Math.PI * done) : 0
   bird.style.transform = `translate(${x}px, ${-y}px) rotate(${lean}deg) scale(${1 + press}, ${1 - press})`
   part('leg').forEach((leg, i) => {
     const at = beat + i * Math.PI
     leg.setAttribute('transform', walking ? `translate(0 ${-Math.max(0, Math.cos(at)) * 7}) rotate(${-Math.sin(at) * 24} ${LEG[i]} 172)` : '')
   })
   part('body')[0].setAttribute('transform', walking ? `translate(0 ${-Math.abs(Math.sin(beat)) * 4})` : '')
+  part('tucked')[0].setAttribute('transform', gliding ? `rotate(${40 * dive} 100 172)` : '') // legs trail behind
   for (const [name, shown] of [['legs', !flying], ['tucked', flying], ['still', !flying], ['open', flying]] as const) {
     part(name)[0].setAttribute('opacity', shown ? '1' : '0')
   }
-  const ground = kind === 'hop' ? (done < 0.5 ? from : to) : y
-  shadow.style.transform = `translate(${x}px, ${-ground}px) scale(${kind === 'hop' ? 1 - 0.5 * Math.sin(Math.PI * done) : 1})`
-  shadow.style.opacity = kind === 'hop' && done > 0.2 && done < 0.8 ? '0' : '1'
+  const air = kind === 'hop' || gliding
+  const ground = gliding ? to : air ? (done < 0.5 ? from : to) : y
+  shadow.style.transform = `translate(${x}px, ${-ground}px) scale(${air ? 1 - 0.5 * dive : 1})`
+  shadow.style.opacity = air && done > (gliding ? 0 : 0.2) && done < 0.8 ? '0' : '1'
 }
 
 /** Drawing units are pixels on a scene this tall; other sizes grow or shrink to fit. */
@@ -94,6 +104,14 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
   const stitched = useRef<HTMLDivElement>(null)
   /** While the page itself moves the view, scrolling does not choose a stop. */
   const steering = useRef(false)
+  /** The tapped flag on its way to the middle. */
+  const aim = useRef<number>(undefined)
+  /** While the view goes along with a walk: how to make the stork hurry, and how to let the view go. */
+  const walk = useRef<{ hurry(): void; leave(): void }>(undefined)
+  /** Whether the stork has been out of sight, or was never seen; and what stops its greeting. */
+  const missed = useRef(lastSeen === undefined)
+  const greeted = useRef<() => void>(undefined)
+  const tied = useRef<() => void>(undefined)
   const middle = useRef(way.stops[start].stand + AHEAD)
   const [size, setSize] = useState<{ width: number; scale: number }>()
   const [near, setNear] = useState({ from: 0, to: 0 })
@@ -110,15 +128,28 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
   const last = way.stops[way.stops.length - 1].stand + AHEAD
   const margin = size ? Math.max(0, Math.ceil(size.width / 2 / scale - Math.min(first, way.width - last))) : 0
 
+  /** The walk to the next stop is over. */
+  const arrived = () => lastSeen === (next ?? 'the end')
+
+  /** Where a layer behind the path stands when the path is scrolled by `left`. */
+  const shift = (layer: Element, left: number) => {
+    const half = scroller.current!.clientWidth / 2
+    return `translate3d(${half - (left + half - margin * scale) * Number((layer as HTMLElement).dataset.depth)}px, 0, 0) scale(${scale})`
+  }
+
   /** Moves everything behind the path, and draws only the units in sight. */
   function settle() {
     const el = scroller.current!
     const half = el.clientWidth / 2
     middle.current = (el.scrollLeft + half) / scale - margin
-    for (const layer of layers.current!.children as HTMLCollectionOf<HTMLElement>) {
-      layer.style.transform = `translate3d(${half - middle.current * scale * Number(layer.dataset.depth)}px, 0, 0) scale(${scale})`
+    if (!tied.current) {
+      for (const layer of layers.current!.children as HTMLCollectionOf<HTMLElement>) layer.style.transform = shift(layer, el.scrollLeft)
     }
-    sun.current!.style.left = `${18 + 62 * (middle.current / way.width)}%`
+    sun.current!.style.transform = `translateX(${(0.18 + 0.62 * (middle.current / way.width)) * 2 * half}px)`
+    // The stork looks where you look.
+    const aside = middle.current - AHEAD - way.stops[Math.max(0, here)].stand
+    bird.current!.toggleAttribute('data-back', aside < -40 && arrived())
+    if (Math.abs(aside) > half / scale + 80) missed.current = true
     const reach = half / scale / DEPTH.town + 300
     const from = way.stretches.findIndex((s) => s.end > middle.current - reach)
     const to = way.stretches.findLastIndex((s) => s.start < middle.current + reach)
@@ -135,7 +166,9 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
   useLayoutEffect(() => {
     const measure = () => {
       const { clientWidth: width, clientHeight: height } = box.current!
-      setSize({ width, scale: clamp(height / SCENE, 0.62, width < 600 ? 1.3 : 1.7) })
+      const scale = clamp(height / SCENE, 0.62, width < 600 ? 1.3 : 1.7)
+      // The panel below is a little taller for some stops. Measuring again for that would stop a swipe halfway.
+      setSize((old) => (old?.width === width && Math.abs(old.scale - scale) < 0.03 ? old : { width, scale }))
     }
     measure()
     const watch = new ResizeObserver(measure)
@@ -146,8 +179,10 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
   // A new size keeps the same place in view.
   useLayoutEffect(() => {
     if (!size) return
-    look(middle.current)
+    look(aim.current === undefined ? middle.current : way.stops[aim.current].stand + AHEAD)
+    tied.current = parallax(scroller.current!, layers.current!.children, shift)
     settle()
+    return () => { tied.current?.(); tied.current = undefined }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only the size matters
   }, [size])
 
@@ -156,8 +191,9 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
     if (here < 0 || opening || !size) return
     const goal = way.stops[here]
     const { stand } = goal
+    let pace = 1
     const place = (p: Pose, a = 0, b = 0) => {
-      pose(bird.current!, shadow.current!, p, a, b)
+      pose(bird.current!, shadow.current!, p, a, b, pace > 1)
       stitched.current!.style.width = `${p.x}px`
     }
     const at = way.stops.findIndex((s) => s.slot === lastSeen)
@@ -180,23 +216,27 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
     const legs = route(way, from, stand)
     const length = lasts(legs)
     const wait = 0.45 // the flag turns red first
-    let began = 0
+    let time = -wait
     let last = 0
     let frame = 0
     let follow = true
     const el = scroller.current!
-    const letGo = () => { follow = false; steering.current = false }
+    const leave = () => { follow = steering.current = false; walk.current = undefined }
+    walk.current = { hurry: () => { pace = 3 }, leave }
     steering.current = true
+    holdSnap(true)
     place({ kind: 'stand', x: from, y: 0, done: 1, x0: from })
     let view = from + AHEAD
     look(view)
     const step = (now: number) => {
-      if (!began) {
-        began = last = now
+      if (!last) {
+        last = now
         setTurned(way.stops[at]?.slot)
         onFocus(here)
       }
-      const time = (now - began) / 1000 - wait
+      // It gets going and slows down again. A page that was hidden goes on where it was.
+      const ease = time < 0 ? 1 : clamp(0.35 + 2.6 * Math.min(time, length - time), 0.35, 1)
+      time += Math.min(0.1, (now - last) / 1000) * pace * (time < length ? ease : 1)
       let passed = Math.max(0, time)
       const leg = legs.find((l) => { if (passed < l.time) return true; passed -= l.time; return false })
       // After the very last lesson there is nowhere left to walk: only the flag turns.
@@ -214,18 +254,20 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
       if (follow) {
         look(stand + AHEAD)
         onFocus(here)
+        leave()
+        holdSnap(false)
       }
-      steering.current = false
       seen()
     }
     frame = requestAnimationFrame(step)
-    el.addEventListener('pointerdown', letGo)
-    el.addEventListener('wheel', letGo, { passive: true })
+    // The browser cancels a touch when it becomes a swipe; a tap only makes the stork hurry.
+    el.addEventListener('pointercancel', leave)
+    el.addEventListener('wheel', leave, { passive: true })
     return () => {
       cancelAnimationFrame(frame)
-      steering.current = false
-      el.removeEventListener('pointerdown', letGo)
-      el.removeEventListener('wheel', letGo)
+      if (follow) leave()
+      el.removeEventListener('pointercancel', leave)
+      el.removeEventListener('wheel', leave)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- a new size must not start the walk again
   }, [way, next, opening, !size])
@@ -237,15 +279,69 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
     if (at !== focus) onFocus(at)
   }
 
-  function goTo(index: number) {
-    onFocus(index)
-    steering.current = true
+  /** The browser's pull towards the flags would fight with whatever else moves the view. */
+  function holdSnap(on: boolean) {
+    scroller.current!.style.scrollSnapType = on ? 'none' : ''
+  }
+
+  const leftOf = (stop: Stop) => (stop.stand + AHEAD + margin) * scale - size!.width / 2
+
+  /** Ends a swipe the browser does not end by itself: glides to the flag nearby, if there is one. */
+  function glideTo(left: number) {
     const el = scroller.current!
-    const left = (way.stops[index].stand + AHEAD + margin) * scale - el.clientWidth / 2
-    const free = () => { steering.current = false }
-    if (Math.abs(el.scrollLeft - left) < 2) return free()
+    const to = clamp(restAt(way.stops.map(leftOf), left, el.clientWidth / 3), 0, el.scrollWidth - el.clientWidth)
+    if (Math.abs(el.scrollLeft - to) < 2) holdSnap(false)
+    else el.scrollTo({ left: to, behavior: calm() ? 'auto' : 'smooth' })
+  }
+
+  /** A little jump for joy when the stork sees you again. */
+  function greet() {
+    missed.current = false
+    const { stand } = way.stops[here]
+    const legs = greeting(stand)
+    let frame = 0
+    let began = 0
+    const step = (now: number) => {
+      const time = (now - (began ||= now)) / 1000
+      pose(bird.current!, shadow.current!, poseAt(legs, time), 0, 0)
+      if (time < lasts(legs)) frame = requestAnimationFrame(step)
+    }
+    frame = requestAnimationFrame(step)
+    greeted.current = () => cancelAnimationFrame(frame)
+  }
+
+  /** The view belongs to the finger again. */
+  function free() {
+    if (walk.current) return
+    aim.current = undefined
+    steering.current = false
+  }
+
+  const still = useEffectEvent(() => {
+    const el = scroller.current!
+    // A second tap ends the first one's scrolling halfway, but the view is not there yet.
+    if (walk.current || (aim.current !== undefined && Math.abs(el.scrollLeft - leftOf(way.stops[aim.current])) > 2)) return
+    free()
+    if (el.style.scrollSnapType) glideTo(el.scrollLeft)
+    if (missed.current && here >= 0 && stopAt(way.stops, middle.current) === here && arrived() && !calm()) greet()
+  })
+  const grab = useEffectEvent(() => { walk.current?.leave(); free(); holdSnap(true) })
+  const release = useEffectEvent(glideTo)
+  useLayoutEffect(() => {
+    const el = scroller.current!
+    const ends = [whenStill(el, () => still()), mouseDrag(el, () => grab(), (left) => release(left))]
+    return () => { ends.forEach((end) => end()); greeted.current?.() }
+  }, [])
+
+  function goTo(index: number) {
+    walk.current?.leave()
+    onFocus(index)
+    const el = scroller.current!
+    const left = leftOf(way.stops[index])
+    if (Math.abs(el.scrollLeft - left) < 2) return
+    steering.current = true // until the view is there
+    aim.current = index
     el.scrollTo({ left, behavior: calm() ? 'auto' : 'smooth' })
-    setTimeout(free, 700)
   }
 
   /** The path is one stop for Tab, or it would take a whole region of flags to reach the button below. Arrows walk along it, up to the signposts. */
@@ -272,15 +368,17 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
 
   return (
     <div ref={box} className="relative min-h-0 min-w-0 flex-1 overflow-hidden">
-      <div ref={sun} className="[@media(max-height:660px)]:hidden absolute top-[max(7.5rem,24%)] -ml-9" aria-hidden="true"><Sun className="sun h-18 w-18" /></div>
+      <div ref={sun} className="[@media(max-height:660px)]:hidden absolute left-0 top-[max(7.5rem,24%)] -ml-9" aria-hidden="true"><Sun className="sun h-18 w-18" /></div>
       <div ref={layers} className="absolute inset-0" aria-hidden="true">
         {horizon(DEPTH.far, FAR[land])}
         {horizon(DEPTH.hills, HILLS)}
-        <div data-depth={DEPTH.town} className={layer}>{shown.map((s) => <Town key={s.unit.id} stretch={s} land={land} />)}</div>
+        <div data-depth={DEPTH.town} className={layer}>{shown.map((s) => <Behind key={s.unit.id} stretch={s} land={land} />)}</div>
       </div>
 
-      <div ref={scroller} data-margin={margin} onScroll={onScroll} className="journey-scroll absolute inset-0 overflow-x-auto overflow-y-hidden">
+      <div ref={scroller} data-margin={margin} onScroll={onScroll} onPointerDown={free} onWheel={free} onClickCapture={() => walk.current?.hurry()} className="journey-scroll absolute inset-0 overflow-x-auto overflow-y-hidden">
         <div className="relative h-full" style={{ width: (way.width + 2 * margin) * scale }}>
+          {/* Where a swipe likes to end. */}
+          {way.stops.map((s) => <i key={s.slot} className="journey-rest" style={{ left: (s.stand + AHEAD + margin) * scale }} />)}
           <div className="absolute bottom-0 left-0 h-full origin-bottom-left" style={{ width: way.width, transform: `scale(${scale}) translateX(${margin}px)` }}>
             <div className="absolute bottom-0 left-0 h-10" style={{ width: way.width + margin, backgroundImage: RIBBON.ahead }} />
             <div className="absolute bottom-0 right-full h-10 bg-right" style={{ width: margin, backgroundImage: here < 0 && !stitchedAll ? RIBBON.ahead : RIBBON.done }} />
@@ -289,7 +387,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
               className="absolute bottom-0 left-0 h-10"
               style={{ backgroundImage: RIBBON.done, ...(here < 0 && { width: stitchedAll ? way.width : 0 }) }}
             />
-            {shown.map((s) => <Path key={s.unit.id} stretch={s} land={land} />)}
+            {shown.map((s) => <Along key={s.unit.id} stretch={s} land={land} />)}
             {before && (
               <div className={sign} style={{ left: 110 }}>
                 <Post />
@@ -335,7 +433,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
               <div ref={shadow} className="absolute bottom-0 -ml-9 h-2 w-18 rounded-[50%] bg-ink/15" />
               {/* The feet of the drawing are at 98,219 of 200×230. */}
               <div ref={bird} className="absolute bottom-0 left-0 h-0 w-0">
-                <div className="absolute" style={{ left: -59, bottom: -6 }}><Traveller /></div>
+                <div className="journey-stork absolute" style={{ left: -59, bottom: -6 }}><Traveller /></div>
               </div>
             </div>
           </div>

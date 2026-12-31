@@ -96,14 +96,26 @@ export function stopAt(stops: Stop[], middle: number): number {
   return best
 }
 
-interface Leg { kind: 'walk' | 'hop' | 'land'; from: { x: number; y: number }; to: { x: number; y: number }; time: number }
+interface Leg { kind: 'walk' | 'hop' | 'glide' | 'land'; from: { x: number; y: number }; to: { x: number; y: number }; time: number }
 export interface Pose { kind: 'stand' | Leg['kind']; x: number; y: number; done: number; x0: number }
 
 const SPEED = 200
-const HOP = 0.52
+const HOP = 0.48
 const LANDING = 0.1
+/** From the top of a mountain the stork sails down, and touches the ground this far behind it. */
+const GLIDE = 1.5
+const TOUCHDOWN = 100
 
-/** The way forward from one place to another: on foot, and with a jump over every river and mountain. */
+const hop = (from: Leg['from'], to: Leg['to'], kind: 'hop' | 'glide' = 'hop'): Leg[] =>
+  [{ kind, from, to, time: kind === 'glide' ? GLIDE : HOP }, { kind: 'land', from: to, to, time: LANDING }]
+
+/** A crouch and one jump on the spot. */
+export const greeting = (x: number): Leg[] => {
+  const at = { x, y: 0 }
+  return [{ kind: 'land', from: at, to: at, time: 0.12 }, ...hop(at, at)]
+}
+
+/** The way forward from one place to another: on foot, with a jump from rock to rock, and down from a mountain on the wing. */
 export function route(way: Way, from: number, to: number): Leg[] {
   const legs: Leg[] = []
   let at = { x: from, y: 0 }
@@ -116,9 +128,13 @@ export function route(way: Way, from: number, to: number): Leg[] {
   for (const { crossing } of way.stretches) {
     if (!crossing || crossing.x < from || crossing.end > to) continue
     go(crossing.x - 26)
-    for (const next of [...crossing.steps, { x: crossing.end + 26, y: 0 }]) {
-      legs.push({ kind: 'hop', from: at, to: next, time: HOP }, { kind: 'land', from: next, to: next, time: LANDING })
-      at = next
+    const { kind, steps, end } = crossing
+    const jump = (next: Leg['to'], how?: 'glide') => { legs.push(...hop(at, next, how)); at = next }
+    if (kind === 'river') [...steps, { x: end + 26, y: 0 }].forEach((next) => jump(next))
+    else {
+      const top = steps.reduce((a, b) => (b.y > a.y ? b : a))
+      steps.slice(0, steps.indexOf(top) + 1).forEach((next) => jump(next))
+      jump({ x: end + TOUCHDOWN, y: 0 }, 'glide')
     }
   }
   go(to)
@@ -132,6 +148,11 @@ export function poseAt(legs: Leg[], time: number): Pose {
   for (const { kind, from, to, time: length } of legs) {
     if (time < length) {
       const done = time / length
+      if (kind === 'glide') {
+        const along = 1 - (1 - done) ** 1.3
+        const sink = along * along * (3 - 2 * along)
+        return { kind, x: from.x + (to.x - from.x) * along, y: from.y + (to.y - from.y) * sink + 104 * along * (1 - along), done, x0: from.x }
+      }
       const jump = kind === 'hop' ? 4 * (46 + Math.abs(to.y - from.y) * 0.25) * done * (1 - done) : 0
       return { kind, x: from.x + (to.x - from.x) * done, y: from.y + (to.y - from.y) * done + jump, done, x0: from.x }
     }
