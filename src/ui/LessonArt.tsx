@@ -46,15 +46,15 @@ export const Peaks = () => (
 )
 
 /** The stork on its ribbon, beside whatever stands there. Reaches both edges of a page with a margin of 1rem. */
-export function Scene({ pose, children }: { pose?: StorkPose; children: ReactNode }) {
+export function Scene({ pose, small, children }: { pose?: StorkPose; small?: boolean; children: ReactNode }) {
   return (
     <div className="-mx-4">
       <div className="relative flex items-end gap-2 overflow-hidden px-4 pt-1">
         <Hills className="-mb-3" />
-        <Stork pose={pose} className="relative -mb-1 h-36 shrink-0 max-[359px]:h-32 short:h-26" />
+        <Stork pose={pose} className={`relative -mb-1 shrink-0 ${small ? 'h-28 short:h-20' : 'h-36 max-[359px]:h-32 short:h-26'}`} />
         <div className="relative min-w-0 flex-1">{children}</div>
       </div>
-      <Ground />
+      <Ground className="h-6 short:h-5" />
     </div>
   )
 }
@@ -81,7 +81,7 @@ export function SunButton({ label, busy, disabled, onClick, children }: {
     <button type="button" aria-label={label} onClick={onClick} disabled={disabled}
       className="relative grid h-32 w-32 shrink-0 max-[359px]:h-26 max-[359px]:w-26 place-items-center rounded-full transition-transform enabled:active:scale-95 disabled:opacity-50">
       <Sun className={`absolute inset-0 h-full w-full ${busy ? 'sun-busy' : ''}`} />
-      <span className="relative grid h-17 w-17 max-[359px]:h-14 max-[359px]:w-14 place-items-center rounded-full bg-wine text-cream">{children}</span>
+      <span className={`relative grid h-17 w-17 max-[359px]:h-14 max-[359px]:w-14 place-items-center rounded-full ${busy ? 'bg-honey text-wine' : 'bg-wine text-cream'}`}>{children}</span>
     </button>
   )
 }
