@@ -42,7 +42,7 @@ export const Hills = ({ className = '' }: { className?: string }) => (
 
 /** Snowy peaks behind the hills. */
 export const Peaks = () => (
-  <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-65" style={{ backgroundImage: FAR.peaks.image, backgroundPosition: '40% bottom' }} />
+  <div aria-hidden="true" className="absolute inset-0" style={{ backgroundImage: FAR.peaks.image, backgroundPosition: '40% bottom', backgroundSize: 'auto min(100%, 260px)', backgroundRepeat: 'repeat-x' }} />
 )
 
 /** The stork on its ribbon, beside whatever stands there. Reaches both edges of a page with a margin of 1rem. */
@@ -120,28 +120,30 @@ export function PageScene({ title, detail, pose, children }: { title: keyof type
   )
 }
 
-/** The screens after a lesson: news on top, the stork celebrating on its ribbon, one button. */
-export function Finale({ title, detail, prop, confetti, gems, onNext, children }: {
-  title: string; detail?: string; prop?: ReactNode; confetti?: boolean; gems?: boolean; onNext(): void; children?: ReactNode
+/** The screens after a lesson: news on top, the stork celebrating on its ribbon, one button. `low` keeps the scene small, for a screen that is about its list. */
+export function Finale({ title, detail, prop, confetti, gems, low, onNext, children }: {
+  title: string; detail?: string; prop?: ReactNode; confetti?: boolean; gems?: boolean; low?: boolean; onNext(): void; children?: ReactNode
 }) {
   return (
-    <div className="relative flex min-h-dvh flex-col overflow-hidden bg-cream">
+    <div className="relative flex min-h-dvh flex-col overflow-x-clip bg-cream">
       {confetti && <Confetti />}
       {/* Where gems arrive, their counter needs the room above the title. */}
-      <div className={`px-6 ${gems ? 'pt-17' : 'pt-10 short:pt-5'}`}>
+      {/* In front of the confetti, so the news stays readable. */}
+      <div className={`relative z-20 px-6 ${gems ? 'pt-17' : 'pt-10 short:pt-5'}`}>
         <h1 className="animate-pop text-[46px] leading-[1.1] text-wine max-[359px]:text-[40px]">{title}</h1>
         {detail && <p className="mt-1 font-mono text-[15px] leading-snug text-soft">{detail}</p>}
         {children}
       </div>
-      <div className="relative mt-auto flex items-end justify-center gap-1 overflow-hidden pt-8">
-        <Peaks />
-        <Hills />
-        <Sun className="sun absolute right-6 top-2 h-18 w-18 short:hidden" />
-        <Stork pose="cheer" className="relative -mb-1 h-60 max-[359px]:h-50 short:h-44" />
+      <div className={`relative mt-auto flex items-end justify-center gap-1 overflow-hidden ${low ? 'pt-5 short:hidden' : 'pt-8 short:pt-2'}`}>
+        {!low && <Peaks />}
+        <Hills className={low ? '-mb-3' : ''} />
+        {!low && <Sun className="sun absolute right-6 top-2 h-18 w-18 short:hidden" />}
+        <Stork pose={low ? 'stand' : 'cheer'} className={`relative -mb-1 ${low ? 'h-32' : 'h-60 max-[359px]:h-50 short:h-40'}`} />
         {prop && <div className="relative">{prop}</div>}
       </div>
-      <Ground className="h-10" />
-      <div className="relative z-20 px-6 pb-8 pt-5">
+      <Ground className={low ? 'h-6 short:hidden' : 'h-10 short:h-7'} />
+      {/* In view even when a list is longer than the screen. */}
+      <div className={`sticky bottom-0 z-20 bg-cream px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-5 short:pb-5 short:pt-3 ${low ? 'short:mt-auto' : ''}`}>
         <button autoFocus data-action type="button" className={bigKey} onClick={onNext}>Continue</button>
       </div>
     </div>

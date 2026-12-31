@@ -30,8 +30,9 @@ function Gems({ flight }: { flight: Flight }) {
     const widest = Math.min(innerWidth / 2 - 30, 230)
     const playing = gems.flatMap((gem, i) => {
       const angle = (i / gems.length) * 2 * Math.PI
-      const out = flight.big ? widest * (1 - (i % 3) * 0.25) : 44 + (i % 3) * 16
-      const [bx, by] = [Math.cos(angle) * out, Math.sin(angle) * out - (flight.big ? 50 : 0)]
+      const out = widest * (1 - (i % 3) * 0.25)
+      // A small chest stands beside words, so its gems jump straight up instead of all around.
+      const [bx, by] = flight.big ? [Math.cos(angle) * out, Math.sin(angle) * out - 50] : [((i % 3) - 1) * 22, -34 - (i % 2) * 16]
       const delay = i * 40
       return [
         gem.animate([
@@ -46,11 +47,13 @@ function Gems({ flight }: { flight: Flight }) {
     if (plus && !flight.big) {
       playing.push(plus.animate([
         { transform: 'translate(-50%, -50%) scale(0.5)', opacity: 0 },
-        { transform: 'translate(-50%, -110%) scale(1.1)', opacity: 1, offset: 0.2 },
-        { transform: 'translate(-50%, -160%) scale(1)', opacity: 1, offset: 0.75 },
-        { transform: 'translate(-50%, -220%) scale(1)', opacity: 0 },
+        { transform: 'translate(-50%, -20%) scale(1.1)', opacity: 1, offset: 0.2 },
+        { transform: 'translate(-50%, -20%) scale(1)', opacity: 1, offset: 0.85 },
+        { transform: 'translate(-50%, -20%) scale(1)', opacity: 0 },
       ], { duration: 1200 }))
     }
+    const late = performance.now() - flight.at
+    if (late > 100) playing.forEach((a) => { a.currentTime = late })
     return () => playing.forEach((a) => a.cancel())
   }, [flight])
 
@@ -66,7 +69,7 @@ function Gems({ flight }: { flight: Flight }) {
   )
 }
 
-/** Drawn over every screen. Screens without a gem counter get one at the top while gems arrive. */
+/** Drawn over every screen. Screens without a gem counter get one in the top corner, clear of the title, while gems arrive. */
 export function GemFlights({ gems, counter }: { gems: number; counter: boolean }) {
   const { flights, total, chest } = useFlights()
   const last = flights.at(-1)
@@ -75,7 +78,7 @@ export function GemFlights({ gems, counter }: { gems: number; counter: boolean }
       <p role="status" className="sr-only">{last && `${last.amount} gems collected. You have ${total}.`}</p>
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
         {counter && last && !chest && (
-          <div className="absolute inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))] flex justify-center">
+          <div className="absolute inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))] mx-auto flex max-w-lg justify-end px-4">
             <span className="flex animate-pop items-center gap-2 rounded-full bg-white px-4 py-2 font-folk text-2xl font-extrabold leading-none text-ink shadow-[0_3px_16px_rgb(26_11_10/0.35)]">
               <GemCount gems={gems} />
             </span>

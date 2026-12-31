@@ -47,7 +47,7 @@ export function Confetti() {
           style={{
             left: `${(i * 37) % 100}%`,
             background: CONFETTI[i % 6],
-            animation: `confetti ${2.2 + (i % 7) * 0.3}s ${(i % 9) * 0.12}s ease-in both`,
+            animation: `confetti ${1.8 + (i % 7) * 0.25}s ${(i % 9) * 0.07}s cubic-bezier(0.2, 0.5, 0.7, 1) both`,
           }}
         />
       ))}

@@ -11,6 +11,8 @@ export interface Flight {
   y: number
   /** From the full-screen chest: more gems, further out, and slower. */
   big: boolean
+  /** When it set off, so a counter that appears halfway joins in instead of starting again. */
+  at: number
 }
 
 /** When the first gem lands, how long the counter then runs, and how long the result stays, in ms. */
@@ -48,7 +50,7 @@ export function flyGems(from: number, to: number, x: number, y: number, big = fa
   const id = ++ids
   const land = landing(big)
   const still = calm()
-  set({ flights: [...state.flights, { id, amount: to - from, x, y, big }], shown: state.flights.length ? state.shown : from, total: to })
+  set({ flights: [...state.flights, { id, amount: to - from, x, y, big, at: performance.now() }], shown: state.flights.length ? state.shown : from, total: to })
   play('gems')
   setTimeout(() => {
     if (!state.flights.some((f) => f.id === id)) return // the chest was closed early
@@ -70,8 +72,14 @@ export function flyGems(from: number, to: number, x: number, y: number, big = fa
 /** Opens a chest over the whole screen; its gems fly once it bursts. */
 export const showChest = (from: number, to: number) => set({ chest: { from, to }, flights: [] })
 export function closeChest() {
+  clearFlights()
+  set({ chest: null })
+}
+
+/** For leaving a screen: its gems must not fly on over the next one. They are saved already. */
+export function clearFlights() {
   running++ // stops the counter
-  set({ chest: null, flights: [] })
+  if (state.flights.length) set({ flights: [] })
 }
 
 const middle = (box: DOMRect) => ({ x: box.x + box.width / 2, y: box.y + box.height / 2 })
