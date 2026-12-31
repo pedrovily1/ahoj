@@ -14,7 +14,8 @@ State on 24 December 2026. Everything is in this folder and on GitHub (`main`). 
 | Lesson engine (exercises, speech, session order) | `src/engine/` |
 | Voice, speech recognition, sounds | `src/engine/speech.ts`, `src/engine/sounds.ts` |
 | Home screen app, offline use | `src/install.ts`, `pwa/sw.js`, `offline()` in `vite.config.ts`, `public/manifest.webmanifest` |
-| Android app | `android/`: the web app in one screen (`MainActivity.java`), with the phone's voice, microphone and files (`phone.js`) |
+| Android app | `android/`: the web app in one screen (`HomeActivity.java`), with the phone's voice, microphone and files (`phone.js`), reminders and icon (`Reminders.java`) and the widget (`StreakWidget.java`) |
+| Reminders | `src/reminders/`: messages, planning, learning and stork moods. `npm run art` turns the moods into Android drawings. Rules: `docs/course/app-mechanics.md`, 14 |
 | Backup and restore, postcards | `src/ui/Backup.tsx`, `src/ui/Postcards.tsx` |
 | Device settings, developer mode | `src/settings.ts`, `src/ui/ExerciseList.tsx` |
 | Chest opening, gems flying to the counter | `src/ui/Chest.tsx`, `src/ui/ChestOpening.tsx`, `src/ui/gems.ts`, `src/ui/GemFlight.tsx` |
@@ -67,7 +68,7 @@ Each build writes `dist/sw.js`, which saves every file of that build on the devi
 2. Set `ANDROID_HOME`, `AHOJ_KEYSTORE` (path of `ahoj.jks`) and `AHOJ_KEYSTORE_PASSWORD`.
 3. `cd android && gradle assembleRelease`. The APK is `android/build/outputs/apk/release/ahoj-release.apk`.
 
-The owner keeps the key and its password outside the repository. Phones accept an update only if it is signed with the same key; with another one the learner must uninstall first and loses their progress. For the same reason, never change the `applicationId` or the `https://ahoj.invalid/` address in `MainActivity.java`.
+The owner keeps the key and its password outside the repository. Phones accept an update only if it is signed with the same key; with another one the learner must uninstall first and loses their progress. For the same reason, never change the `applicationId` or the `https://ahoj.invalid/` address in `HomeActivity.java`.
 
 ## Publish the site
 

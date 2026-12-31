@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stork in one colour, for the status bar. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+  android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+  <path android:fillColor="#ffffff" android:fillType="evenOdd"
+    android:pathData="M9.500,2.500a5.800,5.800 0,0 1,5.500 4l7.500,3.300 -7.700,1.200a5.800,5.800 0,0 1,-1.500 1.900V22H5.700V12.900A5.800,5.800 0,0 1,9.500 2.500ZM11.300,6a1.300,1.300 0,1 0,0.010 0Z" />
+</vector>

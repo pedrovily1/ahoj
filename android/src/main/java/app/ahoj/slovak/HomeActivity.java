@@ -2,15 +2,20 @@ package app.ahoj.slovak;
 
 import android.Manifest;
 import android.app.Activity;
+import android.appwidget.AppWidgetManager;
 import android.content.ActivityNotFoundException;
+import android.content.ComponentName;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Insets;
+import android.location.Location;
+import android.location.LocationManager;
 import android.net.ConnectivityManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
@@ -37,15 +42,19 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import org.json.JSONArray;
+import org.json.JSONException;
 
 /** Shows the web app from the APK's own files, and lends it the phone's voice, microphone and files (see phone.js). */
-public class MainActivity extends Activity {
+public class HomeActivity extends Activity {
   /** Never on the internet. Progress is stored under this address, so it must not change. */
   private static final String HOME = "https://ahoj.invalid/";
-  private static final int SAVE = 1, PICK = 2, MICROPHONE = 3;
+  private static final int SAVE = 1, PICK = 2, MICROPHONE = 3, NOTIFY = 4, PLACE = 5;
   private static final Locale SLOVAK = new Locale("sk", "SK");
   private static final Map<String, String> TYPES = Map.of("html", "text/html", "js", "text/javascript", "css", "text/css",
       "svg", "image/svg+xml", "png", "image/png", "woff2", "font/woff2", "json", "application/json");
+
+  /** Whether the learner is in the app. */
+  static boolean open;
 
   private WebView web;
   private ValueCallback<Uri[]> picking;
@@ -103,6 +112,22 @@ public class MainActivity extends Activity {
   }
 
   @Override
+  protected void onStart() {
+    super.onStart();
+    open = true;
+    Reminders.opened(this);
+  }
+
+  @Override
+  protected void onStop() {
+    super.onStop();
+    // Android's own windows (choosing a file, a permission) also cover the app, but the learner is still busy in it.
+    if (picking != null || saving != null) return;
+    open = false;
+    web.postDelayed(() -> { if (!open) Reminders.look(getApplicationContext()); }, 1500);
+  }
+
+  @Override
   protected void onDestroy() {
     if (tts != null) tts.shutdown();
     stopRecogniser();
@@ -116,6 +141,14 @@ public class MainActivity extends Activity {
     web.evaluateJavascript("window.ahojPhone?.back() ?? false", handled -> {
       if (!"true".equals(handled)) moveTaskToBack(true);
     });
+  }
+
+  private void show(Intent settings) {
+    try {
+      startActivity(settings);
+    } catch (ActivityNotFoundException e) {
+      // This phone has no such page.
+    }
   }
 
   /** Runs one function of window.ahojPhone. */
@@ -262,9 +295,30 @@ public class MainActivity extends Activity {
 
   @Override
   public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
+    boolean yes = results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED;
+    if (code == NOTIFY) tell("answered(" + yes + ")");
+    if (code == PLACE) findPlace(yes);
     if (code != MICROPHONE) return;
-    if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) startRecogniser();
+    if (yes) startRecogniser();
     else tell("heard(null, 'not-allowed')");
+  }
+
+  // The nearest town, only when the learner asked for it. The coordinates stay in the app.
+
+  private void findPlace(boolean allowed) {
+    Location best = null;
+    if (allowed) {
+      LocationManager places = getSystemService(LocationManager.class);
+      try {
+        for (String provider : places.getProviders(true)) {
+          Location l = places.getLastKnownLocation(provider);
+          if (l != null && (best == null || l.getTime() > best.getTime())) best = l;
+        }
+      } catch (SecurityException e) {
+        // Taken back meanwhile.
+      }
+    }
+    tell(best == null ? "located(null)" : "located([" + best.getLatitude() + "," + best.getLongitude() + "])");
   }
 
   // Files
@@ -339,7 +393,7 @@ public class MainActivity extends Activity {
     }
 
     @JavascriptInterface
-    public boolean canListen() { return SpeechRecognizer.isRecognitionAvailable(MainActivity.this); }
+    public boolean canListen() { return SpeechRecognizer.isRecognitionAvailable(HomeActivity.this); }
 
     @JavascriptInterface
     public void listen() {
@@ -350,12 +404,77 @@ public class MainActivity extends Activity {
     }
 
     @JavascriptInterface
-    public void stopListening() { runOnUiThread(MainActivity.this::stopRecogniser); }
+    public void stopListening() { runOnUiThread(HomeActivity.this::stopRecogniser); }
 
     @JavascriptInterface
     public boolean online() {
       return getSystemService(ConnectivityManager.class).getActiveNetwork() != null;
     }
+
+    // Reminders, see src/reminders/device.ts
+
+    @JavascriptInterface
+    public void setPlan(String plan) { runOnUiThread(() -> Reminders.setPlan(getApplicationContext(), plan)); }
+
+    @JavascriptInterface
+    public String takeSent() { return Reminders.takeSent(HomeActivity.this); }
+
+    @JavascriptInterface
+    public boolean mayNotify() { return Reminders.allowed(HomeActivity.this); }
+
+    @JavascriptInterface
+    public void askNotify() {
+      runOnUiThread(() -> {
+        if (Build.VERSION.SDK_INT >= 33 && !mayNotify()) requestPermissions(new String[] {Manifest.permission.POST_NOTIFICATIONS}, NOTIFY);
+        else tell("answered(" + mayNotify() + ")");
+      });
+    }
+
+    @JavascriptInterface
+    public void notifySettings() {
+      runOnUiThread(() -> {
+        Reminders.addChannels(getSystemService(android.app.NotificationManager.class));
+        show(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName()));
+      });
+    }
+
+    @JavascriptInterface
+    public boolean onTime() { return Reminders.exact(HomeActivity.this); }
+
+    @JavascriptInterface
+    public void askOnTime() {
+      if (Build.VERSION.SDK_INT >= 31) runOnUiThread(() -> show(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + getPackageName()))));
+    }
+
+    @JavascriptInterface
+    public void askPlace() {
+      runOnUiThread(() -> {
+        if (checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) findPlace(true);
+        else requestPermissions(new String[] {Manifest.permission.ACCESS_COARSE_LOCATION}, PLACE);
+      });
+    }
+
+    /** Asks the home screen to place the widget. False when it can't. */
+    @JavascriptInterface
+    public boolean addWidget() {
+      AppWidgetManager widgets = getSystemService(AppWidgetManager.class);
+      return widgets != null && widgets.isRequestPinAppWidgetSupported()
+          && widgets.requestPinAppWidget(new ComponentName(HomeActivity.this, StreakWidget.class), null, null);
+    }
+
+    @JavascriptInterface
+    public void test(String list) {
+      runOnUiThread(() -> {
+        try {
+          Reminders.test(getApplicationContext(), list);
+        } catch (JSONException e) {
+          throw new IllegalArgumentException(e);
+        }
+      });
+    }
+
+    @JavascriptInterface
+    public void testLook(String look) { runOnUiThread(() -> Reminders.testLook(getApplicationContext(), look)); }
 
     @JavascriptInterface
     public void save(String name, String text) {

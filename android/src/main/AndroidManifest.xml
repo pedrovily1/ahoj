@@ -3,6 +3,12 @@
   <!-- No INTERNET permission: the whole course is inside the app, and it sends nothing. -->
   <uses-permission android:name="android.permission.RECORD_AUDIO" />
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+  <!-- Both only if the learner turns on the last-minute reminder or the nearest town. -->
+  <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+  <uses-feature android:name="android.hardware.location" android:required="false" />
   <uses-feature android:name="android.hardware.microphone" android:required="false" />
   <queries>
     <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
@@ -14,15 +20,62 @@
     android:theme="@style/Ahoj"
     android:allowBackup="true">
     <activity
-      android:name=".MainActivity"
+      android:name=".HomeActivity"
       android:exported="true"
       android:launchMode="singleTask"
       android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection"
-      android:windowSoftInputMode="adjustResize">
+      android:windowSoftInputMode="adjustResize" />
+
+    <!-- The app icon follows the streak: Reminders turns on exactly one of these. The first keeps the name that home screens know. -->
+    <activity-alias android:name=".MainActivity" android:targetActivity=".HomeActivity" android:icon="@drawable/icon" android:enabled="true" android:exported="true">
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
       </intent-filter>
-    </activity>
+    </activity-alias>
+    <activity-alias android:name=".Icon_happy" android:targetActivity=".HomeActivity" android:icon="@drawable/icon_happy" android:enabled="false" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Icon_worried" android:targetActivity=".HomeActivity" android:icon="@drawable/icon_worried" android:enabled="false" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Icon_frozen" android:targetActivity=".HomeActivity" android:icon="@drawable/icon_frozen" android:enabled="false" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Icon_sad" android:targetActivity=".HomeActivity" android:icon="@drawable/icon_sad" android:enabled="false" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Icon_asleep" android:targetActivity=".HomeActivity" android:icon="@drawable/icon_asleep" android:enabled="false" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity-alias>
+
+    <receiver android:name=".Reminders" android:exported="false">
+      <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+        <action android:name="android.intent.action.TIME_SET" />
+        <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+        <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+      </intent-filter>
+    </receiver>
+    <receiver android:name=".StreakWidget" android:exported="false" android:label="Ahoj streak">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget" />
+    </receiver>
   </application>
 </manifest>

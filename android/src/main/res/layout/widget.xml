@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@+id/widget" android:layout_width="match_parent" android:layout_height="match_parent">
+  <ImageView android:id="@+id/back" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:src="@drawable/widget_back" android:scaleType="fitXY" android:importantForAccessibility="no" />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical"
+    android:orientation="horizontal" android:paddingStart="6dp" android:paddingEnd="14dp">
+    <ImageView android:id="@+id/stork" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+      android:layout_marginVertical="4dp" android:scaleType="fitCenter" android:importantForAccessibility="no" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.200" android:orientation="vertical">
+      <TextView android:id="@+id/streak" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:maxLines="1" android:textColor="#23364a" android:textSize="26sp" android:textStyle="bold" />
+      <TextView android:id="@+id/text" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:maxLines="2" android:textColor="#23364a" android:textSize="15sp" android:textStyle="bold" />
+    </LinearLayout>
+  </LinearLayout>
+</FrameLayout>

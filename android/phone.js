@@ -1,5 +1,5 @@
 // Runs before Ahoj inside the Android app. Android's web view has no voice, no speech recognition and no way to
-// save a file, so this offers the browser's own functions and passes the work to MainActivity.java.
+// save a file, so this offers the browser's own functions and passes the work to HomeActivity.java.
 (() => {
   const phone = window.AhojPhone
   const later = (f) => setTimeout(f, 0)
@@ -77,8 +77,28 @@
   Object.defineProperty(navigator, 'standalone', { value: true })
   Object.defineProperty(navigator, 'onLine', { get: () => phone.online() })
 
-  // Called by MainActivity.
+  // Reminders, the widget and the app icon, for src/reminders/device.ts
+  let answer = null
+  let place = null
+  const reminders = {
+    setPlan: (plan) => phone.setPlan(plan),
+    takeSent: () => phone.takeSent(),
+    mayNotify: () => phone.mayNotify(),
+    askNotify: () => new Promise((done) => { answer = done; phone.askNotify() }),
+    notifySettings: () => phone.notifySettings(),
+    onTime: () => phone.onTime(),
+    askOnTime: () => phone.askOnTime(),
+    askPlace: () => new Promise((done) => { place = done; phone.askPlace() }),
+    addWidget: () => phone.addWidget(),
+    test: (list) => phone.test(list),
+    testLook: (look) => phone.testLook(look),
+  }
+
+  // Called by HomeActivity.
   window.ahojPhone = {
+    reminders,
+    answered(yes) { answer?.(yes) },
+    located(at) { place?.(at) },
     said: (id, ok) => ended(id, ok ? 'onend' : 'onerror'),
     heard(guesses, error) {
       const r = listener
