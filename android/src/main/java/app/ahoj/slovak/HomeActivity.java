@@ -7,7 +7,6 @@ import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.graphics.Color;
 import android.graphics.Insets;
 import android.location.Location;
 import android.location.LocationManager;
@@ -64,7 +63,7 @@ public class HomeActivity extends Activity {
   protected void onCreate(Bundle state) {
     super.onCreate(state);
     FrameLayout frame = new FrameLayout(this);
-    frame.setBackgroundColor(Color.WHITE);
+    frame.setBackgroundColor(getColor(R.color.cream));
     // Newer Androids draw apps under the system bars and the keyboard, so keep clear of them.
     if (Build.VERSION.SDK_INT >= 30) {
       getWindow().setDecorFitsSystemWindows(false);
@@ -75,6 +74,7 @@ public class HomeActivity extends Activity {
       });
     }
     web = new WebView(this);
+    web.setBackgroundColor(getColor(R.color.cream)); // until the page appears
     frame.addView(web);
     setContentView(frame);
 
