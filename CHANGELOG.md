@@ -28,6 +28,12 @@ Ahoj's new look, inspired by Slovak embroidery.
 - The chest stands on the embroidered ribbon, and a folk sun rises behind it when it bursts. Flying gems stop when you move to the next screen
 - Journey: the scene fills tablets and computers, a small pointer marks the flag you are looking at, and locked regions look locked on the map
 - On a phone held sideways the navigation stands at the left, so the start button is always in view
+- Journey: each of the 12 regions has its own land, houses and trees, with plants passing in front of the path. A region is one day, from morning sun to a warm evening
+- Journey: every unit begins with a carved gate that opens as the stork walks through. A thread under the title shows the whole region: pull it to rush through, or tap a knot
+- Journey: an embroidered cloth sweeps by between regions. Keep swiping at the end of a region to go on to the next
+- Journey: swipes settle on a flag, and a mouse can drag the scene. The stork glides down from mountains, looks back when you do, and hurries when you tap
+- Journey: tap a villager, an animal or a landmark to hear and read its Slovak name. A little train crosses at rivers and mountains
+- "To the stork" always arrives, also from far away or in the middle of a swipe
 - Small buttons are easier to tap, and the whole journey works with a keyboard: arrows walk along the flags
 - Android: the back button closes the map, and no longer walks back to the previous region
 

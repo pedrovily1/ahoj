@@ -357,8 +357,9 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
   const still = useEffectEvent(() => {
     const el = scroller.current!
     layGlass()
-    // A second tap ends the first one's scrolling halfway, but the view is not there yet.
-    if (walk.current || (aim.current !== undefined && Math.abs(el.scrollLeft - leftOf(way.stops[aim.current])) > 2)) return
+    if (walk.current) return
+    // A second tap ends the first one's scrolling halfway, and what is left of a swipe can carry the view off again.
+    if (aim.current !== undefined && Math.abs(el.scrollLeft - leftOf(way.stops[aim.current])) > 2) return travel(leftOf(way.stops[aim.current]))
     free()
     if (el.style.scrollSnapType) glideTo(el.scrollLeft)
     if (missed.current && here >= 0 && stopAt(way.stops, middle.current) === here && arrived() && !calm()) greet()
@@ -371,6 +372,13 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
     return () => { ends.forEach((end) => end()); greeted.current?.() }
   }, [])
 
+  /** A long way is one jump: Chrome sometimes drops a smooth scroll across a region. */
+  function travel(left: number) {
+    const el = scroller.current!
+    const far = Math.abs(el.scrollLeft - left) > 3 * el.clientWidth
+    el.scrollTo({ left, behavior: far || calm() ? 'auto' : 'smooth' })
+  }
+
   function goTo(index: number) {
     walk.current?.leave()
     onFocus(index)
@@ -379,9 +387,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
     if (Math.abs(el.scrollLeft - left) < 2) return holdSnap(false)
     steering.current = true // until the view is there
     aim.current = index
-    // A long way is one jump: Chrome sometimes drops a smooth scroll across a region.
-    const far = Math.abs(el.scrollLeft - left) > 3 * el.clientWidth
-    el.scrollTo({ left, behavior: far || calm() ? 'auto' : 'smooth' })
+    travel(left)
   }
 
   function onTouchStart(e: TouchEvent) {

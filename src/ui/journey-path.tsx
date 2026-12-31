@@ -97,7 +97,7 @@ export function Thread({ way, unitIndex, doneTo, nextAt, names, frame, onPull, o
       aria-valuemax={way.stretches.length}
       aria-valuenow={unitIndex + 1}
       aria-valuetext={`Unit ${unitIndex + 1} of ${way.stretches.length}, ${names[unitIndex]}`}
-      className="pointer-events-auto relative h-11 cursor-pointer short:-mt-2 rail:mt-0 touch-none"
+      className="pointer-events-auto relative h-11 cursor-pointer [@media(max-height:600px)_and_(orientation:portrait)]:hidden short:-mt-2 rail:mt-0 touch-none"
       onKeyDown={onKeyDown}
       onPointerDown={(e) => { tap.current = e.clientX; e.currentTarget.setPointerCapture(e.pointerId) }}
       onPointerMove={onMove}
