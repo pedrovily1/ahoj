@@ -139,6 +139,9 @@ export interface BackupSummary {
   streak: number
 }
 
+type ProgressAction = 'record' | 'addWords' | 'postpone' | 'openChest' | 'setDailyGoal' | 'setStreakGoal' | 'claimQuest' | 'claimTimedChest'
+  | 'buy' | 'backup' | 'checkBackup' | 'restore' | 'outlook' | 'original' | 'deleteOriginal'
+
 export interface Progress {
   xp: number
   streak: number // length shown to the learner (0 when lost)
@@ -175,6 +178,7 @@ export interface Progress {
   backup(): string // everything saved, as the text of a backup file
   checkBackup(text: string): BackupSummary | null // what a backup file holds; null when it is not one
   restore(text: string): void // replaces all progress with the backup; does nothing when it is not one
+  outlook(at: Date): Omit<Progress, ProgressAction> // how things stand at a later time if no more lessons are done
   original: string | null // the text of a damaged save, set aside until the learner deletes it
   deleteOriginal(): void
 }

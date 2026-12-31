@@ -68,6 +68,7 @@ export function useProgress(): Progress {
       const file = readBackup(text, new Date())
       if (file) update(() => file)
     },
+    outlook: (at) => snapshot(state, at, trophies),
     original: readOriginal(),
     deleteOriginal() {
       deleteOriginal()
