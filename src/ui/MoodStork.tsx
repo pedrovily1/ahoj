@@ -38,7 +38,7 @@ export function WidgetPicture({ mood, text, streak }: { mood: Mood; text: string
     <div className={`flex h-28 items-center gap-1 rounded-3xl pl-1.5 pr-3 ${mood === 'silent' ? 'text-white' : ''}`} style={{ background: backdrop[mood] }}>
       <MoodStork mood={mood} className="h-26 w-26 shrink-0" />
       <div className="min-w-0">
-        {streak > 0 && <p className="text-2xl font-extrabold leading-tight">{streak === 1 ? '1 day' : `${streak} days`}</p>}
+        <p className="text-2xl font-extrabold leading-tight">{streak === 0 ? 'Ahoj!' : streak === 1 ? '1 day' : `${streak} days`}</p>
         <p className="font-extrabold leading-tight">{text}</p>
       </div>
     </div>

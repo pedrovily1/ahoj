@@ -25,9 +25,8 @@ public class StreakWidget extends AppWidgetProvider {
     RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget);
     views.setImageViewResource(R.id.stork, Reminders.drawable(context, mood));
     views.setInt(R.id.back, "setColorFilter", Reminders.backdrop(context, mood));
-    views.setTextViewText(R.id.streak, streak == 1 ? "1 day" : streak + " days");
-    views.setViewVisibility(R.id.streak, streak > 0 ? android.view.View.VISIBLE : android.view.View.GONE);
-    views.setTextViewText(R.id.text, look.optString("text", "Ahoj!"));
+    views.setTextViewText(R.id.streak, streak == 0 ? "Ahoj!" : streak == 1 ? "1 day" : streak + " days");
+    views.setTextViewText(R.id.text, look.optString("text", "Open me to begin."));
     int ink = mood.equals("silent") ? 0xffffffff : 0xff23364a;
     views.setTextColor(R.id.streak, ink);
     views.setTextColor(R.id.text, ink);
