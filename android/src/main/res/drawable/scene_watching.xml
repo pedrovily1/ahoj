@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Most SNP, Bratislava. Made by art/moods.mjs from src/reminders/scenes.ts. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="300dp" android:height="200dp" android:viewportWidth="300" android:viewportHeight="200">
+<path android:pathData="M60 50h41.4a8.1 8.1 0 0 0 -5.4 -14.4a12.6 12.6 0 0 0 -23.400000000000002 -2.7a9 9 0 0 0 -12.6 17.1Z" android:fillColor="#ffffff" android:fillAlpha="0.6" />
+<path android:pathData="M150 92h27.599999999999998a5.3999999999999995 5.3999999999999995 0 0 0 -3.5999999999999996 -9.6a8.4 8.4 0 0 0 -15.6 -1.7999999999999998a6 6 0 0 0 -8.4 11.4Z" android:fillColor="#ffffff" android:fillAlpha="0.6" />
+<path android:pathData="M0 142C50 128 110 132 160 140S260 130 300 134V200H0Z" android:fillColor="#a5dcae" />
+<path android:pathData="M226 70L70 138M228 74L110 139M230 78L150 140M236 70L290 138" android:strokeColor="#93a9b5" android:strokeWidth="1.6" android:strokeLineCap="round" android:strokeLineJoin="round" />
+<path android:pathData="M222 66h7l-9 102h-13ZM236 66h7l10 102h-13Z" android:fillColor="#e4ebf0" />
+<path android:pathData="M225 66h4l-9 102h-6ZM240 66h3l10 102h-6Z" android:fillColor="#c3d0d9" />
+<path android:pathData="M216 116h32v4h-32Z" android:fillColor="#c3d0d9" />
+<path android:pathData="M0 142C80 134 220 134 300 142v8C220 142 80 142 0 150Z" android:fillColor="#ffffff" />
+<path android:pathData="M0 147C80 139 220 139 300 147v3C220 142 80 142 0 150Z" android:fillColor="#c3d0d9" />
+<path android:pathData="M198 66a34 7 0 1 0 68 0a34 7 0 1 0 -68 0Z" android:fillColor="#a9bac6" android:fillAlpha="1" />
+<path android:pathData="M198 63c8-12 19-16 34-16s26 4 34 16c-12 8-56 8-68 0Z" android:fillColor="#ffffff" />
+<path android:pathData="M232 47c15 0 26 4 34 16-6 5-19 6-34 6 11-6 11-16 0-22Z" android:fillColor="#dbe6ee" />
+<path android:pathData="M201 61c10 6 52 6 62 0l-3-3c-11 5-45 5-56 0Z" android:fillColor="#7cbcf3" />
+<path android:pathData="M232 47V34" android:strokeColor="#a9bac6" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" />
+<path android:pathData="M229.5 33a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z" android:fillColor="#f58e75" />
+<path android:pathData="M0 164C80 158 220 158 300 164V200H0Z" android:fillColor="#8fd2f7" />
+<path android:pathData="M24 176h30M150 174h40M210 186h34M96 188h24" android:strokeColor="#ffffff" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" />
+</vector>

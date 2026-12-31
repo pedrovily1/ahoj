@@ -6,10 +6,11 @@ import type { TestItem } from '../reminders/device'
 import { fill, messages, titles, type Category, type Message } from '../reminders/messages'
 import { moods, type Mood } from '../reminders/moods'
 import {
-  appIcons, describe, groupOf, iconFor, lookAt, makePlan, missing, stamp, WIDGET, WIDGET_DONE, type AppIcon, type Look, type Outlook, type Push,
+  appIcons, describe, groupOf, iconFor, lookAt, makePlan, missing, stamp, WIDGET, WIDGET_DONE, WIDGET_NIGHT, type AppIcon, type Look, type Outlook, type Push,
 } from '../reminders/plan'
 import { getReminders, useReminders } from '../reminders/store'
 import type { Progress, Section } from '../types'
+import { sceneOf } from '../reminders/scenes'
 import { MoodStork, AppIconPicture, WidgetPicture } from './MoodStork'
 import { ReminderQuestion, StorkNote } from './StorkVisit'
 import { Choice, PageHeading } from './Toggle'
@@ -175,12 +176,13 @@ export function ReminderTests({ progress, sections, onBack }: { progress: Progre
       <section className={card}>
         <h2 className="mb-2 text-2xl font-extrabold">Widget through the day</h2>
         <ul className="space-y-3">
-          {[...WIDGET, { time: 'Done', ...WIDGET_DONE }].map((w) => (
+          {[...WIDGET, { time: 'Done', ...WIDGET_DONE }, { time: 'Night', ...WIDGET_NIGHT }].map((w) => (
             <li key={w.time}>
               <div className="mb-1 flex items-center justify-between font-display text-lg font-bold">{w.time}
                 <button type="button" className={small} aria-label={`Show ${w.time} on the widget`} onClick={() => showLook({ mood: w.mood, text: w.text, streak: 12, icon }, 'Look at the widget on your home screen.')}>Show on widget</button>
               </div>
               <WidgetPicture mood={w.mood} text={w.text} streak={12} />
+              <p className="mt-1 text-center font-semibold text-soft">{sceneOf(w.mood).name}</p>
             </li>
           ))}
         </ul>

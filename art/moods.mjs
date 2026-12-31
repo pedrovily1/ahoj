@@ -1,6 +1,7 @@
-// Writes the stork's moods (src/reminders/moods.ts) as Android drawings: npm run art
+// Writes the stork's moods and the widget's landmarks (src/reminders/moods.ts, scenes.ts) as Android drawings: npm run art
 import { writeFileSync } from 'node:fs'
 import { backdrop, drawMood, moods } from '../src/reminders/moods.ts'
+import { sceneMoods, sceneOf } from '../src/reminders/scenes.ts'
 
 const out = new URL('../android/src/main/res/drawable/', import.meta.url)
 const note = '<!-- Made by art/moods.mjs from src/reminders/moods.ts. -->'
@@ -25,6 +26,15 @@ ${drawMood(mood).map(shape).join('\n')}
 }
 
 for (const mood of moods) vector(`mood_${mood.replace('-', '_')}`, mood, 104, 107, 252, 160)
+
+for (const mood of sceneMoods) {
+  writeFileSync(new URL(`scene_${mood}.xml`, out), `<?xml version="1.0" encoding="utf-8"?>
+<!-- ${sceneOf(mood).name}. Made by art/moods.mjs from src/reminders/scenes.ts. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="300dp" android:height="200dp" android:viewportWidth="300" android:viewportHeight="200">
+${sceneOf(mood).paths.map(path).join('\n')}
+</vector>
+`)
+}
 
 // App icons show the head. Phones cut a circle or square out of the middle two thirds.
 for (const [icon, mood] of Object.entries({ happy: 'welcome', worried: 'nervous', frozen: 'frozen', sad: 'sad', asleep: 'silent' })) {

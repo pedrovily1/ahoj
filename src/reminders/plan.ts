@@ -85,7 +85,7 @@ export const WIDGET: { time: string; mood: Mood; text: string }[] = [
   { time: '23:00', mood: 'panicking', text: 'SAVE YOUR STREAK!' },
 ]
 export const WIDGET_DONE = { mood: 'relaxed' as Mood, text: 'Super! See you tomorrow.' }
-const WIDGET_NIGHT = { mood: 'silent' as Mood, text: 'Dobrú noc!' }
+export const WIDGET_NIGHT = { mood: 'silent' as Mood, text: 'Dobrú noc!' }
 const WIDGET_AWAY = { mood: 'silent' as Mood, text: 'Come back anytime. Ahoj!' }
 
 export const QUIET = { from: 23, to: 8 }

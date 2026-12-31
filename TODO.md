@@ -3,7 +3,7 @@
 The goal is a finished web app that you run yourself.
 
 ## Next
-1. **0.8.2:** whatever the first tests on real phones find, above all reminders, widget and icon.
+1. **0.8.3:** whatever the first tests on real phones find, above all reminders, widget and icon.
 2. **0.9.0:** recorded Slovak audio for every word and sentence, so no device stays silent.
 3. **1.0.0:** tested on a real iPhone and Android phone.
 

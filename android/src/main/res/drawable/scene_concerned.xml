@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Čičmany. Made by art/moods.mjs from src/reminders/scenes.ts. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="300dp" android:height="200dp" android:viewportWidth="300" android:viewportHeight="200">
+<path android:pathData="M110 56a18 18 0 1 0 36 0a18 18 0 1 0 -36 0Z" android:fillColor="#fff3c4" />
+<path android:pathData="M230 46h36.800000000000004a7.2 7.2 0 0 0 -4.800000000000001 -12.8a11.200000000000001 11.200000000000001 0 0 0 -20.8 -2.4000000000000004a8 8 0 0 0 -11.200000000000001 15.200000000000001Z" android:fillColor="#ffffff" android:fillAlpha="0.6" />
+<path android:pathData="M0 128C50 96 90 100 140 122S240 92 300 112V200H0Z" android:fillColor="#dfe3a0" />
+<path android:pathData="M0 150C80 136 220 140 300 148V200H0Z" android:fillColor="#c2dc92" />
+<path android:pathData="M136 118.8l7.2 11.200000000000001h-3.2l6.4 16h-20.8l6.4 -16h-3.2Z" android:fillColor="#a4cf8c" />
+<path android:pathData="M284 115.4l8.1 12.6h-3.6l7.2 18h-23.400000000000002l7.2 -18h-3.6Z" android:fillColor="#a4cf8c" />
+<path android:pathData="M20 122l9 14h-4l8 20h-26l8 -20h-4Z" android:fillColor="#a4cf8c" />
+<path android:pathData="M132 110h56v54h-56Z" android:fillColor="#d59f72" />
+<path android:pathData="M172 110h16v54h-16Z" android:fillColor="#cb9468" />
+<path android:pathData="M160 70L126 112h68Z" android:fillColor="#d59f72" />
+<path android:pathData="M160 62L122 112h8l30-39 30 39h8Z" android:fillColor="#c9b19c" />
+<path android:pathData="M136 116l4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5M136 158l4-5 4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5 4 5" android:strokeColor="#ffffff" android:strokeWidth="1.6" android:strokeLineCap="round" android:strokeLineJoin="round" />
+<path android:pathData="M160 84v18M151 93h18M154 87l12 12M166 87l-12 12" android:strokeColor="#ffffff" android:strokeWidth="1.6" android:strokeLineCap="round" android:strokeLineJoin="round" />
+<path android:pathData="M140 128h14v16h-14Z" android:fillColor="#ffffff" />
+<path android:pathData="M142.5 130.5h9v11h-9Z" android:fillColor="#a9c4d6" />
+<path android:pathData="M166 128h14v16h-14Z" android:fillColor="#ffffff" />
+<path android:pathData="M168.5 130.5h9v11h-9Z" android:fillColor="#a9c4d6" />
+<path android:pathData="M160 128l3 4-3 4-3-4ZM160 140l3 4-3 4-3-4Z" android:strokeColor="#ffffff" android:strokeWidth="1.6" android:strokeLineCap="round" android:strokeLineJoin="round" />
+<path android:pathData="M198 116h56v54h-56Z" android:fillColor="#d59f72" />
+<path android:pathData="M238 116h16v54h-16Z" android:fillColor="#cb9468" />
+<path android:pathData="M226 76L192 118h68Z" android:fillColor="#d59f72" />
+<path android:pathData="M226 68L188 118h8l30-39 30 39h8Z" android:fillColor="#c9b19c" />
+<path android:pathData="M202 122l4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5M202 164l4-5 4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5 4 5" android:strokeColor="#ffffff" android:strokeWidth="1.6" android:strokeLineCap="round" android:strokeLineJoin="round" />
+<path android:pathData="M226 90v18M217 99h18M220 93l12 12M232 93l-12 12" android:strokeColor="#ffffff" android:strokeWidth="1.6" android:strokeLineCap="round" android:strokeLineJoin="round" />
+<path android:pathData="M206 134h14v16h-14Z" android:fillColor="#ffffff" />
+<path android:pathData="M208.5 136.5h9v11h-9Z" android:fillColor="#a9c4d6" />
+<path android:pathData="M232 134h14v16h-14Z" android:fillColor="#ffffff" />
+<path android:pathData="M234.5 136.5h9v11h-9Z" android:fillColor="#a9c4d6" />
+<path android:pathData="M226 134l3 4-3 4-3-4ZM226 146l3 4-3 4-3-4Z" android:strokeColor="#ffffff" android:strokeWidth="1.6" android:strokeLineCap="round" android:strokeLineJoin="round" />
+<path android:pathData="M0 178C80 166 220 164 300 172V200H0Z" android:fillColor="#b1d284" />
+</vector>

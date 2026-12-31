@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- StreakWidget gives it the colour of the sky. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+  <gradient android:angle="270" android:startColor="#c88fd0ff" android:centerColor="#908fd0ff" android:centerY="0.600" android:endColor="#008fd0ff" />
+</shape>

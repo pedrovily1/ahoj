@@ -4,7 +4,8 @@ import { advantage, choose, COOLDOWN_DAYS, DAY, EXPLORE, HOUR, recovery, SUCCESS
 import { lastLesson, storkNote } from './index'
 import { fill, messages, needs, type Category } from './messages'
 import { drawMood, moods } from './moods'
-import { CUTOFF, DAYS, describe as describeMoment, iconFor, lookAt, makePlan, missing, QUIET, SLOTS, WIDGET, WIDGET_DONE, type ReminderSettings } from './plan'
+import { CUTOFF, DAYS, describe as describeMoment, iconFor, lookAt, makePlan, missing, QUIET, SLOTS, WIDGET, WIDGET_DONE, WIDGET_NIGHT, type ReminderSettings } from './plan'
+import { sceneMoods, sceneOf } from './scenes'
 import { freshReminders, parseReminders, updateReminders } from './store'
 import { nearestTown } from './towns'
 
@@ -258,4 +259,11 @@ describe('the stork in the app', () => {
     expect(nearestTown(49.05, 20.31)).toBe('Poprad')
     expect(nearestTown(50.08, 14.43)).toBeUndefined() // Prague
   })
+})
+
+it('has its own landmark for every moment of the widget', () => {
+  const shown = [...WIDGET, WIDGET_DONE, WIDGET_NIGHT].map((w) => w.mood)
+  expect([...sceneMoods].sort()).toEqual([...shown].sort())
+  expect(new Set(shown.map((m) => sceneOf(m).name)).size).toBe(shown.length)
+  for (const m of shown) for (const { d } of sceneOf(m).paths) expect(d).not.toMatch(/undefined|NaN/)
 })

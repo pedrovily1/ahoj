@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bratislavský hrad. Made by art/moods.mjs from src/reminders/scenes.ts. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="300dp" android:height="200dp" android:viewportWidth="300" android:viewportHeight="200">
+<path android:pathData="M102 62a20 20 0 1 0 40 0a20 20 0 1 0 -40 0Z" android:fillColor="#ffe58a" />
+<path android:pathData="M34 58h41.4a8.1 8.1 0 0 0 -5.4 -14.4a12.6 12.6 0 0 0 -23.400000000000002 -2.7a9 9 0 0 0 -12.6 17.1Z" android:fillColor="#ffffff" android:fillAlpha="0.6" />
+<path android:pathData="M236 40h36.800000000000004a7.2 7.2 0 0 0 -4.800000000000001 -12.8a11.200000000000001 11.200000000000001 0 0 0 -20.8 -2.4000000000000004a8 8 0 0 0 -11.200000000000001 15.200000000000001Z" android:fillColor="#ffffff" android:fillAlpha="0.6" />
+<path android:pathData="M0 160C40 138 90 146 130 156V200H0Z" android:fillColor="#b2e6a4" />
+<path android:pathData="M96 200C122 156 144 138 166 134H254C276 138 290 150 300 158V200Z" android:fillColor="#94db8b" />
+<path android:pathData="M254 134C276 138 290 150 300 158V200H262C270 176 266 150 254 134Z" android:fillColor="#7ccb80" />
+<path android:pathData="M166.5 74h13v26h-13Z" android:fillColor="#ffffff" />
+<path android:pathData="M175.34 74h4.16v26h-4.16Z" android:fillColor="#dbe6ee" />
+<path android:pathData="M173 58L164 75h9Z" android:fillColor="#f58e75" />
+<path android:pathData="M173 58L182 75h-9Z" android:fillColor="#ea7b63" />
+<path android:pathData="M224.5 74h13v26h-13Z" android:fillColor="#ffffff" />
+<path android:pathData="M233.34 74h4.16v26h-4.16Z" android:fillColor="#dbe6ee" />
+<path android:pathData="M231 58L222 75h9Z" android:fillColor="#f58e75" />
+<path android:pathData="M231 58L240 75h-9Z" android:fillColor="#ea7b63" />
+<path android:pathData="M157 96h90v40h-90Z" android:fillColor="#ffffff" />
+<path android:pathData="M230.8 96h16.2v40h-16.2Z" android:fillColor="#dbe6ee" />
+<path android:pathData="M155 97l9 -14h76l9 14Z" android:fillColor="#f58e75" />
+<path android:pathData="M155 95h94v2h-94Z" android:fillColor="#ea7b63" />
+<path android:pathData="M148.5 82h17v56h-17Z" android:fillColor="#ffffff" />
+<path android:pathData="M160.06 82h5.44v56h-5.44Z" android:fillColor="#dbe6ee" />
+<path android:pathData="M157 62L146 83h11Z" android:fillColor="#f58e75" />
+<path android:pathData="M157 62L168 83h-11Z" android:fillColor="#ea7b63" />
+<path android:pathData="M238.5 82h17v56h-17Z" android:fillColor="#ffffff" />
+<path android:pathData="M250.06 82h5.44v56h-5.44Z" android:fillColor="#dbe6ee" />
+<path android:pathData="M247 62L236 83h11Z" android:fillColor="#f58e75" />
+<path android:pathData="M247 62L258 83h-11Z" android:fillColor="#ea7b63" />
+<path android:pathData="M173 103h4v6h-4Z" android:fillColor="#8ea4b8" />
+<path android:pathData="M184 103h4v6h-4Z" android:fillColor="#8ea4b8" />
+<path android:pathData="M195 103h4v6h-4Z" android:fillColor="#8ea4b8" />
+<path android:pathData="M206 103h4v6h-4Z" android:fillColor="#8ea4b8" />
+<path android:pathData="M217 103h4v6h-4Z" android:fillColor="#8ea4b8" />
+<path android:pathData="M228 103h4v6h-4Z" android:fillColor="#8ea4b8" />
+<path android:pathData="M173 116h4v6h-4Z" android:fillColor="#8ea4b8" />
+<path android:pathData="M184 116h4v6h-4Z" android:fillColor="#8ea4b8" />
+<path android:pathData="M195 116h4v6h-4Z" android:fillColor="#8ea4b8" />
+<path android:pathData="M206 116h4v6h-4Z" android:fillColor="#8ea4b8" />
+<path android:pathData="M217 116h4v6h-4Z" android:fillColor="#8ea4b8" />
+<path android:pathData="M228 116h4v6h-4Z" android:fillColor="#8ea4b8" />
+<path android:pathData="M197 136v-7a5 5 0 0 1 10 0v7Z" android:fillColor="#8ea4b8" />
+<path android:pathData="M154 90h5v7h-5Z" android:fillColor="#8ea4b8" />
+<path android:pathData="M244 90h5v7h-5Z" android:fillColor="#8ea4b8" />
+<path android:pathData="M140 152c22-10 44-14 69-14s47 4 69 14v6c-22-9-44-13-69-13s-47 4-69 13Z" android:fillColor="#fff1d6" />
+<path android:pathData="M0 176C60 170 220 170 300 176V200H0Z" android:fillColor="#7fcdf8" />
+<path android:pathData="M30 186h26M176 184h34M246 191h22" android:strokeColor="#ffffff" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" />
+</vector>

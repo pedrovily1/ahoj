@@ -106,7 +106,8 @@ The app is local-first (no server yet), so everything below runs on the device f
 - Choice of message (`choose.ts`): only true ones, none twice within 14 days, categories recover over 14 days, 15% at random, the rest by what led to a
   lesson within 2 hours on this phone.
 - Tone: gentle, playful (adds guilt and cheek) or dramatic (adds urgency and drama; the default, chosen by the owner).
-- Widget: a mood from 07:00, 10:00, 13:00, 16:00, 19:00, 21:00, 22:00 and 23:00; relaxed once a lesson is done.
+- Widget: a mood from 07:00, 10:00, 13:00, 16:00, 19:00, 21:00, 22:00 and 23:00; relaxed once a lesson is done. Each has its own landmark behind it
+  (`src/reminders/scenes.ts`); `npm run art` draws them for Android.
 - App icon: happy (done today), normal, worried (from 21:00 with a streak at risk), frozen (a freeze saved yesterday), sad (streak lost), asleep (after a week).
 - A message must never claim something untrue. Conditions are in `messages.ts`, the tests check them.
 

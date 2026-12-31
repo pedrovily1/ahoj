@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Michalská brána, Bratislava. Made by art/moods.mjs from src/reminders/scenes.ts. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="300dp" android:height="200dp" android:viewportWidth="300" android:viewportHeight="200">
+<path android:pathData="M100 118a26 26 0 1 0 52 0a26 26 0 1 0 -52 0Z" android:fillColor="#ffeab0" />
+<path android:pathData="M30 60h41.4a8.1 8.1 0 0 0 -5.4 -14.4a12.6 12.6 0 0 0 -23.400000000000002 -2.7a9 9 0 0 0 -12.6 17.1Z" android:fillColor="#ffe9c4" android:fillAlpha="0.8" />
+<path android:pathData="M240 50h32.199999999999996a6.3 6.3 0 0 0 -4.199999999999999 -11.2a9.799999999999999 9.799999999999999 0 0 0 -18.2 -2.0999999999999996a7 7 0 0 0 -9.799999999999999 13.299999999999999Z" android:fillColor="#ffe9c4" android:fillAlpha="0.8" />
+<path android:pathData="M120 122h46v60h-46Z" android:fillColor="#ffdf9e" />
+<path android:pathData="M156.8 122h9.200000000000001v60h-9.200000000000001Z" android:fillColor="#f7ce82" />
+<path android:pathData="M116 123l8 -14h36l8 14Z" android:fillColor="#f58e75" />
+<path android:pathData="M116 121h52v2h-52Z" android:fillColor="#ea7b63" />
+<path android:pathData="M127 130h6v9h-6Z" android:fillColor="#b9a99a" />
+<path android:pathData="M139 130h6v9h-6Z" android:fillColor="#b9a99a" />
+<path android:pathData="M151 130h6v9h-6Z" android:fillColor="#b9a99a" />
+<path android:pathData="M127 147h6v9h-6Z" android:fillColor="#b9a99a" />
+<path android:pathData="M139 147h6v9h-6Z" android:fillColor="#b9a99a" />
+<path android:pathData="M151 147h6v9h-6Z" android:fillColor="#b9a99a" />
+<path android:pathData="M208 116h50v66h-50Z" android:fillColor="#fbbda9" />
+<path android:pathData="M245.5 116h12.5v66h-12.5Z" android:fillColor="#f0ab97" />
+<path android:pathData="M204 117l8 -15h42l8 15Z" android:fillColor="#f58e75" />
+<path android:pathData="M204 115h58v2h-58Z" android:fillColor="#ea7b63" />
+<path android:pathData="M216 125h6v9h-6Z" android:fillColor="#b9a99a" />
+<path android:pathData="M229 125h6v9h-6Z" android:fillColor="#b9a99a" />
+<path android:pathData="M242 125h6v9h-6Z" android:fillColor="#b9a99a" />
+<path android:pathData="M216 143h6v9h-6Z" android:fillColor="#b9a99a" />
+<path android:pathData="M229 143h6v9h-6Z" android:fillColor="#b9a99a" />
+<path android:pathData="M242 143h6v9h-6Z" android:fillColor="#b9a99a" />
+<path android:pathData="M162 106h50v76h-50Z" android:fillColor="#ffffff" />
+<path android:pathData="M196 106h16v76h-16Z" android:fillColor="#dbe6ee" />
+<path android:pathData="M159 104h56v4h-56Z" android:fillColor="#dbe6ee" />
+<path android:pathData="M168 74h38v31h-38Z" android:fillColor="#ffffff" />
+<path android:pathData="M193.84 74h12.16v31h-12.16Z" android:fillColor="#dbe6ee" />
+<path android:pathData="M165 72h44v4h-44Z" android:fillColor="#dbe6ee" />
+<path android:pathData="M167 72c0-13 11-11 13-19h14c2 8 13 6 13 19Z" android:fillColor="#8ad9bf" />
+<path android:pathData="M187 53h7c2 8 13 6 13 19h-20Z" android:fillColor="#6cc4a7" />
+<path android:pathData="M182 44h10v10h-10Z" android:fillColor="#fff1d6" />
+<path android:pathData="M188.8 44h3.2v10h-3.2Z" android:fillColor="#f1dcae" />
+<path android:pathData="M179 45c0-6 6-6 7-12h2c1 6 7 6 7 12Z" android:fillColor="#6cc4a7" />
+<path android:pathData="M186.2 25h1.6v9h-1.6Z" android:fillColor="#f2b93b" />
+<path android:pathData="M184 27h6v1.6h-6Z" android:fillColor="#f2b93b" />
+<path android:pathData="M177.5 89a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0Z" android:fillColor="#f2b93b" />
+<path android:pathData="M179.5 89a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0Z" android:fillColor="#ffffff" />
+<path android:pathData="M187 89v-5M187 89l-4 2" android:strokeColor="#5f7387" android:strokeWidth="1.6" android:strokeLineCap="round" android:strokeLineJoin="round" />
+<path android:pathData="M173 113h5v8h-5Z" android:fillColor="#8ea4b8" />
+<path android:pathData="M196 113h5v8h-5Z" android:fillColor="#8ea4b8" />
+<path android:pathData="M175 182v-24a12 12 0 0 1 24 0v24Z" android:fillColor="#c9b7a6" />
+<path android:pathData="M179 182v-24a8 8 0 0 1 16 0v24Z" android:fillColor="#ffe9b8" />
+<path android:pathData="M0 178C80 172 220 172 300 178V200H0Z" android:fillColor="#f6dcab" />
+<path android:pathData="M130 188h20M176 192h26M236 187h24M40 188h26" android:strokeColor="#e8c88e" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" />
+</vector>

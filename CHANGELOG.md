@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.2 (2026-12-31)
+
+- Android widget: a Slovak landmark now fills the background, a different one for each of its ten moments, from Bratislava Castle in the morning to Bojnice Castle at night
+
 ## 0.8.1 (2026-12-31)
 
 - The Android widget now shows the stork in the preview before you add it, instead of an empty white box

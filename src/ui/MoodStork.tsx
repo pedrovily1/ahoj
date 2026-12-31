@@ -1,5 +1,6 @@
 import { backdrop, drawMood, type Group, type Mood, type Path, type Shape } from '../reminders/moods'
 import type { AppIcon } from '../reminders/plan'
+import { sceneOf } from '../reminders/scenes'
 
 const Line = ({ d, fill = 'none', stroke, width, alpha }: Path) => (
   <path d={d} fill={fill} stroke={stroke} strokeWidth={width} opacity={alpha} strokeLinecap="round" strokeLinejoin="round" />
@@ -33,11 +34,16 @@ export function AppIconPicture({ icon, className = 'h-16 w-16' }: { icon: AppIco
   )
 }
 
+/** The widget as android/src/main/res/layout/widget.xml shows it. */
 export function WidgetPicture({ mood, text, streak }: { mood: Mood; text: string; streak: number }) {
   return (
-    <div className={`flex h-28 items-center gap-1 rounded-3xl pl-1.5 pr-3 ${mood === 'silent' ? 'text-white' : ''}`} style={{ background: backdrop[mood] }}>
-      <MoodStork mood={mood} className="h-26 w-26 shrink-0" />
-      <div className="min-w-0">
+    <div className={`relative flex h-36 overflow-hidden rounded-3xl pl-1.5 pr-3 ${mood === 'silent' ? 'text-white' : ''}`} style={{ background: backdrop[mood] }}>
+      <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
+        {sceneOf(mood).paths.map((s, i) => <Line key={i} {...s} />)}
+      </svg>
+      <div className="absolute inset-x-0 top-0 h-24" style={{ background: `linear-gradient(${backdrop[mood]}c8, ${backdrop[mood]}90 60%, ${backdrop[mood]}00)` }} />
+      <MoodStork mood={mood} className="relative mt-auto h-32 w-32 shrink-0" />
+      <div className="relative min-w-0 pt-3">
         <p className="text-2xl font-extrabold leading-tight">{streak === 0 ? 'Ahoj!' : streak === 1 ? '1 day' : `${streak} days`}</p>
         <p className="font-extrabold leading-tight">{text}</p>
       </div>

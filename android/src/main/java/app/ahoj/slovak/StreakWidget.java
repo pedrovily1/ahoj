@@ -24,7 +24,8 @@ public class StreakWidget extends AppWidgetProvider {
     int streak = look.optInt("streak");
     RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget);
     views.setImageViewResource(R.id.stork, Reminders.drawable(context, mood));
-    views.setInt(R.id.back, "setColorFilter", Reminders.backdrop(context, mood));
+    views.setImageViewResource(R.id.scene, scene(context, mood));
+    views.setInt(R.id.fade, "setColorFilter", Reminders.backdrop(context, mood));
     views.setTextViewText(R.id.streak, streak == 0 ? "Ahoj!" : streak == 1 ? "1 day" : streak + " days");
     views.setTextViewText(R.id.text, look.optString("text", "Open me to begin."));
     int ink = mood.equals("silent") ? 0xffffffff : 0xff23364a;
@@ -32,5 +33,11 @@ public class StreakWidget extends AppWidgetProvider {
     views.setTextColor(R.id.text, ink);
     views.setOnClickPendingIntent(R.id.widget, PendingIntent.getActivity(context, 0, new Intent(context, HomeActivity.class), PendingIntent.FLAG_IMMUTABLE));
     manager.updateAppWidget(new ComponentName(context, StreakWidget.class), views);
+  }
+
+  /** The landmark behind the stork; art/moods.mjs draws one for every mood the widget shows. */
+  private static int scene(Context context, String mood) {
+    int id = context.getResources().getIdentifier("scene_" + mood, "drawable", context.getPackageName());
+    return id == 0 ? R.drawable.scene_happy : id;
   }
 }
