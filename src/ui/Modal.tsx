@@ -7,6 +7,7 @@ export function Modal({ label, style, onClose, children }: { label: string; styl
     const dialog = ref.current
     const before = document.activeElement as HTMLElement | null
     if (!dialog?.open) dialog?.showModal()
+    dialog?.scrollTo(0, 0) // focusing the first button while the sheet still slides in would leave a long one scrolled down
     return () => before?.focus({ preventScroll: true }) // the browser does this only when the dialog closes itself
   }, [])
   return (

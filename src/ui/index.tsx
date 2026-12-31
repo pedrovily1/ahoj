@@ -101,13 +101,12 @@ export function Shell(props: {
 
   return (
     <div className={`min-h-dvh lg:flex ${tab === 'journey' ? 'bg-cream' : ''}`}>
-      {/* On the journey it leads to the main button: Tab alone walks from flag to flag and never gets there. */}
       <button
         type="button"
-        onClick={() => (main.current?.querySelector<HTMLElement>('section > .stitched') ?? main.current)?.focus()}
+        onClick={() => main.current?.focus()}
         className="sr-only z-40 rounded-xl bg-wine text-lg font-bold text-cream focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:px-4 focus:py-2.5"
       >
-        {tab === 'journey' ? 'Skip to your lesson' : 'Skip to the page'}
+        Skip to the page
       </button>
       <nav
         aria-label="Primary navigation"
@@ -146,7 +145,7 @@ export function Shell(props: {
       </nav>
 
       <div className="min-w-0 flex-1 rail:pl-[calc(5.5rem+env(safe-area-inset-left))]">
-        <main ref={main} tabIndex={-1} className={`mx-auto w-full lg:pb-0 rail:pb-0 ${tab === 'journey' ? 'max-w-3xl pb-[calc(5rem+env(safe-area-inset-bottom))]' : 'max-w-lg pb-[calc(6rem+env(safe-area-inset-bottom))]'}`}>
+        <main ref={main} tabIndex={-1} className={`mx-auto w-full max-w-lg lg:pb-0 rail:pb-0 ${tab === 'journey' ? 'pb-[calc(5rem+env(safe-area-inset-bottom))]' : 'pb-[calc(6rem+env(safe-area-inset-bottom))]'}`}>
           {tab === 'journey' && children}
           {tab === 'review' && <ReviewScreen progress={progress} sections={sections} onStart={onReview} />}
           {tab === 'quests' && <QuestsScreen progress={progress} />}

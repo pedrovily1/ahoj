@@ -117,7 +117,7 @@
       if (dialog) dialog.close()
       else if (document.querySelector('[role="dialog"]')) document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
       else {
-        const button = document.querySelector('[aria-label^="Back to"]')
+        const button = document.querySelector('[aria-label^="Back to"], [data-back]')
         button?.click()
         return !!button
       }

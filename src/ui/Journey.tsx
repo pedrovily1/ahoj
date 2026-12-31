@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode, type KeyboardEvent } from 'react'
 import { landmarks } from '../content/landmarks'
 import { mixedHints } from '../engine/vocab'
 import { drawMood } from '../reminders/moods'
@@ -248,6 +248,15 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
     setTimeout(free, 700)
   }
 
+  /** The path is one stop for Tab, or it would take a whole region of flags to reach the button below. Arrows walk along it, up to the signposts. */
+  function onArrow(e: KeyboardEvent<HTMLOListElement>) {
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
+    const stop = step && e.currentTarget.querySelector<HTMLElement>(`[data-stop="${focus + step}"]`)
+    if (!stop) return
+    e.preventDefault()
+    stop.focus({ preventScroll: true })
+  }
+
   const shown = way.stretches.slice(near.from, near.to + 1)
   const layer = 'absolute bottom-0 left-0 h-0 origin-bottom-left will-change-transform'
   const horizon = (depth: number, { image, width }: { image: string; width: number }) => (
@@ -262,7 +271,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
   const stitchedAll = next !== undefined && done.has(way.stops[0].slot)
 
   return (
-    <div ref={box} className="relative min-h-0 flex-1 overflow-hidden">
+    <div ref={box} className="relative min-h-0 min-w-0 flex-1 overflow-hidden">
       <div ref={sun} className="[@media(max-height:660px)]:hidden absolute top-[max(7.5rem,24%)] -ml-9" aria-hidden="true"><Sun className="sun h-18 w-18" /></div>
       <div ref={layers} className="absolute inset-0" aria-hidden="true">
         {horizon(DEPTH.far, FAR[land])}
@@ -284,10 +293,10 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
             {before && (
               <div className={sign} style={{ left: 110 }}>
                 <Post />
-                <button type="button" onClick={() => onRegion(-1)} aria-label={`Back to ${before.title}`} className={board} style={legible}>← {before.title}</button>
+                <button type="button" tabIndex={focus === 0 ? 0 : -1} onClick={() => onRegion(-1)} aria-label={`Return to ${before.title}`} className={board} style={legible}>← {before.title}</button>
               </div>
             )}
-            <ol>
+            <ol onKeyDown={onArrow}>
               {shown.flatMap((stretch) => stretch.stops).map((stop) => {
                 const index = way.stops.indexOf(stop)
                 const state = stopState(stop.slot, section.units[stop.unitIndex], next, done)
@@ -297,6 +306,8 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
                   <li key={stop.slot}>
                     <button
                       type="button"
+                      data-stop={index}
+                      tabIndex={index === focus ? 0 : -1}
                       aria-label={`${heading}: ${title}, ${state}`}
                       aria-current={state === 'current' ? 'step' : undefined}
                       aria-pressed={index === focus}
@@ -317,7 +328,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
             {after && (
               <div className={sign} style={{ left: way.width - 115 }}>
                 <Post />
-                <button type="button" onClick={() => onRegion(1)} aria-label={`On to ${after.title}`} className={board} style={legible}>{after.title} →</button>
+                <button type="button" tabIndex={focus === way.stops.length - 1 ? 0 : -1} onClick={() => onRegion(1)} aria-label={`On to ${after.title}`} className={board} style={legible}>{after.title} →</button>
               </div>
             )}
             <div className={here < 0 ? 'hidden' : 'pointer-events-none absolute bottom-[35px] left-0'}>
@@ -424,7 +435,7 @@ export function Home(props: {
   const link = 'inline-flex h-11 items-center text-[15px] font-bold text-wine underline decoration-2 underline-offset-4'
 
   return (
-    <div className="mx-[calc(50%-50vw)] flex h-[calc(100dvh-5rem-env(safe-area-inset-bottom))] min-h-[30rem] flex-col bg-cream text-ink lg:mx-[calc(50%-50vw+7.5rem)] lg:h-dvh">
+    <div className="mx-[calc(50%-50vw)] flex h-[calc(100dvh-5rem-env(safe-area-inset-bottom))] min-h-[30rem] flex-col bg-cream text-ink lg:mx-[calc(50%-50vw+7.5rem)] lg:h-dvh rail:mx-[calc(50%-50vw+2.75rem+env(safe-area-inset-left)/2)] rail:h-dvh rail:min-h-0 rail:flex-row">
       <Scene
         key={section.id}
         way={way}
@@ -459,8 +470,8 @@ export function Home(props: {
         )}
       />
 
-      <section aria-label="Your stop" className="mx-auto w-full max-w-lg shrink-0 px-6 pb-5 pt-4">
-        <div className="flex items-center justify-between gap-3">
+      <section aria-label="Your stop" className="mx-auto w-full max-w-lg shrink-0 px-6 pb-5 pt-4 rail:flex rail:w-72 rail:flex-col rail:justify-center rail:overflow-y-auto">
+        <div className="flex rail:flex-wrap items-center justify-between gap-3">
           <p className="whitespace-nowrap font-mono text-[14px] text-soft">{heading}</p>
           <Signs stops={way.stretches[stop.unitIndex].stops} next={next} done={done} />
         </div>

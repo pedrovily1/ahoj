@@ -33,6 +33,7 @@ export function SectionPicker({ summaries, completed, selectedIndex, onClose, on
           </p>
           <button
             type="button"
+            data-back // for the back button of the phone
             onClick={onClose}
             className="key mt-3 h-11 rounded-xl px-4 text-base font-bold"
             style={pale('wine')}

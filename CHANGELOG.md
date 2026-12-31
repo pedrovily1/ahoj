@@ -21,6 +21,15 @@ Ahoj's new look, inspired by Slovak embroidery.
 - New app icon: the stork in front of an embroidery sun, on wine red. The happy, worried, frozen, sad and sleeping icons match
 - Android widget: the landmarks and skies wear the new colours, and the stork stands on a stitched ribbon
 - The Android opening screen is linen, like the app
+- Lessons: the answers stay in view when the result appears, long sentences fit beside a smaller stork, and you can listen again after checking. Leaving halfway asks first
+- Review, Quests, Shop and Profile each have their own sign and colour. Profile is much shorter, and the Shop shows how many gems you still need
+- The album shows one line for each region you have not reached yet
+- Setup fits small phones without scrolling. A streak milestone and its present share one screen
+- The chest stands on the embroidered ribbon, and a folk sun rises behind it when it bursts. Flying gems stop when you move to the next screen
+- Journey: the scene fills tablets and computers, a small pointer marks the flag you are looking at, and locked regions look locked on the map
+- On a phone held sideways the navigation stands at the left, so the start button is always in view
+- Small buttons are easier to tap, and the whole journey works with a keyboard: arrows walk along the flags
+- Android: the back button closes the map, and no longer walks back to the previous region
 
 ## 0.8.2 (2026-12-31)
 
