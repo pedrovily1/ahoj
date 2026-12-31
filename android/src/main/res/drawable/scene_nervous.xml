@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Michalská brána, Bratislava. Made by art/moods.mjs from src/reminders/scenes.ts. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="300dp" android:height="200dp" android:viewportWidth="300" android:viewportHeight="200">
+<path android:pathData="M0 0h300v200H0Z" android:fillColor="#ffd08a" />
 <path android:pathData="M100 118a26 26 0 1 0 52 0a26 26 0 1 0 -52 0Z" android:fillColor="#ffeab0" />
-<path android:pathData="M30 60h41.4a8.1 8.1 0 0 0 -5.4 -14.4a12.6 12.6 0 0 0 -23.400000000000002 -2.7a9 9 0 0 0 -12.6 17.1Z" android:fillColor="#ffe9c4" android:fillAlpha="0.8" />
-<path android:pathData="M240 50h32.199999999999996a6.3 6.3 0 0 0 -4.199999999999999 -11.2a9.799999999999999 9.799999999999999 0 0 0 -18.2 -2.0999999999999996a7 7 0 0 0 -9.799999999999999 13.299999999999999Z" android:fillColor="#ffe9c4" android:fillAlpha="0.8" />
+<path android:pathData="M30 60h41.4a8.1 8.1 0 0 0 -5.4 -14.4a12.6 12.6 0 0 0 -23.4 -2.7a9 9 0 0 0 -12.6 17.1Z" android:fillColor="#ffe9c4" android:fillAlpha="0.8" />
+<path android:pathData="M240 50h32.2a6.3 6.3 0 0 0 -4.2 -11.2a9.8 9.8 0 0 0 -18.2 -2.1a7 7 0 0 0 -9.8 13.3Z" android:fillColor="#ffe9c4" android:fillAlpha="0.8" />
 <path android:pathData="M120 122h46v60h-46Z" android:fillColor="#ffdf9e" />
-<path android:pathData="M156.8 122h9.200000000000001v60h-9.200000000000001Z" android:fillColor="#f7ce82" />
+<path android:pathData="M156.8 122h9.2v60h-9.2Z" android:fillColor="#f7ce82" />
 <path android:pathData="M116 123l8 -14h36l8 14Z" android:fillColor="#f58e75" />
 <path android:pathData="M116 121h52v2h-52Z" android:fillColor="#ea7b63" />
 <path android:pathData="M127 130h6v9h-6Z" android:fillColor="#b9a99a" />

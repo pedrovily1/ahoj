@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Modrý kostolík, Bratislava. Made by art/moods.mjs from src/reminders/scenes.ts. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="300dp" android:height="200dp" android:viewportWidth="300" android:viewportHeight="200">
-<path android:pathData="M40 60h41.4a8.1 8.1 0 0 0 -5.4 -14.4a12.6 12.6 0 0 0 -23.400000000000002 -2.7a9 9 0 0 0 -12.6 17.1Z" android:fillColor="#ffffff" android:fillAlpha="0.6" />
-<path android:pathData="M250 52h32.199999999999996a6.3 6.3 0 0 0 -4.199999999999999 -11.2a9.799999999999999 9.799999999999999 0 0 0 -18.2 -2.0999999999999996a7 7 0 0 0 -9.799999999999999 13.299999999999999Z" android:fillColor="#ffffff" android:fillAlpha="0.6" />
+<path android:pathData="M0 0h300v200H0Z" android:fillColor="#d9c7ff" />
+<path android:pathData="M40 60h41.4a8.1 8.1 0 0 0 -5.4 -14.4a12.6 12.6 0 0 0 -23.4 -2.7a9 9 0 0 0 -12.6 17.1Z" android:fillColor="#ffffff" android:fillAlpha="0.6" />
+<path android:pathData="M250 52h32.2a6.3 6.3 0 0 0 -4.2 -11.2a9.8 9.8 0 0 0 -18.2 -2.1a7 7 0 0 0 -9.8 13.3Z" android:fillColor="#ffffff" android:fillAlpha="0.6" />
 <path android:pathData="M104 158a24 24 0 1 0 48 0a24 24 0 1 0 -48 0Z" android:fillColor="#b9e2ae" />
 <path android:pathData="M262 156a22 22 0 1 0 44 0a22 22 0 1 0 -44 0Z" android:fillColor="#b9e2ae" />
 <path android:pathData="M0 162C80 154 220 154 300 162V200H0Z" android:fillColor="#d3ecbf" />
 <path android:pathData="M0 180C90 172 210 172 300 180V200H0Z" android:fillColor="#c0e0a9" />
 <path android:pathData="M169 106h82v58h-82Z" android:fillColor="#b5deff" />
-<path android:pathData="M234.60000000000002 106h16.400000000000002v58h-16.400000000000002Z" android:fillColor="#9acdf7" />
+<path android:pathData="M234.6 106h16.4v58h-16.4Z" android:fillColor="#9acdf7" />
 <path android:pathData="M165 108C173 92 189 84 210 84s37 8 45 24Z" android:fillColor="#7cbcf3" />
 <path android:pathData="M165 108c7 7 11 7 15 0c4 7 11 7 15 0c4 7 11 7 15 0c4 7 11 7 15 0c4 7 11 7 15 0c4 7 11 7 15 0Z" android:fillColor="#ffffff" />
 <path android:pathData="M183 146v-15.5a4.5 4.5 0 0 1 9 0v15.5Z" android:fillColor="#ffffff" />

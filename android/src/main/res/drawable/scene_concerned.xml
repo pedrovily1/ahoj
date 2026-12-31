@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Čičmany. Made by art/moods.mjs from src/reminders/scenes.ts. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="300dp" android:height="200dp" android:viewportWidth="300" android:viewportHeight="200">
+<path android:pathData="M0 0h300v200H0Z" android:fillColor="#ffe1a3" />
 <path android:pathData="M110 56a18 18 0 1 0 36 0a18 18 0 1 0 -36 0Z" android:fillColor="#fff3c4" />
-<path android:pathData="M230 46h36.800000000000004a7.2 7.2 0 0 0 -4.800000000000001 -12.8a11.200000000000001 11.200000000000001 0 0 0 -20.8 -2.4000000000000004a8 8 0 0 0 -11.200000000000001 15.200000000000001Z" android:fillColor="#ffffff" android:fillAlpha="0.6" />
+<path android:pathData="M230 46h36.8a7.2 7.2 0 0 0 -4.8 -12.8a11.2 11.2 0 0 0 -20.8 -2.4a8 8 0 0 0 -11.2 15.2Z" android:fillColor="#ffffff" android:fillAlpha="0.6" />
 <path android:pathData="M0 128C50 96 90 100 140 122S240 92 300 112V200H0Z" android:fillColor="#dfe3a0" />
 <path android:pathData="M0 150C80 136 220 140 300 148V200H0Z" android:fillColor="#c2dc92" />
-<path android:pathData="M136 118.8l7.2 11.200000000000001h-3.2l6.4 16h-20.8l6.4 -16h-3.2Z" android:fillColor="#a4cf8c" />
-<path android:pathData="M284 115.4l8.1 12.6h-3.6l7.2 18h-23.400000000000002l7.2 -18h-3.6Z" android:fillColor="#a4cf8c" />
+<path android:pathData="M136 118.8l7.2 11.2h-3.2l6.4 16h-20.8l6.4 -16h-3.2Z" android:fillColor="#a4cf8c" />
+<path android:pathData="M284 115.4l8.1 12.6h-3.6l7.2 18h-23.4l7.2 -18h-3.6Z" android:fillColor="#a4cf8c" />
 <path android:pathData="M20 122l9 14h-4l8 20h-26l8 -20h-4Z" android:fillColor="#a4cf8c" />
 <path android:pathData="M132 110h56v54h-56Z" android:fillColor="#d59f72" />
 <path android:pathData="M172 110h16v54h-16Z" android:fillColor="#cb9468" />

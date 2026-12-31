@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Hrad Strečno. Made by art/moods.mjs from src/reminders/scenes.ts. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="300dp" android:height="200dp" android:viewportWidth="300" android:viewportHeight="200">
-<path android:pathData="M24 54h50.6a9.9 9.9 0 0 0 -6.6000000000000005 -17.6a15.400000000000002 15.400000000000002 0 0 0 -28.6 -3.3000000000000003a11 11 0 0 0 -15.400000000000002 20.900000000000002Z" android:fillColor="#dce7f3" android:fillAlpha="0.8" />
-<path android:pathData="M146 44h41.4a8.1 8.1 0 0 0 -5.4 -14.4a12.6 12.6 0 0 0 -23.400000000000002 -2.7a9 9 0 0 0 -12.6 17.1Z" android:fillColor="#dce7f3" android:fillAlpha="0.8" />
-<path android:pathData="M222 52h50.6a9.9 9.9 0 0 0 -6.6000000000000005 -17.6a15.400000000000002 15.400000000000002 0 0 0 -28.6 -3.3000000000000003a11 11 0 0 0 -15.400000000000002 20.900000000000002Z" android:fillColor="#dce7f3" android:fillAlpha="0.8" />
+<path android:pathData="M0 0h300v200H0Z" android:fillColor="#8fb4e0" />
+<path android:pathData="M24 54h50.6a9.9 9.9 0 0 0 -6.6 -17.6a15.4 15.4 0 0 0 -28.6 -3.3a11 11 0 0 0 -15.4 20.9Z" android:fillColor="#dce7f3" android:fillAlpha="0.8" />
+<path android:pathData="M146 44h41.4a8.1 8.1 0 0 0 -5.4 -14.4a12.6 12.6 0 0 0 -23.4 -2.7a9 9 0 0 0 -12.6 17.1Z" android:fillColor="#dce7f3" android:fillAlpha="0.8" />
+<path android:pathData="M222 52h50.6a9.9 9.9 0 0 0 -6.6 -17.6a15.4 15.4 0 0 0 -28.6 -3.3a11 11 0 0 0 -15.4 20.9Z" android:fillColor="#dce7f3" android:fillAlpha="0.8" />
 <path android:pathData="M0 130C40 104 90 100 130 124S230 108 300 96V200H0Z" android:fillColor="#9ccbb9" />
 <path android:pathData="M136 174L158 130l10-6 6-12h64l10 14 12 8 16 40Z" android:fillColor="#d2dbe3" />
 <path android:pathData="M214 112h24l10 14 12 8 16 40h-46l-4-28Z" android:fillColor="#b7c4d0" />
@@ -20,9 +21,9 @@
 <path android:pathData="M218 99h3v6h-3Z" android:fillColor="#8ea4b8" />
 <path android:pathData="M224 99h3v6h-3Z" android:fillColor="#8ea4b8" />
 <path android:pathData="M182 116v-9a3 3 0 0 1 6 0v9Z" android:fillColor="#8ea4b8" />
-<path android:pathData="M150 148.2l6.3 9.799999999999999h-2.8l5.6 14h-18.2l5.6 -14h-2.8Z" android:fillColor="#83bda5" />
-<path android:pathData="M270 146.8l7.2 11.200000000000001h-3.2l6.4 16h-20.8l6.4 -16h-3.2Z" android:fillColor="#83bda5" />
-<path android:pathData="M284 153.6l5.3999999999999995 8.4h-2.4l4.8 12h-15.6l4.8 -12h-2.4Z" android:fillColor="#83bda5" />
+<path android:pathData="M150 148.2l6.3 9.8h-2.8l5.6 14h-18.2l5.6 -14h-2.8Z" android:fillColor="#83bda5" />
+<path android:pathData="M270 146.8l7.2 11.2h-3.2l6.4 16h-20.8l6.4 -16h-3.2Z" android:fillColor="#83bda5" />
+<path android:pathData="M284 153.6l5.4 8.4h-2.4l4.8 12h-15.6l4.8 -12h-2.4Z" android:fillColor="#83bda5" />
 <path android:pathData="M0 170C80 164 220 166 300 172V200H0Z" android:fillColor="#bcdcf6" />
 <path android:pathData="M40 184h28M250 184h24" android:strokeColor="#ffffff" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" />
 <path android:pathData="M176 184h56l-5 6h-46Z" android:fillColor="#d3a67c" />

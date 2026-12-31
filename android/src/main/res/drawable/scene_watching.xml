@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Most SNP, Bratislava. Made by art/moods.mjs from src/reminders/scenes.ts. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="300dp" android:height="200dp" android:viewportWidth="300" android:viewportHeight="200">
-<path android:pathData="M60 50h41.4a8.1 8.1 0 0 0 -5.4 -14.4a12.6 12.6 0 0 0 -23.400000000000002 -2.7a9 9 0 0 0 -12.6 17.1Z" android:fillColor="#ffffff" android:fillAlpha="0.6" />
-<path android:pathData="M150 92h27.599999999999998a5.3999999999999995 5.3999999999999995 0 0 0 -3.5999999999999996 -9.6a8.4 8.4 0 0 0 -15.6 -1.7999999999999998a6 6 0 0 0 -8.4 11.4Z" android:fillColor="#ffffff" android:fillAlpha="0.6" />
+<path android:pathData="M0 0h300v200H0Z" android:fillColor="#bfe3d0" />
+<path android:pathData="M60 50h41.4a8.1 8.1 0 0 0 -5.4 -14.4a12.6 12.6 0 0 0 -23.4 -2.7a9 9 0 0 0 -12.6 17.1Z" android:fillColor="#ffffff" android:fillAlpha="0.6" />
+<path android:pathData="M150 92h27.6a5.4 5.4 0 0 0 -3.6 -9.6a8.4 8.4 0 0 0 -15.6 -1.8a6 6 0 0 0 -8.4 11.4Z" android:fillColor="#ffffff" android:fillAlpha="0.6" />
 <path android:pathData="M0 142C50 128 110 132 160 140S260 130 300 134V200H0Z" android:fillColor="#a5dcae" />
 <path android:pathData="M226 70L70 138M228 74L110 139M230 78L150 140M236 70L290 138" android:strokeColor="#93a9b5" android:strokeWidth="1.6" android:strokeLineCap="round" android:strokeLineJoin="round" />
 <path android:pathData="M222 66h7l-9 102h-13ZM236 66h7l10 102h-13Z" android:fillColor="#e4ebf0" />

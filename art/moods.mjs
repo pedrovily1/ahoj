@@ -6,7 +6,7 @@ import { sceneMoods, sceneOf } from '../src/reminders/scenes.ts'
 const out = new URL('../android/src/main/res/drawable/', import.meta.url)
 const note = '<!-- Made by art/moods.mjs from src/reminders/moods.ts. -->'
 
-const path = ({ d, fill, stroke, width, alpha }) => `<path android:pathData="${d}"`
+const path = ({ d, fill, stroke, width, alpha }) => `<path android:pathData="${d.replace(/\d+\.\d{3,}/g, (v) => +(+v).toFixed(2))}"`
   + (fill ? ` android:fillColor="${fill}"` : '') + (alpha ? ` android:fillAlpha="${alpha}"` : '')
   + (stroke ? ` android:strokeColor="${stroke}" android:strokeWidth="${width}" android:strokeLineCap="round" android:strokeLineJoin="round"` : '') + ' />'
 const shape = (s) => (s.children
@@ -31,7 +31,7 @@ for (const mood of sceneMoods) {
   writeFileSync(new URL(`scene_${mood}.xml`, out), `<?xml version="1.0" encoding="utf-8"?>
 <!-- ${sceneOf(mood).name}. Made by art/moods.mjs from src/reminders/scenes.ts. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="300dp" android:height="200dp" android:viewportWidth="300" android:viewportHeight="200">
-${sceneOf(mood).paths.map(path).join('\n')}
+${[{ d: 'M0 0h300v200H0Z', fill: backdrop[mood] }, ...sceneOf(mood).paths].map(path).join('\n')}
 </vector>
 `)
 }

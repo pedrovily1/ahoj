@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Spišský hrad. Made by art/moods.mjs from src/reminders/scenes.ts. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="300dp" android:height="200dp" android:viewportWidth="300" android:viewportHeight="200">
-<path android:pathData="M20 58h55.199999999999996a10.799999999999999 10.799999999999999 0 0 0 -7.199999999999999 -19.2a16.8 16.8 0 0 0 -31.2 -3.5999999999999996a12 12 0 0 0 -16.8 22.8Z" android:fillColor="#ffc0b0" android:fillAlpha="0.9" />
+<path android:pathData="M0 0h300v200H0Z" android:fillColor="#ff9d8a" />
+<path android:pathData="M20 58h55.2a10.8 10.8 0 0 0 -7.2 -19.2a16.8 16.8 0 0 0 -31.2 -3.6a12 12 0 0 0 -16.8 22.8Z" android:fillColor="#ffc0b0" android:fillAlpha="0.9" />
 <path android:pathData="M110 44h46a9 9 0 0 0 -6 -16a14 14 0 0 0 -26 -3a10 10 0 0 0 -14 19Z" android:fillColor="#ffc0b0" android:fillAlpha="0.9" />
-<path android:pathData="M226 50h55.199999999999996a10.799999999999999 10.799999999999999 0 0 0 -7.199999999999999 -19.2a16.8 16.8 0 0 0 -31.2 -3.5999999999999996a12 12 0 0 0 -16.8 22.8Z" android:fillColor="#ffc0b0" android:fillAlpha="0.9" />
+<path android:pathData="M226 50h55.2a10.8 10.8 0 0 0 -7.2 -19.2a16.8 16.8 0 0 0 -31.2 -3.6a12 12 0 0 0 -16.8 22.8Z" android:fillColor="#ffc0b0" android:fillAlpha="0.9" />
 <path android:pathData="M134 52l-9 18h7l-5 16 15-21h-8l6-13Z" android:fillColor="#ffe58a" />
 <path android:pathData="M0 156C40 140 80 146 120 150S240 150 300 144V200H0Z" android:fillColor="#f5bd90" />
 <path android:pathData="M76 200C102 160 132 146 156 132l14-6h60l22 12c16 8 28 20 40 38V200Z" android:fillColor="#ecc48a" />
