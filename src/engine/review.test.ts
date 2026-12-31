@@ -52,7 +52,7 @@ describe.each([['early', 1], ['middle', 30], ['late', 88]])('a review for an %s 
       for (const e of rest) expect(pool).toContain(e)
       expect(exercises.some((e) => e.kind === 'listen' || e.kind === 'speak')).toBe(false)
       if (n === 40) expect(exercises.length).toBeGreaterThanOrEqual(6)
-      expect(exercises.length).toBeLessThanOrEqual(10)
+      expect(exercises.length).toBeLessThanOrEqual(8)
     }
   })
 })
@@ -67,7 +67,7 @@ it('puts due words from nearby units into a unit review, then its least known on
   })
   const tested = exercises.flatMap((e) => (e.kind === 'match' ? e.pairs.map(([sk]) => normalize(sk)) : []))
   expect(tested).toEqual(expect.arrayContaining([...due.slice(0, 6), ...mine.slice(5, 11)]))
-  expect(exercises.length).toBeGreaterThanOrEqual(8)
+  expect(exercises).toHaveLength(8)
 })
 
 it('says when the next words come', () => {

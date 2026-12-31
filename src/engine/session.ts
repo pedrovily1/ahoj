@@ -1,25 +1,24 @@
 // Turns a path node into a playable Lesson.
 import { REVIEW_ID, unitPool } from '../course'
 import type { Exercise, Lesson, PathNode, Progress, Unit, Vocab } from '../types'
+import { normalize } from './check'
+import { arrange, type Group, groupOf, isTiring, slovak } from './pace'
 import { REVIEW_WORDS, reviewExercises, unitTargets, wordsOf } from './review'
 import { shuffle } from './shuffle'
-import { buildVocab, tokens } from './vocab'
+import { buildVocab, isSlovak, mixedHints, tokens } from './vocab'
 
+/** The most questions any lesson plans, a spoken one included. */
 export const LESSON_SIZE = 8
-export const TROPHY_SIZE = 10
 
-type Group = 'match' | 'choice' | 'read' | 'listen' | 'speak' | 'write'
-const groupOf = (e: Exercise): Group => (e.kind === 'translate' ? (e.from === 'sk' ? 'read' : 'write') : e.kind)
-
-/** Easy to hard: recognise, understand, hear, say, then build Slovak yourself. */
-const ORDER: Group[] = ['match', 'choice', 'read', 'listen', 'speak', 'write']
-
-/** Which kinds to take, in turn, for the start, middle and end of a level. */
-const MIX: Record<'start' | 'middle' | 'end', Group[]> = {
-  start: ['match', 'read', 'choice', 'listen', 'choice', 'write', 'match', 'read'],
-  middle: ['match', 'read', 'listen', 'write', 'choice', 'read', 'listen', 'write'],
-  end: ['write', 'read', 'listen', 'write', 'match', 'read', 'listen', 'write'],
+/** Which light kinds to take, in turn, for the start, middle and end of a level, and which tiring ones go with them. */
+const MIX: Record<'start' | 'middle' | 'end', { light: Group[]; tiring: Group[] }> = {
+  start: { light: ['match', 'read', 'choice', 'choice'], tiring: ['listen', 'write', 'listen'] },
+  middle: { light: ['match', 'read', 'choice'], tiring: ['write', 'listen'] },
+  end: { light: ['read', 'match', 'choice'], tiring: ['write', 'listen', 'write'] },
 }
+
+/** For lessons drawn from a whole level or unit: three of the eight are tiring. */
+const DRAW: Group[] = ['write', 'read', 'listen', 'match', 'write', 'choice', 'read', 'choice']
 
 /** The exercises of a lesson, and what is left over for spares and a spoken one. */
 interface Share { chosen: Exercise[]; left: Exercise[] }
@@ -40,40 +39,59 @@ function pick(n: number, first: Exercise[], rest: Exercise[], mix: Group[], rand
   return { chosen, left }
 }
 
+/** The Slovak words an exercise shows or asks for. Pairs also count whole, because only they add words to the review. */
+export function slovakIn(e: Exercise, vocab: Vocab): Set<string> {
+  switch (e.kind) {
+    case 'match': return new Set(e.pairs.flatMap(([sk]) => ['pair ' + normalize(sk), ...tokens(sk)]))
+    case 'choice': return new Set([
+      ...mixedHints(e.prompt, vocab).flatMap((h) => (h.en ? tokens(h.text) : [])),
+      ...(isSlovak(e.choices, vocab) ? tokens(e.choices[e.answer]) : []),
+    ])
+    default: return new Set(tokens(slovak(e)!))
+  }
+}
+
 /**
- * One lesson's share of a level. Together the lessons use every exercise once, easy kinds first and each kind in the
- * order it was written.
+ * Leaves out the most redundant exercises until `size` are left, but never the last one with some Slovak word: then a
+ * few more than `size` stay. Where there is a choice, tiring exercises go first while they are many, then the kind there
+ * is most of.
  */
-function deal(pool: Exercise[], lesson: number, lessons: number, random: () => number): Share {
-  let share: Share = { chosen: [], left: pool }
+export function trim(pool: Exercise[], size: number, vocab: Vocab): Exercise[] {
+  const words = new Map(pool.map((e) => [e, slovakIn(e, vocab)]))
+  const left = [...pool]
+  while (left.length > size) {
+    const uses = new Map<string, number>()
+    for (const e of left) for (const word of words.get(e)!) uses.set(word, (uses.get(word) ?? 0) + 1)
+    const tiring = left.filter(isTiring).length * LESSON_SIZE > left.length * 3
+    const spare = (e: Exercise) => {
+      const elsewhere = Math.min(4, ...[...words.get(e)!].map((word) => uses.get(word)! - 1))
+      return elsewhere && elsewhere + (tiring && isTiring(e) ? 3 : 0) + left.filter((x) => groupOf(x) === groupOf(e)).length / left.length
+    }
+    const most = left.reduce((a, b) => (spare(b) > spare(a) ? b : a))
+    if (!spare(most)) break
+    left.splice(left.indexOf(most), 1)
+  }
+  return left
+}
+
+/**
+ * One lesson's share of a level. Together the lessons use every exercise of `pool` once, each kind in the order it was
+ * written, with the tiring ones spread evenly.
+ */
+function deal(pool: Exercise[], lesson: number, lessons: number): Exercise[] {
+  const unshuffled = () => 0.999999
+  let left = pool
+  let chosen: Exercise[] = []
   for (let i = 0; i <= lesson; i++) {
     const done = i / lessons
     const mix = MIX[done < 1 / 3 ? 'start' : done < 2 / 3 ? 'middle' : 'end']
-    share = pick(Math.ceil(share.left.length / (lessons - i)), [], share.left, mix, () => 0.999999) // no shuffling
+    const size = Math.ceil(left.length / (lessons - i))
+    const tiring = left.filter(isTiring)
+    const hard = pick(Math.floor(tiring.length / (lessons - i)), [], tiring, mix.tiring, unshuffled).chosen
+    chosen = pick(size, hard, left.filter((e) => !isTiring(e)), mix.light, unshuffled).chosen
+    left = left.filter((e) => !chosen.includes(e))
   }
-  const { chosen } = share
-  return { chosen, left: shuffle(pool, random).filter((e) => !chosen.includes(e)) }
-}
-
-const inOrder = (exercises: Exercise[]) => [...exercises].sort((a, b) => ORDER.indexOf(groupOf(a)) - ORDER.indexOf(groupOf(b)))
-
-/** Roughly easy to hard, but opens with a varied easy kind and avoids the same kind twice in a row. */
-export function arrange(exercises: Exercise[], random = Math.random): Exercise[] {
-  const left = exercises
-    .map((exercise) => ({ exercise, group: groupOf(exercise), score: ORDER.indexOf(groupOf(exercise)) + random() * 3 }))
-    .sort((a, b) => a.score - b.score)
-  const opener = shuffle<Group>(['match', 'choice', 'read'], random).find((g) => left.some((x) => x.group === g))
-  const out: typeof left = []
-  while (left.length) {
-    const last = out.at(-1)?.group
-    // A kind that fills more than half of what is left must go now, or it ends up next to itself.
-    const crowded = left.findIndex((x) => x.group !== last && left.filter((y) => y.group === x.group).length * 2 > left.length)
-    const at = !out.length && opener ? left.findIndex((x) => x.group === opener)
-      : crowded >= 0 ? crowded
-      : left.findIndex((x) => x.group !== last)
-    out.push(...left.splice(Math.max(at, 0), 1))
-  }
-  return out.map((x) => x.exercise)
+  return chosen
 }
 
 /** A spoken exercise, made from a sentence the lesson does not use yet. */
@@ -96,10 +114,13 @@ interface Device {
 const usableOn = ({ canListen = true, canSpeak = false }: Device) =>
   (e: Exercise) => (e.kind === 'listen' ? canListen : e.kind === 'speak' ? canSpeak : true)
 
+/** How many written questions fit, leaving room for a spoken one. */
+const written = ({ canSpeak }: Device) => LESSON_SIZE - Number(!!canSpeak)
+
 function make(id: string, title: string, share: Share, vocab: Vocab, { canSpeak = false, random = Math.random }: Device): Lesson {
   const { chosen, left } = share
-  const spoken = canSpeak && !chosen.some((e) => e.kind === 'speak') ? speaking(share) : []
-  const spare = inOrder(left.filter((e) => e.kind === 'translate' || e.kind === 'choice').slice(0, 4))
+  const spoken = canSpeak && chosen.length < LESSON_SIZE ? speaking(share) : []
+  const spare = left.filter((e) => e.kind === 'translate' || e.kind === 'choice').slice(0, 4)
   return { id, title, exercises: arrange([...chosen, ...spoken], random), spare, vocab }
 }
 
@@ -109,7 +130,7 @@ export function buildReview({ due, plans, pool, ...device }: { due: string[]; pl
   const words = new Map(wordsOf(pool).map((w) => [w.key, w]))
   const targets = due.flatMap((key) => words.get(key) ?? []).slice(0, REVIEW_WORDS)
   const usable = pool.filter(usableOn(device))
-  const chosen = reviewExercises(targets, [...words.values()].filter((w) => w.key in plans), usable, random)
+  const chosen = reviewExercises(targets, [...words.values()].filter((w) => w.key in plans), usable, random, written(device))
   const left = shuffle(usable, random).filter((e) => !chosen.includes(e))
   return make(REVIEW_ID, 'Word review', { chosen, left }, buildVocab(pool), device)
 }
@@ -128,23 +149,27 @@ export function buildLesson(args: {
   const vocab = buildVocab([...(node.kind === 'level' ? node.pool : []), ...pool, ...earlier])
   const usable = usableOn(args)
 
-  const draw = (size: number, mix: Group[], rest: Exercise[], first: Exercise[] = []) =>
-    pick(size, first, rest.filter(usable), mix, random)
+  const draw = (rest: Exercise[], first: Exercise[] = []) => pick(written(args), first, rest.filter(usable), DRAW, random)
 
   const lesson = (title: string, share: Share) => make(slotId, title, share, vocab, args)
 
   switch (node.kind) {
     case 'level': {
-      const at = Number(slotId.split('-').pop()) - 1
-      return lesson(node.title, again ? draw(LESSON_SIZE, MIX.end, node.pool) : deal(node.pool.filter(usable), at, node.lessons, random))
+      if (again) return lesson(node.title, draw(node.pool))
+      const all = node.pool.filter(usable)
+      const kept = trim(all, node.lessons * written(args), buildVocab(node.pool))
+      const chosen = deal(kept, Number(slotId.split('-').pop()) - 1, node.lessons)
+      // What no lesson has room for comes first when a spare or a spoken sentence is needed.
+      const left = shuffle(all, random).filter((e) => !chosen.includes(e)).sort((a, b) => Number(kept.includes(a)) - Number(kept.includes(b)))
+      return lesson(node.title, { chosen, left })
     }
     case 'review': {
       const known = wordsOf([...pool, ...earlier])
       const targets = unitTargets(wordsOf(pool), known, plans, due)
-      const first = reviewExercises(targets, known, [...pool, ...earlier].filter(usable), random)
-      return lesson('Unit review', draw(Math.max(LESSON_SIZE, first.length), MIX.middle, pool, first))
+      const first = reviewExercises(targets, known, [...pool, ...earlier].filter(usable), random, written(args))
+      return lesson('Unit review', draw(pool, first))
     }
-    case 'trophy': return lesson('Unit trophy', draw(TROPHY_SIZE, MIX.end, pool))
+    case 'trophy': return lesson('Unit trophy', draw(pool))
     case 'chest': return lesson('Chest', { chosen: [], left: [] })
   }
 }

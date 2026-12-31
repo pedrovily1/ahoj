@@ -2,7 +2,8 @@ import { beforeAll, describe, expect, it } from 'vitest'
 import { slotIds, unitsBefore } from '../course'
 import { loadUnit, meaningOf, sections } from './index'
 import { grade } from '../engine/check'
-import { buildLesson } from '../engine/session'
+import { isTiring } from '../engine/pace'
+import { buildLesson, slovakIn } from '../engine/session'
 import { buildTiles } from '../engine/tiles'
 import { buildVocab, hints, isSlovak, mixedHints } from '../engine/vocab'
 import { landmarks } from './landmarks'
@@ -95,13 +96,22 @@ describe.each(units.filter((u) => u.ready).map((u) => [u.id, u] as const))('unit
     }
   })
 
-  it('uses every exercise of a level once, in lessons of seven to ten', () => {
+  // Each kind of device leaves out other exercises.
+  it.each([[true, false], [true, true], [false, false], [false, true]])('teaches every word of a level in lessons of at most eight (listening %s, speaking %s)', (canListen, canSpeak) => {
     levels.forEach((level, i) => {
-      const node = { ...level, pool: c.levels[i] }
-      const lessons = slotIds(node).map((slotId) => buildLesson({ slotId, node, unit, earlier: [] }).exercises)
-      expect(lessons.flat()).toHaveLength(c.levels[i].length)
-      expect(new Set(lessons.flat())).toEqual(new Set(c.levels[i]))
-      for (const l of lessons) expect(l.length >= 7 && l.length <= 10, `${level.title}: change its number of lessons in syllabus.ts`).toBe(true)
+      const pool = c.levels[i]
+      const node = { ...level, pool }
+      const lessons = slotIds(node).map((slotId) => buildLesson({ slotId, node, unit, earlier: [], canListen, canSpeak }).exercises)
+      for (const l of lessons) {
+        expect(l.length >= 6 && l.length <= 8, `${level.title}: change its number of lessons in syllabus.ts`).toBe(true)
+        expect(l.some((e, n) => n && isTiring(e) && isTiring(l[n - 1])), level.title).toBe(false)
+      }
+      const written = lessons.flat().filter((e) => e.kind !== 'speak')
+      expect(new Set(written).size).toBe(written.length)
+      const vocab = buildVocab(pool)
+      const taught = new Set(written.flatMap((e) => [...slovakIn(e, vocab)]))
+      const wanted = pool.filter((e) => canListen || e.kind !== 'listen').flatMap((e) => [...slovakIn(e, vocab)])
+      expect(wanted.filter((word) => !taught.has(word)), `${level.title}: words in no lesson`).toEqual([])
     })
   })
 

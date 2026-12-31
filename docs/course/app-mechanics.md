@@ -33,7 +33,7 @@ The app is local-first (no server yet), so everything below runs on the device f
 
 ### 4. Daily quests
 - 3 quests a day, chosen deterministically from the date: e.g. "Earn N XP" (N = daily goal), "Complete 2 lessons",
-  "Score 90% or more in a lesson", "Finish a lesson with no mistakes", "Complete a review or practice".
+  "Score 85% or more in a lesson" (one mistake), "Finish a lesson with no mistakes", "Complete a review or practice".
 - Each finished quest is claimed for gems (ours: 10 / 15 / 20). Quests reset at local midnight.
 
 ### 5. Timed chests
@@ -69,10 +69,22 @@ The app is local-first (no server yet), so everything below runs on the device f
   Achievements preview with "View all".
 
 ### 12. Lessons
-- The lessons of a level share out all its exercises, 7 to 10 each, in their written order. Within a lesson they go roughly from easy
-  to hard (match, choose, read, listen, speak, write), and the same kind never comes twice in a row. Replaying a finished level draws
-  8 at random. A unit trophy has 10. A mistake comes back once at the end.
-- Every Slovak word can be tapped to hear it and see its meaning. Answer options show meanings only after the answer is checked.
+- Every lesson, review and trophy plans at most 8 questions, a spoken one included. The lessons of a level share out its
+  exercises, each kind in its written order. When there are too many, the most redundant are left out, but never the last one with
+  some Slovak word or pair; `npm test` checks this for the whole course. What is left out serves as a spare and in replays, which
+  draw at random from the whole level.
+- Tiring questions (writing, listening and long sentences) are spread evenly over the lessons and never follow each other, except
+  where a lesson has more of them than light ones. The same kind never comes twice in a row, and a lesson opens lightly and ends lightly if it can.
+- Up to 3 mistakes come back in a "Once more" round after the planned questions: different kinds first, writing before the
+  rest, speaking last, and at most two tiring ones. The words of the others come back in the Review tab. So a lesson never has more than 11 screens. Words, perfect lessons and their bonus go by the first try.
+  XP and accuracy count the answers of both rounds.
+- Every word can be tapped, in both languages, before the answer is checked too: the Slovak is spoken and the word in the other language
+  is shown (`src/engine/english.ts`, `src/content/english.ts`). An answer card or word tile shows it in a fixed line. In a match game that takes
+  a second tap on the word, because it gives the partner away.
+- A first tap on an answer card selects it; a second one, or Check, checks it. Matching checks itself. The keys 1 to 9 pick a card.
+- A choice with `___` in it is a sentence with a gap, and its options are tiles (`src/engine/gap.ts`). Tiles fly to the sentence and back;
+  words of a sentence can be dragged, or moved with the left and right arrow keys.
+- The stork listens while Slovak is spoken, looks at the answers while one is chosen, nods when it is right and is kind when it is not.
 - Slovak plays when it appears, when tapped, and after the answer. A device with no Slovak voice stays silent and
   gets no listening exercises, because another language's voice would teach the wrong sounds.
 - One speaking exercise per lesson where the browser can recognise Slovak. Checking is lenient, with three tries.

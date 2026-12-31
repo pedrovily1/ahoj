@@ -61,7 +61,9 @@ Several windows can share one save. Every change starts from the newest save (`o
 
 `sections` in `src/content/index.ts` holds only the structure of the course, so the journey draws at once. `loadUnit(id)` downloads one unit when a lesson or guidebook opens, and `App.tsx` fetches the current and next unit ahead of time. The first unit brings the dictionary (`words.ts`) with it.
 
-The lessons of a level share out all its exercises in their written order. Replaying a finished level draws eight at random.
+The lessons of a level share out its exercises in their written order, at most eight each; the most redundant are left out (`trim` in `src/engine/session.ts`). `src/engine/pace.ts` orders them. Replaying a finished level draws eight at random.
+
+Every word on a lesson screen can be looked up. Slovak words come from `words.ts`. English ones go through `src/engine/english.ts`: first the form used in the sentence, then `src/content/english.ts` (written by hand), then `words.ts` turned around. `npm test` names English words without an entry.
 
 Lessons are saved by the role of their stop, such as `s2u19-b-3`. Saves and backup files from before 0.4.0 are translated by `currentLessons()` in `src/progress/storage.ts`.
 

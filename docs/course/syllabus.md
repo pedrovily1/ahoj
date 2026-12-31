@@ -5,7 +5,7 @@ The outline itself is `src/content/syllabus.ts`: 12 regions, 88 units, 782 lesso
 - **It is a round trip.** The regions follow each other on the map, so the whole route is about 2,400 km. The first outline zigzagged for 6,100 km.
 - **Titles come from the exercises.** Every unit and level has its own name, taken from what is in it.
 - **Unit ids never change**, although `s2u19` is no longer the 19th unit of section 2. Files, drawings, landmarks and saved progress use them.
-- **Every unit runs** level, chest, level, review, trophy. A level has enough lessons to go through all its exercises once, 7 to 10 at a time. `npm test` checks this.
+- **Every unit runs** level, chest, level, review, trophy. A level has enough lessons to go through all its Slovak words and pairs, at most 8 questions at a time. `npm test` checks this.
 
 | Region | You learn |
 |---|---|

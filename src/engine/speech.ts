@@ -21,6 +21,19 @@ export function lacksSlovakVoice(): boolean {
 // Some browsers load voices only after the first request, so ask early.
 synth()?.getVoices()
 
+let saying: SpeechSynthesisUtterance | undefined
+const listeners = new Set<() => void>()
+function setSaying(utterance?: SpeechSynthesisUtterance) {
+  saying = utterance
+  for (const listener of listeners) listener()
+}
+/** For useSyncExternalStore: whether Slovak is being spoken right now. */
+export const isSpeaking = () => !!saying
+export function onSpeaking(listener: () => void) {
+  listeners.add(listener)
+  return () => { listeners.delete(listener) }
+}
+
 /** Resolves when the sentence has been said, was stopped, or cannot be said on this device. */
 export function speak(sk: string, rate = 0.9): Promise<void> {
   const s = synth()
@@ -30,13 +43,20 @@ export function speak(sk: string, rate = 0.9): Promise<void> {
   utterance.rate = rate
   utterance.voice = bestVoice(s.getVoices()) ?? null
   return new Promise((done) => {
-    utterance.onend = utterance.onerror = () => done()
+    utterance.onend = utterance.onerror = () => {
+      if (saying === utterance) setSaying() // and not when the next sentence has cut it off
+      done()
+    }
     s.cancel()
+    setSaying(utterance)
     s.speak(utterance)
   })
 }
 
-export const hush = () => synth()?.cancel()
+export function hush() {
+  synth()?.cancel()
+  if (saying) setSaying()
+}
 
 /** Says lines one after another; `onLine` gets the line being said, and -1 at the end. Returns a function that lets no further line start. */
 export function readAloud(lines: string[], onLine: (line: number) => void): () => void {

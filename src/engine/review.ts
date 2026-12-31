@@ -1,6 +1,7 @@
 // Smart review: which words a lesson practised, and which exercises bring words back.
 import type { Exercise, LessonResult, Progress, Word } from '../types'
 import { normalize } from './check'
+import { isTiring, slovak } from './pace'
 import { shuffle } from './shuffle'
 import { isSlovak, tokens } from './vocab'
 
@@ -8,6 +9,7 @@ export const REVIEW_WORDS = 12
 /** How many words in a unit's own review may come from what is due. */
 const DUE_IN_UNIT = 6
 const SENTENCES = 5
+const TIRING = 3
 const ROUND = 4
 
 /** The words that exercises teach: the Slovak side of their pairs. The first meaning found wins. */
@@ -27,15 +29,6 @@ export function wordsOf(exercises: Exercise[]): Word[] {
 function spans(sentence: string): Set<string> {
   const words = tokens(sentence)
   return new Set(words.flatMap((_, i) => [1, 2, 3, 4].map((n) => words.slice(i, i + n).join(' '))))
-}
-
-/** The Slovak sentence of an exercise, or nothing when it has none. */
-function slovak(e: Exercise): string | undefined {
-  switch (e.kind) {
-    case 'translate': return e.from === 'sk' ? e.prompt : e.answers[0]
-    case 'listen':
-    case 'speak': return e.sk
-  }
 }
 
 /**
@@ -84,8 +77,12 @@ function rounds(targets: Word[], others: Word[], random: () => number): Exercise
   return out.map((round) => ({ kind: 'match', pairs: round.map((w): [string, string] => [w.sk, w.en]) }))
 }
 
-/** Brings the target words back: each one in a match round, and up to five sentences that use as many as possible. */
-export function reviewExercises(targets: Word[], others: Word[], pool: Exercise[], random = Math.random): Exercise[] {
+/**
+ * Brings the target words back: each one in a match round, and up to five sentences that use as many as possible, only
+ * three of them tiring. Never more than `most` exercises.
+ */
+export function reviewExercises(targets: Word[], others: Word[], pool: Exercise[], random = Math.random, most = Infinity): Exercise[] {
+  const matching = rounds(targets, others, random).slice(0, most)
   const wanted = new Set(targets.map((w) => w.key))
   const sentences = shuffle(pool, random).flatMap((e) => {
     const text = slovak(e)
@@ -94,15 +91,16 @@ export function reviewExercises(targets: Word[], others: Word[], pool: Exercise[
     return text ? [{ e, text: normalize(text), keys: [...spans(text)].filter((key) => wanted.has(key)), effort }] : []
   }).filter((s) => s.keys.length)
   const chosen: typeof sentences = []
-  while (chosen.length < SENTENCES) {
+  while (chosen.length < Math.min(SENTENCES, most - matching.length)) {
+    const enough = chosen.filter((s) => isTiring(s.e)).length >= TIRING
     const gain = (s: typeof sentences[number]) => {
       const fresh = s.keys.filter((key) => wanted.has(key)).length
-      return fresh && !chosen.some((c) => c.text === s.text) ? fresh + s.effort : 0
+      return fresh && !(enough && isTiring(s.e)) && !chosen.some((c) => c.text === s.text) ? fresh + s.effort : 0
     }
     const best = sentences.reduce<typeof sentences[number] | undefined>((a, b) => (gain(b) > (a ? gain(a) : 0) ? b : a), undefined)
     if (!best) break
     chosen.push(best)
     for (const key of best.keys) wanted.delete(key)
   }
-  return [...rounds(targets, others, random), ...chosen.map((s) => s.e)]
+  return [...matching, ...chosen.map((s) => s.e)]
 }

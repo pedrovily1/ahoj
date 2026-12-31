@@ -1,18 +1,19 @@
 /** The pieces a lesson is made of: the band that fills with stitches, the stork's little scene and the sun button. */
-import type { ReactNode } from 'react'
+import { useContext, type ReactNode } from 'react'
 import type { Land } from '../types'
 import { FAR, HILLS, RIBBON } from './horizon'
 import { bigKey } from './colors'
 import { StitchIcon, Sun } from './JourneyArt'
 import { Confetti } from './Scenery'
 import type { Pattern } from './stitch'
+import { Reaction } from './reaction'
 import { Stork, type StorkPose } from './Stork'
 
 const THREAD: Pattern[] = ['diamond', 'star', 'heart', 'tulip', 'bird', 'fir']
 export const thread = (i: number) => THREAD[i % THREAD.length]
 
 /** One stitched sign per question. The next one is gold, and what is done stays embroidered. */
-export function Band({ value, max, label }: { value: number; max: number; label: string }) {
+export function Band({ value, max, label, cloth = 'bg-white' }: { value: number; max: number; label: string; cloth?: string }) {
   return (
     <div
       role="progressbar"
@@ -20,7 +21,7 @@ export function Band({ value, max, label }: { value: number; max: number; label:
       aria-valuemin={0}
       aria-valuemax={max}
       aria-valuenow={value}
-      className="flex min-w-0 flex-1 justify-between border-y-3 border-wine bg-white px-1 py-1"
+      className={`flex min-w-0 flex-1 justify-between border-y-3 border-wine px-1 py-1 ${cloth}`}
     >
       {Array.from({ length: max }, (_, i) => (
         <span key={i} className={`min-w-0 max-w-7 flex-1 ${i < value ? (i % 2 ? 'text-ink' : 'text-wine') : i === value ? 'text-ochre' : 'text-seam'}`}>
@@ -45,16 +46,19 @@ export const Peaks = () => (
   <div aria-hidden="true" className="absolute inset-0" style={{ backgroundImage: FAR.peaks.image, backgroundPosition: '40% bottom', backgroundSize: 'auto min(100%, 260px)', backgroundRepeat: 'repeat-x' }} />
 )
 
-/** The stork on its ribbon, beside whatever stands there. Reaches both edges of a page with a margin of 1rem. */
+/** The stork on its ribbon, beside whatever stands there. Without a `pose` it reacts to the lesson. Reaches both edges of a page with a margin of 1rem. */
 export function Scene({ pose, small, children }: { pose?: StorkPose; small?: boolean; children: ReactNode }) {
+  const reaction = useContext(Reaction)
   return (
-    <div className="-mx-4">
+    <div className="relative -mx-4">
       <div className="relative flex items-end gap-2 overflow-hidden px-4 pt-1">
         <Hills className="-mb-3" />
-        <Stork pose={pose} className={`relative -mb-1 shrink-0 ${small ? 'h-28 short:h-20' : 'h-36 max-[359px]:h-32 short:h-26'}`} />
+        <Stork pose={pose ?? reaction} className={`relative -mb-1 shrink-0 huge:hidden ${small ? 'h-24 short:h-18' : 'h-28 short:h-20'}`} />
         <div className="relative min-w-0 flex-1">{children}</div>
       </div>
-      <Ground className="h-6 short:h-5" />
+      <Ground className="h-5 short:h-4" />
+      {/* The meaning of a word tapped on the cloth. */}
+      <div id="meaning" role="status" className="pointer-events-none absolute inset-x-4 -bottom-2 z-2 flex justify-center text-center text-base font-semibold leading-snug" />
     </div>
   )
 }
@@ -62,11 +66,10 @@ export function Scene({ pose, small, children }: { pose?: StorkPose; small?: boo
 /** Words on a cloth that hangs from a pole, like the flags of the journey. */
 export function Banner({ children }: { children: ReactNode }) {
   return (
-    <div className="relative pb-6 short:pb-3">
-      <span aria-hidden="true" className="absolute bottom-0 left-1/2 h-9 w-1.5 -translate-x-1/2 bg-ink" />
+    <div className="relative pb-3 short:pb-2">
+      <span aria-hidden="true" className="absolute bottom-0 left-1/2 h-6 w-1.5 -translate-x-1/2 bg-ink" />
       <span aria-hidden="true" className="relative block h-1.5 rounded-full bg-ink" />
-      <div className="cloth relative mx-1.5 bg-gold-pale px-4 pb-6 pt-3 short:pt-2">
-        <span aria-hidden="true" className="mb-2.5 block h-0.5 bg-wine short:mb-1.5" />
+      <div className="cloth relative mx-1.5 bg-gold-pale px-4 pb-5 pt-2.5 short:px-3 short:pb-4 short:pt-1.5">
         {children}
       </div>
     </div>
@@ -79,9 +82,9 @@ export function SunButton({ label, busy, disabled, onClick, children }: {
 }) {
   return (
     <button type="button" aria-label={label} onClick={onClick} disabled={disabled}
-      className="relative grid h-32 w-32 shrink-0 max-[359px]:h-26 max-[359px]:w-26 place-items-center rounded-full transition-transform enabled:active:scale-95 disabled:opacity-50">
+      className="relative grid h-28 w-28 shrink-0 short:h-22 short:w-22 place-items-center rounded-full transition-transform enabled:active:scale-95 disabled:opacity-50">
       <Sun className={`absolute inset-0 h-full w-full ${busy ? 'sun-busy' : ''}`} />
-      <span className={`relative grid h-17 w-17 max-[359px]:h-14 max-[359px]:w-14 place-items-center rounded-full ${busy ? 'bg-honey text-wine' : 'bg-wine text-cream'}`}>{children}</span>
+      <span className={`relative grid h-15 w-15 short:h-12 short:w-12 place-items-center rounded-full ${busy ? 'bg-honey text-wine' : 'bg-wine text-cream'}`}>{children}</span>
     </button>
   )
 }

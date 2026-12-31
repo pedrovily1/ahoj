@@ -28,6 +28,8 @@ export const sections: Section[] = syllabus.map((s) => ({ ...s, units: s.units.m
 let words: Record<string, string> = {}
 /** What a Slovak word form means, once the first unit has been loaded: the course dictionary comes with it. */
 export const meaningOf = (word: string): string | undefined => words[word]
+/** All of them, for looking up the Slovak of an English word. */
+export const dictionary = () => words
 
 /** One unit with everything in it. Rejects when the download fails. */
 export async function loadUnit(id: string): Promise<Unit> {

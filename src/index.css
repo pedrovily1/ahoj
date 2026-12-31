@@ -25,6 +25,7 @@
   --color-mist: #f8f0d6;
   --color-sand: #f6ecc8;
   --color-seam: #dccfa4;
+  --color-edge: #a18b4d; /* around things to tap or fill in: 3:1 on cream and white */
 
   /* Yarn: a full colour, a dark one for text and edges, and a pale one for panels. */
   --color-leaf: #2f7d4b;
@@ -48,7 +49,6 @@
   --animate-bob: bob 1.6s ease-in-out infinite;
   --animate-pop: pop 0.35s cubic-bezier(0.3, 1.5, 0.5, 1) both;
   --animate-slide: slide 0.28s cubic-bezier(0.2, 0.9, 0.3, 1) both;
-  --animate-shake: shake 0.35s ease-in-out both;
   --animate-late: late 0.2s 0.3s both;
   --animate-sheet: sheet 0.25s cubic-bezier(0.2, 0.9, 0.3, 1) both;
 }
@@ -56,7 +56,6 @@
 @keyframes bob { 50% { transform: translateY(-6px); } }
 @keyframes pop { from { transform: scale(0.7); opacity: 0; } }
 @keyframes slide { from { transform: translateX(48px); opacity: 0; } }
-@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 @keyframes late { from { opacity: 0; } }
 @keyframes sheet { from { transform: translateY(100%); } }
 @keyframes wave { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-16deg); } }
@@ -105,7 +104,10 @@
 }
 
 /* Small phones: less air, so the answers stay in view. */
-@custom-variant short (@media (max-height: 660px));
+@custom-variant short (@media (max-height: 41.25rem)); /* 660px, or more when the learner has set larger letters */
+
+/* Letters twice as large on a phone: drawings beside the text make room for it. */
+@custom-variant huge (@media (max-width: 18rem));
 
 /* A phone on its side, or a zoomed-in window: the navigation stands at the left, because height is scarce. */
 @custom-variant rail (@media (orientation: landscape) and (max-height: 500px) and (min-width: 560px) and (max-width: 1023.98px));
@@ -129,7 +131,7 @@
   border-radius: 12px;
   background: var(--c, var(--color-wine));
   color: var(--color-cream);
-  font: 400 24px/1.4 var(--font-folk);
+  font: 400 1.5rem/1.4 var(--font-folk);
   letter-spacing: 0.03em;
   text-transform: uppercase;
   transition: transform 0.08s;
@@ -153,12 +155,13 @@
 /* A piece of linen with an edge: answer cards, word tiles, option rows. */
 @utility tile {
   background: var(--color-white);
-  border: 2px solid #dccfa4;
+  border: 2px solid var(--color-edge);
   transition: transform 0.08s;
   &:enabled:active { transform: scale(0.97); }
   &[aria-pressed="true"] {
     background: var(--color-gold-pale);
     border-color: var(--color-ochre);
+    box-shadow: inset 0 0 0 2px var(--color-ochre); /* a thicker edge, so that it does not depend on colour */
     color: var(--color-wine);
   }
 }
@@ -244,6 +247,19 @@
 /* On the journey map: a cloud of a unit that was finished since the last look drifts off. */
 .cloud-lift { opacity: 0; animation: cloud-lift 1.8s ease-in backwards; }
 @keyframes cloud-lift { 0% { opacity: 1; } 25% { opacity: 1; transform: translate(4px, -3px); } 100% { opacity: 0; transform: translate(46px, -26px); } }
+
+/* The stork of a lesson moves its head: it listens, looks at the answers, nods, or bends down kindly. */
+.stork-head { transform-origin: 112px 88px; transition: transform 0.25s ease-out; }
+.stork-listen { transform: rotate(-9deg); }
+.stork-think { transform: rotate(8deg); }
+.stork-kind { transform: rotate(6deg); }
+.stork-nod { animation: stork-nod 0.7s ease-in-out; }
+@keyframes stork-nod { 25%, 70% { transform: rotate(13deg) translateY(4px); } 48% { transform: rotate(-3deg); } }
+
+/* Two matched cards are sewn together, cross by cross. */
+.sewn > * { animation: pop 0.22s backwards; }
+.sewn > :nth-child(2) { animation-delay: 0.08s; }
+.sewn > :nth-child(3) { animation-delay: 0.16s; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

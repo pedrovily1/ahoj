@@ -8,9 +8,9 @@ A web app for learning Slovak from English. Short lessons, a streak to keep aliv
 
 ## Lessons
 
-Build sentences from word tiles or type them, match pairs, and write down what you hear. Everything is read aloud in Slovak, and the snail button slows it down. Tap any Slovak word to see what it means. Each unit has key phrases and grammar tips to look up.
+Build sentences from word tiles or type them, match pairs, and write down what you hear. Everything is read aloud in Slovak, and the snail button slows it down. Tap any word, Slovak or English, to see it in the other language. Each unit has key phrases and grammar tips to look up.
 
-<img src="docs/github/screens-lessons.png" alt="Translating, matching pairs, listening and grammar tips">
+<img src="docs/github/screens-lessons.png" alt="Translating, matching pairs, filling a gap and listening">
 
 ## Streaks and rewards
 

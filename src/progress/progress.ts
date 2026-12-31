@@ -116,7 +116,7 @@ export function applyResult(state: ProgressState, result: LessonResult, now: Dat
 
   const t = s.today = { ...s.today }
   t.lessons++
-  t.high ||= result.total > 0 && result.correct >= 0.9 * result.total
+  t.high ||= result.total > 0 && result.correct >= 0.85 * result.total // one mistake in a full lesson
   t.flawless ||= perfect
   t.practice ||= practice
   const hour = now.getHours()
@@ -168,7 +168,7 @@ function quests(s: ProgressState): Quest[] {
   const options: [string, string, number, number][] = [
     ['xp', `Earn ${s.dailyGoal} XP`, s.days[t.day] ?? 0, s.dailyGoal],
     ['lessons', 'Complete 2 lessons', t.lessons, 2],
-    ['high', 'Score 90% or more in a lesson', Number(t.high), 1],
+    ['high', 'Score 85% or more in a lesson', Number(t.high), 1],
     ['perfect', 'Finish a lesson with no mistakes', Number(t.flawless), 1],
     ['practice', 'Complete a review or practice', Number(t.practice), 1],
   ]

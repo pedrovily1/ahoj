@@ -1,6 +1,6 @@
 import { beforeAll, expect, it } from 'vitest'
 import { loadUnit } from '../content'
-import { buildVocab, hints, isSlovak, mixedHints } from './vocab'
+import { buildVocab, hints, isSlovak, mixedHints, markParts } from './vocab'
 
 beforeAll(() => loadUnit('s1u1')) // brings the dictionary
 
@@ -35,4 +35,10 @@ it('finds the Slovak in English text', () => {
   expect(tappable('Endings such as -om and -ou.')).toEqual([])
   expect(tappable('Do you want to go to the park?')).toEqual([])
   expect(tappable('Eva lives in Bratislava.')).toEqual([])
+})
+
+it('marks the part that holds a wrong word, also inside a phrase', () => {
+  const parts = [{ text: 'To je', en: 'This is' }, { text: 'malý', en: 'small' }, { text: 'stôl.' }]
+  expect(markParts(parts, (word) => word === 1).map((p) => p.mark)).toEqual([true, false, false])
+  expect(markParts(parts, (word) => word === 3).map((p) => p.mark)).toEqual([false, false, true])
 })

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 
 export type StorkPose = 'stand' | 'wave' | 'cheer' | 'read' | 'sleep' | 'sad'
+  | 'listen' | 'think' | 'nod' | 'kind' // what it does during a lesson
 
 const WING = 'M0 0C-20 4-44 22-58 50c14 2 24-2 30-8-2 8-1 14 2 19 9-4 15-11 17-18 2 6 6 10 11 12C12 40 14 12 0 0Z'
 const TIPS = 'M-58 50c14 2 24-2 30-8-2 8-1 14 2 19 9-4 15-11 17-18 2 6 6 10 11 12 2-5 4-10 5-16-24-8-42-6-57-2Z'
@@ -22,8 +23,9 @@ export function Stork({ pose = 'stand', className = 'h-40', children }: {
   className?: string
   children?: ReactNode
 }) {
-  const closed = pose === 'sleep' || pose === 'cheer'
-  const open = pose === 'wave' || pose === 'cheer'
+  const joy = pose === 'cheer' || pose === 'nod'
+  const closed = pose === 'sleep' || joy
+  const open = pose === 'wave' || pose === 'cheer' || pose === 'kind'
   return (
     <svg viewBox="0 0 200 230" overflow="visible" className={className} aria-hidden="true">
       <ellipse cx="98" cy="221" rx="56" ry="7" fill="#23364a" opacity="0.13" />
@@ -40,6 +42,7 @@ export function Stork({ pose = 'stand', className = 'h-40', children }: {
       <path d="M62 160c14 18 52 22 78 2-6 14-22 22-42 22-16 0-30-8-36-24Z" fill="#e6eff6" />
       <path d="M94 122V54h36v68Z" fill="#fff" />
       <path d="M94 104V60M130 104V80" stroke="#c9d9e6" strokeWidth="4" strokeLinecap="round" />
+      <g className={`stork-head stork-${pose}`}>
       {/* head */}
       <path d="M88 34c-10-4-16-2-20 4 8 0 12 4 16 10M92 24c-6-8-13-9-19-6 7 3 9 8 12 14" fill="#fff" stroke="#c9d9e6" strokeWidth="4" strokeLinejoin="round" />
       <circle cx="114" cy="48" r="34" fill="#fff" stroke="#c9d9e6" strokeWidth="4" />
@@ -51,14 +54,16 @@ export function Stork({ pose = 'stand', className = 'h-40', children }: {
       {/* face */}
       <circle cx="104" cy="66" r="7" fill="#ffb9ae" />
       {closed ? (
-        <path d={pose === 'cheer' ? 'M112 48q8-11 16 0' : 'M112 46q8 8 16 0'} fill="none" stroke="#23364a" strokeWidth="5" strokeLinecap="round" />
+        <path d={joy ? 'M112 48q8-11 16 0' : 'M112 46q8 8 16 0'} fill="none" stroke="#23364a" strokeWidth="5" strokeLinecap="round" />
       ) : (
         <g style={{ transformOrigin: '121px 46px', animation: 'blink 4.5s infinite' }}>
           <ellipse cx="121" cy="46" rx="9.5" ry="11" fill="#23364a" />
-          <circle cx="124.500" cy="41.500" r="3.600" fill="#fff" />
+          <circle cx="124.500" cy={pose === 'think' ? 49 : 41.5} r="3.600" fill="#fff" />
         </g>
       )}
+      {pose === 'kind' && <path d="M109 27q11-8 22-1" fill="none" stroke="#23364a" strokeWidth="4" strokeLinecap="round" />}
       {pose === 'sad' && <path d="M108 32l16-6" stroke="#23364a" strokeWidth="5" strokeLinecap="round" />}
+      </g>
       {/* scarf */}
       <path d="M106 104c-4 16-8 30-17 40l20 8c7-14 10-30 10-46Z" fill="#067647" />
       <rect x="86" y="88" width="52" height="20" rx="10" fill="#079a5c" />
