@@ -1,4 +1,4 @@
-import type { CalendarDay, Progress, Quest, StreakStatus } from '../types'
+import type { Achievement, CalendarDay, Progress, Quest, StreakStatus } from '../types'
 
 export const STREAK_MILESTONES = [7, 14, 30, 50, 100, 200, 365] as const
 
@@ -88,7 +88,7 @@ export const CHART_ROWS = 8
 
 const WEEKDAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const
 
-function shortDayLabel(isoDay: string): string {
+export function shortDayLabel(isoDay: string): string {
   const parts = isoDay.split('-').map(Number)
   if (parts.length !== 3 || parts.some(Number.isNaN)) return isoDay.slice(-2)
   const d = new Date(parts[0], parts[1] - 1, parts[2])
@@ -109,6 +109,12 @@ export interface CalendarCell extends CalendarDay {
   inPerfectBar: boolean
   perfectStart: boolean
   perfectEnd: boolean
+}
+
+/** Leaves out the weeks before the learner's first day, but always keeps this week. */
+export function begunWeeks(rows: CalendarCell[][]): CalendarCell[][] {
+  const first = rows.findIndex((row) => row.some((c) => c.status !== 'none'))
+  return rows.slice(first < 0 ? -1 : first)
 }
 
 /**
@@ -153,6 +159,12 @@ export function computeCalendarRows(
     rows.push(cells.slice(i, i + 7))
   }
   return rows
+}
+
+/** The achievement whose next level is nearest; undefined once every level is reached. */
+export function closestAchievement(all: readonly Achievement[]): Achievement | undefined {
+  const share = (a: Achievement) => a.progress / a.goal
+  return all.filter((a) => a.progress < a.goal).reduce<Achievement | undefined>((best, a) => (best && share(best) >= share(a) ? best : a), undefined)
 }
 
 export const countWords = (n: number) => `${n} ${n === 1 ? 'word' : 'words'}`

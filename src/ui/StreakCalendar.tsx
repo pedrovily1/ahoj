@@ -1,5 +1,5 @@
 import type { CalendarDay } from '../types'
-import { computeCalendarRows } from './helpers'
+import { begunWeeks, computeCalendarRows, shortDayLabel } from './helpers'
 import { FreezeIcon } from './Icons'
 
 interface StreakCalendarProps {
@@ -8,11 +8,15 @@ interface StreakCalendarProps {
 }
 
 export function StreakCalendar({ calendar, perfect }: StreakCalendarProps) {
-  const rows = computeCalendarRows(calendar, perfect)
+  const rows = begunWeeks(computeCalendarRows(calendar, perfect))
+  const today = calendar[calendar.length - 1]?.day
 
   return (
-    <div className="space-y-2" aria-label="Streak calendar for the last 35 days">
+    <div className="space-y-2" aria-label="Streak calendar">
       <div className="space-y-1.5">
+        <div aria-hidden="true" className="grid grid-cols-7 text-center font-mono text-[13px] text-soft">
+          {rows[0]?.map((cell) => <span key={cell.day}>{shortDayLabel(cell.day)}</span>)}
+        </div>
         {rows.map((row, rIdx) => (
           <div key={rIdx} className="grid grid-cols-7 gap-y-1">
             {row.map((cell) => {
@@ -29,7 +33,7 @@ export function StreakCalendar({ calendar, perfect }: StreakCalendarProps) {
                 >
                   <div
                     title={`${cell.day}: ${cell.status}`}
-                    className={`flex h-9 w-9 items-center justify-center rounded-full text-base font-bold ${
+                    className={`flex h-9 w-9 items-center justify-center rounded-full text-base font-bold ${cell.day === today ? 'outline-2 outline-offset-1 outline-ink' : ''} ${
                       cell.status === 'done'
                         ? cell.inPerfectBar
                           ? 'bg-ember text-white'
@@ -52,7 +56,11 @@ export function StreakCalendar({ calendar, perfect }: StreakCalendarProps) {
         ))}
       </div>
 
-      <div className="flex flex-wrap items-center gap-4 pt-1 text-[15px] font-bold text-soft">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-[15px] font-bold text-soft">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-3 w-3 rounded-full border-2 border-ink" aria-hidden="true" />
+          Today
+        </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="h-3 w-3 rounded-full bg-gold" aria-hidden="true" />
           Done

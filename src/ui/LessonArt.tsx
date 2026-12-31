@@ -1,5 +1,6 @@
 /** The pieces a lesson is made of: the band that fills with stitches, the stork's little scene and the sun button. */
 import type { ReactNode } from 'react'
+import type { Land } from '../types'
 import { FAR, HILLS, RIBBON } from './horizon'
 import { bigKey } from './colors'
 import { StitchIcon, Sun } from './JourneyArt'
@@ -85,13 +86,36 @@ export function SunButton({ label, busy, disabled, onClick, children }: {
   )
 }
 
-/** The top of a page: its name, and the stork beside a cloth with what matters there. */
-export function PageScene({ title, detail, pose, children }: { title: string; detail: string; pose?: StorkPose; children: ReactNode }) {
+/** Each page has the sign of its tab, a cloth of its own colour and its own horizon. */
+const PAGES: Record<string, { sign: Pattern; ink: string; cloth: string; land: Land }> = {
+  Review: { sign: 'star', ink: 'text-sky', cloth: 'bg-sky-pale', land: 'hills' },
+  Quests: { sign: 'heart', ink: 'text-wine', cloth: 'bg-gold-pale', land: 'peaks' },
+  Shop: { sign: 'diamond', ink: 'text-ember', cloth: 'bg-ember-pale', land: 'hills' },
+  Profile: { sign: 'bird', ink: 'text-leaf', cloth: 'bg-leaf-pale', land: 'vineyards' },
+}
+
+/** The top of a page: the stork beside its name, and a cloth with what matters there. */
+export function PageScene({ title, detail, pose, children }: { title: keyof typeof PAGES; detail?: string; pose?: StorkPose; children: ReactNode }) {
+  const { sign, ink, cloth, land } = PAGES[title] ?? PAGES.Profile
   return (
-    <header className="overflow-x-clip px-4 pt-5">
-      <h1 className="text-[40px] leading-[1.1]">{title}</h1>
-      <p className="mb-3 mt-1 font-mono text-[14px] leading-snug text-soft">{detail}</p>
-      <Scene pose={pose}><Banner>{children}</Banner></Scene>
+    <header>
+      <div className="relative flex items-end gap-2 overflow-hidden px-4 pt-4 short:pt-3">
+        <div aria-hidden="true" className="absolute inset-x-0 -bottom-6 h-65" style={{ backgroundImage: FAR[land].image, backgroundPosition: '22% bottom' }} />
+        <Hills className="-mb-9" />
+        <Stork pose={pose} className="relative -mb-1 h-36 shrink-0 max-[359px]:h-30 short:h-26" />
+        <div className="relative min-w-0 flex-1">
+          <h1 className="mb-2 flex items-center gap-2 text-[38px] leading-[1.1] short:mb-1.5 short:text-[32px]">
+            <StitchIcon pattern={sign} className={`h-9 w-9 shrink-0 short:h-8 short:w-8 ${ink}`} />{title}
+          </h1>
+          <div className="relative pb-4 short:pb-3">
+            <span aria-hidden="true" className="absolute bottom-0 left-1/2 h-9 w-1.5 -translate-x-1/2 bg-ink" />
+            <span aria-hidden="true" className="relative block h-1.5 rounded-full bg-ink" />
+            <div className={`cloth relative mx-1.5 px-4 pb-5 pt-2.5 max-[359px]:px-3 ${cloth}`}>{children}</div>
+          </div>
+        </div>
+      </div>
+      <Ground />
+      {detail && <p className="px-4 pt-5 font-mono text-[14px] leading-snug text-soft">{detail}</p>}
     </header>
   )
 }

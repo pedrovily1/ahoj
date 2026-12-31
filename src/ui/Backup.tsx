@@ -84,8 +84,8 @@ export function DamagedSave({ progress }: { progress: Progress }) {
     <div className="rounded-2xl bg-gold-pale p-4 text-left text-[15px] font-semibold leading-snug">
       <p>Part of your saved progress was damaged. Ahoj kept everything it could read. The original is still here, in case something is missing.</p>
       <div className="mt-1 flex flex-wrap gap-x-6 font-bold text-wine">
-        <button type="button" className="py-1" onClick={() => void saveFile(original, 'original').then(setSaved)}>Save the original as a file</button>
-        {saved && <button type="button" className="py-1" onClick={progress.deleteOriginal}>Delete it from this device</button>}
+        <button type="button" className="min-h-11 text-left" onClick={() => void saveFile(original, 'original').then(setSaved)}>Save the original as a file</button>
+        {saved && <button type="button" className="min-h-11 text-left" onClick={progress.deleteOriginal}>Delete it from this device</button>}
       </div>
     </div>
   )

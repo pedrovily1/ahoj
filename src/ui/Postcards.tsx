@@ -4,10 +4,11 @@ import { unitDone } from '../course'
 import { useSetting } from '../settings'
 import type { Section } from '../types'
 import { bigKey, unitPaint } from './colors'
-import { BackIcon, LockIcon } from './Icons'
+import { LockIcon } from './Icons'
 import { LandmarkArt, LandmarkFigure } from './Landmark'
 import { Modal } from './Modal'
 import { Story } from './Story'
+import { PageHeading } from './Toggle'
 
 const card = 'overflow-hidden rounded-2xl border-2 border-line bg-white p-1.5 text-center'
 
@@ -19,7 +20,7 @@ export function PostcardsPreview({ sections, completed, onOpen }: { sections: Se
     <section aria-labelledby="postcards-heading">
       <div className="mb-2 flex items-baseline justify-between">
         <h2 id="postcards-heading" className="text-2xl font-extrabold">Postcards</h2>
-        <button type="button" onClick={onOpen} className="text-lg font-bold text-wine">Open album</button>
+        <button type="button" onClick={onOpen} className="-my-2 min-h-11 text-lg font-bold text-wine">Open album</button>
       </div>
       <button type="button" onClick={onOpen} aria-label="Open the postcard album" className="block w-full text-left">
         {collected.length > 0 && (
@@ -33,7 +34,7 @@ export function PostcardsPreview({ sections, completed, onOpen }: { sections: Se
           </span>
         )}
         <span className="block font-bold">{collected.length} of {units.length} collected</span>
-        <span className="block text-[15px] font-semibold text-soft">Finish a unit to collect its landmark.</span>
+        <span className="block text-[15px] font-semibold text-soft">{collected.length === units.length ? 'Every landmark in Slovakia is yours.' : 'Finish a unit to collect its landmark.'}</span>
       </button>
     </section>
   )
@@ -42,21 +43,22 @@ export function PostcardsPreview({ sections, completed, onOpen }: { sections: Se
 export function PostcardAlbum({ sections, completed, onBack }: { sections: Section[]; completed: string[]; onBack(): void }) {
   const [open, setOpen] = useState<{ id: string; index: number } | null>(null)
   const dev = useSetting('dev')
+  // The region the learner is in, and those behind it. Later ones are only named, or the album would be mostly locks.
+  const here = sections.findIndex((s) => !s.units.every((u) => unitDone(u, completed)))
   return (
     <div className="px-4 py-5">
-      <div className="mb-4 flex items-center gap-3">
-        <button type="button" aria-label="Back to profile" onClick={onBack} className="p-1 text-soft">
-          <BackIcon className="h-7 w-7" />
-        </button>
-        <h1 className="text-3xl font-extrabold leading-none">Postcards</h1>
-      </div>
-      {sections.map((s) => (
-        <section key={s.id} aria-label={s.title} className="mb-8">
+      <PageHeading title="Postcards" onBack={onBack} />
+      {sections.map((s, place) => (
+        <section key={s.id} aria-label={s.title} className="mb-7">
           <h2 className="mb-2 flex items-baseline justify-between text-2xl font-extrabold">
             {s.title}
             <span className="text-lg font-bold text-soft">{s.units.filter((u) => unitDone(u, completed)).length}/{s.units.length}</span>
           </h2>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {!(dev || here < 0 || place <= here || s.units.some((u) => unitDone(u, completed))) ? (
+            <p className="flex items-center gap-2 font-semibold text-soft">
+              <LockIcon className="h-5 w-5 shrink-0" />Travel here to collect {s.units.length} postcards.
+            </p>
+          ) : <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {s.units.map((u, i) => (
               <li key={u.id}>
                 {dev || unitDone(u, completed) ? (
@@ -76,7 +78,7 @@ export function PostcardAlbum({ sections, completed, onBack }: { sections: Secti
                 )}
               </li>
             ))}
-          </ul>
+          </ul>}
         </section>
       ))}
       {open && (

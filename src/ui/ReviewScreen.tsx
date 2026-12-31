@@ -55,9 +55,9 @@ export function ReviewScreen({ progress, sections, onStart }: { progress: Progre
 
   return (
     <>
-      <PageScene title="Review" detail="Words come back just before you would forget them." pose="read">
+      <PageScene title="Review" pose="read">
         <h2 id="due-heading" className="text-2xl leading-tight">{headline}</h2>
-        {learned.length > 0 && !due.length && <p className="mt-1 text-base font-semibold leading-snug">Next: {nextReview(learned.map((w) => plans[w.key].due), today)}.</p>}
+        {learned.length > 0 && !due.length && <p className="mt-1 text-[15px] font-semibold leading-snug">Next: {nextReview(learned.map((w) => plans[w.key].due), today)}.</p>}
       </PageScene>
 
       <div className="space-y-7 px-4 py-6">
@@ -69,17 +69,18 @@ export function ReviewScreen({ progress, sections, onStart }: { progress: Progre
           </div>
         ) : waiting ? <p role="status" className="animate-late text-center font-semibold text-soft">Loading…</p>
         : learned.length === 0 ? (
-          <p className="text-lg font-semibold leading-snug">Finish your first lesson, and the words you learned will appear here.</p>
+          <p className="text-lg font-semibold leading-snug">Finish your first lesson, and the words you learned will appear here. They come back for review just before you would forget them.</p>
         ) : <>
           {due.length > 0 && <button type="button" onClick={onStart} className={bigKey}>Start review</button>}
 
           <section aria-labelledby="words-heading">
-            <h2 id="words-heading" className="mb-2 flex items-baseline justify-between text-2xl font-extrabold">
-              Your words <span className="font-mono text-[15px] text-soft">{learned.length}</span>
+            <h2 id="words-heading" className="flex items-baseline justify-between text-2xl font-extrabold">
+              Your words <span className="font-mono text-[15px] text-soft">{learned.length.toLocaleString('en')}</span>
             </h2>
+            <p className="mb-3 mt-1 text-[15px] font-semibold leading-snug text-soft">Each comes back just before you would forget it. More green stitches mean you know it better.</p>
             <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search your words"
               placeholder="Search in Slovak or English" autoComplete="off"
-              className="mb-3 w-full rounded-xl border-2 border-seam bg-white px-4 py-3 text-base font-semibold" />
+              className="mb-3 w-full rounded-xl border-2 border-seam bg-white px-4 py-3 text-base font-semibold placeholder:text-soft" />
             <p role="status" className="font-semibold text-soft">{wanted && !shown.length ? 'No word matches.' : ''}</p>
             {shown.length > 0 && <ul className="seamed">
               {shown.map((w) => (

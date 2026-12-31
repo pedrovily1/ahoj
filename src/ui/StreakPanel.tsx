@@ -81,7 +81,7 @@ export function StreakPanel({ progress, onClose }: StreakPanelProps) {
             type="button"
             onClick={onClose}
             aria-label="Close streak panel"
-            className="absolute right-4 top-4 z-10 rounded-xl p-2"
+            className="absolute right-3 top-3 z-10 grid h-11 w-11 place-items-center rounded-xl"
           >
             <CloseIcon />
           </button>
@@ -93,7 +93,7 @@ export function StreakPanel({ progress, onClose }: StreakPanelProps) {
               </h2>
               <p className="mt-1 text-[17px] font-bold leading-snug">{statusText}</p>
             </div>
-            <FlameIcon className="h-32 w-32 shrink-0" halo={progress.perfect} />
+            <FlameIcon className="h-32 w-32 shrink-0 max-[359px]:h-24 max-[359px]:w-24" halo={progress.perfect} />
           </div>
         </div>
 
@@ -117,7 +117,7 @@ export function StreakPanel({ progress, onClose }: StreakPanelProps) {
               <div className="mb-1.5 flex justify-between text-xl font-bold">
                 <h3>Streak goal</h3>
                 <span className="text-ember-deep">
-                  {Math.min(progress.streak, goal)} of {goal} days
+                  {progress.streak >= goal ? `${goal} days reached!` : `${progress.streak} of ${goal} days`}
                 </span>
               </div>
               <div className="flex">
@@ -137,7 +137,7 @@ export function StreakPanel({ progress, onClose }: StreakPanelProps) {
           </div>
 
           <div>
-            <h3 className="mb-2 folk-type text-xl">Last 35 days</h3>
+            <h3 className="mb-2 folk-type text-xl">Your days</h3>
             <StreakCalendar calendar={progress.calendar} perfect={progress.perfect} />
           </div>
         </div>

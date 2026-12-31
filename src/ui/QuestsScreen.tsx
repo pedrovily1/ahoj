@@ -9,9 +9,9 @@ import { formatRemainingTime } from './helpers'
 import { CheckIcon, GemIcon } from './Icons'
 import { PageScene } from './LessonArt'
 
-const claimKey = 'key shrink-0 rounded-xl px-4 py-2 text-base font-extrabold text-ink'
+const claimKey = 'key min-h-11 shrink-0 rounded-xl px-4 py-2 text-base font-extrabold text-ink'
 
-const testKey = 'shrink-0 rounded-xl border-2 border-ink px-3 py-1.5 text-base font-extrabold'
+const testKey = 'min-h-11 shrink-0 rounded-xl border-2 border-ink px-3 py-1.5 text-base font-extrabold'
 
 /** One quest: the chest holds its reward. `testGems` (developer mode) adds a button that only plays the reward. */
 export function QuestRow({ quest: q, onClaim, testGems }: { quest: Quest; onClaim(): void; testGems?: number }) {
@@ -62,20 +62,25 @@ export function QuestsScreen({ progress }: { progress: Progress }) {
     return () => window.clearInterval(id)
   }, [progress.timedChest])
 
+  const goalDone = progress.todayXp >= progress.dailyGoal
+  const allClaimed = progress.quests.every((q) => q.claimed)
   const chest = progress.timedChest
   const chestRemaining = chest ? formatRemainingTime(chest.until, now) : null
 
   return (
     <>
-      <PageScene title="Quests" detail="Three new ones every day. Finish them for gems." pose="cheer">
-        <h2 className="text-2xl leading-tight">{progress.todayXp >= progress.dailyGoal ? 'Daily goal done!' : 'Daily goal'}</h2>
+      <PageScene title="Quests" pose={goalDone ? 'cheer' : 'stand'}>
+        <h2 className="text-2xl leading-tight">{goalDone ? 'Daily goal done!' : 'Daily goal'}</h2>
         <div className="mt-2 flex"><Bar value={progress.todayXp} max={progress.dailyGoal} label="Daily XP goal" /></div>
         <p className="mt-1 font-mono text-[14px]">{progress.todayXp} of {progress.dailyGoal} XP</p>
       </PageScene>
 
       <div className="space-y-7 px-4 py-6">
         <section aria-labelledby="daily-quests-heading">
-          <h2 id="daily-quests-heading" className="mb-2 text-2xl font-extrabold">Today&apos;s quests</h2>
+          <h2 id="daily-quests-heading" className="text-2xl font-extrabold">Today&apos;s quests</h2>
+          <p className="mb-3 mt-1 text-[15px] font-semibold leading-snug text-soft">
+            {allClaimed ? 'All done! Three new ones come tomorrow.' : 'Finish them for gems. New ones every day.'}
+          </p>
           <ul className="seamed">
             {progress.quests.map((q) => (
               <QuestRow key={q.id} quest={q} onClaim={() => progress.claimQuest(q.id)} testGems={dev ? progress.gems : undefined} />

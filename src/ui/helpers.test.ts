@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import type { CalendarDay, Quest } from '../types'
 import {
   computeAfterLessonSteps,
+  begunWeeks,
+  closestAchievement,
   computeCalendarRows,
   computeWeeklyChart,
   formatRemainingTime,
@@ -73,6 +75,19 @@ describe('UI v3 helpers', () => {
     expect(chart.points[6].rows).toBe(8)
     expect(computeWeeklyChart([{ day: '2026-12-01', xp: 0 }, { day: '2026-12-02', xp: 1 }, { day: '2026-12-03', xp: 900 }]).points.map((p) => p.rows)).toEqual([0, 1, 8])
     expect(computeWeeklyChart([]).points).toEqual([])
+  })
+
+  it('shows only the weeks since the first day, and always this one', () => {
+    const month = (done: number[]): CalendarDay[] => Array.from({ length: 35 }, (_, i) => ({ day: `d${i}`, status: done.includes(i) ? 'done' : 'none' }))
+    const weeks = (done: number[]) => begunWeeks(computeCalendarRows(month(done), false)).length
+    expect([weeks([]), weeks([34]), weeks([22, 34]), weeks([0])]).toEqual([1, 1, 2, 5])
+  })
+
+  it('finds the achievement closest to its next level', () => {
+    const a = (id: string, progress: number, goal: number) => ({ id, title: id, description: '', level: 0, progress, goal })
+    expect(closestAchievement([a('x', 1, 10), a('y', 8, 10), a('done', 10, 10)])?.id).toBe('y')
+    expect(closestAchievement([a('x', 0, 3), a('y', 0, 9)])?.id).toBe('x')
+    expect(closestAchievement([a('done', 12, 10)])).toBeUndefined()
   })
 
   it('marks perfect streak continuous bar cells in calendar rows', () => {
