@@ -1,7 +1,7 @@
 // Writes the stork's moods and the widget's landmarks (src/reminders/moods.ts, scenes.ts) as Android drawings: npm run art
 import { writeFileSync } from 'node:fs'
 import { backdrop, drawMood, moods, sun, suns, WINE } from '../src/reminders/moods.ts'
-import { ribbon, sceneMoods, sceneOf } from '../src/reminders/scenes.ts'
+import { sceneMoods, sceneOf } from '../src/reminders/scenes.ts'
 
 const out = new URL('../android/src/main/res/drawable/', import.meta.url)
 const note = '<!-- Made by art/moods.mjs from src/reminders/moods.ts. -->'
@@ -38,7 +38,6 @@ ${paths.map(path).join('\n')}
 const sky = (w, h, fill) => ({ d: `M0 0h${w}v${h}H0Z`, fill })
 
 for (const mood of sceneMoods) picture(`scene_${mood}`, sceneOf(mood).name, 300, 200, [sky(300, 200, backdrop[mood]), ...sceneOf(mood).paths])
-picture('widget_ribbon', 'The ribbon the stork stands on', 600, 16, ribbon)
 
 // App icons show the head in front of a sun. Phones cut a circle or square out of the middle two thirds.
 picture('icon_back', 'Behind the stork on the app icon', 108, 108, [sky(108, 108, WINE), ...sun(suns.normal, 108)])

@@ -1,6 +1,6 @@
 import { backdrop, drawMood, sun, suns, type Group, type Mood, type Path, type Shape } from '../reminders/moods'
 import type { AppIcon } from '../reminders/plan'
-import { ribbon, sceneOf } from '../reminders/scenes'
+import { sceneOf } from '../reminders/scenes'
 
 const Line = ({ d, fill = 'none', stroke, width, alpha }: Path) => (
   <path d={d} fill={fill} stroke={stroke} strokeWidth={width} opacity={alpha} strokeLinecap="round" strokeLinejoin="round" />
@@ -45,8 +45,7 @@ export function WidgetPicture({ mood, text, streak }: { mood: Mood; text: string
         {sceneOf(mood).paths.map((s, i) => <Line key={i} {...s} />)}
       </svg>
       <div className="absolute inset-x-0 top-0 h-24" style={{ background: `linear-gradient(${backdrop[mood]}c8, ${backdrop[mood]}90 60%, ${backdrop[mood]}00)` }} />
-      <svg viewBox="0 0 600 16" preserveAspectRatio="xMidYMid slice" className="absolute inset-x-0 bottom-0 h-4 w-full" aria-hidden="true"><Shapes shapes={ribbon} /></svg>
-      <MoodStork mood={mood} className="relative mb-2 mt-auto h-30 w-30 shrink-0" />
+      <MoodStork mood={mood} className="relative mt-auto h-30 w-30 shrink-0" />
       <div className="relative min-w-0 pt-3">
         <p className="text-2xl font-extrabold leading-tight">{streak === 0 ? 'Ahoj!' : streak === 1 ? '1 day' : `${streak} days`}</p>
         <p className="font-extrabold leading-tight">{text}</p>

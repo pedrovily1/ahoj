@@ -1,7 +1,7 @@
 /** Finding your way on the journey: the gate into every unit, the numbers of the units, and the cloth between two regions. */
 import type { CSSProperties, KeyboardEvent } from 'react'
 import type { Unit } from '../types'
-import { INK, RIBBON } from './horizon'
+import { INK } from './horizon'
 import { Stitch, StitchIcon } from './JourneyArt'
 import { zigzag } from './stitch'
 
@@ -97,7 +97,6 @@ export function Cloth({ title, places, step, only, onCovered, onDone }: {
   onCovered(): void
   onDone(): void
 }) {
-  const hem = { backgroundImage: RIBBON.done }
   return (
     <div className="fixed inset-0 z-50 overflow-hidden" aria-hidden="true">
       <div
@@ -109,10 +108,8 @@ export function Cloth({ title, places, step, only, onCovered, onDone }: {
         <div className="absolute inset-y-0 left-[calc(100%-1px)] w-4 bg-[conic-gradient(from_225deg_at_100%_50%,var(--color-wine)_90deg,transparent_0)] bg-size-[16px_32px]" />
         <div className="absolute inset-y-0 right-[calc(100%-1px)] w-4 bg-[conic-gradient(from_45deg_at_0_50%,var(--color-wine)_90deg,transparent_0)] bg-size-[16px_32px]" />
         <StitchIcon pattern="star" className="mx-auto mb-8 h-24 w-24 text-honey rail:mb-4 rail:h-14 rail:w-14" />
-        <div className="h-10" style={hem} />
         <p className="folk-type mt-8 text-balance px-12 text-[44px] leading-[1.1] rail:mt-4">{title}</p>
         <p className="mb-8 mt-2 font-mono text-[16px] text-gold-pale rail:mb-4">{places} units</p>
-        <div className="h-10" style={hem} />
         <StitchIcon pattern="star" className="mx-auto mt-8 h-24 w-24 text-honey rail:mt-4 rail:h-14 rail:w-14" />
       </div>
     </div>

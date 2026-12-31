@@ -4,19 +4,18 @@ import { Chest } from './Chest'
 import { bigKey, pale } from './colors'
 import { calm, closeChest, flyGems } from './gems'
 import { GemCount } from './GemFlight'
-import { Ground } from './LessonArt'
 
 /** The chest lands, rattles three times, each harder than the last, and bursts. In ms; the `chest-` keyframes in index.css follow this. */
 const RATTLES = [520, 1000, 1480]
 const BURST = 2100
 
-/** The folk sun, wide and in the colours of the night, coming up behind the open chest. */
+/** The whole folk sun, as wide as the screen allows, around the open chest. */
 const Sunrise = () => (
-  <div aria-hidden="true" className="absolute left-1/2 top-1/2 -ml-[min(75vw,24rem)] -mt-[min(75vw,24rem)] h-[min(150vw,48rem)] w-[min(150vw,48rem)] animate-pop">
-    <svg viewBox="-40 -40 80 80" className="sun h-full w-full">
-      {Array.from({ length: 16 }, (_, i) => <path key={i} d="M-3.600-22 0-39 3.600-22Z" transform={`rotate(${i * 22.5})`} fill="var(--color-honey)" />)}
-      <circle r="21" fill="var(--color-cherry)" />
-      <circle r="18.500" fill="none" stroke="var(--color-honey)" strokeWidth="0.700" strokeDasharray="1.500 1.406" />
+  <div aria-hidden="true" className="chest-sun absolute inset-0">
+    <svg viewBox="-40 -40 80 80" className="sun h-full w-full [animation-duration:40s]">
+      {Array.from({ length: 16 }, (_, i) => <path key={i} d="M-4.200-30.500 0-39.500 4.200-30.500Z" transform={`rotate(${i * 22.5})`} fill="var(--color-honey)" />)}
+      <circle r="29" fill="var(--color-cherry)" />
+      <circle r="26.500" fill="none" stroke="var(--color-honey)" strokeWidth="0.700" strokeDasharray="2 1.964" />
     </svg>
   </div>
 )
@@ -34,7 +33,7 @@ export function ChestOpening({ from, to, children }: { from: number; to: number;
     burst.current = true
     setOpen(true)
     play('burst')
-    flyGems(from, to, box.x + box.width / 2, box.y + box.height * 0.35, true)
+    flyGems(from, to, box.x + box.width / 2, box.y + box.height * 0.42, true)
   }, [from, to])
 
   useEffect(() => {
@@ -59,13 +58,12 @@ export function ChestOpening({ from, to, children }: { from: number; to: number;
           <span className="sr-only">gems</span>
         </span>
 
-        <div ref={chest} className="relative mx-auto -mb-1 mt-auto">
+        <div ref={chest} className="relative m-auto grid h-[min(100vw,30rem,56dvh)] w-[min(100vw,30rem,56dvh)] rail:h-[46dvh] rail:w-[46dvh] shrink-0 place-items-center">
           {open ? <Sunrise /> : <div className="chest-glow" aria-hidden="true" />}
-          <Chest open={open} className={`relative h-[min(17rem,36dvh)] w-[min(17rem,36dvh)] ${open ? 'chest-open' : 'chest-fuse'}`} />
+          <Chest open={open} className={`relative h-[58%] w-[58%] ${open ? 'chest-open' : 'chest-fuse'}`} />
         </div>
-        <div className="relative"><Ground className="h-10 short:h-7" /></div>
 
-        <div className="relative bg-wine-deep px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-6 short:pb-4 short:pt-3">
+        <div className="relative px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-6 short:pb-4 short:pt-3">
           <p className={`folk-type text-5xl leading-tight short:text-4xl ${open ? 'animate-pop' : 'invisible'}`}>+{to - from} gems</p>
           <button
             type="button"

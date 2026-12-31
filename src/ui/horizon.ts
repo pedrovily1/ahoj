@@ -1,6 +1,5 @@
-// The repeating parts of the journey, as background pictures: the horizon, and the ribbon the stork walks on.
+// The repeating parts of the journey, as background pictures: the horizon and the hills.
 import type { Land } from '../types'
-import { stitches } from './stitch'
 
 export const INK = '#1a0b0a'
 export const WINE = '#8c0000'
@@ -36,11 +35,3 @@ export const FAR: Record<Land, { image: string; width: number }> = {
   vineyards: { width: 900, image: picture(900, 260, peaks([[120, 130], [300, 172], [450, 120], [640, 150], [800, 110]], 900)) },
 }
 export const HILLS = { width: 440, image: picture(440, 260, domes(440, 74, 98, 2, SAND)) }
-
-const cloth = (done: boolean) => {
-  const [line, a, b] = done ? [WINE, INK, WINE] : ['#dccfa4', '#d8cba0', '#d8cba0']
-  const width = done ? 0.72 : 0.52
-  return picture(76, 40, `<path d="M0 0H76V40H0Z" fill="${CREAM}"/><path d="M0 0H76V4H0ZM0 36H76V40H0Z" fill="${line}"/><path d="${stitches('diamond', 2, 19, 20)}" stroke="${a}" stroke-width="${width}"/><path d="${stitches('star', 2, 57, 20)}" stroke="${b}" stroke-width="${width}"/>`)
-}
-/** The embroidered ribbon the stork walks on: stitched in colour behind it, bare ahead. */
-export const RIBBON = { done: cloth(true), ahead: cloth(false) }

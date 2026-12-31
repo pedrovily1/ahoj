@@ -16,7 +16,8 @@ import { getSetting, setSetting } from '../settings'
 import { bigKey, paint } from '../ui/colors'
 import { CheckIcon, CloseIcon, FlameIcon, SpeakerIcon } from '../ui/Icons'
 import { Flag } from '../ui/JourneyArt'
-import { Band, Finale, Numbers } from '../ui/LessonArt'
+import { Bar } from '../ui/Bar'
+import { Finale, Numbers } from '../ui/LessonArt'
 import { Modal } from '../ui/Modal'
 import { Reaction } from '../ui/reaction'
 import type { StorkPose } from '../ui/Stork'
@@ -249,9 +250,9 @@ export function LessonPlayer(props: { lesson: Lesson; plans: Progress['words']; 
   return <section ref={player} aria-label={lesson.title} className="relative flex min-h-dvh flex-col overflow-x-clip wrap-anywhere rail:mx-[calc((100%-min(100vw,60rem))/2)] sm:py-[max(0px,calc((100dvh-50rem)/2))]">
     <div className="flex items-center gap-2 pl-3 pr-4 pt-5 short:pt-2">
       <button aria-label="Exit lesson" onClick={() => (index > 0 && !dev ? setLeaving(true) : onExit())} className="grid h-11 w-11 shrink-0 place-items-center text-soft"><CloseIcon className="h-7 w-7" /></button>
-      <Band value={Math.min(index, planned)} max={planned} label="Lesson progress" />
+      <Bar value={Math.min(index, planned)} max={planned} label="Lesson progress" />
       {again && <div className="flex animate-pop" style={{ width: 0.5 + 1.75 * (total - planned) + 'rem' }}>
-        <Band value={index - planned} max={total - planned} label="Once more" cloth="bg-gold-pale" /></div>}
+        <Bar value={index - planned} max={total - planned} label="Once more" color="var(--color-honey)" /></div>}
     </div>
     <div className="flex h-7 items-center justify-between pl-15 pr-4 font-mono text-[14px] text-soft short:absolute short:right-0 short:top-13 huge:static rail:right-1/2">
       {/* Small phones held upright have no room beside the title, so they get the short form. */}

@@ -186,9 +186,6 @@ function Mountain({ crossing, rock }: { crossing: Crossing; rock: LandLook['rock
       {LEDGES.map(([a, b, y]) => (
         <path key={a} d={`M${a - 2} ${-y}H${b + 2}L${b - 5} ${11 - y} ${b - 16} ${6 - y} ${(a + b) / 2 + 6} ${15 - y} ${(a + b) / 2 - 8} ${7 - y} ${a + 14} ${13 - y} ${a} ${7 - y}Z`} fill={rock.top} />
       ))}
-      <Zigzag from={22} to={430} y={-16} step={8} color={OCHRE} width={2} />
-      <Zigzag from={22} to={430} y={4} step={8} color={OCHRE} width={2} />
-      {[70, 150, 226, 302, 380].map((x, i) => <Stitch key={x} pattern={i % 2 ? 'star' : 'diamond'} size={1.9} x={x} y={24} color={HONEY} />)}
     </g>
   )
 }

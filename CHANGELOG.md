@@ -13,7 +13,7 @@ Ahoj's new look, inspired by Slovak embroidery.
 - Every screen wears the new colours: linen, wine red, gold and yarn green, blue and plum. Big titles and buttons have poster lettering, and main buttons a stitched edge
 - Slovak words stay in plain, easy-to-read letters in lessons
 - Gems now show in the Shop, and the daily goal on Quests
-- Lessons have a new layout: a band of embroidery that fills as you go, questions on a cloth beside the stork, and a sun to tap for listening and speaking
+- Lessons have a new layout: a plain bar that fills as you go, questions on a cloth beside the stork, and a sun to tap for listening and speaking
 - Lessons are shorter: at most 8 questions, easy and hard ones taking turns. Up to 3 mistakes come back in a short "Once more" round, so a lesson never has more than 11 screens
 - Tap any word, Slovak or English, to see it in the other language, before you answer too. In sentences you see the words from the answer: "Nice to meet you" is "Teší ma". This works in questions, answer cards and word tiles, and in matching with a second tap
 - Fill the gap: the missing word flies into the sentence
@@ -26,20 +26,20 @@ Ahoj's new look, inspired by Slovak embroidery.
 - After a lesson, the stork celebrates in the mountains, and your week is a row of flags
 - Small phones show more of each exercise without scrolling
 - New app icon: the stork in front of an embroidery sun, on wine red. The happy, worried, frozen, sad and sleeping icons match
-- Android widget: the landmarks and skies wear the new colours, and the stork stands on a stitched ribbon
+- Android widget: the landmarks and skies wear the new colours
 - The Android opening screen is linen, like the app
 - Lessons: the answers stay in view when the result appears, long sentences fit beside a smaller stork, and you can listen again after checking. Leaving halfway asks first
 - Review, Quests, Shop and Profile each have their own sign and colour. Profile is much shorter, and the Shop shows how many gems you still need
 - The album shows one line for each region you have not reached yet
 - Setup fits small phones without scrolling. A streak milestone and its present share one screen
-- The chest stands on the embroidered ribbon, and a folk sun rises behind it when it bursts. Flying gems stop when you move to the next screen
+- A whole folk sun swings open around the chest when it bursts. Flying gems stop when you move to the next screen
 - Journey: the scene fills tablets and computers, a small pointer marks the flag you are looking at, and locked regions look locked on the map
 - Journey map: clouds lie over Slovakia, and every unit you finish lifts one, so its hills and rivers appear as you learn
 - Journey map: one clear route through 12 numbered regions, with lines that never cross. Tap a region to read about it and go there, or choose it from a short list. The countries around Slovakia have soft cartoon mountains, rivers, stitched borders and their Slovak names, under shadowy clouds, and the drawings wear the new colours
 - On a phone held sideways the navigation stands at the left, so the start button is always in view
 - Journey: each of the 12 regions has its own land, houses and trees, with plants passing in front of the path. A region is one day, from morning sun to a warm evening
 - Journey: every unit begins with a carved gate that opens as the stork walks through. The units of the region stand under the title by number, in the colours of the map: tap one to go there. Below them are clear buttons for the map, the phrases and tips, and the way to the stork
-- Journey: an embroidered cloth sweeps by between regions. Keep swiping at the end of a region to go on to the next
+- Journey: a wine-red cloth sweeps by between regions. Keep swiping at the end of a region to go on to the next
 - Journey: swipes settle on a flag, and a mouse can drag the scene. The stork glides down from mountains, looks back when you do, and hurries when you tap
 - Journey: tap a villager, an animal or a landmark to hear and read its Slovak name. A little train crosses at rivers and mountains
 - The way back to the stork always arrives, also from far away or in the middle of a swipe

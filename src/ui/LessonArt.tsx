@@ -1,7 +1,7 @@
-/** The pieces a lesson is made of: the band that fills with stitches, the stork's little scene and the sun button. */
+/** The pieces a lesson is made of: the stork's little scene and the sun button. */
 import { useContext, type ReactNode } from 'react'
 import type { Land } from '../types'
-import { FAR, HILLS, RIBBON } from './horizon'
+import { FAR, HILLS } from './horizon'
 import { bigKey } from './colors'
 import { StitchIcon, Sun } from './JourneyArt'
 import { Confetti } from './Scenery'
@@ -12,31 +12,6 @@ import { Stork, type StorkPose } from './Stork'
 const THREAD: Pattern[] = ['diamond', 'star', 'heart', 'tulip', 'bird', 'fir']
 export const thread = (i: number) => THREAD[i % THREAD.length]
 
-/** One stitched sign per question. The next one is gold, and what is done stays embroidered. */
-export function Band({ value, max, label, cloth = 'bg-white' }: { value: number; max: number; label: string; cloth?: string }) {
-  return (
-    <div
-      role="progressbar"
-      aria-label={label}
-      aria-valuemin={0}
-      aria-valuemax={max}
-      aria-valuenow={value}
-      className={`flex min-w-0 flex-1 justify-between border-y-3 border-wine px-1 py-1 ${cloth}`}
-    >
-      {Array.from({ length: max }, (_, i) => (
-        <span key={i} className={`min-w-0 max-w-7 flex-1 ${i < value ? (i % 2 ? 'text-ink' : 'text-wine') : i === value ? 'text-ochre' : 'text-seam'}`}>
-          <StitchIcon pattern={thread(i)} className={`mx-auto block h-6 w-full ${i === value - 1 ? 'animate-pop' : ''}`} />
-        </span>
-      ))}
-    </div>
-  )
-}
-
-/** The embroidered ground, as wide as the screen. */
-export const Ground = ({ className = 'h-6' }: { className?: string }) => (
-  <div aria-hidden="true" className={className} style={{ backgroundImage: RIBBON.done, backgroundSize: 'auto 100%', backgroundPosition: 'center' }} />
-)
-
 export const Hills = ({ className = '' }: { className?: string }) => (
   <div aria-hidden="true" className={`absolute inset-x-0 bottom-0 h-65 ${className}`} style={{ backgroundImage: HILLS.image, backgroundPosition: '30% bottom' }} />
 )
@@ -46,17 +21,16 @@ export const Peaks = () => (
   <div aria-hidden="true" className="absolute inset-0" style={{ backgroundImage: FAR.peaks.image, backgroundPosition: '40% bottom', backgroundSize: 'auto min(100%, 260px)', backgroundRepeat: 'repeat-x' }} />
 )
 
-/** The stork on its ribbon, beside whatever stands there. Without a `pose` it reacts to the lesson. Reaches both edges of a page with a margin of 1rem. */
+/** The stork on its hill, beside whatever stands there. Without a `pose` it reacts to the lesson. Reaches both edges of a page with a margin of 1rem. */
 export function Scene({ pose, small, children }: { pose?: StorkPose; small?: boolean; children: ReactNode }) {
   const reaction = useContext(Reaction)
   return (
     <div className="relative -mx-4">
-      <div className="relative flex items-end gap-2 overflow-hidden px-4 pt-1">
-        <Hills className="-mb-3" />
+      <div className="relative flex items-end gap-2 overflow-hidden px-4 pb-4 pt-1 short:pb-3">
+        <Hills />
         <Stork pose={pose ?? reaction} className={`relative -mb-1 shrink-0 huge:hidden ${small ? 'h-24 short:h-18' : 'h-28 short:h-20'}`} />
         <div className="relative min-w-0 flex-1">{children}</div>
       </div>
-      <Ground className="h-5 short:h-4" />
       {/* The meaning of a word tapped on the cloth. */}
       <div id="meaning" role="status" className="pointer-events-none absolute inset-x-4 -bottom-2 z-2 flex justify-center text-center text-base font-semibold leading-snug" />
     </div>
@@ -102,9 +76,9 @@ export function PageScene({ title, detail, pose, children }: { title: keyof type
   const { sign, ink, cloth, land } = PAGES[title] ?? PAGES.Profile
   return (
     <header>
-      <div className="relative flex items-end gap-2 overflow-hidden px-4 pt-4 short:pt-3">
+      <div className="relative flex items-end gap-2 overflow-hidden px-4 pb-3 pt-4 short:pb-2 short:pt-3">
         <div aria-hidden="true" className="absolute inset-x-0 -bottom-6 h-65" style={{ backgroundImage: FAR[land].image, backgroundPosition: '22% bottom' }} />
-        <Hills className="-mb-9" />
+        <Hills className="-mb-6" />
         <Stork pose={pose} className="relative -mb-1 h-36 shrink-0 max-[359px]:h-30 short:h-26" />
         <div className="relative min-w-0 flex-1">
           <h1 className="mb-2 flex items-center gap-2 text-[38px] leading-[1.1] short:mb-1.5 short:text-[32px]">
@@ -117,13 +91,12 @@ export function PageScene({ title, detail, pose, children }: { title: keyof type
           </div>
         </div>
       </div>
-      <Ground />
       {detail && <p className="px-4 pt-5 font-mono text-[14px] leading-snug text-soft">{detail}</p>}
     </header>
   )
 }
 
-/** The screens after a lesson: news on top, the stork celebrating on its ribbon, one button. `low` keeps the scene small, for a screen that is about its list. */
+/** The screens after a lesson: news on top, the stork celebrating on its hill, one button. `low` keeps the scene small, for a screen that is about its list. */
 export function Finale({ title, detail, prop, confetti, gems, low, onNext, children }: {
   title: string; detail?: string; prop?: ReactNode; confetti?: boolean; gems?: boolean; low?: boolean; onNext(): void; children?: ReactNode
 }) {
@@ -137,14 +110,13 @@ export function Finale({ title, detail, prop, confetti, gems, low, onNext, child
         {detail && <p className="mt-1 font-mono text-[15px] leading-snug text-soft">{detail}</p>}
         {children}
       </div>
-      <div className={`relative mt-auto flex items-end justify-center gap-1 overflow-hidden ${low ? 'pt-5 short:hidden' : 'pt-8 short:pt-2'}`}>
+      <div className={`relative mt-auto flex items-end justify-center gap-1 overflow-hidden ${low ? 'pb-3 pt-5 short:hidden' : 'pb-6 pt-8 short:pb-3 short:pt-2'}`}>
         {!low && <Peaks />}
         <Hills className={low ? '-mb-3' : ''} />
         {!low && <Sun className="sun absolute right-6 top-2 h-18 w-18 short:hidden" />}
         <Stork pose={low ? 'stand' : 'cheer'} className={`relative -mb-1 ${low ? 'h-32' : 'h-60 max-[359px]:h-50 short:h-40'}`} />
         {prop && <div className="relative">{prop}</div>}
       </div>
-      <Ground className={low ? 'h-6 short:hidden' : 'h-10 short:h-7'} />
       {/* In view even when a list is longer than the screen. */}
       <div className={`sticky bottom-0 z-20 bg-cream px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-5 short:pb-5 short:pt-3 ${low ? 'short:mt-auto' : ''}`}>
         <button autoFocus data-action type="button" className={bigKey} onClick={onNext}>Continue</button>

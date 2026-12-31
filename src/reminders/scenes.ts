@@ -3,7 +3,6 @@
 // text on the upper right, so the landmark stays between x 140 and 262 and colours stay light (dark for `silent`).
 // The colours below are natural ones; sceneOf() turns them into embroidery colours.
 import { NIGHT, recolor } from '../folk.ts'
-import { stitches } from '../ui/stitch.ts'
 import { backdrop, type Mood, type Path } from './moods.ts'
 
 const WHITE = '#ffffff', SHADE = '#dbe6ee', TILE = '#f58e75', TILE_D = '#ea7b63', PANE = '#8ea4b8', GOLD = '#ffd45e', GOLD_D = '#f2b93b'
@@ -204,13 +203,3 @@ export function sceneOf(mood: Mood): { name: string; paths: Path[] } {
   const dye = (hex?: string) => hex && (OWN[hex] ?? recolor(hex, mood === 'silent' ? NIGHT : undefined))
   return { name, paths: (paths as Path[]).map((s) => ({ ...s, fill: dye(s.fill), stroke: dye(s.stroke) })) }
 }
-
-const edge = (y: number): Path => ({ d: `M0 ${y}H600v2H0Z`, fill: '#8c0000' })
-/** The stitched ribbon the stork stands on. 600 × 16, cut to the width of the widget. */
-export const ribbon: Path[] = [
-  { d: 'M0 0H600v16H0Z', fill: '#fffdf6' }, edge(0), edge(14),
-  // One path each: Android can't read a path of more than 32,767 characters.
-  ...Array.from({ length: 30 }, (_, i): Path => ({
-    d: stitches(i % 2 ? 'diamond' : 'star', 0.8, 10 + 20 * i, 8), stroke: i % 2 ? '#1a0b0a' : '#c4161c', width: 0.35,
-  })),
-]

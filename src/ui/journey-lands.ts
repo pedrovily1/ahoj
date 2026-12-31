@@ -10,6 +10,8 @@ export type PlantKind = 'poppies' | 'vine' | 'wheat' | 'spruce' | 'sunflowers' |
 export interface LandLook {
   far: Picture
   hills: Picture
+  /** The colour of the nearest hill, which goes on under the stork's feet. */
+  earth: string
   /** The houses of a village, in turn. */
   homes: HomeKind[]
   /** Wall, roof and trim of its cottages. */
@@ -121,66 +123,77 @@ export const LANDS: Record<string, LandLook> = {
   r1: {
     far: looped(WIDE, dome(170, 158, 270, PALE) + dome(690, 132, 330, PALE) + [380, 610, 905].map((x, i) => steeple(x, 96, [86, 62, 74][i], '#e2b766')).join('') + dome(430, 112, 300, PALE_SHADE) + dome(930, 114, 280, PALE_SHADE)),
     hills: looped(LONG, water(56, 46, LONG) + ground(danube, LONG, SAND) + rows(danube, 80, 480, 2, STITCH, '1 13') + rows(danube, 700, 1060, 2, STITCH, '1 13')),
+    earth: SAND,
     homes: ['town', 'tower', 'town', 'town'], cottage: ['#faf3cd', WINE, WINE], tree: 'apple', plant: 'poppies', rock: MEADOW,
   },
   // The west: vineyards under the Little Carpathians, with a castle on every other hill.
   r2: {
     far: looped(WIDE, dome(120, 176, 200, PALE) + ruin(120, 176, '#dfae58') + dome(410, 150, 240, PALE_SHADE) + dome(700, 196, 210, PALE) + ruin(700, 196, '#dfae58') + dome(910, 136, 210, PALE_SHADE)),
     hills: looped(LONG, ground(vines, LONG, SAND) + rows(vines, 60, 500, 4, WINE, '1 11', 5) + rows(vines, 660, 1080, 3, WINE, '1 11', 5)),
+    earth: SAND,
     homes: ['cottage', 'town', 'cottage'], cottage: ['#fffdf2', '#c4161c', OCHRE], tree: 'poplar', plant: 'vine', rock: MEADOW,
   },
   // The heart: old volcanoes and mining towns.
   r3: {
     far: looped(WIDE, peak(150, 160, 210, PALE, PALE_SHADE) + dome(420, 190, 200, PALE) + peak(700, 205, 230, PALE, PALE_SHADE) + dome(930, 146, 190, PALE_SHADE)),
     hills: looped(LONG, ground(mines, LONG, '#e4b465') + rows(mines, 120, 520, 3, '#fbe3a6', '15 10', 4) + firs(mines, [640, 668, 700, 990, 1022], '#a5640c')),
+    earth: '#e4b465',
     homes: ['town', 'mine', 'cottage'], cottage: ['#f0cf8a', DARK, WINE], tree: 'apple', plant: 'poppies', rock: { ...MEADOW, back: '#d99a3a' },
   },
   // Považie and Kysuce: steep ridges, spruce to the top, and cottages painted in white.
   r4: {
     far: looped(WIDE, peak(120, 178, 190, PALE, PALE_SHADE) + peak(330, 226, 220, PALE, PALE_SHADE) + peak(560, 186, 200, PALE, PALE_SHADE) + peak(800, 238, 230, PALE, PALE_SHADE)),
     hills: looped(LONG, ground(ridge, LONG, '#d9a24a') + firs(ridge, [...spread(30, 330, 33), ...spread(610, 880, 33)], '#8a3a05')),
+    earth: '#d9a24a',
     homes: ['cottage', 'cottage', 'hay'], cottage: ['#3b130c', OCHRE, '#fffdf2'], tree: 'fir', plant: 'spruce', rock: { ...SOIL, top: '#e8bd6c', snow: false },
   },
   // Liptov and Orava: a wide basin with hay, between the sharp Rozsutec and the long snowy Low Tatras.
   r5: {
     far: looped(WIDE, peak(560, 192, 240, PALE, PALE_SHADE, true) + peak(890, 186, 230, PALE, PALE_SHADE, true) + peak(725, 222, 290, PALE, PALE_SHADE, true) + peak(190, 250, 170, PALE, PALE_SHADE) + peak(300, 188, 130, PALE, PALE_SHADE)),
     hills: looped(LONG, ground(basin, LONG, SAND) + rows(basin, 90, 430, 2, '#fbe3a6', '15 10', 4) + firs(basin, [...spread(560, 760, 30), 1010, 1042], '#a5640c')),
+    earth: SAND,
     homes: ['cottage', 'hay', 'cottage'], cottage: [OCHRE, '#3b130c', '#faf3cd'], tree: 'fir', plant: 'wheat', rock: SOIL,
   },
   // The High Tatras: a wall of peaks over dark forest and a mountain lake.
   r6: {
     far: looped(WIDE, [[80, 206, 130], [330, 226, 140], [560, 214, 130], [830, 232, 150], [205, 262, 160], [690, 274, 180], [450, 190, 110], [950, 196, 100]].map(([x, h, w]) => peak(x, h, w, '#f0d59b', '#e2ba70', true)).join('')),
     hills: looped(LONG, ground(tatras, LONG, '#d9a24a') + water(34, 22, LONG) + `<path d="${line((x) => 58 - 24 * Math.sin((x / LONG) * Math.PI * 2 - 0.9), 0, LONG)}V${HIGH}H0Z" fill="${SAND}"/>` + firs(tatras, spread(20, 1130, 34), DARK, 0.9)),
+    earth: SAND,
     homes: ['chalet', 'chalet'], cottage: [OCHRE, DARK, '#faf3cd'], tree: 'fir', plant: 'spruce', rock: SOIL,
   },
   // Pohronie and Podpoľanie: lone farms and haystacks on big round meadows.
   r7: {
     far: looped(WIDE, dome(560, 214, 460, PALE) + dome(130, 160, 260, PALE_SHADE) + dome(900, 150, 220, PALE_SHADE)),
     hills: looped(LONG, ground(meadow, LONG, '#e6b85c') + rows(meadow, 60, 380, 3, '#fbe3a6', '15 10', 4) + haycocks(meadow, [470, 640, 680, 1000])),
+    earth: '#e6b85c',
     homes: ['hay', 'cottage', 'hay'], cottage: ['#fffdf2', '#8a3a05', '#c4161c'], tree: 'apple', plant: 'wheat', rock: MEADOW,
   },
   // Košice and Zemplín: a lowland under a wide sky, sunflowers, a lake, and the Vihorlat far away.
   r8: {
     far: looped(WIDE, peak(240, 128, 230, PALE, PALE_SHADE) + dome(470, 104, 200, PALE_SHADE) + peak(880, 108, 180, PALE, PALE_SHADE)),
     hills: looped(LONG, water(44, 26, LONG) + ground(plain, LONG, '#ecc066') + rows(plain, 40, 1120, 2, '#c4161c', '1 21', 5)),
+    earth: '#ecc066',
     homes: ['cottage', 'tower', 'cottage'], cottage: ['#fffdf2', '#cd8417', '#2f5585'], tree: 'poplar', plant: 'sunflowers', rock: MEADOW,
   },
   // Šariš: castle hills as round as loaves, and wooden churches.
   r9: {
     far: looped(WIDE, dome(210, 206, 170, PALE) + ruin(210, 206, '#dfae58') + dome(470, 144, 230, PALE_SHADE) + dome(720, 178, 150, PALE) + dome(920, 140, 200, PALE_SHADE)),
     hills: looped(LONG, ground(beech, LONG, '#dfa750') + beeches(beech, [60, 96, 134, 460, 494, 836, 872, 912])),
+    earth: '#dfa750',
     homes: ['church', 'cottage'], cottage: ['#8a3a05', '#3b130c', '#ffc917'], tree: 'apple', plant: 'poppies', rock: MEADOW,
   },
   // Spiš and Pieniny: white limestone teeth, with the Tatras behind.
   r10: {
     far: looped(WIDE, peak(640, 196, 170, PALE, PALE_SHADE, true) + peak(810, 232, 190, PALE, PALE_SHADE, true) + peak(960, 180, 150, PALE, PALE_SHADE, true) + [[120, 196, 66], [200, 236, 70], [282, 214, 62], [352, 164, 60]].map(([x, h, w]) => tooth(x, h, w, '#f8eac2', '#e2ba70')).join('') + dome(230, 104, 330, PALE_SHADE)),
     hills: looped(LONG, ground(spis, LONG, SAND) + rows(spis, 90, 470, 3, STITCH, '15 10', 4) + firs(spis, spread(660, 900, 31), '#8a3a05')),
+    earth: SAND,
     homes: ['gable', 'gable', 'gable'], cottage: ['#faf3cd', WINE, WINE], tree: 'fir', plant: 'rocks', rock: { front: '#a5640c', back: '#f0cf8a', top: SNOW, snow: false },
   },
   // Horehronie and Gemer: flat karst plateaus full of caves.
   r11: {
     far: looped(WIDE, plateau(250, 186, 290, '#f5e2b3', '#e2ba70') + plateau(770, 214, 260, '#f5e2b3', '#e2ba70')),
     hills: looped(LONG, ground(karst, LONG, '#dfa750') + firs(karst, [...spread(70, 270, 31), ...spread(720, 860, 31)], '#8a3a05') + rows(karst, 380, 660, 2, '#fbe3a6', '15 10', 4)),
+    earth: '#dfa750',
     homes: ['cottage', 'mine', 'cottage'], cottage: ['#faf3cd', '#8c0000', '#8a3a05'], tree: 'fir', plant: 'rocks', rock: { front: '#8a3a05', back: '#f0cf8a', top: '#fbf2d3', snow: false },
   },
 }
@@ -189,6 +202,7 @@ LANDS.r12 = {
   ...LANDS.r2,
   far: looped(WIDE, dome(150, 180, 220, '#f3d3a0') + ruin(150, 180, '#dba058') + dome(480, 146, 260, '#eec084') + dome(800, 170, 230, '#f3d3a0')),
   hills: looped(LONG, water(56, 46, LONG) + ground(danube, LONG, '#dd9d4b') + rows(danube, 60, 560, 3, '#c4161c', '1 11', 5) + beeches(danube, [760, 796, 834])),
+  earth: '#dd9d4b',
   homes: ['cottage', 'town', 'tower'], cottage: ['#fffdf2', '#8a3a05', '#c4161c'], tree: 'apple',
 }
 

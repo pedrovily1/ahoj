@@ -6,13 +6,14 @@ import type { PathNode, Progress, Section, Unit } from '../types'
 import { unitPaint } from './colors'
 import { calm, showChest, useFlights } from './gems'
 import { GuidebookDialog } from './GuidebookDialog'
-import { DEPTH, RIBBON } from './horizon'
+import { Bar } from './Bar'
+import { DEPTH } from './horizon'
 import { BookIcon, LockIcon, MapIcon } from './Icons'
 import { AHEAD, greeting, lasts, layOut, poseAt, route, stopAt, type Pose, type Stop, type Way } from './journey'
 import { dusk, FRONT, LANDS, noon } from './journey-lands'
 import { mouseDrag, parallax, restAt, whenStill } from './journey-motion'
 import { Cloth, Gate, NearPillar, UnitNumbers } from './journey-path'
-import { Flag, FolkChest, Path, Post, StitchIcon, Sun, Town } from './JourneyArt'
+import { Flag, FolkChest, Path, Post, Sun, Town } from './JourneyArt'
 import { Life, Villagers } from './JourneyLife'
 import { Front } from './JourneyWorld'
 import { Shapes } from './MoodStork'
@@ -110,7 +111,6 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
   const glass = useRef<HTMLDivElement>(null)
   const bird = useRef<HTMLDivElement>(null)
   const shadow = useRef<HTMLDivElement>(null)
-  const stitched = useRef<HTMLDivElement>(null)
   /** While the page itself moves the view, scrolling does not choose a stop. */
   const steering = useRef(false)
   /** The tapped flag on its way to the middle. */
@@ -215,14 +215,12 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
     let pace = 1
     const place = (p: Pose, a = 0, b = 0) => {
       pose(bird.current!, shadow.current!, p, a, b, pace > 1)
-      stitched.current!.style.width = `${p.x}px`
     }
     const at = way.stops.findIndex((s) => s.slot === lastSeen)
     const from = at >= 0 ? way.stops[at].stand : 60
     const steps = at >= 0 ? here - at + (next === undefined ? 1 : 0) : here === 0 && lastSeen ? 1 : 0
     const seen = () => {
       lastSeen = next ?? 'the end'
-      if (next === undefined) stitched.current!.style.width = '100%'
     }
     const rest: Pose = { kind: 'stand', x: stand, y: 0, done: 1, x0: stand }
     if (steps < 1 || steps > 3 || calm()) {
@@ -420,7 +418,6 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
   const board = 'relative mx-auto block max-w-full border-2 border-ink bg-ochre px-3 py-2 font-bold leading-tight text-ink'
   // Still readable and easy to tap where the scene is small.
   const legible = { fontSize: Math.max(17, 14 / scale), minHeight: 44 / scale }
-  const stitchedAll = next !== undefined && done.has(way.stops[0].slot)
 
   return (
     <div ref={box} className="relative min-h-0 min-w-0 flex-1 overflow-hidden">
@@ -438,13 +435,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
           {/* Where a swipe likes to end. */}
           {way.stops.map((s) => <i key={s.slot} className="journey-rest" style={{ left: (s.stand + AHEAD + margin) * scale }} />)}
           <div className="absolute bottom-0 left-0 h-full origin-bottom-left" style={{ width: way.width, transform: `scale(${scale}) translateX(${margin}px)` }}>
-            <div className="absolute bottom-0 left-0 h-10" style={{ width: way.width + margin, backgroundImage: RIBBON.ahead }} />
-            <div className="absolute bottom-0 right-full h-10 bg-right" style={{ width: margin, backgroundImage: here < 0 && !stitchedAll ? RIBBON.ahead : RIBBON.done }} />
-            <div
-              ref={stitched}
-              className="absolute bottom-0 left-0 h-10"
-              style={{ backgroundImage: RIBBON.done, ...(here < 0 && { width: stitchedAll ? way.width : 0 }) }}
-            />
+            <div className="absolute bottom-0 h-[41px]" style={{ left: -margin, width: way.width + 2 * margin, background: scenery.earth }} />
             <Life shown={shown} land={land} focus={way.stops[focus]} unitId={section.units[way.stops[focus].unitIndex].id} middle={middle} scale={scale} viewWidth={size?.width ?? 0} margin={margin} glass={glass} />
             {shown.map((s) => <Along key={s.unit.id} stretch={s} look={scenery} />)}
             {shown.map(({ unit, index, gate, stops }) => (
@@ -536,19 +527,6 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
         />
       ))}
     </div>
-  )
-}
-
-/** The signs of the unit's stops: stitched in red once done. */
-function Signs({ stops, next, done }: { stops: Stop[]; next: string | undefined; done: ReadonlySet<string> }) {
-  return (
-    <span className="flex min-w-0 flex-1 justify-end gap-0.5" aria-hidden="true">
-      {stops.map((s) => (
-        <span key={s.slot} className={`max-w-4 flex-1 ${done.has(s.slot) ? 'text-wine' : s.slot === next ? 'text-ochre' : 'text-seam'}`}>
-          <StitchIcon pattern={s.pattern} className="block h-4 w-full" />
-        </span>
-      ))}
-    </span>
   )
 }
 
@@ -663,7 +641,7 @@ export function Home(props: {
       <section aria-label="Your stop" className="mx-auto w-full max-w-lg shrink-0 px-6 pb-5 pt-4 rail:flex rail:w-72 rail:flex-col rail:justify-center rail:overflow-y-auto">
         <div className="flex rail:flex-wrap items-center justify-between gap-3">
           <p className="whitespace-nowrap font-mono text-[14px] text-soft">{heading}</p>
-          <Signs stops={way.stretches[stop.unitIndex].stops} next={next} done={done} />
+          <div className="flex min-w-0 max-w-40 flex-1"><Bar value={way.stretches[stop.unitIndex].stops.filter((s) => done.has(s.slot)).length} max={way.stretches[stop.unitIndex].stops.length} label="Stops done in this unit" /></div>
         </div>
         <h2 className={`folk-type mt-1 min-h-9 leading-[1.2] ${title.length > 20 ? `text-[23px] ${title.length > 24 ? 'max-[359px]:text-[19px]' : ''}` : 'text-[29px]'}`} aria-live="polite">
           <Tappable key={stop.slot} parts={mixedHints(title)} />

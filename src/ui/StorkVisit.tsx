@@ -5,18 +5,17 @@ import { stamp } from '../reminders/plan'
 import { getReminders, setReminders, updateReminders, useReminders } from '../reminders/store'
 import type { Progress, Section } from '../types'
 import { bigKey, paint } from './colors'
-import { Ground, Hills } from './LessonArt'
+import { Hills } from './LessonArt'
 import { MoodStork } from './MoodStork'
 import { Modal } from './Modal'
 
-/** The stork on its ribbon, across the top of the sheet. */
+/** The stork on its hill, across the top of the sheet. */
 const Perch = ({ mood }: { mood: Mood }) => (
   <div aria-hidden="true">
-    <div className="relative overflow-hidden pt-5 short:pt-3">
+    <div className="relative overflow-hidden pb-3 pt-5 short:pt-3">
       <Hills className="-mb-8" />
       <MoodStork mood={mood} className="relative mx-auto -mb-2 h-44 short:h-32" />
     </div>
-    <Ground />
   </div>
 )
 

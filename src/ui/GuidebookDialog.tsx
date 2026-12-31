@@ -85,7 +85,6 @@ export function GuidebookDialog({ unit, dev, sectionTitle, unitNumber, colors, o
           </button>
         </div>
         <div className="relative overflow-hidden bg-(--c) px-5 py-6 text-white">
-          <span className="folk absolute inset-0 opacity-10" aria-hidden="true" />
           <div className="relative pr-12">
             <p className="text-[17px] font-bold">
               {sectionTitle}, unit {unitNumber}
