@@ -11,7 +11,7 @@ const PALE = '#f3dca6'
 /** How much slower than the path the things behind it pass by. */
 export const DEPTH = { town: 0.78, hills: 0.45, far: 0.2 }
 
-const picture = (width: number, height: number, body: string) =>
+export const picture = (width: number, height: number, body: string) =>
   `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${body}</svg>`)}")`
 
 const peaks = (tops: [x: number, y: number][], width: number) => {

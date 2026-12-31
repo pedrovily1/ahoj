@@ -2,6 +2,8 @@
 import type { Land } from '../types'
 import { CREAM, DEPTH, INK, WINE } from './horizon'
 import type { Crossing, Stretch } from './journey'
+import { ROOM, type LandLook } from './journey-lands'
+import { Home, LeafTree } from './JourneyWorld'
 import { stitches, zigzag, type Pattern } from './stitch'
 
 const CHERRY = '#c4161c'
@@ -169,15 +171,14 @@ function River({ crossing }: { crossing: Crossing }) {
 /** The ledges of `journey.ts`, each with its edges. */
 const LEDGES = [[16, 84, 44], [98, 164, 96], [182, 258, 150], [282, 348, 92], [366, 434, 42]]
 
-function Mountain({ crossing }: { crossing: Crossing }) {
+function Mountain({ crossing, rock }: { crossing: Crossing; rock: LandLook['rock'] }) {
   return (
     <g transform={`translate(${crossing.x} 0)`}>
-      <path d="M50 0 150-196 190-160 232-236 280-168 316-190 410 0Z" fill="#d99a3a" />
-      <Snow x={232} y={-228} size={0.7} />
-      <Snow x={150} y={-188} size={0.5} />
-      <path d={`M0 40${LEDGES.map(([a, b, y]) => `L${a} ${-y}H${b}`).join('')}L452 40Z`} fill="#6b0d08" />
+      <path d="M50 0 150-196 190-160 232-236 280-168 316-190 410 0Z" fill={rock.back} />
+      {rock.snow && <><Snow x={232} y={-228} size={0.7} /><Snow x={150} y={-188} size={0.5} /></>}
+      <path d={`M0 40${LEDGES.map(([a, b, y]) => `L${a} ${-y}H${b}`).join('')}L452 40Z`} fill={rock.front} />
       {LEDGES.map(([a, b, y]) => (
-        <path key={a} d={`M${a - 2} ${-y}H${b + 2}L${b - 5} ${11 - y} ${b - 16} ${6 - y} ${(a + b) / 2 + 6} ${15 - y} ${(a + b) / 2 - 8} ${7 - y} ${a + 14} ${13 - y} ${a} ${7 - y}Z`} fill={CREAM} />
+        <path key={a} d={`M${a - 2} ${-y}H${b + 2}L${b - 5} ${11 - y} ${b - 16} ${6 - y} ${(a + b) / 2 + 6} ${15 - y} ${(a + b) / 2 - 8} ${7 - y} ${a + 14} ${13 - y} ${a} ${7 - y}Z`} fill={rock.top} />
       ))}
       <Zigzag from={22} to={430} y={-16} step={8} color={OCHRE} width={2} />
       <Zigzag from={22} to={430} y={4} step={8} color={OCHRE} width={2} />
@@ -193,18 +194,19 @@ const ANIMALS: Record<Land, ('chamois' | 'bear' | 'fox' | 'sheep')[]> = {
 }
 
 /** What stands right on the path of one unit: trees, one animal, and the river or mountain in the middle. */
-export function Path({ stretch, land }: { stretch: Stretch; land: Land }) {
+export function Path({ stretch, land, look }: { stretch: Stretch; land: Land; look: LandLook }) {
   const { stops, crossing, index } = stretch
   const last = stops[stops.length - 1].x
   const beasts = ANIMALS[land]
+  const tree = (x: number, size: number) => (look.tree === 'fir' ? <Fir x={x} size={size} /> : <LeafTree kind={look.tree} x={x} size={size} />)
   return (
     <svg className="absolute left-0 overflow-visible" style={{ bottom: 40 }} width="1" height="1" viewBox="0 -1 1 1" aria-hidden="true">
-      {index === 0 && <Fir x={62} size={0.8} />}
-      {crossing && <><Fir x={crossing.x - 34} size={0.85} /><Fir x={crossing.end + 30} size={0.75} /></>}
-      {/* Between two units, where the stork never stands. */}
-      <Fir x={last + 100} size={0.95} />
+      {index === 0 && tree(62, 0.8)}
+      {crossing && <>{tree(crossing.x - 34, 0.85)}{tree(crossing.end + 30, 0.75)}</>}
+      {/* Between two units, where the stork never stands, and past the landmark. */}
+      {tree(last + 246, 0.95)}
       <g transform={`translate(${last + 172} 1)`}><Animal kind={beasts[index % beasts.length]} /></g>
-      {crossing && (crossing.kind === 'river' ? <River crossing={crossing} /> : <Mountain crossing={crossing} />)}
+      {crossing && (crossing.kind === 'river' ? <River crossing={crossing} /> : <Mountain crossing={crossing} rock={look.rock} />)}
     </svg>
   )
 }
@@ -213,18 +215,26 @@ const AHEAD_OF_FLAG = 110
 const PATTERNS: Pattern[] = ['heart', 'star', 'tulip', 'diamond']
 
 /** The unit's landmark behind its last flags, and houses along the way. */
-export function Town({ stretch, land }: { stretch: Stretch; land: Land }) {
+export function Town({ stretch, look }: { stretch: Stretch; look: LandLook }) {
   const { stops, crossing, index, unit } = stretch
   const last = stops[stops.length - 1]
-  const homes = [stops[0].x + 20, (crossing?.end ?? last.x) + 230].flatMap((x, spot) =>
-    Array.from({ length: land === 'peaks' ? 1 + spot : 3 - spot }, (_, i) => {
+  // Two villages in a unit, a longer and a shorter one, starting with another house each time.
+  const homes = [stops[0].x + 20, (crossing?.end ?? last.x) + 230].flatMap((from, spot) => {
+    let x = from * DEPTH.town
+    return Array.from({ length: Math.min(look.homes.length, 3) - spot }, (_, i) => {
       const n = index * 5 + spot * 3 + i * 2
-      return { key: `${spot}${i}`, x: x * DEPTH.town + i * 48, width: 42 + (n % 3) * 2, height: 74 + ((n * 7) % 4) * 11, look: n, pattern: PATTERNS[n % 4] }
-    }))
+      const kind = look.homes[(index + spot + i) % look.homes.length]
+      const home = { key: `${spot}${i}`, kind, n, x }
+      x += ROOM[kind]
+      return home
+    })
+  })
   return (
     <>
       <svg className="absolute left-0 overflow-visible" style={{ bottom: 40 }} width="1" height="1" viewBox="0 -1 1 1" aria-hidden="true">
-        {homes.map(({ key, ...home }) => <House key={key} {...home} />)}
+        {homes.map(({ key, kind, n, x }) => (kind === 'town'
+          ? <House key={key} x={x} width={42 + (n % 3) * 2} height={74 + ((n * 7) % 4) * 11} look={n} pattern={PATTERNS[n % 4]} />
+          : <Home key={key} kind={kind} x={x} n={n} colors={look.cottage} />))}
       </svg>
       <img
         src={`${import.meta.env.BASE_URL}landmarks/folk/${unit.id}.svg`}

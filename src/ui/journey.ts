@@ -55,9 +55,9 @@ const LESSONS: Pattern[] = ['tulip', 'heart', 'bird', 'diamond', 'fir']
 const RIVER = { width: 400, steps: [60, 153, 246, 339].map((x) => ({ x, y: 6 })) }
 const MOUNTAIN = { width: 452, steps: [[50, 44], [130, 96], [220, 150], [315, 92], [400, 42]].map(([x, y]) => ({ x, y })) }
 
-/** Mountains to climb where the land is high, rivers in the lowlands, and by turns in between. */
+/** Mountains to climb where the land is high, with a river in every third unit; rivers in the lowlands, and by turns in between. */
 export const crossingKind = (land: Land, index: number): Crossing['kind'] =>
-  land === 'peaks' || (land === 'hills' && index % 2 === 1) ? 'mountain' : 'river'
+  (land === 'peaks' && index % 3 !== 2) || (land === 'hills' && index % 2 === 1) ? 'mountain' : 'river'
 
 export function layOut(section: Section): Way {
   let x = LEAD

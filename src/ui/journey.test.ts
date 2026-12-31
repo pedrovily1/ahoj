@@ -25,8 +25,8 @@ describe('journey', () => {
         expect(stops.some((s) => s.x > crossing!.x - 60 && s.stand < crossing!.end)).toBe(false)
       }
     }
-    expect([crossingKind('peaks', 0), crossingKind('vineyards', 1), crossingKind('hills', 0), crossingKind('hills', 1)])
-      .toEqual(['mountain', 'river', 'river', 'mountain'])
+    expect([crossingKind('peaks', 0), crossingKind('peaks', 2), crossingKind('vineyards', 1), crossingKind('hills', 0), crossingKind('hills', 1)])
+      .toEqual(['mountain', 'river', 'river', 'river', 'mountain'])
   })
 
   it('takes the stork from stop to stop without a gap', () => {

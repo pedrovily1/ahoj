@@ -6,11 +6,13 @@ import type { PathNode, Progress, Section, Unit } from '../types'
 import { unitPaint } from './colors'
 import { calm, showChest, useFlights } from './gems'
 import { GuidebookDialog } from './GuidebookDialog'
-import { DEPTH, FAR, HILLS, RIBBON } from './horizon'
+import { DEPTH, RIBBON } from './horizon'
 import { LockIcon } from './Icons'
 import { AHEAD, greeting, lasts, layOut, poseAt, route, stopAt, type Pose, type Stop, type Way } from './journey'
+import { dusk, FRONT, LANDS, noon } from './journey-lands'
 import { mouseDrag, parallax, restAt, whenStill } from './journey-motion'
 import { Flag, FolkChest, Path, Post, StitchIcon, Sun, Town } from './JourneyArt'
+import { Front } from './JourneyWorld'
 import { Shapes } from './MoodStork'
 import { computeSectionSummaries, initialSectionIndex, nextSlot, stopContent, stopState } from './path'
 import { SectionPicker } from './SectionPicker'
@@ -95,9 +97,12 @@ interface SceneProps {
 
 function Scene({ way, section, next, done, start, focus, onFocus, before, after, onRegion, onStork, storkBehind, header }: SceneProps) {
   const { land } = section
+  const scenery = LANDS[section.id]
   const box = useRef<HTMLDivElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
   const layers = useRef<HTMLDivElement>(null)
+  const front = useRef<HTMLDivElement>(null)
+  const evening = useRef<HTMLDivElement>(null)
   const sun = useRef<HTMLDivElement>(null)
   const bird = useRef<HTMLDivElement>(null)
   const shadow = useRef<HTMLDivElement>(null)
@@ -137,15 +142,19 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
     return `translate3d(${half - (left + half - margin * scale) * Number((layer as HTMLElement).dataset.depth)}px, 0, 0) scale(${scale})`
   }
 
+  /** The layers behind the path, and the plants in front of it. */
+  const planes = () => [...layers.current!.querySelectorAll<HTMLElement>('[data-depth]'), front.current!]
+
   /** Moves everything behind the path, and draws only the units in sight. */
   function settle() {
     const el = scroller.current!
     const half = el.clientWidth / 2
     middle.current = (el.scrollLeft + half) / scale - margin
-    if (!tied.current) {
-      for (const layer of layers.current!.children as HTMLCollectionOf<HTMLElement>) layer.style.transform = shift(layer, el.scrollLeft)
-    }
-    sun.current!.style.transform = `translateX(${(0.18 + 0.62 * (middle.current / way.width)) * 2 * half}px)`
+    if (!tied.current) for (const layer of planes()) layer.style.transform = shift(layer, el.scrollLeft)
+    // A region is one day: the sun climbs, and goes down behind the hills at the end.
+    const day = middle.current / way.width
+    sun.current!.style.transform = `translate3d(${(0.18 + 0.56 * day) * 2 * half}px, ${(1 - noon(day)) * 175 * scale}px, 0)`
+    evening.current!.style.opacity = String(0.28 * dusk(day))
     // The stork looks where you look.
     const aside = middle.current - AHEAD - way.stops[Math.max(0, here)].stand
     bird.current!.toggleAttribute('data-back', aside < -40 && arrived())
@@ -180,7 +189,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
   useLayoutEffect(() => {
     if (!size) return
     look(aim.current === undefined ? middle.current : way.stops[aim.current].stand + AHEAD)
-    tied.current = parallax(scroller.current!, layers.current!.children, shift)
+    tied.current = parallax(scroller.current!, planes(), shift)
     settle()
     return () => { tied.current?.(); tied.current = undefined }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only the size matters
@@ -357,7 +366,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
   const layer = 'absolute bottom-0 left-0 h-0 origin-bottom-left will-change-transform'
   const horizon = (depth: number, { image, width }: { image: string; width: number }) => (
     <div data-depth={depth} className={layer}>
-      <div className="absolute bottom-10 h-65" style={{ left: -width * 4, width: width * 8 + way.width * depth + 1200, backgroundImage: image }} />
+      <div className="absolute bottom-10 h-[330px]" style={{ left: -width * 4, width: width * 8 + way.width * depth + 1200, backgroundImage: image }} />
     </div>
   )
   const sign = 'absolute bottom-10 h-28 w-48 -translate-x-1/2'
@@ -368,11 +377,13 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
 
   return (
     <div ref={box} className="relative min-h-0 min-w-0 flex-1 overflow-hidden">
-      <div ref={sun} className="[@media(max-height:660px)]:hidden absolute left-0 top-[max(7.5rem,24%)] -ml-9" aria-hidden="true"><Sun className="sun h-18 w-18" /></div>
+      <div ref={sun} className="[@media(max-height:660px)]:hidden absolute left-0 will-change-transform top-[max(7.5rem,24%)] -ml-9" aria-hidden="true"><Sun className="sun h-18 w-18" /></div>
       <div ref={layers} className="absolute inset-0" aria-hidden="true">
-        {horizon(DEPTH.far, FAR[land])}
-        {horizon(DEPTH.hills, HILLS)}
-        <div data-depth={DEPTH.town} className={layer}>{shown.map((s) => <Behind key={s.unit.id} stretch={s} land={land} />)}</div>
+        {horizon(DEPTH.far, scenery.far)}
+        {/* The evening glow, over the sky and the mountains but behind the hills. */}
+        <div ref={evening} className="absolute inset-0 bg-[#ee8636] opacity-0 will-change-[opacity]" />
+        {horizon(DEPTH.hills, scenery.hills)}
+        <div data-depth={DEPTH.town} className={layer}>{shown.map((s) => <Behind key={s.unit.id} stretch={s} look={scenery} />)}</div>
       </div>
 
       <div ref={scroller} data-margin={margin} onScroll={onScroll} onPointerDown={free} onWheel={free} onClickCapture={() => walk.current?.hurry()} className="journey-scroll absolute inset-0 overflow-x-auto overflow-y-hidden">
@@ -387,7 +398,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
               className="absolute bottom-0 left-0 h-10"
               style={{ backgroundImage: RIBBON.done, ...(here < 0 && { width: stitchedAll ? way.width : 0 }) }}
             />
-            {shown.map((s) => <Along key={s.unit.id} stretch={s} land={land} />)}
+            {shown.map((s) => <Along key={s.unit.id} stretch={s} land={land} look={scenery} />)}
             {before && (
               <div className={sign} style={{ left: 110 }}>
                 <Post />
@@ -438,6 +449,10 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div ref={front} data-depth={FRONT} className={layer}>{shown.map((s) => <Front key={s.unit.id} stretch={s} plant={scenery.plant} />)}</div>
       </div>
 
       {header(focus !== here && (
