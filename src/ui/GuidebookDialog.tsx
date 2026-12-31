@@ -79,7 +79,7 @@ export function GuidebookDialog({ unit, dev, sectionTitle, unitNumber, colors, o
             type="button"
             onClick={onClose}
             aria-label="Close guidebook"
-            className="m-4 rounded-xl bg-(--d) p-2 text-white"
+            className="m-3 rounded-xl bg-(--d) p-3 text-white"
           >
             <CloseIcon className="h-5 w-5" />
           </button>
@@ -170,7 +170,7 @@ export function GuidebookDialog({ unit, dev, sectionTitle, unitNumber, colors, o
                         type="button"
                         onClick={() => speak(ex.sk)}
                         aria-label={`Listen to ${ex.sk}`}
-                        className="shrink-0 rounded-xl p-1.5 text-(--c)"
+                        className="-ml-2 grid h-11 w-11 shrink-0 place-items-center rounded-xl text-(--c)"
                       >
                         <SpeakerIcon />
                       </button>

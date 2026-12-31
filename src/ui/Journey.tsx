@@ -79,10 +79,11 @@ interface SceneProps {
   /** Back to the region of the next stop, which may lie behind this one. */
   onStork(): void
   storkBehind: boolean
-  children: ReactNode
+  /** The place and its links. The button back to the stork goes among them. */
+  header(toStork: ReactNode): ReactNode
 }
 
-function Scene({ way, section, next, done, start, focus, onFocus, before, after, onRegion, onStork, storkBehind, children }: SceneProps) {
+function Scene({ way, section, next, done, start, focus, onFocus, before, after, onRegion, onStork, storkBehind, header }: SceneProps) {
   const { land } = section
   const box = useRef<HTMLDivElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
@@ -104,12 +105,16 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
   const here = next === undefined ? way.stops.length - 1 : nextAt
 
   const scale = size?.scale ?? 1
+  // A wide screen sees past both ends of the path, so there is more land there. Otherwise the first and last stop could not come to the middle.
+  const first = way.stops[0].stand + AHEAD
+  const last = way.stops[way.stops.length - 1].stand + AHEAD
+  const margin = size ? Math.max(0, Math.ceil(size.width / 2 / scale - Math.min(first, way.width - last))) : 0
 
   /** Moves everything behind the path, and draws only the units in sight. */
   function settle() {
     const el = scroller.current!
     const half = el.clientWidth / 2
-    middle.current = (el.scrollLeft + half) / scale
+    middle.current = (el.scrollLeft + half) / scale - margin
     for (const layer of layers.current!.children as HTMLCollectionOf<HTMLElement>) {
       layer.style.transform = `translate3d(${half - middle.current * scale * Number(layer.dataset.depth)}px, 0, 0) scale(${scale})`
     }
@@ -123,11 +128,15 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
   /** Centres the view. A walk outlives the render it began in, so it reads the size from the page. */
   function look(at: number) {
     const el = scroller.current!
-    el.scrollLeft = (at / way.width) * el.scrollWidth - el.clientWidth / 2
+    const beyond = Number(el.dataset.margin)
+    el.scrollLeft = ((at + beyond) / (way.width + 2 * beyond)) * el.scrollWidth - el.clientWidth / 2
   }
 
   useLayoutEffect(() => {
-    const measure = () => setSize({ width: box.current!.clientWidth, scale: clamp(box.current!.clientHeight / SCENE, 0.62, 1.3) })
+    const measure = () => {
+      const { clientWidth: width, clientHeight: height } = box.current!
+      setSize({ width, scale: clamp(height / SCENE, 0.62, width < 600 ? 1.3 : 1.7) })
+    }
     measure()
     const watch = new ResizeObserver(measure)
     watch.observe(box.current!)
@@ -146,7 +155,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
   useLayoutEffect(() => {
     if (here < 0 || opening || !size) return
     const goal = way.stops[here]
-    const stand = next === undefined ? goal.x + AHEAD : goal.stand
+    const { stand } = goal
     const place = (p: Pose, a = 0, b = 0) => {
       pose(bird.current!, shadow.current!, p, a, b)
       stitched.current!.style.width = `${p.x}px`
@@ -154,7 +163,10 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
     const at = way.stops.findIndex((s) => s.slot === lastSeen)
     const from = at >= 0 ? way.stops[at].stand : 60
     const steps = at >= 0 ? here - at + (next === undefined ? 1 : 0) : here === 0 && lastSeen ? 1 : 0
-    const seen = () => { lastSeen = next ?? 'the end' }
+    const seen = () => {
+      lastSeen = next ?? 'the end'
+      if (next === undefined) stitched.current!.style.width = '100%'
+    }
     const rest: Pose = { kind: 'stand', x: stand, y: 0, done: 1, x0: stand }
     if (steps < 1 || steps > 3 || calm()) {
       place(rest)
@@ -187,7 +199,8 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
       const time = (now - began) / 1000 - wait
       let passed = Math.max(0, time)
       const leg = legs.find((l) => { if (passed < l.time) return true; passed -= l.time; return false })
-      const p = time <= 0 ? { kind: 'stand' as const, x: from, y: 0, done: 1, x0: from } : poseAt(legs, time)
+      // After the very last lesson there is nowhere left to walk: only the flag turns.
+      const p = time <= 0 || !legs.length ? { kind: 'stand' as const, x: from, y: 0, done: 1, x0: from } : poseAt(legs, time)
       place(p, leg?.from.y, leg?.to.y)
       if (follow) {
         view += (p.x + AHEAD - view) * (1 - Math.exp((last - now) / 110))
@@ -228,7 +241,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
     onFocus(index)
     steering.current = true
     const el = scroller.current!
-    const left = (way.stops[index].stand + AHEAD) * scale - el.clientWidth / 2
+    const left = (way.stops[index].stand + AHEAD + margin) * scale - el.clientWidth / 2
     const free = () => { steering.current = false }
     if (Math.abs(el.scrollLeft - left) < 2) return free()
     el.scrollTo({ left, behavior: calm() ? 'auto' : 'smooth' })
@@ -239,11 +252,14 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
   const layer = 'absolute bottom-0 left-0 h-0 origin-bottom-left will-change-transform'
   const horizon = (depth: number, { image, width }: { image: string; width: number }) => (
     <div data-depth={depth} className={layer}>
-      <div className="absolute bottom-10 h-65" style={{ left: -width, width: width * 2 + way.width * depth + 1200, backgroundImage: image }} />
+      <div className="absolute bottom-10 h-65" style={{ left: -width * 4, width: width * 8 + way.width * depth + 1200, backgroundImage: image }} />
     </div>
   )
-  const sign = 'absolute bottom-10 h-28 -translate-x-1/2'
-  const board = 'relative block whitespace-nowrap border-2 border-ink bg-ochre px-4 py-2 text-[17px] font-bold text-ink'
+  const sign = 'absolute bottom-10 h-28 w-48 -translate-x-1/2'
+  const board = 'relative mx-auto block max-w-full border-2 border-ink bg-ochre px-3 py-2 font-bold leading-tight text-ink'
+  // Still readable and easy to tap where the scene is small.
+  const legible = { fontSize: Math.max(17, 14 / scale), minHeight: 44 / scale }
+  const stitchedAll = next !== undefined && done.has(way.stops[0].slot)
 
   return (
     <div ref={box} className="relative min-h-0 flex-1 overflow-hidden">
@@ -254,20 +270,21 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
         <div data-depth={DEPTH.town} className={layer}>{shown.map((s) => <Town key={s.unit.id} stretch={s} land={land} />)}</div>
       </div>
 
-      <div ref={scroller} onScroll={onScroll} className="journey-scroll absolute inset-0 overflow-x-auto overflow-y-hidden">
-        <div className="relative h-full" style={{ width: way.width * scale }}>
-          <div className="absolute bottom-0 left-0 h-full origin-bottom-left" style={{ width: way.width, transform: `scale(${scale})` }}>
-            <div className="absolute bottom-0 left-0 h-10 w-full" style={{ backgroundImage: RIBBON.ahead }} />
+      <div ref={scroller} data-margin={margin} onScroll={onScroll} className="journey-scroll absolute inset-0 overflow-x-auto overflow-y-hidden">
+        <div className="relative h-full" style={{ width: (way.width + 2 * margin) * scale }}>
+          <div className="absolute bottom-0 left-0 h-full origin-bottom-left" style={{ width: way.width, transform: `scale(${scale}) translateX(${margin}px)` }}>
+            <div className="absolute bottom-0 left-0 h-10" style={{ width: way.width + margin, backgroundImage: RIBBON.ahead }} />
+            <div className="absolute bottom-0 right-full h-10 bg-right" style={{ width: margin, backgroundImage: here < 0 && !stitchedAll ? RIBBON.ahead : RIBBON.done }} />
             <div
               ref={stitched}
               className="absolute bottom-0 left-0 h-10"
-              style={{ backgroundImage: RIBBON.done, ...(here < 0 && { width: next && done.has(way.stops[0].slot) ? way.width : 0 }) }}
+              style={{ backgroundImage: RIBBON.done, ...(here < 0 && { width: stitchedAll ? way.width : 0 }) }}
             />
             {shown.map((s) => <Path key={s.unit.id} stretch={s} land={land} />)}
             {before && (
               <div className={sign} style={{ left: 110 }}>
                 <Post />
-                <button type="button" onClick={() => onRegion(-1)} aria-label={`Back to ${before.title}`} className={board}>← {before.title}</button>
+                <button type="button" onClick={() => onRegion(-1)} aria-label={`Back to ${before.title}`} className={board} style={legible}>← {before.title}</button>
               </div>
             )}
             <ol>
@@ -288,6 +305,9 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
                       className={`journey-stop absolute bottom-10 origin-bottom transition-transform duration-300 ${chest ? 'h-[66px] w-18 -ml-9' : 'h-34 w-21 -ml-[42px]'} ${state === 'current' ? 'scale-110' : index === focus ? '' : 'scale-90'}`}
                       style={{ left: stop.x }}
                     >
+                      {index === focus && index !== here && (
+                        <svg viewBox="0 0 20 12" className="absolute -top-5 left-1/2 h-3 w-5 -translate-x-1/2" aria-hidden="true"><path d="M0 0H20L10 12Z" fill="var(--color-wine)" /></svg>
+                      )}
                       {chest ? <FolkChest state={state} /> : <Flag pattern={stop.pattern} state={state} turn={stop.slot === turned} />}
                     </button>
                   </li>
@@ -297,7 +317,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
             {after && (
               <div className={sign} style={{ left: way.width - 115 }}>
                 <Post />
-                <button type="button" onClick={() => onRegion(1)} aria-label={`On to ${after.title}`} className={board}>{after.title} →</button>
+                <button type="button" onClick={() => onRegion(1)} aria-label={`On to ${after.title}`} className={board} style={legible}>{after.title} →</button>
               </div>
             )}
             <div className={here < 0 ? 'hidden' : 'pointer-events-none absolute bottom-[35px] left-0'}>
@@ -311,16 +331,15 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
         </div>
       </div>
 
-      {children}
-      {focus !== here && (
+      {header(focus !== here && (
         <button
           type="button"
           onClick={() => (here < 0 ? onStork() : goTo(here))}
-          className="absolute right-4 top-18 z-10 h-11 animate-pop rounded-xl border-2 border-ink bg-cream px-3 text-[15px] font-bold text-ink"
+          className="ml-auto h-11 animate-pop whitespace-nowrap rounded-xl border-2 border-ink bg-cream px-3 text-[15px] font-bold text-ink"
         >
           {(here < 0 ? storkBehind : focus > here) ? '← To the stork' : 'To the stork →'}
         </button>
-      )}
+      ))}
     </div>
   )
 }
@@ -328,10 +347,10 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
 /** The signs of the unit's stops: stitched in red once done. */
 function Signs({ stops, next, done }: { stops: Stop[]; next: string | undefined; done: ReadonlySet<string> }) {
   return (
-    <span className="flex shrink-0 gap-0.5" aria-hidden="true">
+    <span className="flex min-w-0 flex-1 justify-end gap-0.5" aria-hidden="true">
       {stops.map((s) => (
-        <span key={s.slot} className={done.has(s.slot) ? 'text-wine' : s.slot === next ? 'text-ochre' : 'text-seam'}>
-          <StitchIcon pattern={s.pattern} className="h-4 w-4 max-[359px]:h-3.5 max-[359px]:w-3.5" />
+        <span key={s.slot} className={`max-w-4 flex-1 ${done.has(s.slot) ? 'text-wine' : s.slot === next ? 'text-ochre' : 'text-seam'}`}>
+          <StitchIcon pattern={s.pattern} className="block h-4 w-full" />
         </span>
       ))}
     </span>
@@ -405,7 +424,7 @@ export function Home(props: {
   const link = 'inline-flex h-11 items-center text-[15px] font-bold text-wine underline decoration-2 underline-offset-4'
 
   return (
-    <div className="flex h-[calc(100dvh-5rem-env(safe-area-inset-bottom))] min-h-[30rem] flex-col bg-cream text-ink lg:h-dvh">
+    <div className="mx-[calc(50%-50vw)] flex h-[calc(100dvh-5rem-env(safe-area-inset-bottom))] min-h-[30rem] flex-col bg-cream text-ink lg:mx-[calc(50%-50vw+7.5rem)] lg:h-dvh">
       <Scene
         key={section.id}
         way={way}
@@ -420,28 +439,32 @@ export function Home(props: {
         onRegion={(step) => visit(sectionIndex + step, step < 0)}
         onStork={() => visit(home)}
         storkBehind={home < sectionIndex}
-      >
-        <header className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-3 px-5 pt-4 [&_button]:pointer-events-auto">
-          <div className="min-w-0">
-            <h1 className="folk-type text-balance text-[27px] leading-[1.1]">{landmarks[unit.id].place.split(',')[0]}</h1>
-            <p className="mt-1 font-mono text-[14px] leading-snug text-soft">Unit {stop.unitIndex + 1} · {unit.title}</p>
-            <p className="flex gap-5">
+        header={(toStork) => (
+          <header className="pointer-events-none absolute inset-x-0 top-0 mx-auto max-w-lg px-5 pt-4 [&_button]:pointer-events-auto">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <h1 className="folk-type text-balance text-[27px] leading-[1.1]">{landmarks[unit.id].place.split(',')[0]}</h1>
+                <p className="mt-1 font-mono text-[14px] leading-snug text-soft">Unit {stop.unitIndex + 1} · {unit.title}</p>
+              </div>
+              {children}
+            </div>
+            <div className="flex flex-wrap items-center gap-x-4">
               <button type="button" onClick={() => setMapOpen(true)} className={link}>Journey map</button>
               {unit.ready && (
                 <button type="button" onClick={() => loadGuidebook(unit, setGuidebook)} aria-label={`Open guidebook for ${unit.title}`} className={link}>Guidebook</button>
               )}
-            </p>
-          </div>
-          {children}
-        </header>
-      </Scene>
+              {toStork}
+            </div>
+          </header>
+        )}
+      />
 
-      <section aria-label="Your stop" className="shrink-0 px-6 pb-5 pt-4">
+      <section aria-label="Your stop" className="mx-auto w-full max-w-lg shrink-0 px-6 pb-5 pt-4">
         <div className="flex items-center justify-between gap-3">
           <p className="whitespace-nowrap font-mono text-[14px] text-soft">{heading}</p>
           <Signs stops={way.stretches[stop.unitIndex].stops} next={next} done={done} />
         </div>
-        <h2 className={`folk-type mt-1 min-h-9 leading-[1.2] ${title.length > 20 ? 'text-[23px]' : 'text-[29px]'}`} aria-live="polite">
+        <h2 className={`folk-type mt-1 min-h-9 leading-[1.2] ${title.length > 20 ? `text-[23px] ${title.length > 24 ? 'max-[359px]:text-[19px]' : ''}` : 'text-[29px]'}`} aria-live="polite">
           <Tappable key={stop.slot} parts={mixedHints(title)} />
         </h2>
         {action ? (

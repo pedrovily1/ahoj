@@ -103,7 +103,7 @@ export function Story({ unitId }: { unitId: string }) {
               <div className="min-w-0">
                 <p className="text-xl font-bold leading-tight"><Tappable parts={hints(sk)} /></p>
                 <details>
-                  <summary className="w-fit cursor-pointer py-1.5 text-[15px] font-bold leading-5">English</summary>
+                  <summary className="w-fit -my-1.5 cursor-pointer py-3 text-[15px] font-bold leading-5">English</summary>
                   <p className="text-base font-semibold leading-snug">{en}</p>
                 </details>
               </div>
