@@ -1,8 +1,7 @@
 import type { MouseEvent } from 'react'
-import { landmarks } from '../content/landmarks'
 import { unitDone } from '../course'
 import type { SectionSummary } from './path'
-import { BORDER, project, regionSpots, type Spot } from './slovakia'
+import { BORDER, regionSpots, type Spot } from './slovakia'
 import { Stork } from './Stork'
 
 /** The view is 382 by 206 units, with this much sky above the border for the stork. */
@@ -28,8 +27,8 @@ export function JourneyMap({ regions, completed, chosen, onChoose }: {
   const spots = regionSpots(regions.map((r) => r.section))
   const here = regions.findIndex((r) => r.isCurrent)
   const [x, y] = spots[Math.max(0, here)]
-  const units = regions.flatMap((r) => r.section.units.map((unit) => ({ unit, index: r.index })))
-  const visited = units.filter(({ unit }) => unitDone(unit, completed)).length
+  const units = regions.flatMap((r) => r.section.units)
+  const visited = units.filter((u) => unitDone(u, completed)).length
 
   function onClick(e: MouseEvent<HTMLDivElement>) {
     const box = e.currentTarget.getBoundingClientRect()
@@ -43,13 +42,7 @@ export function JourneyMap({ regions, completed, chosen, onChoose }: {
       <svg viewBox={`0 ${-SKY} 382 ${HEIGHT}`} className="block w-full overflow-visible">
         <path d={BORDER} transform="translate(0 6)" fill="#cd8417" />
         <path d={BORDER} fill="#fdf9ec" stroke="#8c0000" strokeWidth="2.5" strokeLinejoin="round" />
-        {units.map(({ unit, index }) => {
-          const { at } = landmarks[unit.id]
-          if (!at) return null
-          const [cx, cy] = project(at)
-          return <circle key={unit.id} cx={cx} cy={cy} r={index === chosen ? 3 : 2} fill={index === chosen ? '#cd8417' : '#e6d6a4'} />
-        })}
-        <path d={route(spots.slice(Math.max(0, here)))} fill="none" stroke="#b39a55" strokeWidth="2.5" strokeDasharray="1 6" strokeLinecap="round" />
+        <path d={route(spots.slice(Math.max(0, here)))} fill="none" stroke="#b39a55" strokeWidth="2" strokeDasharray="7 4" />
         {here > 0 && <path d={route(spots.slice(0, here + 1))} fill="none" stroke="#8c0000" strokeWidth="3" strokeDasharray="7 4" />}
         {/* The chosen one last, so that nothing covers it. */}
         {regions.toSorted((a, b) => Number(a.index === chosen) - Number(b.index === chosen)).map((r) => (
