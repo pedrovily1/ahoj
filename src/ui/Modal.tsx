@@ -5,7 +5,9 @@ export function Modal({ label, style, onClose, children }: { label: string; styl
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     const dialog = ref.current
+    const before = document.activeElement as HTMLElement | null
     if (!dialog?.open) dialog?.showModal()
+    return () => before?.focus({ preventScroll: true }) // the browser does this only when the dialog closes itself
   }, [])
   return (
     <dialog
@@ -14,7 +16,7 @@ export function Modal({ label, style, onClose, children }: { label: string; styl
       style={style}
       onClose={onClose}
       onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close() }}
-      className="mx-auto mb-0 mt-auto max-h-[94dvh] w-full max-w-lg overflow-y-auto rounded-t-[2rem] bg-cream text-ink backdrop:bg-ink/60 sm:my-auto sm:rounded-[2rem]"
+      className="mx-auto mb-0 mt-auto max-h-[94dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-t-[2rem] bg-cream text-ink backdrop:bg-ink/60 sm:my-auto sm:rounded-[2rem]"
     >
       <div className="animate-sheet pb-[env(safe-area-inset-bottom)]">{children}</div>
     </dialog>

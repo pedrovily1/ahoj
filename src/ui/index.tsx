@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Progress, Section } from '../types'
 import { GemFlights } from './GemFlight'
 import { formatRemainingTime } from './helpers'
@@ -72,6 +72,16 @@ export function Shell(props: {
 }) {
   const { progress, sections, hideNav = false, onReview, children } = props
   const [tab, setTab] = useState<Tab>('journey')
+  const main = useRef<HTMLElement>(null)
+
+  // Back from a lesson the last button is gone, so Tab and screen readers start at the new screen.
+  // Not on the way in: Enter answers a lesson only while the focus is inside it or nowhere.
+  const hidden = useRef(hideNav)
+  useEffect(() => {
+    if (hidden.current === hideNav) return
+    hidden.current = hideNav
+    if (!hideNav && document.activeElement === document.body) main.current?.focus({ preventScroll: true })
+  }, [hideNav])
 
   const rewardReady = progress.quests.some((q) => q.progress >= q.goal && !q.claimed) || progress.timedChest !== null
 
@@ -91,15 +101,23 @@ export function Shell(props: {
 
   return (
     <div className={`min-h-dvh lg:flex ${tab === 'journey' ? 'bg-cream' : ''}`}>
+      {/* On the journey it leads to the main button: Tab alone walks from flag to flag and never gets there. */}
+      <button
+        type="button"
+        onClick={() => (main.current?.querySelector<HTMLElement>('section > .stitched') ?? main.current)?.focus()}
+        className="sr-only z-40 rounded-xl bg-wine text-lg font-bold text-cream focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:px-4 focus:py-2.5"
+      >
+        {tab === 'journey' ? 'Skip to your lesson' : 'Skip to the page'}
+      </button>
       <nav
         aria-label="Primary navigation"
-        className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-line bg-cream pb-[env(safe-area-inset-bottom)] lg:sticky lg:top-0 lg:h-dvh lg:w-60 lg:shrink-0 lg:border-r-2 lg:border-t-0 lg:p-4"
+        className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-line bg-cream pb-[env(safe-area-inset-bottom)] lg:sticky lg:top-0 lg:h-dvh lg:w-60 lg:shrink-0 lg:border-r-2 lg:overflow-y-auto lg:border-t-0 lg:p-4 rail:inset-y-0 rail:right-auto rail:border-r-2 rail:border-t-0 rail:pb-0 rail:pl-[env(safe-area-inset-left)]"
       >
         <div className="mb-6 hidden items-center gap-3 lg:flex">
           <Stork className="h-16" />
           <span className="folk-type text-4xl text-wine">Ahoj</span>
         </div>
-        <div className="mx-auto grid h-[calc(5rem-2px)] max-w-lg grid-cols-5 gap-1 px-2 py-1.5 lg:h-auto lg:grid-cols-1 lg:gap-2 lg:px-0">
+        <div className="mx-auto grid h-[calc(5rem-2px)] max-w-lg grid-cols-5 gap-1 px-2 py-1.5 lg:h-auto lg:grid-cols-1 lg:gap-2 lg:px-0 rail:h-full rail:w-22 rail:grid-cols-1 rail:px-1.5">
           {TABS.map(({ id, label, sign }) => {
             const active = tab === id
             return (
@@ -108,12 +126,12 @@ export function Shell(props: {
                 type="button"
                 aria-current={active ? 'page' : undefined}
                 onClick={() => open(id)}
-                className={`relative flex flex-col items-center justify-center gap-1 rounded-xl py-1 text-[13px] font-bold lg:flex-row lg:justify-start lg:gap-3 lg:px-3 lg:text-lg ${
+                className={`relative flex flex-col items-center justify-center gap-1 rounded-xl py-1 text-[13px] font-bold lg:flex-row lg:justify-start lg:gap-3 lg:px-3 lg:py-1.5 lg:text-lg ${
                   active ? 'bg-sand text-wine' : 'text-soft'
                 }`}
               >
                 <StitchIcon pattern={sign} className="h-8 w-8" />
-                <span>{label}</span>
+                <span className="max-w-full truncate leading-tight">{label}</span>
                 {((id === 'quests' && rewardReady) || (id === 'review' && progress.due.length > 0)) && (
                   <span
                     role="img"
@@ -127,8 +145,8 @@ export function Shell(props: {
         </div>
       </nav>
 
-      <div className="min-w-0 flex-1">
-        <main className={`mx-auto w-full max-w-lg lg:pb-0 ${tab === 'journey' ? 'pb-[calc(5rem+env(safe-area-inset-bottom))]' : 'pb-[calc(6rem+env(safe-area-inset-bottom))]'}`}>
+      <div className="min-w-0 flex-1 rail:pl-[calc(5.5rem+env(safe-area-inset-left))]">
+        <main ref={main} tabIndex={-1} className={`mx-auto w-full lg:pb-0 rail:pb-0 ${tab === 'journey' ? 'max-w-3xl pb-[calc(5rem+env(safe-area-inset-bottom))]' : 'max-w-lg pb-[calc(6rem+env(safe-area-inset-bottom))]'}`}>
           {tab === 'journey' && children}
           {tab === 'review' && <ReviewScreen progress={progress} sections={sections} onStart={onReview} />}
           {tab === 'quests' && <QuestsScreen progress={progress} />}

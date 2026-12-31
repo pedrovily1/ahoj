@@ -18,7 +18,7 @@
   --color-wine-deep: #5e0000;
   --color-cherry: #c4161c;
   --color-honey: #ffc917;
-  --color-ochre: #cd8417;
+  --color-ochre: #c57c11;
   --color-ink: #1a0b0a;
   --color-soft: #6b5c32;
   --color-line: #eadfbb;
@@ -42,7 +42,7 @@
   --color-ember-deep: #8a3a05;
   --color-ember-pale: #f7dcbb;
   --color-gold: #ffc917;
-  --color-gold-deep: #cd8417;
+  --color-gold-deep: #c57c11;
   --color-gold-pale: #fbeab4;
 
   --animate-bob: bob 1.6s ease-in-out infinite;
@@ -67,12 +67,30 @@
 }
 
 @layer base {
-  html { -webkit-tap-highlight-color: transparent; }
+  html {
+    -webkit-tap-highlight-color: transparent;
+    /* What Tab reaches stops above the navigation, not behind it. */
+    scroll-padding-block: 1rem 6.5rem;
+  }
   /* Anton has one weight; a browser would thicken it by itself. */
   body { @apply bg-cream font-sans text-ink; font-synthesis: none; }
   h1, h2 { @apply folk-type; }
   button:enabled { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--color-sky); outline-offset: 3px; }
+  /* Blue for light grounds, with cream inside it for the red, green and blue ones. */
+  :focus-visible { outline: 3px solid var(--color-sky); outline-offset: 3px; box-shadow: 0 0 0 3px var(--color-cream); }
+  /* Pages and headings that only take the focus so that screen readers and Tab start there. */
+  [tabindex="-1"]:focus-visible { outline: none; box-shadow: none; }
+  /* Small buttons catch a finger within 44px. Not the dotted words of a sentence: they stand too close together. */
+  button, summary { position: relative; }
+  :is(button:enabled, summary):not(.border-dotted)::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    translate: -50% -50%;
+  }
 }
 
 /* A flat piece of cloth in the colour of --c. It gives a little when pressed. */
@@ -86,6 +104,9 @@
 
 /* Small phones: less air, so the answers stay in view. */
 @custom-variant short (@media (max-height: 660px));
+
+/* A phone on its side, or a zoomed-in window: the navigation stands at the left, because height is scarce. */
+@custom-variant rail (@media (orientation: landscape) and (max-height: 500px) and (min-width: 560px) and (max-width: 1023.98px));
 
 /* Tall poster lettering for places and lesson names. */
 @utility folk-type {
