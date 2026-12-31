@@ -209,7 +209,8 @@ const edge = (y: number): Path => ({ d: `M0 ${y}H600v2H0Z`, fill: '#8c0000' })
 /** The stitched ribbon the stork stands on. 600 × 16, cut to the width of the widget. */
 export const ribbon: Path[] = [
   { d: 'M0 0H600v16H0Z', fill: '#fffdf6' }, edge(0), edge(14),
-  ...(['star', 'diamond'] as const).map((name, k): Path => ({
-    d: Array.from({ length: 15 }, (_, i) => stitches(name, 0.8, 10 + 40 * i + 20 * k, 8)).join(''), stroke: k ? '#1a0b0a' : '#c4161c', width: 0.35,
+  // One path each: Android can't read a path of more than 32,767 characters.
+  ...Array.from({ length: 30 }, (_, i): Path => ({
+    d: stitches(i % 2 ? 'diamond' : 'star', 0.8, 10 + 20 * i, 8), stroke: i % 2 ? '#1a0b0a' : '#c4161c', width: 0.35,
   })),
 ]

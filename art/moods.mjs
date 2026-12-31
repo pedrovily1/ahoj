@@ -6,7 +6,8 @@ import { ribbon, sceneMoods, sceneOf } from '../src/reminders/scenes.ts'
 const out = new URL('../android/src/main/res/drawable/', import.meta.url)
 const note = '<!-- Made by art/moods.mjs from src/reminders/moods.ts. -->'
 
-const path = ({ d, fill, stroke, width, alpha }) => `<path android:pathData="${d.replace(/\d+\.\d{3,}/g, (v) => +(+v).toFixed(2))}"`
+const tooLong = (d) => { throw new Error(`Android can't read a path this long: ${d.slice(0, 40)}…`) }
+const path = ({ d, fill, stroke, width, alpha }) => d.length > 32000 ? tooLong(d) : `<path android:pathData="${d.replace(/\d+\.\d{3,}/g, (v) => +(+v).toFixed(2))}"`
   + (fill ? ` android:fillColor="${fill}"` : '') + (alpha ? ` android:fillAlpha="${alpha}"` : '')
   + (stroke ? ` android:strokeColor="${stroke}" android:strokeWidth="${width}" android:strokeLineCap="round" android:strokeLineJoin="round"` : '') + ' />'
 const shape = (s) => (s.children
