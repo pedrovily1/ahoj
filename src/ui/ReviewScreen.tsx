@@ -5,20 +5,20 @@ import { lacksSlovakVoice, speak } from '../engine'
 import { normalize, stripMarks } from '../engine/check'
 import { wordsOf } from '../engine/review'
 import type { Progress, Section, Word } from '../types'
-import { bigKey, paint } from './colors'
+import { bigKey } from './colors'
 import { countWords, nextReview } from './helpers'
 import { SpeakerIcon } from './Icons'
-import { Stork } from './Stork'
+import { PageScene } from './LessonArt'
 
 const plain = (text: string) => stripMarks(normalize(text))
 
-/** Six steps, from new to known for good. */
+/** Six stitches, from new to known for good. */
 function Strength({ step }: { step: number }) {
   return (
-    <span role="img" aria-label={`Strength ${step + 1} of 6`} className="flex shrink-0 items-end gap-0.5">
-      {[0, 1, 2, 3, 4, 5].map((i) => (
-        <span key={i} className={`w-1.5 rounded-full ${i <= step ? 'bg-leaf' : 'bg-line'}`} style={{ height: 8 + i * 3 }} />
-      ))}
+    <span role="img" aria-label={`Strength ${step + 1} of 6`} className="relative h-5 w-[30px] shrink-0">
+      <span className="crosses absolute inset-0 bg-seam" />
+      <span className="crosses absolute inset-x-0 bottom-0 h-2.5 bg-leaf" style={{ width: Math.min(step + 1, 3) * 10 }} />
+      <span className="crosses absolute inset-x-0 top-0 h-2.5 bg-leaf" style={{ width: Math.max(step - 2, 0) * 10 }} />
     </span>
   )
 }
@@ -50,18 +50,15 @@ export function ReviewScreen({ progress, sections, onStart }: { progress: Progre
   const waiting = words === null || !wordsAdded
   const today = progress.calendar[progress.calendar.length - 1].day
 
+  const headline = words === 'failed' ? 'I can’t find your words' : waiting ? 'One moment…'
+    : !learned.length ? 'No words yet' : due.length ? `${countWords(due.length)} to review` : 'All done for today!'
+
   return (
     <>
-      <header className="relative overflow-hidden bg-leaf-deep text-white">
-        <span className="folk absolute inset-0 opacity-10" aria-hidden="true" />
-        <div className="relative flex items-end justify-between gap-2 px-4 pt-5">
-          <div className="pb-7">
-            <h1 className="text-4xl font-extrabold leading-none">Review</h1>
-            <p className="mt-2 max-w-56 text-[17px] font-bold leading-snug">Words come back just before you would forget them.</p>
-          </div>
-          <Stork pose="read" className="-mb-1 h-36 shrink-0" />
-        </div>
-      </header>
+      <PageScene title="Review" detail="Words come back just before you would forget them." pose="read">
+        <h2 id="due-heading" className="text-2xl leading-tight">{headline}</h2>
+        {learned.length > 0 && !due.length && <p className="mt-1 text-base font-semibold leading-snug">Next: {nextReview(learned.map((w) => plans[w.key].due), today)}.</p>}
+      </PageScene>
 
       <div className="space-y-7 px-4 py-6">
         {words === 'failed' ? (
@@ -72,33 +69,24 @@ export function ReviewScreen({ progress, sections, onStart }: { progress: Progre
           </div>
         ) : waiting ? <p role="status" className="animate-late text-center font-semibold text-soft">Loading…</p>
         : learned.length === 0 ? (
-          <p className="rounded-3xl bg-leaf-pale p-5 text-center text-lg font-bold leading-snug">
-            No words yet. Finish your first lesson, and the words you learned will appear here.
-          </p>
+          <p className="text-lg font-semibold leading-snug">Finish your first lesson, and the words you learned will appear here.</p>
         ) : <>
-          <section aria-labelledby="due-heading" className="rounded-3xl bg-leaf-pale p-5 text-center">
-            <h2 id="due-heading" className="text-2xl font-extrabold leading-tight">
-              {due.length ? `${countWords(due.length)} to review` : 'All done for today!'}
-            </h2>
-            {due.length ? (
-              <button type="button" onClick={onStart} className={`${bigKey} mt-4`} style={paint('wine')}>Start review</button>
-            ) : <p className="mt-1 text-base font-bold">Next: {nextReview(learned.map((w) => plans[w.key].due), today)}.</p>}
-          </section>
+          {due.length > 0 && <button type="button" onClick={onStart} className={bigKey}>Start review</button>}
 
           <section aria-labelledby="words-heading">
             <h2 id="words-heading" className="mb-2 flex items-baseline justify-between text-2xl font-extrabold">
-              Your words <span className="text-lg font-bold text-soft">{learned.length}</span>
+              Your words <span className="font-mono text-[15px] text-soft">{learned.length}</span>
             </h2>
             <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search your words"
               placeholder="Search in Slovak or English" autoComplete="off"
-              className="mb-3 w-full rounded-2xl border-2 border-line bg-white px-4 py-3 text-base font-semibold" />
+              className="mb-3 w-full rounded-xl border-2 border-seam bg-white px-4 py-3 text-base font-semibold" />
             <p role="status" className="font-semibold text-soft">{wanted && !shown.length ? 'No word matches.' : ''}</p>
-            {shown.length > 0 && <ul className="divide-y-2 divide-line rounded-3xl border-2 border-line">
+            {shown.length > 0 && <ul className="seamed">
               {shown.map((w) => (
-                <li key={w.key} className="flex items-center gap-3 px-4 py-2.5 [contain-intrinsic-size:auto_4.250rem] [content-visibility:auto]">
+                <li key={w.key} className="flex items-center gap-3 py-2.5 [contain-intrinsic-size:auto_4.250rem] [content-visibility:auto]">
                   {voice && (
                     <button type="button" onClick={() => speak(w.sk)} aria-label={`Listen to ${w.sk}`}
-                      className="key grid h-11 w-11 shrink-0 place-items-center rounded-2xl text-white" style={paint('sky')}>
+                      className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-sand text-wine transition-transform active:scale-90">
                       <SpeakerIcon />
                     </button>
                   )}

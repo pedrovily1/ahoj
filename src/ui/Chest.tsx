@@ -2,10 +2,10 @@
 function Gem({ x, y, size = 1, turn = 0 }: { x: number; y: number; size?: number; turn?: number }) {
   return (
     <g transform={`translate(${x} ${y}) rotate(${turn}) scale(${size}) translate(-16 -16)`}>
-      <path d="M10 4h12l7 8-13 17L3 12Z" fill="#e23d6d" stroke="#fff" strokeWidth="2.500" strokeLinejoin="round" />
-      <path d="M10 5 4.500 12H11ZM22 5l5.500 7H21Z" fill="#f2608a" />
-      <path d="M10.500 5h11L21 12H11Z" fill="#ff9cb8" />
-      <path d="M11 12h10l-5 15Z" fill="#c42a58" />
+      <path d="M10 4h12l7 8-13 17L3 12Z" fill="#c4161c" stroke="#fff" strokeWidth="2.500" strokeLinejoin="round" />
+      <path d="M10 5 4.500 12H11ZM22 5l5.500 7H21Z" fill="#dd4f42" />
+      <path d="M10.500 5h11L21 12H11Z" fill="#f0a08c" />
+      <path d="M11 12h10l-5 15Z" fill="#8c0000" />
     </g>
   )
 }

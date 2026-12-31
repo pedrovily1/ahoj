@@ -70,7 +70,9 @@ describe('UI v3 helpers', () => {
     expect(chart.points).toHaveLength(7)
     expect(chart.maxXp).toBe(50)
     expect(chart.points[6].xp).toBe(50)
-    expect(chart.polyline.split(' ')).toHaveLength(7)
+    expect(chart.points[6].rows).toBe(8)
+    expect(computeWeeklyChart([{ day: '2026-12-01', xp: 0 }, { day: '2026-12-02', xp: 1 }, { day: '2026-12-03', xp: 900 }]).points.map((p) => p.rows)).toEqual([0, 1, 8])
+    expect(computeWeeklyChart([]).points).toEqual([])
   })
 
   it('marks perfect streak continuous bar cells in calendar rows', () => {

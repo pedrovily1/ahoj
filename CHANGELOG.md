@@ -13,6 +13,11 @@ Ahoj's new look, inspired by Slovak embroidery.
 - Every screen wears the new colours: linen, wine red, gold and yarn green, blue and plum. Big titles and buttons have poster lettering, and main buttons a stitched edge
 - Slovak words stay in plain, easy-to-read letters in lessons
 - Gems now show in the Shop, and the daily goal on Quests
+- Lessons have a new layout: a band of embroidery that fills as you go, questions on a cloth beside the stork, and a sun to tap for listening and speaking
+- Review, Quests, Shop and Profile open with the stork and a cloth that shows what matters there: words to review, daily goal, gems or streak
+- Progress bars, word strength and the weekly XP chart are cross-stitched. Achievements are hanging cloths, and postcards hang on a line
+- After a lesson, the stork celebrates in the mountains, and your week is a row of flags
+- Small phones show more of each exercise without scrolling
 
 ## 0.8.2 (2026-12-31)
 

@@ -80,9 +80,11 @@ export interface ChartPoint {
   day: string
   label: string
   xp: number
-  x: number
-  y: number
+  /** Rows of stitches, up to CHART_ROWS. Any XP at all shows as one. */
+  rows: number
 }
+
+export const CHART_ROWS = 8
 
 const WEEKDAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const
 
@@ -93,29 +95,13 @@ function shortDayLabel(isoDay: string): string {
   return WEEKDAY_SHORT[d.getDay()] ?? isoDay.slice(-2)
 }
 
-export function computeWeeklyChart(
-  history: readonly { day: string; xp: number }[],
-  width = 280,
-  height = 110,
-  padX = 18,
-  padY = 14,
-): { points: ChartPoint[]; polyline: string; maxXp: number } {
+export function computeWeeklyChart(history: readonly { day: string; xp: number }[]): { points: ChartPoint[]; maxXp: number } {
   const slice = history.slice(-7)
-  if (slice.length === 0) return { points: [], polyline: '', maxXp: 0 }
-
   const maxXp = Math.max(20, ...slice.map((h) => h.xp))
-  const innerW = Math.max(1, width - padX * 2)
-  const innerH = Math.max(1, height - padY * 2)
-  const stepX = slice.length > 1 ? innerW / (slice.length - 1) : 0
-
-  const points: ChartPoint[] = slice.map((entry, idx) => {
-    const x = Math.round((padX + idx * stepX) * 10) / 10
-    const y = Math.round((padY + innerH * (1 - entry.xp / maxXp)) * 10) / 10
-    return { day: entry.day, label: shortDayLabel(entry.day), xp: entry.xp, x, y }
-  })
-
-  const polyline = points.map((p) => `${p.x},${p.y}`).join(' ')
-  return { points, polyline, maxXp }
+  return {
+    maxXp,
+    points: slice.map(({ day, xp }) => ({ day, xp, label: shortDayLabel(day), rows: Math.ceil((CHART_ROWS * xp) / maxXp) })),
+  }
 }
 
 export interface CalendarCell extends CalendarDay {

@@ -22,6 +22,7 @@ State on 24 December 2026. Everything is in this folder and on GitHub (`main`). 
 | XP, streak, gems, quests, saved progress | `src/progress/`, rules in `docs/course/app-mechanics.md` |
 | Screens | `src/ui/` (`index.tsx` holds the shell) |
 | The journey, where lessons are chosen | `src/ui/Journey.tsx` (screen and stork), `journey.ts` (where everything stands, how the stork walks), `JourneyArt.tsx` and `horizon.ts` (drawings), `stitch.ts` (embroidery patterns) |
+| Shared scenes: progress band, stork with a cloth, page tops, screens after a lesson | `src/ui/LessonArt.tsx` |
 | Journey map | `src/ui/JourneyMap.tsx`, outline of Slovakia in `src/ui/slovakia.ts` |
 | Text with tappable words | `src/ui/Tappable.tsx`, split into words by `hints()` and `mixedHints()` in `src/engine/vocab.ts` |
 | Stork, icons, landscapes | `src/ui/Stork.tsx`, `Icons.tsx`, `Scenery.tsx` |
@@ -46,7 +47,8 @@ Several windows can share one save. Every change starts from the newest save (`o
 - **Lettering.** `folk-type` (Anton, capitals) is for titles, big numbers and main buttons. Everything else is Host Grotesk, above all Slovak that people are learning. DM Mono is for small lines on the journey. All three have every Slovak letter.
 - **Buttons.** `bigKey` is the stitched main button, `key` a flat coloured one, `tile` a linen answer card.
 - **The stork, chests and icons keep their own colours**, written in their drawings, whatever the screens wear.
-- **Still to come:** new layouts for lessons, Review, Quests, Shop and Profile.
+- **Layouts.** A page opens with `PageScene`: its name, then the stork beside a cloth with the one thing that matters there. Lists are `seamed` (dashed lines, no boxes), and progress is cross-stitch (`Bar`, `crosses`). Screens after a lesson use `Finale`. `short:` styles are for small phones.
+- **Still in the old style:** the Android app icon, widget and opening screen.
 - **Calm scenes.** Cream sky, one river or mountain per unit and at most one animal per unit.
 - **The course is a journey.** It starts in Bratislava, runs through the west, the Tatras and the east, and comes back. The journey map shows the route so far. The land under each region is one of three: vineyards, high peaks, or rounded hills with a wooden church.
 - **Slovak without the flag.** Identity comes from places, folk pattern and craft. Flags appear only where they belong, such as the three-country border.

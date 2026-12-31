@@ -21,11 +21,14 @@ export function PostcardsPreview({ sections, completed, onOpen }: { sections: Se
         <h2 id="postcards-heading" className="text-2xl font-extrabold">Postcards</h2>
         <button type="button" onClick={onOpen} className="text-lg font-bold text-wine">Open album</button>
       </div>
-      <button type="button" onClick={onOpen} aria-label="Open the postcard album" className="block w-full rounded-3xl border-2 border-line p-4 text-left">
+      <button type="button" onClick={onOpen} aria-label="Open the postcard album" className="block w-full text-left">
         {collected.length > 0 && (
-          <span className="mb-3 grid grid-cols-3 gap-2">
-            {collected.slice(-3).reverse().map((u) => (
-              <span key={u.id} className="rounded-2xl bg-mist p-1.5"><LandmarkArt unitId={u.id} className="w-full" /></span>
+          <span className="mb-3 mt-4 flex justify-around border-t-2 border-ink px-2">
+            {collected.slice(-3).reverse().map((u, i) => (
+              <span key={u.id} className={`relative -mt-1 w-[30%] border-2 border-seam bg-white p-1.5 pt-3 ${['rotate-2', '-rotate-2', 'rotate-1'][i]}`}>
+                <span className="absolute -top-3 left-1/2 h-6 w-1.5 -translate-x-1/2 rounded-sm bg-ochre" />
+                <LandmarkArt unitId={u.id} className="w-full" />
+              </span>
             ))}
           </span>
         )}

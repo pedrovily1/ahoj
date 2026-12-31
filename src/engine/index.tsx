@@ -10,10 +10,8 @@ import { hints, isSlovak } from './vocab'
 import { getSetting, setSetting } from '../settings'
 import { bigKey, onGold, paint } from '../ui/colors'
 import { CheckIcon, CloseIcon, FlameIcon } from '../ui/Icons'
-import { Flag, Sun } from '../ui/JourneyArt'
-import { Band, Ground, Hills, Peaks } from '../ui/LessonArt'
-import { Confetti } from '../ui/Scenery'
-import { Stork } from '../ui/Stork'
+import { Flag } from '../ui/JourneyArt'
+import { Band, Finale, Numbers } from '../ui/LessonArt'
 import { Tappable } from '../ui/Tappable'
 
 export { checkAnswer } from './check'
@@ -201,31 +199,13 @@ export function LessonPlayer(props: { lesson: Lesson; plans: Progress['words']; 
       { label: 'Right', look: 'text-leaf', value: accuracy + '%' },
       { label: 'Time', look: 'text-sky', value: Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0') },
     ]
-    return <section ref={player} className="relative flex min-h-dvh flex-col overflow-hidden bg-cream">
-      <Confetti />
-      <div className="px-6 pt-10 short:pt-5">
-        <h1 className="animate-pop text-[46px] leading-[1.1] text-wine max-[359px]:text-[40px]">{accuracy === 100 ? 'Perfect lesson!' : 'Lesson complete!'}</h1>
-        <p className="mt-1 font-mono text-[15px] text-soft">{lesson.title}</p>
-        <dl className="mt-6 flex divide-x-2 short:mt-3 divide-dashed divide-[#dccfa4]">
-          {stats.map(({ label, look, value }) => <div key={label} className="flex grow flex-col-reverse pl-4 first:pl-0 max-[359px]:pl-3">
-            <dt className="font-mono text-[15px] text-soft">{label}</dt>
-            <dd className={`font-folk text-[38px] leading-[1.2] max-[359px]:text-[32px] ${look}`}>{value}</dd>
-          </div>)}
-        </dl>
+    return <section ref={player} aria-label="Lesson results">
+      <Finale confetti title={accuracy === 100 ? 'Perfect lesson!' : 'Lesson complete!'} detail={lesson.title}
+        prop={<div className="h-44 w-27"><Flag pattern={lesson.title === 'Unit trophy' ? 'cup' : 'heart'} state="completed" turn /></div>}
+        onNext={() => onFinish({ lessonId: lesson.id, correct, total, words })}>
+        <Numbers of={stats} className="mt-6 short:mt-3" />
         {dev && <p className="mt-4 font-bold">Developer mode: this lesson was not saved.</p>}
-      </div>
-      <div className="relative mt-auto flex items-end justify-center gap-1 overflow-hidden pt-8">
-        <Peaks />
-        <Hills />
-        <Sun className="sun absolute right-6 top-2 h-18 w-18 short:hidden" />
-        <Stork pose="cheer" className="relative -mb-1 h-60 max-[359px]:h-50 short:h-44" />
-        <div className="relative h-44 w-27"><Flag pattern={lesson.title === 'Unit trophy' ? 'cup' : 'heart'} state="completed" turn /></div>
-      </div>
-      <Ground className="h-10" />
-      <div className="relative z-20 px-6 pb-8 pt-5">
-        <button autoFocus data-action className={bigKey}
-          onClick={() => onFinish({ lessonId: lesson.id, correct, total, words })}>Continue</button>
-      </div>
+      </Finale>
     </section>
   }
 

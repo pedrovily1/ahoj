@@ -95,7 +95,7 @@ const small = 'tile rounded-2xl px-4 py-2.5 text-lg font-bold text-wine'
 
 export function BackupCard({ progress }: { progress: Progress }) {
   return (
-    <section aria-labelledby="backup-heading" className="rounded-3xl border-2 border-line p-4">
+    <section aria-labelledby="backup-heading">
       <h2 id="backup-heading" className="text-2xl font-extrabold">Back up your progress</h2>
       <p className="mb-3 mt-1 font-semibold leading-snug text-soft">
         Your progress is only on this device. Save a file to keep it safe or move it to another one.

@@ -120,7 +120,7 @@ export function Written({ exercise, lesson, keyboard, toggle, value, onChange }:
       <div role="group" aria-label="Word bank" lang={lang} className="my-auto flex flex-wrap justify-center gap-x-2 gap-y-3">
         {tiles.map((t, i) => chosen.includes(i)
           ? <span key={i} aria-hidden="true"
-            className="rounded-xl border-2 border-dashed border-[#dccfa4] px-4 py-2.5 text-lg font-bold leading-6 text-transparent">{t}</span>
+            className="rounded-xl border-2 border-dashed border-seam px-4 py-2.5 text-lg font-bold leading-6 text-transparent">{t}</span>
           : word(i))}
       </div>
     </>}

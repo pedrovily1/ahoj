@@ -5,7 +5,7 @@ export function InstallCard() {
   const { installed, prompt, offline } = useInstall()
   if (installed && !offline) return null
   return (
-    <section aria-labelledby="install-heading" className="rounded-3xl border-2 border-line p-4">
+    <section aria-labelledby="install-heading">
       <h2 id="install-heading" className="text-2xl font-extrabold">{installed ? 'Ready for offline use' : 'Put Ahoj on your home screen'}</h2>
       <div className="mt-1 space-y-2 font-semibold leading-snug text-soft">
         {!installed && (prompt ? (

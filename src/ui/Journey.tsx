@@ -330,7 +330,7 @@ function Signs({ stops, next, done }: { stops: Stop[]; next: string | undefined;
   return (
     <span className="flex shrink-0 gap-0.5" aria-hidden="true">
       {stops.map((s) => (
-        <span key={s.slot} className={done.has(s.slot) ? 'text-wine' : s.slot === next ? 'text-ochre' : 'text-[#dccfa4]'}>
+        <span key={s.slot} className={done.has(s.slot) ? 'text-wine' : s.slot === next ? 'text-ochre' : 'text-seam'}>
           <StitchIcon pattern={s.pattern} className="h-4 w-4 max-[359px]:h-3.5 max-[359px]:w-3.5" />
         </span>
       ))}

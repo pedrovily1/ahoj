@@ -75,20 +75,19 @@ export function StreakPanel({ progress, onClose }: StreakPanelProps) {
         aria-labelledby="streak-panel-title"
         className="max-h-[92dvh] w-full max-w-lg animate-sheet overflow-y-auto rounded-t-[2rem] bg-cream sm:rounded-[2rem]"
       >
-        <div className="relative overflow-hidden bg-ember px-5 pb-6 pt-7 text-white">
-          <span className="folk absolute inset-0 opacity-10" aria-hidden="true" />
+        <div className="relative overflow-hidden bg-gold-pale px-5 pb-6 pt-7">
           <button
             ref={closeRef}
             type="button"
             onClick={onClose}
             aria-label="Close streak panel"
-            className="absolute right-4 top-4 z-10 rounded-xl p-2 focus-visible:outline-white"
+            className="absolute right-4 top-4 z-10 rounded-xl p-2"
           >
             <CloseIcon />
           </button>
           <div className="relative flex items-center justify-between gap-3 pr-8">
             <div>
-              <p aria-hidden="true" className="font-folk text-7xl font-extrabold leading-[0.9]">{progress.streak}</p>
+              <p aria-hidden="true" className="font-folk text-7xl leading-[1.05] text-wine">{progress.streak}</p>
               <h2 id="streak-panel-title" className="text-3xl font-extrabold leading-tight">
                 <span className="sr-only">{progress.streak} </span>day streak
               </h2>
@@ -122,12 +121,12 @@ export function StreakPanel({ progress, onClose }: StreakPanelProps) {
                 </span>
               </div>
               <div className="flex">
-                <Bar value={progress.streak} max={goal} label="Streak goal progress" color="var(--color-ember)" className="h-5" />
+                <Bar value={progress.streak} max={goal} label="Streak goal progress" color="var(--color-ember)" />
               </div>
             </div>
           )}
 
-          <div className="flex items-center gap-2 rounded-2xl bg-sky-pale p-4">
+          <div className="flex items-center gap-2 border-y-2 border-dashed border-seam py-4">
             <div className="min-w-0 flex-1">
               <h3 className="text-xl font-bold leading-tight">{progress.freezes} of 2 streak freezes</h3>
               <p className="text-[15px] font-semibold leading-snug">Used for you if you miss a day.</p>
@@ -138,7 +137,7 @@ export function StreakPanel({ progress, onClose }: StreakPanelProps) {
           </div>
 
           <div>
-            <h3 className="mb-2 text-xl font-bold">Last 35 days</h3>
+            <h3 className="mb-2 folk-type text-xl">Last 35 days</h3>
             <StreakCalendar calendar={progress.calendar} perfect={progress.perfect} />
           </div>
         </div>

@@ -2,9 +2,9 @@ import { BackIcon } from './Icons'
 
 export function Toggle({ on, onChange, title, detail }: { on: boolean; onChange(on: boolean): void; title: string; detail: string }) {
   return (
-    <button type="button" role="switch" aria-checked={on} onClick={() => onChange(!on)} className="flex w-full items-center justify-between gap-4 p-4 text-left">
+    <button type="button" role="switch" aria-checked={on} onClick={() => onChange(!on)} className="flex w-full items-center justify-between gap-4 py-4 text-left">
       <span>
-        <span className="block text-xl font-bold leading-tight">{title}</span>
+        <span className="block text-lg font-bold leading-tight">{title}</span>
         <span className="block text-[15px] font-semibold leading-snug text-soft">{detail}</span>
       </span>
       <span aria-hidden="true" className={`flex h-8 w-14 shrink-0 rounded-full p-1 transition-colors ${on ? 'bg-leaf' : 'bg-[#a99a68]'}`}>
@@ -17,9 +17,9 @@ export function Toggle({ on, onChange, title, detail }: { on: boolean; onChange(
 /** A row that opens another page of the profile. */
 export function RowLink({ title, detail, onOpen }: { title: string; detail: string; onOpen(): void }) {
   return (
-    <button type="button" onClick={onOpen} className="flex w-full items-center justify-between gap-4 p-4 text-left">
+    <button type="button" onClick={onOpen} className="flex w-full items-center justify-between gap-4 py-4 text-left">
       <span>
-        <span className="block text-xl font-bold leading-tight">{title}</span>
+        <span className="block text-lg font-bold leading-tight">{title}</span>
         <span className="block text-[15px] font-semibold leading-snug text-soft">{detail}</span>
       </span>
       <BackIcon className="h-6 w-6 shrink-0 rotate-180 text-soft" />

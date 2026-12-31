@@ -1,7 +1,9 @@
 /** The pieces a lesson is made of: the band that fills with stitches, the stork's little scene and the sun button. */
 import type { ReactNode } from 'react'
 import { FAR, HILLS, RIBBON } from './horizon'
+import { bigKey } from './colors'
 import { StitchIcon, Sun } from './JourneyArt'
+import { Confetti } from './Scenery'
 import type { Pattern } from './stitch'
 import { Stork, type StorkPose } from './Stork'
 
@@ -20,7 +22,7 @@ export function Band({ value, max, label }: { value: number; max: number; label:
       className="flex min-w-0 flex-1 justify-between border-y-3 border-wine bg-white px-1 py-1"
     >
       {Array.from({ length: max }, (_, i) => (
-        <span key={i} className={`min-w-0 max-w-7 flex-1 ${i < value ? (i % 2 ? 'text-ink' : 'text-wine') : i === value ? 'text-ochre' : 'text-[#dccfa4]'}`}>
+        <span key={i} className={`min-w-0 max-w-7 flex-1 ${i < value ? (i % 2 ? 'text-ink' : 'text-wine') : i === value ? 'text-ochre' : 'text-seam'}`}>
           <StitchIcon pattern={thread(i)} className={`mx-auto block h-6 w-full ${i === value - 1 ? 'animate-pop' : ''}`} />
         </span>
       ))}
@@ -80,5 +82,58 @@ export function SunButton({ label, busy, disabled, onClick, children }: {
       <Sun className={`absolute inset-0 h-full w-full ${busy ? 'sun-busy' : ''}`} />
       <span className="relative grid h-17 w-17 max-[359px]:h-14 max-[359px]:w-14 place-items-center rounded-full bg-wine text-cream">{children}</span>
     </button>
+  )
+}
+
+/** The top of a page: its name, and the stork beside a cloth with what matters there. */
+export function PageScene({ title, detail, pose, children }: { title: string; detail: string; pose?: StorkPose; children: ReactNode }) {
+  return (
+    <header className="overflow-x-clip px-4 pt-5">
+      <h1 className="text-[40px] leading-[1.1]">{title}</h1>
+      <p className="mb-3 mt-1 font-mono text-[14px] leading-snug text-soft">{detail}</p>
+      <Scene pose={pose}><Banner>{children}</Banner></Scene>
+    </header>
+  )
+}
+
+/** The screens after a lesson: news on top, the stork celebrating on its ribbon, one button. */
+export function Finale({ title, detail, prop, confetti, gems, onNext, children }: {
+  title: string; detail?: string; prop?: ReactNode; confetti?: boolean; gems?: boolean; onNext(): void; children?: ReactNode
+}) {
+  return (
+    <div className="relative flex min-h-dvh flex-col overflow-hidden bg-cream">
+      {confetti && <Confetti />}
+      {/* Where gems arrive, their counter needs the room above the title. */}
+      <div className={`px-6 ${gems ? 'pt-17' : 'pt-10 short:pt-5'}`}>
+        <h1 className="animate-pop text-[46px] leading-[1.1] text-wine max-[359px]:text-[40px]">{title}</h1>
+        {detail && <p className="mt-1 font-mono text-[15px] leading-snug text-soft">{detail}</p>}
+        {children}
+      </div>
+      <div className="relative mt-auto flex items-end justify-center gap-1 overflow-hidden pt-8">
+        <Peaks />
+        <Hills />
+        <Sun className="sun absolute right-6 top-2 h-18 w-18 short:hidden" />
+        <Stork pose="cheer" className="relative -mb-1 h-60 max-[359px]:h-50 short:h-44" />
+        {prop && <div className="relative">{prop}</div>}
+      </div>
+      <Ground className="h-10" />
+      <div className="relative z-20 px-6 pb-8 pt-5">
+        <button autoFocus data-action type="button" className={bigKey} onClick={onNext}>Continue</button>
+      </div>
+    </div>
+  )
+}
+
+/** Numbers side by side, each with its name below. */
+export function Numbers({ of, className = '' }: { of: { label: string; look: string; value: ReactNode }[]; className?: string }) {
+  return (
+    <dl className={`flex divide-x-2 divide-dashed divide-seam ${className}`}>
+      {of.map(({ label, look, value }) => (
+        <div key={label} className="flex grow flex-col-reverse pl-4 first:pl-0 max-[359px]:pl-3">
+          <dt className="font-mono text-[14px] text-soft">{label}</dt>
+          <dd className={`font-folk text-[38px] leading-[1.2] max-[359px]:text-[32px] ${look}`}>{value}</dd>
+        </div>
+      ))}
+    </dl>
   )
 }

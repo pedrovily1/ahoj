@@ -46,7 +46,7 @@ export function SectionPicker({ summaries, completed, selectedIndex, onClose, on
             type="button"
             aria-pressed={s.index === selectedIndex}
             onClick={() => onSelect(s.index)}
-            className="key relative block w-full overflow-hidden rounded-3xl p-5 text-left text-white"
+            className="key relative block w-full overflow-hidden rounded-xl p-5 text-left text-white"
             style={unitPaint(s.index, true)}
           >
             <span className="folk absolute inset-0 opacity-10" aria-hidden="true" />
@@ -58,7 +58,7 @@ export function SectionPicker({ summaries, completed, selectedIndex, onClose, on
                 </span>
                 <span className="mt-1 block text-[15px] font-semibold leading-snug">{s.section.description}</span>
                 <span className="mt-4 flex items-center gap-3 text-[15px] font-extrabold">
-                  <Bar value={s.unitsDone} max={s.unitsTotal} label={`${s.section.title} units finished`} />
+                  <Bar value={s.unitsDone} max={s.unitsTotal} label={`${s.section.title} units finished`} color="var(--color-gold)" rest="rgb(255 255 255 / 0.25)" />
                   {s.unitsDone}/{s.unitsTotal}
                 </span>
               </span>

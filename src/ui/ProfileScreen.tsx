@@ -5,13 +5,12 @@ import { hints } from '../engine/vocab'
 import type { Achievement, Progress, Section } from '../types'
 import { BackupCard } from './Backup'
 import { Bar } from './Bar'
-import { hills, paint, type Color } from './colors'
-import { computeWeeklyChart } from './helpers'
-import { CalendarIcon, CapIcon, CrownIcon, FlameIcon, LearnIcon, LightningIcon, MedalIcon, TargetIcon } from './Icons'
+import { paint, type Color } from './colors'
+import { CHART_ROWS, computeWeeklyChart } from './helpers'
+import { CalendarIcon, CapIcon, CrownIcon, FlameIcon, LearnIcon, MedalIcon, TargetIcon } from './Icons'
 import { InstallCard } from './InstallCard'
+import { Numbers, PageScene } from './LessonArt'
 import { PostcardAlbum, PostcardsPreview } from './Postcards'
-import { Tatras } from './Scenery'
-import { Stork } from './Stork'
 import { StreakCalendar } from './StreakCalendar'
 import { RemindersScreen } from './RemindersScreen'
 import { ReminderTests } from './ReminderTests'
@@ -32,19 +31,18 @@ const BADGES: Record<string, { color: Color; Icon: Icon }> = {
 function AchievementRow({ item }: { item: Achievement }) {
   const { color, Icon } = BADGES[item.id] ?? { color: 'leaf', Icon: MedalIcon }
   return (
-    <li className="flex items-center gap-4 p-4">
-      <span
-        className="relative flex h-24 w-20 shrink-0 flex-col items-center justify-between overflow-hidden rounded-2xl pb-2 pt-3 text-white"
-        style={{ ...paint(color), background: 'var(--c)', boxShadow: 'inset 0 -5px 0 var(--d)' }}
-      >
-        <span className="folk absolute inset-0 opacity-15" aria-hidden="true" />
-        <Icon className="relative h-11 w-11" />
-        <span className="relative text-[15px] font-bold leading-5">{item.level > 0 ? `Level ${item.level}` : 'New'}</span>
+    <li className="flex items-center gap-4 py-4">
+      <span className="w-20 shrink-0">
+        <span aria-hidden="true" className="block h-1.5 rounded-full bg-ink" />
+        <span className="cloth mx-1.5 flex h-24 flex-col items-center bg-(--c) pt-2 text-white" style={paint(color)}>
+          <Icon className="h-11 w-11" />
+          <span className="font-mono text-[13px] leading-5">{item.level > 0 ? `Level ${item.level}` : 'New'}</span>
+        </span>
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline justify-between gap-2">
           <h3 className="text-xl font-extrabold leading-tight"><Tappable parts={hints(item.title)} /></h3>
-          <span className="shrink-0 text-[15px] font-bold text-soft">
+          <span className="shrink-0 font-mono text-[14px] text-soft">
             {Math.min(item.progress, item.goal)}/{item.goal}
           </span>
         </div>
@@ -57,7 +55,7 @@ function AchievementRow({ item }: { item: Achievement }) {
   )
 }
 
-const achievementList = 'divide-y-2 divide-line rounded-3xl border-2 border-line'
+const achievementList = 'seamed'
 
 function Switch({ setting, ...text }: { setting: 'dev' | 'sounds'; title: string; detail: string }) {
   return <Toggle on={useSetting(setting)} onChange={(on) => setSetting(setting, on)} {...text} />
@@ -67,7 +65,6 @@ export function ProfileScreen({ progress, sections }: { progress: Progress; sect
   const [page, setPage] = useState<'achievements' | 'postcards' | 'reminders' | 'tests' | null>(null)
   const dev = useSetting('dev')
   const chart = computeWeeklyChart(progress.history)
-  const last = chart.points[chart.points.length - 1]
 
   function show(next: typeof page) {
     setPage(next)
@@ -90,78 +87,43 @@ export function ProfileScreen({ progress, sections }: { progress: Progress; sect
     )
   }
 
-  const stats: { Icon: Icon; value: number; label: string; tint: string }[] = [
-    { Icon: FlameIcon, value: progress.streak, label: 'Day streak', tint: 'var(--color-ember-pale)' },
-    { Icon: LightningIcon, value: progress.xp, label: 'Total XP', tint: 'var(--color-gold-pale)' },
-    { Icon: LearnIcon, value: progress.lessonsDone, label: 'Lessons', tint: 'var(--color-berry-pale)' },
-    { Icon: TargetIcon, value: progress.perfectLessons, label: 'Perfect lessons', tint: 'var(--color-leaf-pale)' },
-  ]
-
   return (
     <>
-      <header className="relative h-60 overflow-hidden bg-gold-pale" style={hills}>
-        <Tatras className="absolute inset-x-0 bottom-0 h-36" />
-        <h1 className="absolute left-4 top-5 text-4xl font-extrabold leading-none text-wine">Profile</h1>
-        <Stork className="absolute bottom-2 left-1/2 h-48 -translate-x-1/2" />
-      </header>
+      <PageScene title="Profile" detail="Your journey so far.">
+        <h2 className="flex items-center gap-2 text-[38px] leading-[1.2]">
+          <FlameIcon className="h-10 w-10" halo={progress.perfect} />{progress.streak}<span className="sr-only"> </span>
+        </h2>
+        <p className="font-mono text-[14px]">day streak</p>
+      </PageScene>
 
-      <div className="space-y-7 px-4 py-6">
-        <section aria-labelledby="stats-heading">
-          <h2 id="stats-heading" className="mb-2 text-2xl font-extrabold">Statistics</h2>
-          <dl className="grid grid-cols-2 gap-3">
-            {stats.map(({ Icon, value, label, tint }) => (
-              <div key={label} className="flex items-center gap-2.5 rounded-2xl p-3" style={{ background: tint }}>
-                <Icon className="h-11 w-11 shrink-0" />
-                <div className="flex min-w-0 flex-col-reverse">
-                  <dt className="text-sm font-bold leading-tight">{label}</dt>
-                  <dd className="font-folk text-2xl font-extrabold leading-none">{value}</dd>
-                </div>
-              </div>
-            ))}
-          </dl>
-        </section>
+      <div className="space-y-8 px-4 py-6">
+        <Numbers of={[
+          { label: 'Total XP', look: 'text-ochre', value: progress.xp },
+          { label: 'Lessons', look: 'text-wine', value: progress.lessonsDone },
+          { label: 'Perfect', look: 'text-leaf', value: progress.perfectLessons },
+        ]} />
 
         <PostcardsPreview sections={sections} completed={progress.completed} onOpen={() => show('postcards')} />
 
-        <section aria-labelledby="weekly-xp-heading" className="rounded-3xl border-2 border-line p-4">
-          <div className="mb-1 flex items-baseline justify-between">
+        <section aria-labelledby="weekly-xp-heading" >
+          <div className="mb-3 flex items-baseline justify-between">
             <h2 id="weekly-xp-heading" className="text-2xl font-extrabold">XP this week</h2>
-            <span className="text-lg font-bold text-wine">
+            <span className="font-mono text-[15px] text-soft">
               {chart.points.reduce((sum, p) => sum + p.xp, 0)} XP
             </span>
           </div>
-          {last ? (
-            <svg
-              viewBox="0 0 280 122"
-              className="w-full"
-              role="img"
-              aria-label={`XP per day: ${chart.points.map((p) => `${p.label} ${p.xp}`).join(', ')}`}
-            >
-              {[14, 55, 96].map((y) => (
-                <path key={y} d={`M10 ${y}h260`} stroke="var(--color-line)" strokeWidth="1.5" />
+          {chart.points.length ? (
+            <div role="img" aria-label={`XP per day: ${chart.points.map((p) => `${p.label} ${p.xp}`).join(', ')}`} className="flex justify-between">
+              {chart.points.map((p, i) => (
+                <span key={p.day} className="flex flex-col items-center gap-1 font-mono text-[13px] text-soft">
+                  <span className="relative w-[30px]" style={{ height: CHART_ROWS * 10 }}>
+                    <span className="crosses absolute inset-0 bg-line" />
+                    <span className={`crosses absolute inset-x-0 bottom-0 ${i === chart.points.length - 1 ? 'bg-ochre' : 'bg-wine'}`} style={{ height: p.rows * 10 }} />
+                  </span>
+                  {p.label}
+                </span>
               ))}
-              <polygon
-                points={`${chart.points[0].x},96 ${chart.polyline} ${last.x},96`}
-                fill="var(--color-sky)"
-                opacity="0.15"
-              />
-              <polyline
-                points={chart.polyline}
-                fill="none"
-                stroke="var(--color-sky)"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              {chart.points.map((p) => (
-                <g key={p.day}>
-                  <circle cx={p.x} cy={p.y} r="5" fill="var(--color-sky)" stroke="#fff" strokeWidth="2" />
-                  <text x={p.x} y="117" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--color-soft)">
-                    {p.label}
-                  </text>
-                </g>
-              ))}
-            </svg>
+            </div>
           ) : (
             <p className="py-6 text-center font-semibold text-soft">Finish a lesson to start your chart.</p>
           )}
@@ -181,7 +143,7 @@ export function ProfileScreen({ progress, sections }: { progress: Progress; sect
           </ul>
         </section>
 
-        <section aria-labelledby="profile-calendar-heading" className="rounded-3xl border-2 border-line p-4">
+        <section aria-labelledby="profile-calendar-heading">
           <h2 id="profile-calendar-heading" className="mb-3 text-2xl font-extrabold">Streak calendar</h2>
           <StreakCalendar calendar={progress.calendar} perfect={progress.perfect} />
         </section>
@@ -191,7 +153,7 @@ export function ProfileScreen({ progress, sections }: { progress: Progress; sect
 
         <section aria-labelledby="settings-heading">
           <h2 id="settings-heading" className="mb-2 text-2xl font-extrabold">Settings</h2>
-          <div className="divide-y-2 divide-line rounded-3xl border-2 border-line">
+          <div className="seamed">
             {device() && <RowLink title="Reminders" detail="When and how your stork calls, the app icon and the widget." onOpen={() => show('reminders')} />}
             <Switch setting="sounds" title="Lesson sounds" detail="Short sounds for right and wrong answers." />
             <Switch setting="dev" title="Developer mode" detail="Open any lesson or postcard, see all answers and test the chests. None of that is saved." />

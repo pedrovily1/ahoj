@@ -1,14 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Progress, Quest, StreakStatus } from '../types'
 import { Chest } from './Chest'
-import { bigKey, paint, pale } from './colors'
+import { bigKey, paint } from './colors'
 import { flyGems } from './gems'
 import { computeAfterLessonSteps, milestoneRewardGems } from './helpers'
-import { CheckIcon, FlameIcon, FreezeIcon, GemIcon } from './Icons'
+import { FlameIcon, FreezeIcon, GemIcon } from './Icons'
+import { Flag } from './JourneyArt'
 import { LandmarkFigure } from './Landmark'
+import { Finale, thread } from './LessonArt'
 import { QuestRow } from './QuestsScreen'
 import { Confetti } from './Scenery'
-import { Stork } from './Stork'
 import { Story } from './Story'
 
 function weekday(day: string) {
@@ -51,100 +52,82 @@ export function AfterLesson(props: {
 
   if (!current) return null
 
-  const color = current === 'streak' ? 'ember' : current === 'milestone' ? 'plum' : null
+  const next = () => (index + 1 < steps.length ? setIndex(index + 1) : onDone())
 
-  return (
-    <section
-      aria-label="Lesson rewards"
-      style={color ? { background: `var(--color-${color})` } : undefined}
-      className={`relative flex min-h-dvh flex-col px-4 pb-8 pt-10 ${color ? 'text-white' : ''}`}
-    >
-      {color && <span className="folk absolute inset-0 opacity-10" aria-hidden="true" />}
-
-      {current === 'postcard' && before.postcard && (
-        <div className="relative my-auto text-center" style={paint('sky')}>
-          <Confetti />
-          <h1 className="text-4xl font-extrabold leading-tight">New postcard!</h1>
-          <p className="mb-5 mt-1 text-lg font-bold">You finished the unit. Find it in your album on the Profile tab.</p>
-          <div className="mx-auto max-w-sm animate-pop overflow-clip rounded-3xl border-4 border-white text-left shadow-[0_6px_24px_rgb(26_11_10/0.25)]">
+  if (current === 'postcard') {
+    return (
+      <section aria-label="Lesson rewards" style={paint('sky')} className="flex min-h-dvh flex-col px-4 pt-10 text-center">
+        <Confetti />
+        <h1 className="text-[46px] leading-[1.1] text-wine">New postcard!</h1>
+        <p className="mb-5 mt-1 text-lg font-semibold leading-snug">You finished the unit. Find it in your album on the Profile tab.</p>
+        {before.postcard && (
+          <div className="mx-auto max-w-sm animate-pop overflow-clip border-6 border-white text-left shadow-[0_6px_24px_rgb(26_11_10/0.25)]">
             <LandmarkFigure unitId={before.postcard} />
             <Story unitId={before.postcard} />
           </div>
+        )}
+        {/* A postcard is longer than the screen, so the button stays in view. */}
+        <div className="sticky bottom-0 z-20 -mx-4 mt-auto border-t-2 border-line bg-cream px-4 pb-8 pt-4">
+          <button type="button" onClick={next} className={bigKey} style={paint('wine')}>Continue</button>
         </div>
-      )}
+      </section>
+    )
+  }
 
+  return (
+    <section aria-label="Lesson rewards">
       {current === 'streak' && (
-        <div className="relative my-auto flex flex-col items-center text-center">
-          <div className="relative animate-pop">
-            <FlameIcon className="h-56 w-56" halo={progress.perfect} />
-            <span className="absolute inset-x-0 bottom-7 font-folk text-7xl font-extrabold leading-none text-ember-deep">
-              {progress.streak}
-            </span>
-          </div>
-          <h1 className="mt-4 text-4xl font-extrabold leading-none">
-            {progress.streak === 1 ? 'Your streak has begun!' : `${progress.streak} day streak!`}
-          </h1>
-          <ol className="mt-7 flex w-full max-w-sm justify-between rounded-3xl bg-white p-4 text-ink">
-            {week.map((d) => (
-              <li key={d.day} className="flex flex-col items-center gap-1.5 text-sm font-extrabold">
-                {weekday(d.day)}
-                <span
-                  className={`grid h-9 w-9 place-items-center rounded-full text-white ${d.status === 'done' ? 'bg-ember' : 'bg-line'}`}
-                >
-                  {d.status === 'done' && <CheckIcon className="h-5 w-5" />}
-                  {d.status === 'frozen' && <FreezeIcon className="h-8 w-8" />}
-                  <span className="sr-only">{d.status}</span>
+        <Finale
+          key="streak"
+          title={progress.streak === 1 ? 'Your streak has begun!' : `${progress.streak} day streak!`}
+          detail="Come back tomorrow to keep it burning."
+          prop={<div className="animate-pop">
+            <FlameIcon className="h-40 w-40 max-[359px]:h-30 max-[359px]:w-30" halo={progress.perfect} />
+            <span className="absolute inset-x-0 bottom-[12%] text-center font-folk text-5xl leading-none text-wine max-[359px]:text-4xl">{progress.streak}</span>
+          </div>}
+          onNext={next}
+        >
+          <ol className="mt-6 flex justify-between short:mt-3">
+            {week.map((d, i) => (
+              <li key={d.day} className="flex flex-col items-center gap-1 font-mono text-[14px] text-soft">
+                <span className="relative block h-16 w-10">
+                  <Flag pattern={thread(i)} state={d.status === 'done' ? 'completed' : 'locked'} turn={i === week.length - 1} />
+                  {d.status === 'frozen' && <FreezeIcon className="absolute left-1.5 top-1 h-7 w-7" />}
                 </span>
+                {weekday(d.day)}
+                <span className="sr-only">{d.status}</span>
               </li>
             ))}
           </ol>
-          <p className="mt-5 text-lg font-bold">Come back tomorrow to keep it burning.</p>
-        </div>
+        </Finale>
       )}
 
       {current === 'milestone' && (
-        <div className="relative my-auto flex flex-col items-center text-center">
-          <Confetti />
-          <Chest open className="h-48 w-48 animate-pop" />
-          <h1 className="mt-4 text-4xl font-extrabold leading-tight">{progress.streak} days in a row!</h1>
-          <p className="mt-1 text-lg font-bold">That earns you a present.</p>
-          <div className="mt-6 flex gap-3 text-xl font-extrabold text-ink">
-            <span ref={present} className="flex items-center gap-2 rounded-2xl bg-white px-4 py-3">
-              <GemIcon className="h-9 w-9" />
-              {milestoneRewardGems(progress.streak)} gems
-            </span>
-            <span className="flex items-center gap-2 rounded-2xl bg-white px-4 py-3">
-              <FreezeIcon className="h-9 w-9" />1 freeze
-            </span>
+        <Finale
+          key="milestone"
+          confetti
+          gems
+          title={`${progress.streak} days in a row!`}
+          detail="That earns you a present."
+          prop={<Chest open className="h-36 w-36 animate-pop max-[359px]:h-28 max-[359px]:w-28" />}
+          onNext={next}
+        >
+          <div className="mt-6 flex gap-6 whitespace-nowrap font-folk text-[28px] leading-none max-[359px]:gap-4 max-[359px]:text-2xl short:mt-3">
+            <span ref={present} className="flex items-center gap-2"><GemIcon className="h-10 w-10" />{milestoneRewardGems(progress.streak)} gems</span>
+            <span className="flex items-center gap-2"><FreezeIcon className="h-10 w-10" />1 freeze</span>
           </div>
-        </div>
+        </Finale>
       )}
 
       {current === 'quests' && (
-        <div className="my-auto">
-          <Stork pose="cheer" className="mx-auto h-48" />
-          <h1 className="mb-5 mt-3 text-center text-4xl font-extrabold leading-none">Quest progress</h1>
-          <ul className="divide-y-2 divide-line rounded-3xl border-2 border-line">
+        <Finale key="quests" gems title="Quest progress" onNext={next}>
+          <ul className="seamed mt-4">
             {progress.quests.map((q) => (
               <QuestRow key={q.id} quest={q} onClaim={() => progress.claimQuest(q.id)} />
             ))}
           </ul>
-        </div>
+        </Finale>
       )}
-
-      {/* A postcard is longer than the screen, so there the button stays in view. */}
-      <div className={`z-20 mt-8 ${current === 'postcard' ? 'sticky bottom-0 -mx-4 -mb-8 border-t-2 border-line bg-cream px-4 pb-8 pt-4' : 'relative'}`}>
-        <button
-          type="button"
-          onClick={() => (index + 1 < steps.length ? setIndex(index + 1) : onDone())}
-          className={bigKey}
-          style={color
-            ? pale(color)
-            : paint('wine')}
-        >
-          Continue
-        </button>
-      </div>
     </section>
   )
 }
