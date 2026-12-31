@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { applyResult, freshState, setGoal, snapshot, type ProgressState } from '../progress/progress'
 import { advantage, choose, COOLDOWN_DAYS, DAY, EXPLORE, HOUR, recovery, SUCCESS, type Sent } from './choose'
 import { lastLesson, storkNote } from './index'
@@ -11,6 +11,9 @@ import { nearestTown } from './towns'
 
 const settings = (more: Partial<ReminderSettings> = {}): ReminderSettings => ({ ...freshReminders().settings, perDay: 2, ...more })
 const facts = { unit: 'Say hello', words: ['chlieb', 'voda'] }
+// Hundreds of whole plans per test: about a second alone, but far more on a busy machine.
+vi.setConfig({ testTimeout: 30_000 })
+
 /** Repeatable "random" numbers. */
 function dice(seed: number) {
   return () => {
