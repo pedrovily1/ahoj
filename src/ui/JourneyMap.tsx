@@ -39,31 +39,38 @@ export function JourneyMap({ regions, completed, chosen, onChoose }: {
 
   return (
     <div role="img" aria-label={`Map of Slovakia. You have been to ${visited} of ${units.length} places.`} className="relative cursor-pointer" onClick={onClick}>
-      <svg viewBox={`0 ${-SKY} 382 ${HEIGHT}`} className="block w-full overflow-visible">
+      {/* The countries around, far beyond the map on every side: 2100 by 960 units, from -850,-170. The panel cuts them off. */}
+      <img
+        src={`${import.meta.env.BASE_URL}neighbours.svg`}
+        alt=""
+        className="pointer-events-none absolute max-w-none"
+        style={{ width: `${(2100 / 382) * 100}%`, left: `${(-850 / 382) * 100}%`, top: `${((SKY - 170) / HEIGHT) * 100}%` }}
+      />
+      <svg viewBox={`0 ${-SKY} 382 ${HEIGHT}`} className="relative block w-full overflow-visible">
         <path d={BORDER} transform="translate(0 6)" fill="#cd8417" />
         <path d={BORDER} fill="#fdf9ec" stroke="#8c0000" strokeWidth="2.5" strokeLinejoin="round" />
         <path d={route(spots.slice(Math.max(0, here)))} fill="none" stroke="#b39a55" strokeWidth="2" strokeDasharray="7 4" />
         {here > 0 && <path d={route(spots.slice(0, here + 1))} fill="none" stroke="#8c0000" strokeWidth="3" strokeDasharray="7 4" />}
-        {/* The chosen one last, so that nothing covers it. */}
+        {/* The chosen one is larger, and last, so that nothing covers it. */}
         {regions.toSorted((a, b) => Number(a.index === chosen) - Number(b.index === chosen)).map((r) => (
           <g key={r.section.id} transform={`translate(${spots[r.index]})`}>
-            {r.index === chosen && <circle r="17" fill="#fdf9ec" stroke="#1c0b0b" strokeWidth="3" />}
-            <Knot region={r} />
+            <Knot region={r} chosen={r.index === chosen} />
           </g>
         ))}
       </svg>
-      <div className="pointer-events-none absolute -translate-x-1/2 -translate-y-full" style={{ left: `${(x / 382) * 100}%`, top: `${((y - 11 + SKY) / HEIGHT) * 100}%` }}><Stork className="h-14" /></div>
+      <div className="pointer-events-none absolute -translate-x-1/2 -translate-y-full" style={{ left: `${(x / 382) * 100}%`, top: `${((y - (chosen === Math.max(0, here) ? 19 : 12) + SKY) / HEIGHT) * 100}%` }}><Stork className="h-14" /></div>
     </div>
   )
 }
 
 /** A region's sign, in the colours of the flags: gold where the stork is, red once visited, plain while it waits. */
-function Knot({ region: { index, isCurrent, locked } }: { region: SectionSummary }) {
+function Knot({ region: { index, isCurrent, locked }, chosen }: { region: SectionSummary; chosen: boolean }) {
   const [cloth, thread] = isCurrent ? ['#ffc71c', '#8c0000'] : locked ? ['#fffdf6', '#6f6238'] : ['#8c0000', '#fdf9ec']
   return (
-    <>
+    <g transform={chosen ? 'scale(1.15)' : undefined}>
+      {chosen && <path d="M0-18L18 0L0 18L-18 0Z" fill="#fdf9ec" stroke="#1c0b0b" strokeWidth="2" strokeLinejoin="round" />}
       <path d="M0-14L14 0L0 14L-14 0Z" fill={cloth} stroke={locked && !isCurrent ? '#b39a55' : '#8c0000'} strokeWidth="1.5" strokeLinejoin="round" />
       <text y="4.6" textAnchor="middle" fontSize="13" fontWeight="800" fill={thread}>{index + 1}</text>
-    </>
+    </g>
   )
 }

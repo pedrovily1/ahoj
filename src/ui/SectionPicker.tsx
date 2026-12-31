@@ -28,7 +28,7 @@ export function SectionPicker({ summaries, completed, selectedIndex, onClose, on
     <>
       {/* The shadow carries the colour to the edges of a wide screen. */}
       <div className="bg-gold-pale px-4 pb-5 pt-4 shadow-[0_0_0_100vmax_var(--color-gold-pale)] [clip-path:inset(0_-100vmax)]">
-        <div className="flex items-start justify-between gap-3">
+        <div className="relative z-10 flex items-start justify-between gap-3">
           <div>
             <h1 className="text-3xl font-extrabold leading-none text-wine">Your journey</h1>
             <p className="mt-1.5 text-[17px] font-bold leading-snug">
@@ -49,7 +49,7 @@ export function SectionPicker({ summaries, completed, selectedIndex, onClose, on
 
         <JourneyMap regions={summaries} completed={completed} chosen={chosen} onChoose={setChosen} />
 
-        <section aria-label="Chosen region" aria-live="polite" className="mt-4 rounded-xl bg-cream p-4 short:mt-1 short:p-3">
+        <section aria-label="Chosen region" aria-live="polite" className="relative mt-4 rounded-xl bg-cream p-4 short:mt-1 short:p-3">
           <div className="flex items-center gap-4">
             <div className="min-w-0 flex-1">
               {isCurrent && <p className="mb-1.5 w-fit rounded-md bg-gold px-2 py-0.5 text-[14px] font-bold">The stork is here</p>}

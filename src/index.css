@@ -73,6 +73,8 @@
     scroll-padding-block: 1rem 6.5rem;
   }
   /* Anton has one weight; a browser would thicken it by itself. */
+  /* Scenery may reach past the screen, but the page never slides sideways. */
+  #root { overflow-x: clip; }
   body { @apply bg-cream font-sans text-ink; font-synthesis: none; }
   h1, h2 { @apply folk-type; }
   button:enabled { cursor: pointer; }
