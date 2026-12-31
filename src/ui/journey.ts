@@ -1,0 +1,142 @@
+// The journey through one region: where everything stands along the way, and how the stork gets from stop to stop.
+// Distances are in drawing units; x runs from the start of the region to its end, y is the height above the ground.
+import { slotIds } from '../course'
+import type { Land, PathNode, Section, Unit } from '../types'
+import type { Pattern } from './stitch'
+
+/** One flag or chest: a lesson slot. */
+export interface Stop {
+  slot: string
+  node: PathNode
+  unitIndex: number
+  /** Counts the lessons of the unit from 1; a chest has the number of the lesson before it. */
+  lesson: number
+  pattern: Pattern
+  x: number
+  /** Where the stork stands at this stop. */
+  stand: number
+}
+
+export interface Crossing {
+  kind: 'river' | 'mountain'
+  x: number
+  end: number
+  /** Rocks or ledges to jump on. */
+  steps: { x: number; y: number }[]
+}
+
+export interface Stretch {
+  unit: Unit
+  index: number
+  start: number
+  end: number
+  stops: Stop[]
+  crossing?: Crossing
+}
+
+export interface Way {
+  width: number
+  stretches: Stretch[]
+  stops: Stop[]
+}
+
+const LEAD = 450
+const TAIL = 230
+/** Room for a tree between a river or mountain and the stork at the next flag. */
+const SHORE = 125
+const GAP = 180
+const FLAG_REACH = 105
+const CHEST_REACH = 95
+/** The view centres a little ahead of the stork, so both it and its flag show. */
+export const AHEAD = 60
+
+const LESSONS: Pattern[] = ['tulip', 'heart', 'bird', 'diamond', 'fir']
+
+const RIVER = { width: 400, steps: [60, 153, 246, 339].map((x) => ({ x, y: 6 })) }
+const MOUNTAIN = { width: 452, steps: [[50, 44], [130, 96], [220, 150], [315, 92], [400, 42]].map(([x, y]) => ({ x, y })) }
+
+/** Mountains to climb where the land is high, rivers in the lowlands, and by turns in between. */
+export const crossingKind = (land: Land, index: number): Crossing['kind'] =>
+  land === 'peaks' || (land === 'hills' && index % 2 === 1) ? 'mountain' : 'river'
+
+export function layOut(section: Section): Way {
+  let x = LEAD
+  const stretches = section.units.map((unit, index): Stretch => {
+    const start = index === 0 ? 0 : x - GAP / 2
+    let lesson = 0
+    let crossing: Crossing | undefined
+    const stops = unit.nodes.flatMap((node) => slotIds(node).map((slot): Stop => {
+      const chest = node.kind === 'chest'
+      if (!chest) lesson += 1
+      const pattern = node.kind === 'trophy' ? 'cup' : node.kind === 'review' ? 'star' : chest ? 'heart' : LESSONS[(lesson - 1) % LESSONS.length]
+      const stop = { slot, node, unitIndex: index, lesson, pattern, x, stand: x - (chest ? CHEST_REACH : FLAG_REACH) }
+      if (chest) {
+        const kind = crossingKind(section.land, index)
+        const { width, steps } = kind === 'river' ? RIVER : MOUNTAIN
+        const from = x + 110
+        crossing = { kind, x: from, end: from + width, steps: steps.map((s) => ({ x: from + s.x, y: s.y })) }
+        x = from + width + SHORE + FLAG_REACH
+      } else {
+        x += GAP
+      }
+      return stop
+    }))
+    x += TAIL
+    return { unit, index, start, end: x - GAP / 2, stops, crossing }
+  })
+  return { width: x + 60, stretches, stops: stretches.flatMap((s) => s.stops) }
+}
+
+/** The stop nearest to the middle of the view. */
+export function stopAt(stops: Stop[], middle: number): number {
+  let best = 0
+  stops.forEach((s, i) => {
+    if (Math.abs(s.stand + AHEAD - middle) < Math.abs(stops[best].stand + AHEAD - middle)) best = i
+  })
+  return best
+}
+
+interface Leg { kind: 'walk' | 'hop' | 'land'; from: { x: number; y: number }; to: { x: number; y: number }; time: number }
+export interface Pose { kind: 'stand' | Leg['kind']; x: number; y: number; done: number; x0: number }
+
+const SPEED = 200
+const HOP = 0.52
+const LANDING = 0.1
+
+/** The way forward from one place to another: on foot, and with a jump over every river and mountain. */
+export function route(way: Way, from: number, to: number): Leg[] {
+  const legs: Leg[] = []
+  let at = { x: from, y: 0 }
+  const go = (x: number) => {
+    if (x <= at.x) return
+    const next = { x, y: 0 }
+    legs.push({ kind: 'walk', from: at, to: next, time: (x - at.x) / SPEED })
+    at = next
+  }
+  for (const { crossing } of way.stretches) {
+    if (!crossing || crossing.x < from || crossing.end > to) continue
+    go(crossing.x - 26)
+    for (const next of [...crossing.steps, { x: crossing.end + 26, y: 0 }]) {
+      legs.push({ kind: 'hop', from: at, to: next, time: HOP }, { kind: 'land', from: next, to: next, time: LANDING })
+      at = next
+    }
+  }
+  go(to)
+  return legs
+}
+
+export const lasts = (legs: Leg[]) => legs.reduce((sum, l) => sum + l.time, 0)
+
+/** Where the stork is after `time` seconds on the way. */
+export function poseAt(legs: Leg[], time: number): Pose {
+  for (const { kind, from, to, time: length } of legs) {
+    if (time < length) {
+      const done = time / length
+      const jump = kind === 'hop' ? 4 * (46 + Math.abs(to.y - from.y) * 0.25) * done * (1 - done) : 0
+      return { kind, x: from.x + (to.x - from.x) * done, y: from.y + (to.y - from.y) * done + jump, done, x0: from.x }
+    }
+    time -= length
+  }
+  const { x, y } = legs.at(-1)?.to ?? { x: 0, y: 0 }
+  return { kind: 'stand', x, y, done: 1, x0: x }
+}

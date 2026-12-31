@@ -54,6 +54,8 @@ describe('landmarks', () => {
     expect(new Set(Object.values(landmarks).map((l) => l.sk)).size).toBe(units.length)
     const drawn = Object.keys(import.meta.glob('/public/landmarks/*.svg')).map((path) => path.slice(18, -4))
     expect(new Set(drawn), 'run npm run art').toEqual(specIds)
+    const folk = Object.keys(import.meta.glob('/public/landmarks/folk/*.svg')).map((path) => path.slice(23, -4))
+    expect(new Set(folk), 'run npm run art').toEqual(specIds)
   })
   it('puts every place on the map of Slovakia, and leaves six symbols beside it', () => {
     const places = Object.entries(landmarks).flatMap(([id, l]) => (l.at ? [[id, ...l.at] as const] : []))

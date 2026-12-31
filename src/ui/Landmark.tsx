@@ -45,23 +45,3 @@ export function LandmarkFigure({ unitId }: { unitId: string }) {
     </figure>
   )
 }
-
-/** The unit's landmark beside the path. Opens the guidebook once the unit has one. */
-export function PathLandmark({ unitId, onOpen }: { unitId: string; onOpen?: () => void }) {
-  const { sk } = landmarks[unitId]
-  const body = (
-    <>
-      <LandmarkArt unitId={unitId} className="w-full" />
-      <span lang="sk" className="mx-auto mt-1 block max-w-40 text-balance font-display text-[15px] font-bold leading-[1.15] text-[color-mix(in_srgb,var(--unit)_55%,var(--color-ink))]">
-        {sk}
-      </span>
-    </>
-  )
-  const place = 'absolute -top-4 right-3 z-[1] w-[44vw] max-w-52 text-center'
-  if (!onOpen) return <div className={place}>{body}</div>
-  return (
-    <button type="button" onClick={onOpen} aria-label={`${sk}: open guidebook`} className={`${place} rounded-3xl transition-transform active:scale-95`}>
-      {body}
-    </button>
-  )
-}

@@ -7,13 +7,15 @@ const Line = ({ d, fill = 'none', stroke, width, alpha }: Path) => (
 )
 const isGroup = (s: Shape): s is Group => 'children' in s
 
-function Drawing({ mood }: { mood: Mood }) {
-  return drawMood(mood).map((s, i) => (isGroup(s) ? (
+export function Shapes({ shapes }: { shapes: Shape[] }) {
+  return shapes.map((s, i) => (isGroup(s) ? (
     <g key={i} transform={`translate(${s.x} ${s.y}) rotate(${s.turn}) scale(${s.flip ? -1 : 1} 1)`}>
       {s.children.map((c, j) => <Line key={j} {...c} />)}
     </g>
   ) : <Line key={i} {...s} />))
 }
+
+const Drawing = ({ mood }: { mood: Mood }) => <Shapes shapes={drawMood(mood)} />
 
 /** The stork in one of the moods of the reminders. */
 export const MoodStork = ({ mood, className = 'h-32' }: { mood: Mood; className?: string }) => (

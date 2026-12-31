@@ -3,19 +3,6 @@ import type { PathNode, Section, Unit } from '../types'
 
 export type NodeState = 'completed' | 'current' | 'locked'
 
-export interface NodeView {
-  node: PathNode
-  state: NodeState
-  done: number // completed slots
-  total: number // slots in node
-  offset: number // px left (-) or right (+) of the centre line
-}
-
-export interface UnitView {
-  unit: Unit
-  nodes: NodeView[]
-}
-
 export interface SectionSummary {
   section: Section
   index: number
@@ -25,15 +12,12 @@ export interface SectionSummary {
   locked: boolean
 }
 
-export interface NodePopoverContent {
+export interface StopContent {
+  heading: string // "Lesson 2 of 8"
   title: string
-  subtitle: string
-  actionLabel: string | null
-  lockedReason: string | null
+  action: 'start' | 'open' | 'again' | null
+  note: string | null // why there is nothing to start here
 }
-
-const WINDING_PATTERN: readonly number[] = [0, -46, -70, -46, 0, 46, 70, 46]
-export const getWindingOffset = (i: number): number => WINDING_PATTERN[i % WINDING_PATTERN.length]
 
 /** The first slot not completed, in path order (undefined when the whole course is done). */
 export function nextSlot(sections: Section[], completed: readonly string[]): string | undefined {
@@ -84,19 +68,8 @@ export function computeSectionSummaries(sections: Section[], completed: readonly
   })
 }
 
-export function computeSectionPath(sections: Section[], section: Section, completed: readonly string[]): UnitView[] {
-  const done = new Set(completed)
-  const next = nextSlot(sections, completed)
-  return section.units.map((unit) => ({
-    unit,
-    nodes: unit.nodes.map((node, i) => {
-      const slots = slotIds(node)
-      const count = slots.filter((s) => done.has(s)).length
-      const state: NodeState =
-        count === slots.length ? 'completed' : next && slots.includes(next) && unit.ready ? 'current' : 'locked'
-      return { node, state, done: count, total: slots.length, offset: getWindingOffset(i) }
-    }),
-  }))
+export function stopState(slot: string, unit: Unit, next: string | undefined, done: ReadonlySet<string>): NodeState {
+  return done.has(slot) ? 'completed' : slot === next && unit.ready ? 'current' : 'locked'
 }
 
 export function nodeLabel(node: PathNode): string {
@@ -108,58 +81,18 @@ export function nodeLabel(node: PathNode): string {
   }
 }
 
-export function formatNodeAriaLabel(v: NodeView): string {
-  return `${nodeLabel(v.node)}, ${v.state}${v.total > 1 ? `, ${v.done} of ${v.total} lessons done` : ''}`
-}
-
-/** Content for the node popover card shown when a learner taps a node. */
-export function getNodePopoverContent(view: NodeView, unit: Unit): NodePopoverContent {
-  const { node, state, done, total } = view
-  const title = nodeLabel(node)
-
+/** What the panel under the journey says about a stop. `lesson` counts the lessons of its unit from 1. */
+export function stopContent({ node, lesson }: { node: PathNode; lesson: number }, unit: Unit, state: NodeState, done: ReadonlySet<string>): StopContent {
+  const chest = node.kind === 'chest'
+  const lessons = unit.nodes.filter((n) => n.kind !== 'chest').flatMap(slotIds).length
+  const about = { heading: chest ? 'Gem chest' : `Lesson ${lesson} of ${lessons}`, title: nodeLabel(node) }
   if (state === 'locked') {
-    const subtitle =
-      node.kind === 'chest'
-        ? 'Gem chest'
-        : node.kind === 'trophy'
-          ? 'Unit challenge'
-          : total > 1
-            ? `${total} lessons`
-            : '1 lesson'
-    const lockedReason = unit.ready
-      ? 'Complete the levels above to unlock'
-      : 'Coming soon — this unit is not ready yet'
-    return { title, subtitle, actionLabel: null, lockedReason }
+    return { ...about, action: null, note: unit.ready ? 'Finish the stops before this one first' : 'Coming soon' }
   }
-
-  if (node.kind === 'chest') {
-    if (state === 'completed') {
-      return { title, subtitle: 'Gems collected', actionLabel: null, lockedReason: null }
-    }
-    return { title, subtitle: 'Collect your gems', actionLabel: 'Open', lockedReason: null }
-  }
-
-  if (state === 'completed') {
-    const subtitle =
-      total > 1 ? `${total} of ${total} lessons completed` : 'Completed'
-    return { title, subtitle, actionLabel: 'Practice again', lockedReason: null }
-  }
-
-  // state === 'current'
-  const nextLessonNum = Math.min(done + 1, total)
-  const subtitle =
-    total > 1
-      ? `Lesson ${nextLessonNum} of ${total}`
-      : node.kind === 'trophy'
-        ? 'Final unit challenge'
-        : 'Lesson 1 of 1'
-
-  return { title, subtitle, actionLabel: 'Start', lockedReason: null }
-}
-
-/** Compute SVG stroke-dashoffset for a circular progress ring. */
-export function progressRingDashOffset(done: number, total: number, circumference: number): number {
-  if (total <= 0) return circumference
-  const ratio = Math.max(0, Math.min(1, done / total))
-  return circumference * (1 - ratio)
+  if (state === 'current') return { ...about, action: chest ? 'open' : 'start', note: null }
+  if (chest) return { ...about, action: null, note: 'Gems collected' }
+  // A level played again draws from all its exercises, so it has to be finished first.
+  return slotIds(node).every((id) => done.has(id))
+    ? { ...about, action: 'again', note: null }
+    : { ...about, action: null, note: 'Done. Finish this level to practice it again' }
 }

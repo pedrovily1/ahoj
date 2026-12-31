@@ -1,11 +1,29 @@
 @import "tailwindcss";
 @import "@fontsource-variable/baloo-2";
 @import "@fontsource-variable/nunito";
+@import "@fontsource/anton/latin-400.css";
+@import "@fontsource/anton/latin-ext-400.css";
+@import "@fontsource/dm-mono/latin-500.css";
+@import "@fontsource/dm-mono/latin-ext-500.css";
+@import "@fontsource-variable/host-grotesk";
 
 /* static: colors.ts puts colour names together at run time, so Tailwind would drop the ones it cannot see. */
 @theme static {
   --font-sans: "Nunito Variable", system-ui, sans-serif;
   --font-display: "Baloo 2 Variable", "Nunito Variable", system-ui, sans-serif;
+
+  --font-folk: "Anton", Impact, sans-serif;
+  --font-body: "Host Grotesk Variable", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+
+  /* The folk colours: cloth, thread and wood. */
+  --color-cream: #fdf9ec;
+  --color-night: #1a0b0a;
+  --color-wine: #8c0000;
+  --color-cherry: #c4161c;
+  --color-honey: #ffc917;
+  --color-ochre: #cd8417;
+  --color-straw: #75663a;
 
   --color-ink: #23364a;
   --color-soft: #5b6f82;
@@ -65,16 +83,43 @@
   &:disabled { background: #dfe6ec; box-shadow: 0 5px 0 #c3ced8; color: #5b6f82 !important; cursor: not-allowed; }
 }
 
-/* An oval path node on a deep lip. */
-@utility node {
-  width: 76px;
-  height: 66px;
-  margin-bottom: 8px;
-  border-radius: 50%;
-  background: var(--c);
-  box-shadow: 0 8px 0 var(--d);
-  transition: transform 0.06s, box-shadow 0.06s;
-  &:active { transform: translateY(6px); box-shadow: 0 2px 0 var(--d); }
+/* Tall poster lettering for places and lesson names. */
+@utility folk-type {
+  font-family: var(--font-folk);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  & button { letter-spacing: inherit; text-transform: inherit; }
+}
+
+/* A cloth button with a stitched edge. */
+@utility stitched {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 60px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: var(--color-wine);
+  color: var(--color-cream);
+  font: 400 24px/1.4 var(--font-folk);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  transition: transform 0.08s;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 2px dashed var(--stitch, var(--color-honey));
+    border-radius: 8px;
+    pointer-events: none;
+  }
+  &:active { transform: scale(0.97); }
+}
+@utility stitched-quiet {
+  --stitch: var(--color-wine);
+  background: #f6ecc8;
+  color: var(--color-wine);
 }
 
 /* A white, outlined key: answer cards, word tiles, option rows. */
@@ -96,6 +141,14 @@
 @utility folk {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' fill='none' stroke='%23fff' stroke-width='3'%3E%3Cpath d='M0 12 12 0l12 12L36 0l12 12M24 18l9 9-9 9-9-9zM0 18l9 9-9 9M48 18l-9 9 9 9M0 47l12-7 12 7 12-7 12 7'/%3E%3C/svg%3E");
 }
+
+/* The journey: swiped sideways, so no bar and no bounce into the browser's own back gesture. */
+.journey-scroll { scrollbar-width: none; overscroll-behavior-x: contain; }
+.journey-scroll::-webkit-scrollbar { display: none; }
+/* A finished flag turns round once. */
+.flag-turn { transform-origin: 0 0; animation: flag-turn 0.45s ease-out; }
+.sun { animation: chest-rays 90s linear infinite; }
+@keyframes flag-turn { from { transform: scaleX(0.05); } 60% { transform: scaleX(1.12); } }
 
 /* The full-screen chest (ChestOpening.tsx): 2.1s until it bursts, with rattles at 25%, 48% and 71%. */
 .chest-dusk { background: radial-gradient(circle at 50% 48%, var(--color-plum), var(--color-plum-deep) 45%, #2c1662 100%); }

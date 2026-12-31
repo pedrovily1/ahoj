@@ -1,15 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Section } from '../types'
-import {
-  computeSectionPath,
-  computeSectionSummaries,
-  formatNodeAriaLabel,
-  getNodePopoverContent,
-  getWindingOffset,
-  initialSectionIndex,
-  nextSlot,
-  progressRingDashOffset,
-} from './path'
+import { computeSectionSummaries, initialSectionIndex, nextSlot, stopContent, stopState } from './path'
 
 const sections: Section[] = [
   {
@@ -90,68 +81,26 @@ describe('path', () => {
     expect(reachedS2[1]).toMatchObject({ unitsDone: 0, unitsTotal: 1, isCurrent: true, locked: false })
   })
 
-  it('marks node states and progress', () => {
-    const [u1, u2] = computeSectionPath(sections, sections[0], ['s1u1-n1-1'])
-    expect(u1.nodes.map((n) => [n.state, n.done, n.total])).toEqual([
-      ['current', 1, 2],
-      ['locked', 0, 1],
-    ])
-    expect(u2.nodes[0].state).toBe('locked')
+  it('knows what is done, what comes next and what waits', () => {
+    const done = new Set(['s1u1-n1-1'])
+    const [u1, u2] = sections[0].units
+    expect(['s1u1-n1-1', 's1u1-n1-2', 's1u1-n2-1'].map((s) => stopState(s, u1, 's1u1-n1-2', done))).toEqual(['completed', 'current', 'locked'])
+    // A unit without content stays closed even when it is next.
+    expect(stopState('s1u2-n1-1', u2, 's1u2-n1-1', done)).toBe('locked')
   })
 
-  it('keeps units that are not ready locked even when next', () => {
-    const all = ['s1u1-n1-1', 's1u1-n1-2', 's1u1-n2-1']
-    const [u1, u2] = computeSectionPath(sections, sections[0], all)
-    expect(u1.nodes.every((n) => n.state === 'completed')).toBe(true)
-    expect(u2.nodes[0].state).toBe('locked')
-  })
-
-  it('labels nodes for screen readers', () => {
-    const [u1] = computeSectionPath(sections, sections[0], ['s1u1-n1-1'])
-    expect(formatNodeAriaLabel(u1.nodes[0])).toBe('Start, current, 1 of 2 lessons done')
-    expect(getWindingOffset(1)).toBeLessThan(0)
-    expect(getWindingOffset(5)).toBeGreaterThan(0)
-  })
-
-  it('builds popover content for current, completed, chest, and locked nodes', () => {
-    const [u1, u2] = computeSectionPath(sections, sections[0], ['s1u1-n1-1'])
-    expect(getNodePopoverContent(u1.nodes[0], u1.unit)).toEqual({
-      title: 'Start',
-      subtitle: 'Lesson 2 of 2',
-      actionLabel: 'Start',
-      lockedReason: null,
-    })
-    expect(getNodePopoverContent(u1.nodes[1], u1.unit)).toEqual({
-      title: 'Chest',
-      subtitle: 'Gem chest',
-      actionLabel: null,
-      lockedReason: 'Complete the levels above to unlock',
-    })
-    expect(getNodePopoverContent(u2.nodes[0], u2.unit)).toEqual({
-      title: 'Next',
-      subtitle: '1 lesson',
-      actionLabel: null,
-      lockedReason: 'Coming soon — this unit is not ready yet',
-    })
-
-    const [u1Done] = computeSectionPath(sections, sections[0], ['s1u1-n1-1', 's1u1-n1-2'])
-    expect(getNodePopoverContent(u1Done.nodes[0], u1Done.unit)).toEqual({
-      title: 'Start',
-      subtitle: '2 of 2 lessons completed',
-      actionLabel: 'Practice again',
-      lockedReason: null,
-    })
-    expect(getNodePopoverContent(u1Done.nodes[1], u1Done.unit)).toEqual({
-      title: 'Chest',
-      subtitle: 'Collect your gems',
-      actionLabel: 'Open',
-      lockedReason: null,
-    })
-  })
-
-  it('computes progress ring dash offset', () => {
-    expect(progressRingDashOffset(0, 4, 100)).toBe(100)
-    expect(progressRingDashOffset(1, 4, 100)).toBe(75)
-    expect(progressRingDashOffset(4, 4, 100)).toBe(0)
+  it('describes a stop', () => {
+    const [u1, u2] = sections[0].units
+    const [level, chest] = u1.nodes
+    const about = (lesson: number, state: Parameters<typeof stopContent>[2], ...done: string[]) =>
+      stopContent({ node: level, lesson }, u1, state, new Set(done))
+    expect(about(1, 'current')).toEqual({ heading: 'Lesson 1 of 2', title: 'Start', action: 'start', note: null })
+    expect(about(2, 'locked')).toMatchObject({ heading: 'Lesson 2 of 2', action: null, note: 'Finish the stops before this one first' })
+    // Only a finished level can be practiced.
+    expect(about(1, 'completed', 's1u1-n1-1').action).toBeNull()
+    expect(about(1, 'completed', 's1u1-n1-1', 's1u1-n1-2').action).toBe('again')
+    expect(stopContent({ node: chest, lesson: 2 }, u1, 'current', new Set())).toMatchObject({ heading: 'Gem chest', action: 'open' })
+    expect(stopContent({ node: chest, lesson: 2 }, u1, 'completed', new Set(['s1u1-n2-1']))).toMatchObject({ action: null, note: 'Gems collected' })
+    expect(stopContent({ node: u2.nodes[0], lesson: 1 }, u2, 'locked', new Set()).note).toBe('Coming soon')
   })
 })

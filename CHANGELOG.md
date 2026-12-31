@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+The first step of Ahoj's new look, inspired by Slovak embroidery.
+
+- The scrolling lesson path is gone. The stork now walks across Slovakia from left to right, jumps from rock to rock over rivers and climbs mountains to reach the next lesson
+- Lessons are embroidered flags: gold for the next one, red once done, plain while they wait. Chests stand beside the way
+- Below the scene: the lesson's name, how far you are in the unit, and one button to start
+- Swipe to look back or ahead, tap a flag to go there, and follow the signposts to the next region. "To the stork" brings you back
+- All 88 landmarks redrawn in the colours of the new look
+- With reduced motion on, the stork stands at the next lesson at once
+- Gems now show in the Shop, and the daily goal on Quests
+
 ## 0.8.2 (2026-12-31)
 
 - Android widget: a Slovak landmark now fills the background, a different one for each of its ten moments, from Bratislava Castle in the morning to Bojnice Castle at night

@@ -20,7 +20,8 @@ State on 24 December 2026. Everything is in this folder and on GitHub (`main`). 
 | Device settings, developer mode | `src/settings.ts`, `src/ui/ExerciseList.tsx` |
 | Chest opening, gems flying to the counter | `src/ui/Chest.tsx`, `src/ui/ChestOpening.tsx`, `src/ui/gems.ts`, `src/ui/GemFlight.tsx` |
 | XP, streak, gems, quests, saved progress | `src/progress/`, rules in `docs/course/app-mechanics.md` |
-| Screens | `src/ui/` (`index.tsx` holds the shell and the path) |
+| Screens | `src/ui/` (`index.tsx` holds the shell) |
+| The journey, where lessons are chosen | `src/ui/Journey.tsx` (screen and stork), `journey.ts` (where everything stands, how the stork walks), `JourneyArt.tsx` and `horizon.ts` (drawings), `stitch.ts` (embroidery patterns) |
 | Journey map | `src/ui/JourneyMap.tsx`, outline of Slovakia in `src/ui/slovakia.ts` |
 | Text with tappable words | `src/ui/Tappable.tsx`, split into words by `hints()` and `mixedHints()` in `src/engine/vocab.ts` |
 | Stork, icons, landscapes | `src/ui/Stork.tsx`, `Icons.tsx`, `Scenery.tsx` |
@@ -40,17 +41,19 @@ Several windows can share one save. Every change starts from the newest save (`o
 
 ## Design
 
-- **The look is ours.** Own mascot (a white stork), drawings, colours and type (Baloo 2 for display, Nunito for text).
+- **The look is ours.** Own mascot (a white stork), drawings, colours and type.
+- **The new look is arriving in steps.** The journey and the menu are done: cream cloth, wine red, gold and ink, cross-stitch patterns, Anton for display, Host Grotesk for text and DM Mono for small lines. The other screens still use Baloo 2 and Nunito with the older, brighter colours. The stork stays as it is.
+- **Calm scenes.** Cream sky, one river or mountain per unit and at most one animal per unit.
 - **The course is a journey.** It starts in Bratislava, runs through the west, the Tatras and the east, and comes back. The journey map shows the route so far. The land under each region is one of three: vineyards, high peaks, or rounded hills with a wooden church.
 - **Slovak without the flag.** Identity comes from places, folk pattern and craft. Flags appear only where they belong, such as the three-country border.
-- **One landmark per unit**, beside the first bend of the path. Tapping it opens the guidebook, which shows it large with its Slovak name (spoken), a fact and the place.
+- **One landmark per unit**, in the hills behind its last flags, in the new colours (`public/landmarks/folk/`, made by `npm run art` from the same drawing). The guidebook shows the original large with its Slovak name (spoken), a fact and the place.
 - **Drawing style:** flat shapes, light from the left with the right side one step darker, no outlines, a soft ground shadow, one shared palette. `art/kit.mjs` holds the palette and reusable parts (walls, roofs, onion domes, trees, people). Canvas is 240×200.
 - Drawings are static files that load as you scroll, so they add nothing to the JavaScript bundle.
 - Lettering inside a drawing uses system fonts, because an SVG shown as an image cannot load web fonts.
 
 ## How lessons load
 
-`sections` in `src/content/index.ts` holds only the structure of the course, so the path draws at once. `loadUnit(id)` downloads one unit when a lesson or guidebook opens, and `App.tsx` fetches the current and next unit ahead of time. The first unit brings the dictionary (`words.ts`) with it.
+`sections` in `src/content/index.ts` holds only the structure of the course, so the journey draws at once. `loadUnit(id)` downloads one unit when a lesson or guidebook opens, and `App.tsx` fetches the current and next unit ahead of time. The first unit brings the dictionary (`words.ts`) with it.
 
 The lessons of a level share out all its exercises in their written order. Replaying a finished level draws eight at random.
 

@@ -7,7 +7,7 @@ import { wordsOf } from './engine/review'
 import { useProgress } from './progress'
 import { noteLesson, useReminderPlan } from './reminders'
 import { useSetting } from './settings'
-import { AfterLesson, Home, Loading, Onboarding, Shell, StorkVisit, useGemFlights } from './ui'
+import { AfterLesson, Home, Loading, Onboarding, Shell, StorkVisit, StreakSign, useGemFlights } from './ui'
 import type { Lesson, LessonResult, PathNode, Quest, StreakStatus, Unit } from './types'
 
 interface AfterLessonSnapshot {
@@ -30,8 +30,8 @@ export default function App() {
   const progress = useGemFlights(useProgress())
   const dev = useSetting('dev')
   useReminderPlan(progress, sections)
-  // devNode: set when the lesson was opened from developer mode, which saves nothing.
-  const [playing, setPlaying] = useState<{ lesson: Lesson; devNode?: string } | null>(null)
+  // dev: opened from developer mode, which saves nothing.
+  const [playing, setPlaying] = useState<{ lesson: Lesson; dev?: boolean } | null>(null)
   const [returnTo, setReturnTo] = useState<string>()
   const [afterLesson, setAfterLesson] = useState<AfterLessonSnapshot | null>(null)
 
@@ -71,12 +71,10 @@ export default function App() {
     }
   }
 
-  /** `devSlot` opens that exact lesson without touching progress. */
-  function start(node: PathNode, unit: Unit, devSlot?: string) {
-    const slots = slotIds(node)
-    const slotId = devSlot ?? slots.find((s) => !progress.completed.includes(s)) ?? slots[slots.length - 1]
+  /** `testing` opens the lesson from developer mode, without touching progress. */
+  function start(node: PathNode, unit: Unit, slotId: string, testing = false) {
     if (node.kind === 'chest') {
-      if (!devSlot) progress.openChest(slotId)
+      progress.openChest(slotId)
       return
     }
     unlockSpeech()
@@ -84,10 +82,10 @@ export default function App() {
     void withUnits(ids, ([full, ...before]) => {
       const lesson = buildLesson({
         slotId, node: full.nodes.find((n) => n.id === node.id) ?? node, unit: full, plans: progress.words, due: progress.due,
-        again: !devSlot && progress.completed.includes(slotId),
+        again: !testing && progress.completed.includes(slotId),
         earlier: before.flatMap(unitPool), ...device(),
       })
-      setPlaying({ lesson, devNode: devSlot && node.id })
+      setPlaying({ lesson, dev: testing })
     })
   }
 
@@ -105,7 +103,7 @@ export default function App() {
         if (!u.ready) continue
         const first = u.nodes.find((n) => n.kind !== 'chest')
         if (first) {
-          start(first, u)
+          start(first, u, slotIds(first)[0])
           return
         }
       }
@@ -113,12 +111,12 @@ export default function App() {
   }
 
   function closeLesson() {
-    setReturnTo(playing?.devNode)
+    setReturnTo(playing?.dev ? playing.lesson.id : undefined)
     setPlaying(null)
   }
 
   function finishLesson(result: LessonResult) {
-    if (!playing?.devNode) {
+    if (!playing?.dev) {
       setAfterLesson({
         streak: progress.streak,
         streakStatus: progress.streakStatus,
@@ -143,7 +141,7 @@ export default function App() {
           key={playing.lesson.id}
           lesson={playing.lesson}
           plans={progress.words}
-          dev={playing.devNode !== undefined}
+          dev={playing.dev ?? false}
           onFinish={finishLesson}
           onExit={closeLesson}
         />
@@ -155,7 +153,9 @@ export default function App() {
         />
       ) : (
         <Home sections={sections} progress={progress} dev={dev} returnTo={returnTo} onStart={start}
-          loadGuidebook={(unit, show) => void withUnits([unit.id], ([full]) => show(full))} />
+          loadGuidebook={(unit, show) => void withUnits([unit.id], ([full]) => show(full))}>
+          <StreakSign progress={progress} />
+        </Home>
       )}
       {!hideNav && <StorkVisit progress={progress} sections={sections} />}
       {loading && <Loading {...loading} onCancel={() => setLoading(null)} />}

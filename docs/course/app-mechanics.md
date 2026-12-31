@@ -52,9 +52,10 @@ The app is local-first (no server yet), so everything below runs on the device f
 - Lesson complete (XP, accuracy, time) → on the first lesson of the day, the streak screen ticks up (+1, flame) →
   on a milestone day, the milestone celebration and its chest → quest progress → back to the path with the next node open.
 
-### 9. Path milestones (DoF lesson path 02)
-- Chests sit on the path between lessons; each unit ends in a trophy; when a unit is finished a divider announces the
-  next unit's goal ("Next: Use feminine forms").
+### 9. The journey
+- The stork walks from left to right. Every lesson is a flag; a chest stands in the middle of each unit, and a river or
+  mountain follows it. Each unit ends at its trophy flag beside its landmark, and a signpost leads to the next region.
+- After a lesson the stork walks on to the next flag. The button below always belongs to the flag in the middle.
 
 ### 10. Achievements
 - Levelled badges with a progress bar to the next level. Ours (titles original):
