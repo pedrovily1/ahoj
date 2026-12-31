@@ -1,13 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.9.0 (2026-12-31)
 
 Ahoj's new look, inspired by Slovak embroidery.
 
 - The scrolling lesson path is gone. The stork now walks across Slovakia from left to right, jumps from rock to rock over rivers and climbs mountains to reach the next lesson
 - Lessons are embroidered flags: gold for the next one, red once done, plain while they wait. Chests stand beside the way
 - Below the scene: the lesson's name, how far you are in the unit, and one button to start
-- Swipe to look back or ahead, tap a flag to go there, and follow the signposts to the next region. "To the stork" brings you back
+- Swipe to look back or ahead, tap a flag to go there, and follow the signposts to the next region. A button with the stork's face brings you back
 - All 88 landmarks redrawn in the colours of the new look
 - With reduced motion on, the stork stands at the next lesson at once
 - Every screen wears the new colours: linen, wine red, gold and yarn green, blue and plum. Big titles and buttons have poster lettering, and main buttons a stitched edge
@@ -35,7 +35,7 @@ Ahoj's new look, inspired by Slovak embroidery.
 - Journey: an embroidered cloth sweeps by between regions. Keep swiping at the end of a region to go on to the next
 - Journey: swipes settle on a flag, and a mouse can drag the scene. The stork glides down from mountains, looks back when you do, and hurries when you tap
 - Journey: tap a villager, an animal or a landmark to hear and read its Slovak name. A little train crosses at rivers and mountains
-- "To the stork" always arrives, also from far away or in the middle of a swipe
+- The way back to the stork always arrives, also from far away or in the middle of a swipe
 - Small buttons are easier to tap, and the whole journey works with a keyboard: arrows walk along the flags
 - Android: the back button closes the map, and no longer walks back to the previous region
 

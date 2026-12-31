@@ -4,11 +4,11 @@
 
 A web app for learning Slovak from English. Short lessons, a streak to keep alive, and a stork who cheers when you get it right.
 
-<img src="docs/github/screens.png" alt="The learning path, a guidebook, a lesson and the lesson complete screen">
+<img src="docs/github/screens.png" alt="The stork's journey in Bratislava and the High Tatras, the map, and a unit's phrases and tips">
 
 ## Lessons
 
-Build sentences from word tiles or type them, match pairs, and write down what you hear. Everything is read aloud in Slovak, and the snail button slows it down. Tap any Slovak word to see what it means. Each unit has a guidebook with key phrases and grammar tips.
+Build sentences from word tiles or type them, match pairs, and write down what you hear. Everything is read aloud in Slovak, and the snail button slows it down. Tap any Slovak word to see what it means. Each unit has key phrases and grammar tips to look up.
 
 <img src="docs/github/screens-lessons.png" alt="Translating, matching pairs, listening and grammar tips">
 
@@ -20,15 +20,15 @@ Hit your daily goal, keep your streak going and finish quests to earn gems. Spen
 
 ## Around Slovakia
 
-The path takes you around the country, with something new to see in every unit and a map of your journey so far.
+The stork walks from lesson to lesson, over rivers and mountains, through 12 regions with something new to see in every unit. On the map, every unit you finish lifts a cloud.
 
 <p align="center">
-  <img src="public/landmarks/s1u3.svg" width="32%" alt="Most SNP in Bratislava">
-  <img src="public/landmarks/s2u21.svg" width="32%" alt="Štrbské pleso">
-  <img src="public/landmarks/s2u33.svg" width="32%" alt="Tatra Electric Railway">
-  <img src="public/landmarks/s2u39.svg" width="32%" alt="Veľký Rozsutec">
-  <img src="public/landmarks/s3u20.svg" width="32%" alt="Gingerbread heart">
-  <img src="public/landmarks/s3u31.svg" width="32%" alt="Carved shepherd’s cup">
+  <img src="public/landmarks/folk/s1u3.svg" width="32%" alt="Most SNP in Bratislava">
+  <img src="public/landmarks/folk/s2u21.svg" width="32%" alt="Štrbské pleso">
+  <img src="public/landmarks/folk/s2u33.svg" width="32%" alt="Tatra Electric Railway">
+  <img src="public/landmarks/folk/s2u39.svg" width="32%" alt="Veľký Rozsutec">
+  <img src="public/landmarks/folk/s3u20.svg" width="32%" alt="Gingerbread heart">
+  <img src="public/landmarks/folk/s3u31.svg" width="32%" alt="Carved shepherd’s cup">
 </p>
 
 ## Getting started

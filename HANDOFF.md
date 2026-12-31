@@ -1,6 +1,6 @@
 # Handoff
 
-State on 24 December 2026. Everything is in this folder and on GitHub (`main`). Releases are described in `CHANGELOG.md`; how to make one is in `CONTRIBUTING.md`.
+State on 31 December 2026 (0.9.0). Everything is in this folder and on GitHub (`main`). Releases are described in `CHANGELOG.md`; how to make one is in `CONTRIBUTING.md`.
 
 ## Where things are
 
