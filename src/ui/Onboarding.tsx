@@ -6,7 +6,8 @@ import { bigKey, hills, paint } from './colors'
 import { DAILY_GOALS, STREAK_GOALS } from './helpers'
 import { BackIcon } from './Icons'
 import { Cottage, Tatras } from './Scenery'
-import { Stork, StorkSays } from './Stork'
+import { Banner, Scene } from './LessonArt'
+import { Stork } from './Stork'
 
 function Options({ options, value, onPick }: {
   options: { value: number; title: string; detail: string; side: string }[]
@@ -88,14 +89,14 @@ export function Onboarding(props: { progress: Progress; onDone(): void }) {
       </div>
 
       <div className="my-7">
-        <StorkSays pose={step === 1 ? 'stand' : 'cheer'} className="h-36">
+        <Scene pose={step === 1 ? 'stand' : 'cheer'}><Banner>
           <h1 className="text-2xl font-bold leading-tight">
             {step === 1 ? 'How much Slovak do you want each day?' : 'How long can you keep a streak going?'}
           </h1>
           <p className="mt-1 text-[15px] font-semibold text-soft">
             {step === 1 ? 'You can change this in the Shop.' : 'One lesson a day keeps it alive.'}
           </p>
-        </StorkSays>
+        </Banner></Scene>
       </div>
 
       {step === 1 ? (

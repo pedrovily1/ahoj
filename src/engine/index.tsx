@@ -8,10 +8,11 @@ import { play } from './sounds'
 import { hush, lacksSlovakVoice, speak } from './speech'
 import { hints, isSlovak } from './vocab'
 import { getSetting, setSetting } from '../settings'
-import { Bar } from '../ui/Bar'
-import { bigKey, hills, onGold, paint } from '../ui/colors'
-import { CheckIcon, ClockIcon, CloseIcon, FlameIcon, LightningIcon, TargetIcon } from '../ui/Icons'
-import { Confetti, Tatras } from '../ui/Scenery'
+import { bigKey, onGold, paint } from '../ui/colors'
+import { CheckIcon, CloseIcon, FlameIcon } from '../ui/Icons'
+import { Flag, Sun } from '../ui/JourneyArt'
+import { Band, Ground, Hills, Peaks } from '../ui/LessonArt'
+import { Confetti } from '../ui/Scenery'
 import { Stork } from '../ui/Stork'
 import { Tappable } from '../ui/Tappable'
 
@@ -22,9 +23,9 @@ export { buildLesson, buildReview, LESSON_SIZE } from './session'
 const PRAISE = ['Výborne!', 'Super!', 'Skvelé!', 'Presne tak!', 'Paráda!'] // each word is in content/words.ts
 
 const feedback = {
-  correct: { sheet: 'bg-leaf-pale text-leaf-deep', key: 'leaf', Icon: CheckIcon },
-  typo: { sheet: 'bg-gold-pale text-[#5c3a00]', key: 'gold', Icon: CheckIcon },
-  wrong: { sheet: 'bg-berry-pale text-berry-deep', key: 'berry', Icon: CloseIcon },
+  correct: { sheet: 'bg-leaf-pale text-leaf-deep', cloth: 'bg-leaf text-cream', key: 'leaf', Icon: CheckIcon },
+  typo: { sheet: 'bg-gold-pale text-[#5c3a00]', cloth: 'bg-gold text-ink', key: 'gold', Icon: CheckIcon },
+  wrong: { sheet: 'bg-berry-pale text-berry-deep', cloth: 'bg-berry text-cream', key: 'berry', Icon: CloseIcon },
 } as const
 
 /** Every accepted answer, shown in developer mode. */
@@ -86,7 +87,7 @@ function Step({ exercise, lesson, dev, keyboard, toggle, cannot, advance }: {
   const look = result && feedback[result.verdict]
 
   return <>
-    <div className="flex min-w-0 flex-1 animate-slide flex-col gap-5 px-4 pb-8 pt-5">
+    <div className="flex min-w-0 flex-1 animate-slide flex-col gap-5 px-4 pb-8 pt-4 short:gap-3 short:pb-5 short:pt-1">
       {exercise.kind !== 'listen' && exercise.kind !== 'match' && <Prompt exercise={exercise} vocab={lesson.vocab} />}
       {exercise.kind === 'choice' && <Choice exercise={exercise} vocab={lesson.vocab} selected={selected} pick={pick} checked={!!result} />}
       <fieldset disabled={!!result} className="contents">
@@ -99,7 +100,7 @@ function Step({ exercise, lesson, dev, keyboard, toggle, cannot, advance }: {
         onDone={right => settle(right ? 'correct' : 'wrong', exercise.sk, right ? undefined : exercise.sk)} />}
       </fieldset>
     </div>
-    <div className={'sticky bottom-0 z-10 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4 ' + (look ? look.sheet : selfChecking && !dev ? 'hidden' : 'border-t-2 border-line bg-cream')}>
+    <div className={'sticky bottom-0 z-10 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4 short:pt-3 ' + (look ? look.sheet : selfChecking && !dev ? 'hidden' : 'border-t-2 border-line bg-cream')}>
       {dev && !result && <div className="mb-3 flex items-center justify-between gap-3 text-[15px] font-semibold leading-snug">
         <p className="max-h-24 overflow-y-auto">{solutions(exercise)}</p>
         <button type="button" onClick={() => advance(true)}
@@ -107,7 +108,7 @@ function Step({ exercise, lesson, dev, keyboard, toggle, cannot, advance }: {
       </div>}
       <div role="status">
         {result && look && <div className="mb-4 flex animate-pop items-center gap-3">
-          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-white">
+          <span className={`cloth h-17 w-14 shrink-0 self-start border-t-4 border-ink px-3 pt-2.5 ${look.cloth}`}>
             <look.Icon className="h-8 w-8" />
           </span>
           <div className="min-w-0">
@@ -196,46 +197,46 @@ export function LessonPlayer(props: { lesson: Lesson; plans: Progress['words']; 
   if (!exercise) {
     const accuracy = Math.round(100 * correct / (total || 1))
     const stats = [
-      { label: 'Total XP', color: 'gold', Icon: LightningIcon, value: 10 + correct + (total && correct === total ? 5 : 0) },
-      { label: accuracy === 100 ? 'Perfect' : 'Accuracy', color: 'leaf', Icon: TargetIcon, value: accuracy + '%' },
-      { label: 'Time', color: 'sky', Icon: ClockIcon, value: Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0') },
-    ] as const
-    return <section ref={player} style={hills}
-      className="relative flex min-h-dvh flex-col overflow-hidden bg-cream">
+      { label: 'XP', look: 'text-ochre', value: '+' + (10 + correct + (total && correct === total ? 5 : 0)) },
+      { label: 'Right', look: 'text-leaf', value: accuracy + '%' },
+      { label: 'Time', look: 'text-sky', value: Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0') },
+    ]
+    return <section ref={player} className="relative flex min-h-dvh flex-col overflow-hidden bg-cream">
       <Confetti />
-      <div className="my-auto px-4 pt-10 text-center">
-        <h1 className="animate-pop text-5xl font-extrabold leading-none text-wine">Lesson complete!</h1>
-        <dl className="mt-7 grid grid-cols-3 gap-3">
-          {stats.map(({ label, color, Icon, value }) => <div key={label} style={paint(color)}
-            className="overflow-hidden rounded-2xl border-3 border-(--c) bg-(--c)">
-            <dt className={'py-1 text-lg font-bold leading-6 ' + (color === 'gold' ? 'text-ink' : 'text-white')}>{label}</dt>
-            <dd className="flex items-center justify-center gap-1 rounded-xl bg-white py-3.5 font-folk text-2xl font-extrabold leading-none">
-              <Icon className="h-7 w-7" />{value}</dd>
+      <div className="px-6 pt-10 short:pt-5">
+        <h1 className="animate-pop text-[46px] leading-[1.1] text-wine max-[359px]:text-[40px]">{accuracy === 100 ? 'Perfect lesson!' : 'Lesson complete!'}</h1>
+        <p className="mt-1 font-mono text-[15px] text-soft">{lesson.title}</p>
+        <dl className="mt-6 flex divide-x-2 short:mt-3 divide-dashed divide-[#dccfa4]">
+          {stats.map(({ label, look, value }) => <div key={label} className="flex grow flex-col-reverse pl-4 first:pl-0 max-[359px]:pl-3">
+            <dt className="font-mono text-[15px] text-soft">{label}</dt>
+            <dd className={`font-folk text-[38px] leading-[1.2] max-[359px]:text-[32px] ${look}`}>{value}</dd>
           </div>)}
         </dl>
         {dev && <p className="mt-4 font-bold">Developer mode: this lesson was not saved.</p>}
       </div>
-      <div className="relative mt-6">
-        <Tatras className="h-72" />
-        <Stork pose="cheer" className="absolute bottom-1 left-1/2 h-68 -translate-x-1/2" />
+      <div className="relative mt-auto flex items-end justify-center gap-1 overflow-hidden pt-8">
+        <Peaks />
+        <Hills />
+        <Sun className="sun absolute right-6 top-2 h-18 w-18 short:hidden" />
+        <Stork pose="cheer" className="relative -mb-1 h-60 max-[359px]:h-50 short:h-44" />
+        <div className="relative h-44 w-27"><Flag pattern={lesson.title === 'Unit trophy' ? 'cup' : 'heart'} state="completed" turn /></div>
       </div>
-      <div className="relative z-20 bg-[color-mix(in_srgb,var(--c)_82%,white)] px-4 pb-8 pt-2">
+      <Ground className="h-10" />
+      <div className="relative z-20 px-6 pb-8 pt-5">
         <button autoFocus data-action className={bigKey}
-          style={paint('wine')}
           onClick={() => onFinish({ lessonId: lesson.id, correct, total, words })}>Continue</button>
       </div>
     </section>
   }
 
   return <section ref={player} aria-label={lesson.title} className="flex min-h-dvh flex-col overflow-x-clip wrap-anywhere">
-    <div className="flex items-center gap-3 px-4 pt-6">
-      <button aria-label="Exit lesson" onClick={onExit} className="p-1 text-soft"><CloseIcon className="h-7 w-7" /></button>
-      <div className="relative flex flex-1">
-        <Bar value={index} max={total} label="Lesson progress" className="h-5" />
-        {run > 1 && <span key={run} className="absolute -top-4 left-2 animate-pop text-[15px] font-extrabold leading-none text-ember-deep">
-          {run} in a row</span>}
-      </div>
-      {run > 1 && <FlameIcon key={run} className="h-8 w-8 animate-pop" />}
+    <div className="flex items-center gap-2 pl-3 pr-4 pt-5 short:pt-2">
+      <button aria-label="Exit lesson" onClick={onExit} className="grid h-11 w-11 shrink-0 place-items-center text-soft"><CloseIcon className="h-7 w-7" /></button>
+      <Band value={index} max={total} label="Lesson progress" />
+    </div>
+    <div className="flex h-7 items-center justify-between pl-15 pr-4 font-mono text-[14px] text-soft">
+      <span>{index + 1} of {total}</span>
+      {run > 1 && <span key={run} className="flex animate-pop items-center gap-1 text-ember-deep"><FlameIcon className="h-5 w-5" />{run} in a row</span>}
     </div>
     {voiceMissing && <div className="mx-4 mt-4 flex items-start gap-3 rounded-2xl bg-gold-pale p-4 text-[15px] font-semibold leading-snug">
       <p>This device has no Slovak voice, so listening exercises are left out. You can add one in the device's text-to-speech settings.</p>

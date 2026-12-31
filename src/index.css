@@ -83,6 +83,9 @@
   &:disabled { background: var(--color-line); color: var(--color-soft) !important; cursor: not-allowed; }
 }
 
+/* Small phones: less air, so the answers stay in view. */
+@custom-variant short (@media (max-height: 660px));
+
 /* Tall poster lettering for places and lesson names. */
 @utility folk-type {
   font-family: var(--font-folk);
@@ -141,12 +144,23 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' fill='none' stroke='%23fff' stroke-width='3'%3E%3Cpath d='M0 12 12 0l12 12L36 0l12 12M24 18l9 9-9 9-9-9zM0 18l9 9-9 9M48 18l-9 9 9 9M0 47l12-7 12 7 12-7 12 7'/%3E%3C/svg%3E");
 }
 
+/* The torn lower edge of a flag. */
+@utility cloth {
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 22px 100%;
+}
+
+/* Seams to lay the words of an answer on. */
+@utility seams {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='61'%3E%3Cpath d='M3 59.500h11' stroke='%23c9a94f' stroke-width='2.500' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
 /* The journey: swiped sideways, so no bar and no bounce into the browser's own back gesture. */
 .journey-scroll { scrollbar-width: none; overscroll-behavior-x: contain; }
 .journey-scroll::-webkit-scrollbar { display: none; }
 /* A finished flag turns round once. */
 .flag-turn { transform-origin: 0 0; animation: flag-turn 0.45s ease-out; }
 .sun { animation: chest-rays 90s linear infinite; }
+.sun-busy { animation: chest-rays 5s linear infinite; }
 @keyframes flag-turn { from { transform: scaleX(0.05); } 60% { transform: scaleX(1.12); } }
 
 /* The full-screen chest (ChestOpening.tsx): 2.1s until it bursts, with rattles at 25%, 48% and 71%. */

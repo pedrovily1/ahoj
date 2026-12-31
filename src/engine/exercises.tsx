@@ -3,7 +3,8 @@ import type { Exercise, Lesson, Vocab } from '../types'
 import { getSetting, setSetting } from '../settings'
 import { paint } from '../ui/colors'
 import { MicIcon, SnailIcon, SpeakerIcon } from '../ui/Icons'
-import { StorkSays } from '../ui/Stork'
+import { StitchIcon } from '../ui/JourneyArt'
+import { Banner, Scene, SunButton, thread } from '../ui/LessonArt'
 import { Tappable } from '../ui/Tappable'
 import { normalize } from './check'
 import { shuffle } from './shuffle'
@@ -15,8 +16,8 @@ import { hints, isSlovak, mixedHints } from './vocab'
 type Kind<K extends Exercise['kind']> = Extract<Exercise, { kind: K }>
 type TextProps = { value: string; onChange(value: string): void; keyboard: boolean; toggle(): void }
 
-const heading = 'text-[26px] font-extrabold leading-tight'
-const card = 'tile min-h-14 rounded-2xl px-4 py-3 text-lg font-bold leading-snug'
+const heading = 'text-[26px] leading-tight short:text-[22px]'
+const card = 'tile min-h-14 rounded-2xl px-4 py-3 short:min-h-12 short:py-2 text-lg font-bold leading-snug'
 const quiet = 'self-center rounded-xl px-3 py-1 text-lg font-bold text-wine'
 
 /** A Slovak sentence that plays when it appears. */
@@ -44,16 +45,16 @@ export function Prompt({ exercise, vocab }: { exercise: Kind<'choice' | 'transla
   }
   return <>
     <h2 className={heading}>{says[exercise.kind]}</h2>
-    <StorkSays className="h-36">
+    <Scene><Banner>
       {exercise.kind === 'choice' && <p className="text-xl font-bold leading-snug"><Tappable parts={mixedHints(exercise.prompt, vocab)} /></p>}
       {exercise.kind === 'translate' && (exercise.from === 'sk'
         ? <SlovakPrompt sk={exercise.prompt} vocab={vocab} />
         : <p className="text-xl font-bold leading-snug" lang="en">{exercise.prompt}</p>)}
       {exercise.kind === 'speak' && <>
         <SlovakPrompt sk={exercise.sk} vocab={vocab} />
-        <p className="mt-1 text-base font-semibold leading-snug text-soft">{exercise.en}</p>
+        <p className="mt-1 text-base font-semibold leading-snug">{exercise.en}</p>
       </>}
-    </StorkSays>
+    </Banner></Scene>
   </>
 }
 
@@ -64,16 +65,21 @@ export function Choice({ exercise, vocab, selected, pick, checked }: {
   // Shuffled display order, so the answer's position in the content is never a tell.
   const [order] = useState(() => shuffle(exercise.choices.map((_, i) => i)))
   const spoken = isSlovak(exercise.choices, vocab)
-  return <div className="mt-auto grid gap-3">
-    {order.map(i => checked && spoken
-      ? <p key={i} className={`${card} text-center ${selected === i ? 'border-ochre! bg-gold-pale! text-wine' : ''}`}>
-        <Tappable parts={hints(exercise.choices[i], vocab)} />
-      </p>
-      : <button key={i} type="button" lang={spoken ? 'sk' : undefined} className={card} aria-pressed={selected === i} disabled={checked}
-        onClick={() => {
-          pick(i)
-          if (spoken) speak(exercise.choices[i])
-        }}>{exercise.choices[i]}</button>)}
+  /** After the check, the right answer turns green and a wrong pick red. */
+  const verdict = (i: number) => !checked ? '' : i === exercise.answer ? 'border-leaf! bg-leaf-pale! text-leaf-deep!'
+    : i === selected ? 'border-berry! bg-berry-pale! text-berry-deep!' : 'opacity-60'
+  const row = `${card} flex items-center gap-3 text-left`
+  return <div className="my-auto grid gap-3">
+    {order.map((i, place) => {
+      const sign = <span className={checked || selected === i ? '' : 'text-ochre'}><StitchIcon pattern={thread(place + 2)} className="h-7 w-7 shrink-0" /></span>
+      return checked && spoken
+        ? <p key={i} className={`${row} ${verdict(i)}`}>{sign}<span><Tappable parts={hints(exercise.choices[i], vocab)} /></span></p>
+        : <button key={i} type="button" lang={spoken ? 'sk' : undefined} className={`${row} ${verdict(i)}`} aria-pressed={selected === i} disabled={checked}
+          onClick={() => {
+            pick(i)
+            if (spoken) speak(exercise.choices[i])
+          }}>{sign}{exercise.choices[i]}</button>
+    })}
   </div>
 }
 
@@ -108,13 +114,13 @@ export function Written({ exercise, lesson, keyboard, toggle, value, onChange }:
       autoComplete="off" autoCapitalize="off" spellCheck={false} aria-label={label} placeholder={label}
       className="w-full rounded-2xl border-2 border-line bg-mist p-4 text-xl font-bold placeholder:font-semibold placeholder:text-soft" /> : <>
       <div role="group" aria-label="Your answer" lang={lang}
-        className="flex min-h-[122px] flex-wrap content-start gap-x-2 gap-y-3 border-y-2 border-line bg-[linear-gradient(transparent_59px,var(--color-line)_59px,var(--color-line)_61px,transparent_61px)] py-1.5">
+        className="flex min-h-[122px] flex-wrap content-start gap-x-2 gap-y-3 seams py-1.5">
         {chosen.map(word)}
       </div>
       <div role="group" aria-label="Word bank" lang={lang} className="my-auto flex flex-wrap justify-center gap-x-2 gap-y-3">
         {tiles.map((t, i) => chosen.includes(i)
           ? <span key={i} aria-hidden="true"
-            className="rounded-xl border-2 border-line bg-line px-4 py-2.5 text-lg font-bold leading-6 text-transparent">{t}</span>
+            className="rounded-xl border-2 border-dashed border-[#dccfa4] px-4 py-2.5 text-lg font-bold leading-6 text-transparent">{t}</span>
           : word(i))}
       </div>
     </>}
@@ -136,12 +142,13 @@ export function Listen({ exercise, lesson, cannot, ...text }: TextProps & {
   }, [sk])
   return <>
     <h2 className={heading}>{text.keyboard ? 'Type what you hear' : 'Tap what you hear'}</h2>
-    <div className="my-2 flex items-end justify-center gap-4 text-white" style={paint('sky')}>
-      <button type="button" aria-label="Play" className="key grid h-28 w-28 place-items-center rounded-[2rem]"
-        onClick={() => speak(sk)}><SpeakerIcon className="h-16 w-16" /></button>
-      <button type="button" aria-label="Play slowly" className="key grid h-16 w-16 place-items-center rounded-2xl"
-        onClick={() => speak(sk, 0.5)}><SnailIcon className="h-9 w-9" /></button>
-    </div>
+    <Scene>
+      <div className="flex items-center justify-center gap-2 pb-6 short:pb-2">
+        <SunButton label="Play" onClick={() => speak(sk)}><SpeakerIcon className="h-10 w-10" /></SunButton>
+        <button type="button" aria-label="Play slowly" onClick={() => speak(sk, 0.5)}
+          className="key grid h-14 w-14 shrink-0 place-items-center rounded-full text-cream max-[359px]:-ml-3" style={paint('wine')}><SnailIcon className="h-8 w-8" /></button>
+      </div>
+    </Scene>
     <Written exercise={exercise} lesson={lesson} {...text} />
     <button type="button" className={quiet} onClick={cannot}>Can't listen now</button>
   </>
@@ -180,16 +187,15 @@ export function Speak({ exercise, cannot, onDone }: {
           To check your speech, your browser listens through the microphone. It may send the recording to its maker,
           such as Google or Apple, to turn it into text. Ahoj doesn't keep it.
         </p>
-        <button type="button" className="key rounded-2xl px-6 py-3 text-lg font-bold text-white" style={paint('sky')}
+        <button type="button" className="key rounded-2xl px-6 py-3 text-lg font-bold text-white" style={paint('wine')}
           onClick={() => {
             setSetting('micNote', true)
             setExplained(true)
           }}>Use the microphone</button>
       </> : <>
-        <button type="button" aria-label={state === 'listening' ? 'Listening' : 'Tap to speak'} onClick={listen} disabled={state === 'broken'}
-          className="key grid h-28 w-28 place-items-center rounded-[2rem] text-white" style={paint(state === 'listening' ? 'berry' : 'sky')}>
-          <MicIcon className={`h-16 w-16 ${state === 'listening' ? 'animate-bob' : ''}`} />
-        </button>
+        <SunButton label={state === 'listening' ? 'Listening' : 'Tap to speak'} onClick={listen} disabled={state === 'broken'} busy={state === 'listening'}>
+          <MicIcon className="h-10 w-10" />
+        </SunButton>
         <p role="status" className="text-lg font-bold">
           {{
             idle: 'Tap and speak',
@@ -233,6 +239,7 @@ export function Match({ pairs, onDone }: { pairs: Kind<'match'>['pairs']; onDone
 
   return <>
     <h2 className={heading}>Match the pairs</h2>
+    <div className="short:hidden"><Scene><Banner><p className="text-lg font-bold leading-snug">Tap a word, then its meaning.</p></Banner></Scene></div>
     <div className="my-auto grid grid-cols-2 gap-3">
       {([0, 1] as const).map(side => <div key={side} className="grid auto-rows-fr gap-3">
         {orders[side].map(i => {
@@ -241,7 +248,7 @@ export function Match({ pairs, onDone }: { pairs: Kind<'match'>['pairs']; onDone
           return <button type="button" key={missed ? `${i}-${wrong.id}` : i} lang={side ? 'en' : 'sk'} disabled={done}
             aria-label={done ? `${pairs[i][side]}, matched` : undefined}
             aria-pressed={picked?.side === side && picked.i === i} onClick={() => tap(side, i)}
-            className={`${card} ${done ? 'border-leaf! bg-leaf-pale! opacity-35' : ''} ${missed ? 'animate-shake border-berry! bg-berry-pale!' : ''}`}
+            className={`${card} ${done ? 'border-dashed! border-leaf! bg-leaf-pale! text-leaf-deep! opacity-45' : ''} ${missed ? 'animate-shake border-berry! bg-berry-pale!' : ''}`}
           >{pairs[i][side]}</button>
         })}
       </div>)}

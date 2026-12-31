@@ -84,16 +84,3 @@ export function Stork({ pose = 'stand', className = 'h-40', children }: {
     </svg>
   )
 }
-
-/** Stork in a speech exchange: the mascot on the left, whatever they say on the right. */
-export function StorkSays({ pose, children, className = 'h-32' }: { pose?: StorkPose; children: ReactNode; className?: string }) {
-  return (
-    <div className="flex items-center gap-4">
-      <Stork pose={pose} className={`${className} shrink-0`} />
-      <div className="relative min-w-0 flex-1 rounded-2xl border-2 border-line bg-white px-4 py-3">
-        <span aria-hidden="true" className="absolute -left-[9px] top-6 h-4 w-4 rotate-45 border-b-2 border-l-2 border-line bg-white" />
-        {children}
-      </div>
-    </div>
-  )
-}
