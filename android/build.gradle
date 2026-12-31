@@ -43,7 +43,7 @@ def web = tasks.register('web', Sync) {
   from('../LICENSE') { rename { 'LICENSE.txt' } }
   // The licenses of what the app contains travel with it, as in release.yml.
   doLast {
-    def used = ['react', 'react-dom', 'scheduler', '@fontsource-variable/baloo-2', '@fontsource-variable/nunito']
+    def used = ['react', 'react-dom', 'scheduler', '@fontsource-variable/host-grotesk', '@fontsource/anton', '@fontsource/dm-mono']
     new File("$buildDir/web/www/THIRD-PARTY-LICENSES.txt").text = used.collect { "==> $it <==\n" + file("../node_modules/$it/LICENSE").text }.join('\n')
   }
   doFirst { if (!file('../dist/index.html').exists()) throw new GradleException('Run "npm run build" first.') }
