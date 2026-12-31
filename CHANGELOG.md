@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.8.0 (2026-12-31)
+
+The stork now keeps you company outside the app. All of this is in the Android app; the website stays the same.
+
+- Reminders: 24 hours after your last lesson, and one more in the evening if you still need it. Never between 23:00 and 8:00, and only until your lesson is done. After a week away, the stork says goodbye and falls silent
+- 300 messages, from friendly to dramatic. None comes twice within 14 days, and your phone learns which kind works for you. Nothing leaves the phone
+- Your choice: off, once or up to twice a day, a gentle, playful or dramatic stork, and which kinds you want. Optional: a last-minute rescue at 23:30, your name, your reason for learning and the nearest Slovak town
+- 17 new stork drawings, from happy to panicking
+- Home screen widget with your streak and a stork whose mood changes through the day
+- The app icon follows your streak: happy, normal, worried, in a woolly hat, sad or asleep. You can turn this off
+- Developer mode: a test page for every message, drawing, icon and widget, and a whole week without lessons in 90 seconds
+
 ## 0.7.0 (2026-12-25)
 
 Ahoj comes to Android, and collecting gems is now a show.

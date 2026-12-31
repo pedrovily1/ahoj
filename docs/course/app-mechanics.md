@@ -95,9 +95,20 @@ The app is local-first (no server yet), so everything below runs on the device f
 - **Leagues**: need other learners and a server. Revisit when there is a backend.
 - **Friend streaks, leagues, share cards**: need accounts and a server. Revisit with a backend.
 - **Lesson formats** (video calls, radio, stories): the syllabus has no stories; revisit later.
-- **Guilt mechanics**: passive-aggressive notifications, an app icon that rotates "absence" faces, model-decided freezes.
-- **Reminders**: deferred to the mobile app. When built, a reminder must re-check at delivery time whether it is still
-  needed and stay silent if the streak is already extended or already lost.
+- **Model-decided freezes.**
+
+### 14. Reminders, widget and app icon (Android app)
+- `src/reminders/plan.ts` plans 8 days ahead as if no lesson followed; every lesson makes a new plan. Android only shows the list.
+- First reminder: 24 hours after the last lesson; a time between 23:00 and 08:00 moves to 08:00. Second: the best of 08:00, 12:00, 19:00, 21:00 and
+  22:30, at least 2 hours apart. After the second missed day it is only about a streak that can still be saved or earned back.
+- Days 1-7 without a lesson: friendly, concerned, sad, disappointed, dramatic, resigned, farewell. Silence from day 8.
+- Last-minute rescue (off at first): 23:30, now and then 23:45 or 23:55, only when the streak really ends at midnight.
+- Choice of message (`choose.ts`): only true ones, none twice within 14 days, categories recover over 14 days, 15% at random, the rest by what led to a
+  lesson within 2 hours on this phone.
+- Tone: gentle, playful (adds guilt and cheek) or dramatic (adds urgency and drama; the default, chosen by the owner).
+- Widget: a mood from 07:00, 10:00, 13:00, 16:00, 19:00, 21:00, 22:00 and 23:00; relaxed once a lesson is done.
+- App icon: happy (done today), normal, worried (from 21:00 with a streak at risk), frozen (a freeze saved yesterday), sad (streak lost), asleep (after a week).
+- A message must never claim something untrue. Conditions are in `messages.ts`, the tests check them.
 
 ### 13. Smart review
 - A word is the Slovak side of a match pair. It gets a day to come back: 1, 3, 7, 16, 35, then 90 days after it was last right.

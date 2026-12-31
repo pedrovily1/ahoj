@@ -13,6 +13,7 @@ The course outline is `src/content/syllabus.ts` (12 regions, 88 units); only the
 | Unit content | `src/content/units/<unitId>.ts`, one file per unit, and `src/content/words.ts` for new words, assigned per round in `docs/tasks/` | Content writers (Claude workers; Grok when it has credits) |
 | Lesson engine (exercises, word bank, lesson builder, TTS) | `src/engine/` | Codex |
 | Progress and app mechanics (docs/course/app-mechanics.md) | `src/progress/` | Codex |
+| Reminders: messages, plan, stork moods | `src/reminders/` | Claude (lead) |
 | UI: screens, flow and look (see HANDOFF.md, Design) | `src/ui/` | Claude (lead) |
 | Landmark drawings and facts (docs/landmarks/README.md) | `art/`, `public/landmarks/`, `src/content/landmarks.ts` | Claude (lead); research by Codex and Antigravity |
 
