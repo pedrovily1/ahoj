@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { applyResult, freshState, setGoal, snapshot, type ProgressState } from '../progress/progress'
 import { advantage, choose, COOLDOWN_DAYS, DAY, EXPLORE, HOUR, recovery, SUCCESS, type Sent } from './choose'
+import { lastLesson, storkNote } from './index'
 import { fill, messages, needs, type Category } from './messages'
 import { drawMood, moods } from './moods'
 import { CUTOFF, DAYS, describe as describeMoment, iconFor, lookAt, makePlan, missing, QUIET, SLOTS, WIDGET, WIDGET_DONE, type ReminderSettings } from './plan'
-import { freshReminders, parseReminders } from './store'
+import { freshReminders, parseReminders, updateReminders } from './store'
+import { nearestTown } from './towns'
 
 const settings = (more: Partial<ReminderSettings> = {}): ReminderSettings => ({ ...freshReminders().settings, perDay: 2, ...more })
 const facts = { unit: 'Say hello', words: ['chlieb', 'voda'] }
@@ -221,5 +223,39 @@ describe('saved reminders', () => {
     expect(odd.lessons).toEqual([1])
     expect(odd.history).toHaveLength(1)
     expect(parseReminders(JSON.stringify(odd))).toEqual(odd)
+  })
+})
+
+describe('the stork in the app', () => {
+  const at = (days: number) => new Date(last.getFullYear(), last.getMonth(), last.getDate() + days, 9)
+  const note = (days: number) => {
+    const state = learner(12, last)
+    updateReminders({ settings: settings(), lessons: [last.getTime()], greeted: '' })
+    return storkNote(snapshot(state, at(days), []) as never, [], at(days))
+  }
+
+  it('says one thing a day until the lesson is done', () => {
+    expect(note(0)).toBeNull()
+    expect(note(1)?.text).toBeTruthy()
+    updateReminders({ greeted: '2026-10-15' })
+    expect(storkNote(snapshot(learner(12, last), at(1), []) as never, [], at(1))).toBeNull()
+  })
+
+  it('welcomes back, and most of all after the silence', () => {
+    expect(note(4)?.mood).toBe('welcome')
+    expect(note(CUTOFF + 1)?.text).toMatch(/^YOU'RE BACK! I knew you'd return!/)
+  })
+
+  it('knows the last lesson, also from before the reminders', () => {
+    const calendar = [{ day: '2026-10-13', status: 'done' }, { day: '2026-10-14', status: 'open' }] as never
+    expect(lastLesson({ calendar }, [])).toEqual(new Date(2026, 9, 13, 17))
+    expect(lastLesson({ calendar }, [last.getTime()])).toEqual(last)
+    expect(lastLesson({ calendar: [] }, [])).toBeNull()
+  })
+
+  it('names a town only near one', () => {
+    expect(nearestTown(48.72, 21.26)).toBe('Košice')
+    expect(nearestTown(49.05, 20.31)).toBe('Poprad')
+    expect(nearestTown(50.08, 14.43)).toBeUndefined() // Prague
   })
 })

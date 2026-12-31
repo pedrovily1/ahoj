@@ -7,7 +7,7 @@ import { choose, DAY } from './choose'
 import { device } from './device'
 import { fill, messages, needs } from './messages'
 import type { Mood } from './moods'
-import { describe, missing, makePlan, stamp, type Facts, type Plan } from './plan'
+import { CUTOFF, describe, missing, makePlan, stamp, type Facts, type Plan } from './plan'
 import { getReminders, parseReminders, updateReminders, useReminders, type ReminderState } from './store'
 
 export { device } from './device'
@@ -83,7 +83,7 @@ export function storkNote(progress: Progress, sections: Section[], now = new Dat
   if (!back && !state.settings.perDay) return null
   const moment = describe({ at: now, away, view: progress, facts: factsOf(progress, sections, state), settings: state.settings })
   const pool = messages.filter((m) => (back ? m.when.includes('back') : ['friendly', 'streak', 'rewards'].includes(m.category) && !missing(m, moment).length))
-  const first = back && !state.greeted && pool.find((m) => m.id === 118)
+  const first = away > CUTOFF && pool.find((m) => m.id === 118) // the big welcome after the silence
   const choice = first ? { message: first, could: [first.category] } : choose(pool, now.getTime(), state.history, state.lessons)
   return choice && { text: fill(choice.message.text, moment.values), mood: back ? 'welcome' : needs(choice.message.text).includes('streak') ? 'happy' : 'encouraging' }
 }
