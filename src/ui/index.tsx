@@ -42,7 +42,7 @@ export function StreakSign({ progress }: { progress: Progress }) {
 
   const boostRemaining = formatRemainingTime(progress.boostUntil, now)
   return (
-    <div className="flex shrink-0 flex-col items-end font-body text-xl font-bold leading-none">
+    <div className="flex shrink-0 flex-col items-end text-xl font-bold leading-none">
       <button
         type="button"
         onClick={() => setOpen(true)}
@@ -93,7 +93,7 @@ export function Shell(props: {
     <div className={`min-h-dvh lg:flex ${tab === 'journey' ? 'bg-cream' : ''}`}>
       <nav
         aria-label="Primary navigation"
-        className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-[#eadfbb] bg-cream pb-[env(safe-area-inset-bottom)] lg:sticky lg:top-0 lg:h-dvh lg:w-60 lg:shrink-0 lg:border-r-2 lg:border-t-0 lg:p-4"
+        className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-line bg-cream pb-[env(safe-area-inset-bottom)] lg:sticky lg:top-0 lg:h-dvh lg:w-60 lg:shrink-0 lg:border-r-2 lg:border-t-0 lg:p-4"
       >
         <div className="mb-6 hidden items-center gap-3 lg:flex">
           <Stork className="h-16" />
@@ -108,8 +108,8 @@ export function Shell(props: {
                 type="button"
                 aria-current={active ? 'page' : undefined}
                 onClick={() => open(id)}
-                className={`relative flex flex-col items-center justify-center gap-1 rounded-xl py-1 font-body text-[13px] font-bold lg:flex-row lg:justify-start lg:gap-3 lg:px-3 lg:text-lg ${
-                  active ? 'bg-[#f6ecc8] text-wine' : 'text-straw'
+                className={`relative flex flex-col items-center justify-center gap-1 rounded-xl py-1 text-[13px] font-bold lg:flex-row lg:justify-start lg:gap-3 lg:px-3 lg:text-lg ${
+                  active ? 'bg-sand text-wine' : 'text-soft'
                 }`}
               >
                 <StitchIcon pattern={sign} className="h-8 w-8" />

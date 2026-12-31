@@ -21,7 +21,7 @@ export function InstallCard() {
         {offline && <p>All lessons are saved on this device, so they work without internet. Speaking exercises may still need it.</p>}
       </div>
       {!installed && prompt && (
-        <button type="button" className={`${bigKey} mt-4`} style={paint('leaf')} onClick={() => void install()}>Install Ahoj</button>
+        <button type="button" className={`${bigKey} mt-4`} style={paint('wine')} onClick={() => void install()}>Install Ahoj</button>
       )}
     </section>
   )

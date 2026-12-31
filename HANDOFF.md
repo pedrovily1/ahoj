@@ -42,7 +42,11 @@ Several windows can share one save. Every change starts from the newest save (`o
 ## Design
 
 - **The look is ours.** Own mascot (a white stork), drawings, colours and type.
-- **The new look is arriving in steps.** The journey and the menu are done: cream cloth, wine red, gold and ink, cross-stitch patterns, Anton for display, Host Grotesk for text and DM Mono for small lines. The other screens still use Baloo 2 and Nunito with the older, brighter colours. The stork stays as it is.
+- **Folk look.** All colours live in `src/index.css`: cream cloth, wine red for main buttons and links, gold for progress, and yarn colours (leaf, sky, plum, ember), each with a dark and a pale version. Green means right and cherry red means wrong, so don't use them for main buttons.
+- **Lettering.** `folk-type` (Anton, capitals) is for titles, big numbers and main buttons. Everything else is Host Grotesk, above all Slovak that people are learning. DM Mono is for small lines on the journey. All three have every Slovak letter.
+- **Buttons.** `bigKey` is the stitched main button, `key` a flat coloured one, `tile` a linen answer card.
+- **The stork, chests and icons keep their own colours**, written in their drawings, whatever the screens wear.
+- **Still to come:** new layouts for lessons, Review, Quests, Shop and Profile.
 - **Calm scenes.** Cream sky, one river or mountain per unit and at most one animal per unit.
 - **The course is a journey.** It starts in Bratislava, runs through the west, the Tatras and the east, and comes back. The journey map shows the route so far. The land under each region is one of three: vineyards, high peaks, or rounded hills with a wooden church.
 - **Slovak without the flag.** Identity comes from places, folk pattern and craft. Flags appear only where they belong, such as the three-country border.

@@ -71,7 +71,7 @@ export function GuidebookDialog({ unit, dev, sectionTitle, unitNumber, colors, o
         role="dialog"
         aria-modal="true"
         aria-labelledby="guidebook-title"
-        className="max-h-[94dvh] w-full max-w-lg animate-sheet overflow-y-auto rounded-t-[2rem] bg-white sm:rounded-[2rem]"
+        className="max-h-[94dvh] w-full max-w-lg animate-sheet overflow-y-auto rounded-t-[2rem] bg-cream sm:rounded-[2rem]"
       >
         <div className="sticky top-0 z-10 h-0 text-right">
           <button
@@ -100,7 +100,7 @@ export function GuidebookDialog({ unit, dev, sectionTitle, unitNumber, colors, o
           <p className="text-lg font-semibold leading-snug">{unit.description}</p>
 
           <section aria-labelledby="guidebook-phrases-heading">
-            <h3 id="guidebook-phrases-heading" className="mb-3 text-2xl font-extrabold">Key phrases</h3>
+            <h3 id="guidebook-phrases-heading" className="folk-type mb-3 text-2xl">Key phrases</h3>
             <ul className="space-y-3">
               {unit.guidebook.map((tip, i) => {
                 const right = i % 2 === 1
@@ -123,7 +123,7 @@ export function GuidebookDialog({ unit, dev, sectionTitle, unitNumber, colors, o
                         <SpeakerIcon />
                       </button>
                       <div className="min-w-0">
-                        <p className="font-display text-xl font-bold leading-tight"><Tappable parts={hints(tip.sk, vocab)} /></p>
+                        <p className="text-xl font-bold leading-tight"><Tappable parts={hints(tip.sk, vocab)} /></p>
                         <p className="text-base font-semibold leading-snug">{tip.en}</p>
                       </div>
                     </div>
@@ -135,16 +135,16 @@ export function GuidebookDialog({ unit, dev, sectionTitle, unitNumber, colors, o
 
           {unit.tips.length > 0 && (
             <section aria-labelledby="guidebook-tips-heading" className="space-y-7">
-              <h3 id="guidebook-tips-heading" className="text-2xl font-extrabold">Grammar tips</h3>
+              <h3 id="guidebook-tips-heading" className="folk-type text-2xl">Grammar tips</h3>
               {unit.tips.map((sec, idx) => (
                 <article key={`${sec.title}-${idx}`} className="space-y-3 border-l-4 border-(--c) pl-4">
-                  <h4 className="font-display text-xl font-bold leading-tight"><Tappable parts={mixedHints(sec.title, vocab)} /></h4>
+                  <h4 className="text-xl font-bold leading-tight"><Tappable parts={mixedHints(sec.title, vocab)} /></h4>
                   <p className="text-base font-medium leading-relaxed"><Tappable parts={mixedHints(sec.text, vocab)} /></p>
 
                   {sec.table && (
                     <div className="overflow-x-auto rounded-2xl border-2 border-(--c)">
                       <table className="w-full text-left text-base">
-                        <thead className="bg-(--c) font-display text-lg text-white">
+                        <thead className="bg-(--c) text-lg text-white">
                           <tr>
                             {sec.table.head.map((col, c) => (
                               <th key={c} scope="col" className="px-3 py-1.5 font-bold"><Tappable parts={mixedHints(col, vocab)} /></th>

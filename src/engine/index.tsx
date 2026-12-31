@@ -9,7 +9,7 @@ import { hush, lacksSlovakVoice, speak } from './speech'
 import { hints, isSlovak } from './vocab'
 import { getSetting, setSetting } from '../settings'
 import { Bar } from '../ui/Bar'
-import { bigKey, face, paint } from '../ui/colors'
+import { bigKey, hills, onGold, paint } from '../ui/colors'
 import { CheckIcon, ClockIcon, CloseIcon, FlameIcon, LightningIcon, TargetIcon } from '../ui/Icons'
 import { Confetti, Tatras } from '../ui/Scenery'
 import { Stork } from '../ui/Stork'
@@ -22,9 +22,9 @@ export { buildLesson, buildReview, LESSON_SIZE } from './session'
 const PRAISE = ['Výborne!', 'Super!', 'Skvelé!', 'Presne tak!', 'Paráda!'] // each word is in content/words.ts
 
 const feedback = {
-  correct: { sheet: 'bg-[#d3f3e2] text-leaf-deep', key: 'leaf', Icon: CheckIcon },
-  typo: { sheet: 'bg-[#fff0c2] text-[#6e4a00]', key: 'gold', Icon: CheckIcon },
-  wrong: { sheet: 'bg-[#ffdce6] text-berry-deep', key: 'berry', Icon: CloseIcon },
+  correct: { sheet: 'bg-leaf-pale text-leaf-deep', key: 'leaf', Icon: CheckIcon },
+  typo: { sheet: 'bg-gold-pale text-[#5c3a00]', key: 'gold', Icon: CheckIcon },
+  wrong: { sheet: 'bg-berry-pale text-berry-deep', key: 'berry', Icon: CloseIcon },
 } as const
 
 /** Every accepted answer, shown in developer mode. */
@@ -99,11 +99,11 @@ function Step({ exercise, lesson, dev, keyboard, toggle, cannot, advance }: {
         onDone={right => settle(right ? 'correct' : 'wrong', exercise.sk, right ? undefined : exercise.sk)} />}
       </fieldset>
     </div>
-    <div className={'sticky bottom-0 z-10 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4 ' + (look ? look.sheet : selfChecking && !dev ? 'hidden' : 'border-t-2 border-line bg-white')}>
+    <div className={'sticky bottom-0 z-10 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4 ' + (look ? look.sheet : selfChecking && !dev ? 'hidden' : 'border-t-2 border-line bg-cream')}>
       {dev && !result && <div className="mb-3 flex items-center justify-between gap-3 text-[15px] font-semibold leading-snug">
         <p className="max-h-24 overflow-y-auto">{solutions(exercise)}</p>
         <button type="button" onClick={() => advance(true)}
-          className="shrink-0 rounded-xl border-2 border-line px-3 py-1.5 font-display font-bold text-sky-deep">Skip</button>
+          className="shrink-0 rounded-xl border-2 border-line px-3 py-1.5 font-bold text-wine">Skip</button>
       </div>}
       <div role="status">
         {result && look && <div className="mb-4 flex animate-pop items-center gap-3">
@@ -112,11 +112,11 @@ function Step({ exercise, lesson, dev, keyboard, toggle, cannot, advance }: {
           </span>
           <div className="min-w-0">
             {result.verdict === 'correct' ? <>
-              <strong className="block font-display text-2xl font-extrabold leading-tight"><Tappable parts={hints(praise)} /></strong>
+              <strong className="block folk-type text-2xl leading-tight"><Tappable parts={hints(praise)} /></strong>
               <span className="font-bold">Correct</span>
               {inSlovak && <p className="text-lg font-bold leading-snug"><Tappable parts={hints(result.answer, lesson.vocab)} /></p>}
             </> : <>
-              <strong className="block font-display text-2xl font-extrabold leading-tight">
+              <strong className="block folk-type text-2xl leading-tight">
                 {result.verdict === 'typo' ? 'Almost! Check the spelling' : 'Correct answer:'}</strong>
               <p className="whitespace-pre-line text-lg font-bold leading-snug">
                 {inSlovak || exercise.kind === 'speak' ? <Tappable parts={hints(result.answer, lesson.vocab)} /> : result.answer}</p>
@@ -125,7 +125,7 @@ function Step({ exercise, lesson, dev, keyboard, toggle, cannot, advance }: {
         </div>}
       </div>
       {(result || !selfChecking) && <button ref={action} data-action className={bigKey} disabled={!ready} onClick={submit}
-        style={{ ...paint(look ? look.key : 'leaf'), ...(look?.key === 'gold' && { color: '#5a3b00' }) }}>
+        style={{ ...paint(look ? look.key : 'wine'), ...(look?.key === 'gold' && onGold) }}>
         {result ? 'Continue' : 'Check'}
       </button>}
     </div>
@@ -200,16 +200,16 @@ export function LessonPlayer(props: { lesson: Lesson; plans: Progress['words']; 
       { label: accuracy === 100 ? 'Perfect' : 'Accuracy', color: 'leaf', Icon: TargetIcon, value: accuracy + '%' },
       { label: 'Time', color: 'sky', Icon: ClockIcon, value: Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0') },
     ] as const
-    return <section ref={player} style={paint('leaf')}
-      className="relative flex min-h-dvh flex-col overflow-hidden bg-[linear-gradient(#8fd0ff,#eaf7ff_60%)]">
+    return <section ref={player} style={hills}
+      className="relative flex min-h-dvh flex-col overflow-hidden bg-cream">
       <Confetti />
       <div className="my-auto px-4 pt-10 text-center">
-        <h1 className="animate-pop text-5xl font-extrabold leading-none text-[#0b3f6d]">Lesson complete!</h1>
+        <h1 className="animate-pop text-5xl font-extrabold leading-none text-wine">Lesson complete!</h1>
         <dl className="mt-7 grid grid-cols-3 gap-3">
           {stats.map(({ label, color, Icon, value }) => <div key={label} style={paint(color)}
             className="overflow-hidden rounded-2xl border-3 border-(--c) bg-(--c)">
-            <dt className={'py-1 font-display text-lg font-bold leading-6 ' + (color === 'gold' ? 'text-[#5a3b00]' : 'text-white')}>{label}</dt>
-            <dd className="flex items-center justify-center gap-1 rounded-xl bg-white py-3.5 font-display text-2xl font-extrabold leading-none">
+            <dt className={'py-1 text-lg font-bold leading-6 ' + (color === 'gold' ? 'text-ink' : 'text-white')}>{label}</dt>
+            <dd className="flex items-center justify-center gap-1 rounded-xl bg-white py-3.5 font-folk text-2xl font-extrabold leading-none">
               <Icon className="h-7 w-7" />{value}</dd>
           </div>)}
         </dl>
@@ -221,7 +221,7 @@ export function LessonPlayer(props: { lesson: Lesson; plans: Progress['words']; 
       </div>
       <div className="relative z-20 bg-[color-mix(in_srgb,var(--c)_82%,white)] px-4 pb-8 pt-2">
         <button autoFocus data-action className={bigKey}
-          style={{ ...face('#fff', 'var(--color-leaf-deep)'), color: 'var(--color-leaf-deep)' }}
+          style={paint('wine')}
           onClick={() => onFinish({ lessonId: lesson.id, correct, total, words })}>Continue</button>
       </div>
     </section>
@@ -229,17 +229,17 @@ export function LessonPlayer(props: { lesson: Lesson; plans: Progress['words']; 
 
   return <section ref={player} aria-label={lesson.title} className="flex min-h-dvh flex-col overflow-x-clip wrap-anywhere">
     <div className="flex items-center gap-3 px-4 pt-6">
-      <button aria-label="Exit lesson" onClick={onExit} className="p-1 text-[#8fa3b3]"><CloseIcon className="h-7 w-7" /></button>
+      <button aria-label="Exit lesson" onClick={onExit} className="p-1 text-soft"><CloseIcon className="h-7 w-7" /></button>
       <div className="relative flex flex-1">
         <Bar value={index} max={total} label="Lesson progress" className="h-5" />
-        {run > 1 && <span key={run} className="absolute -top-4 left-2 animate-pop font-display text-[15px] font-extrabold leading-none text-ember-deep">
+        {run > 1 && <span key={run} className="absolute -top-4 left-2 animate-pop text-[15px] font-extrabold leading-none text-ember-deep">
           {run} in a row</span>}
       </div>
       {run > 1 && <FlameIcon key={run} className="h-8 w-8 animate-pop" />}
     </div>
-    {voiceMissing && <div className="mx-4 mt-4 flex items-start gap-3 rounded-2xl bg-[#fff0c2] p-4 text-[15px] font-semibold leading-snug">
+    {voiceMissing && <div className="mx-4 mt-4 flex items-start gap-3 rounded-2xl bg-gold-pale p-4 text-[15px] font-semibold leading-snug">
       <p>This device has no Slovak voice, so listening exercises are left out. You can add one in the device's text-to-speech settings.</p>
-      <button type="button" className="shrink-0 font-display font-bold text-sky-deep" onClick={() => {
+      <button type="button" className="shrink-0 font-bold text-wine" onClick={() => {
         setSetting('voiceNote', true)
         setVoiceMissing(false)
       }}>Got it</button>

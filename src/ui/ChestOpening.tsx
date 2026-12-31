@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { play } from '../engine/sounds'
 import { Chest } from './Chest'
-import { bigKey, face } from './colors'
+import { bigKey, pale } from './colors'
 import { calm, closeChest, flyGems } from './gems'
 import { GemCount } from './GemFlight'
 
@@ -39,11 +39,11 @@ export function ChestOpening({ from, to, children }: { from: number; to: number;
       aria-label="Opening your chest"
       onClose={closeChest}
       onClick={openNow}
-      className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-plum-deep p-0 text-white"
+      className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-wine p-0 text-white"
     >
       <div className="chest-dusk absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto flex h-full max-w-lg flex-col items-center px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))]">
-        <span className="relative z-10 flex items-center gap-2 rounded-full bg-white px-4 py-2 font-display text-2xl font-extrabold leading-none text-ink">
+        <span className="relative z-10 flex items-center gap-2 rounded-full bg-white px-4 py-2 font-folk text-2xl font-extrabold leading-none text-ink">
           <GemCount gems={open ? to : from} />
           <span className="sr-only">gems</span>
         </span>
@@ -54,7 +54,7 @@ export function ChestOpening({ from, to, children }: { from: number; to: number;
             {open && <><div className="chest-rays" aria-hidden="true" /><div className="chest-beam" aria-hidden="true" /></>}
             <Chest open={open} className={`relative h-60 w-60 ${open ? 'chest-open' : 'chest-fuse'}`} />
           </div>
-          <p className={`relative mt-4 font-display text-5xl font-extrabold leading-tight ${open ? 'animate-pop' : 'invisible'}`}>+{to - from} gems</p>
+          <p className={`relative mt-4 font-folk text-5xl font-extrabold leading-tight ${open ? 'animate-pop' : 'invisible'}`}>+{to - from} gems</p>
         </div>
 
         <button
@@ -62,7 +62,7 @@ export function ChestOpening({ from, to, children }: { from: number; to: number;
           autoFocus
           onClick={(e) => { if (open) { e.stopPropagation(); dialog.current?.close() } }}
           className={`relative z-10 ${bigKey} ${open ? 'chest-continue' : 'opacity-0'}`}
-          style={{ ...face('#fff', '#c9b6f3'), color: 'var(--color-plum-deep)' }}
+          style={pale('wine')}
         >
           {open ? 'Continue' : 'Open now'}
         </button>

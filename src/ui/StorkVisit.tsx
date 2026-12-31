@@ -30,10 +30,10 @@ export function ReminderQuestion({ onClose, test = false }: { onClose(): void; t
           {refused ? 'Notifications for Ahoj are off. You can turn them on in the Android settings.'
             : 'At most twice a day, never at night, and only until your lesson is done. Change it anytime in your profile.'}
         </p>
-        <button type="button" className={`${bigKey} mt-5`} style={paint('leaf')} onClick={() => (refused ? (device()?.notifySettings(), answer(2)) : void yes())}>
+        <button type="button" className={`${bigKey} mt-5`} style={paint('wine')} onClick={() => (refused ? (device()?.notifySettings(), answer(2)) : void yes())}>
           {refused ? 'Open settings' : 'Yes, remind me'}
         </button>
-        <button type="button" className="mt-2 w-full py-3 font-display text-lg font-bold text-sky-deep" onClick={() => answer(0)}>No, thanks</button>
+        <button type="button" className="mt-2 w-full py-3 text-lg font-bold text-wine" onClick={() => answer(0)}>No, thanks</button>
       </div>
     </Modal>
   )
@@ -45,7 +45,7 @@ export function StorkNote({ note, onClose }: { note: Note; onClose(): void }) {
       <div className="p-5 text-center">
         <MoodStork mood={note.mood} className="mx-auto h-48" />
         <p className="mx-auto max-w-80 text-2xl font-extrabold leading-snug">{note.text}</p>
-        <button type="button" className={`${bigKey} mt-5`} style={paint('leaf')} onClick={onClose}>Poďme!</button>
+        <button type="button" className={`${bigKey} mt-5`} style={paint('wine')} onClick={onClose}>Poďme!</button>
       </div>
     </Modal>
   )

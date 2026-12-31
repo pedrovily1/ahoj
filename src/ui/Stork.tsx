@@ -60,8 +60,8 @@ export function Stork({ pose = 'stand', className = 'h-40', children }: {
       )}
       {pose === 'sad' && <path d="M108 32l16-6" stroke="#23364a" strokeWidth="5" strokeLinecap="round" />}
       {/* scarf */}
-      <path d="M106 104c-4 16-8 30-17 40l20 8c7-14 10-30 10-46Z" fill="var(--color-leaf-deep)" />
-      <rect x="86" y="88" width="52" height="20" rx="10" fill="var(--color-leaf)" />
+      <path d="M106 104c-4 16-8 30-17 40l20 8c7-14 10-30 10-46Z" fill="#067647" />
+      <rect x="86" y="88" width="52" height="20" rx="10" fill="#079a5c" />
       <path d="m94 98 5-5 5 5 5-5 5 5 5-5 5 5 5-5" fill="none" stroke="#fff" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
       {/* near wing */}
       {pose === 'wave' ? <Wing x={62} y={124} turn={78} waving />
@@ -69,13 +69,13 @@ export function Stork({ pose = 'stand', className = 'h-40', children }: {
           : <Wing x={108} y={118} turn={pose === 'read' ? -22 : 4} />}
       {pose === 'read' && (
         <g>
-          <path d="M104 134l38 9 38-9v44l-38 9-38-9Z" fill="var(--color-berry)" />
+          <path d="M104 134l38 9 38-9v44l-38 9-38-9Z" fill="#e23d6d" />
           <path d="M108 131l34 8v42l-34-8ZM176 131l-34 8v42l34-8Z" fill="#fff" stroke="#c9d9e6" strokeWidth="2" />
           <path d="M115 144l20 5m-20 5 20 5m-20 5 14 3M169 144l-20 5m20 5-20 5m20 5-14 3" stroke="#9fb4c5" strokeWidth="3" strokeLinecap="round" />
         </g>
       )}
       {pose === 'sleep' && (
-        <g fill="var(--color-sky)" fontFamily="var(--font-display)" fontWeight="800">
+        <g fill="#1c8ee8" fontFamily="var(--font-folk)" fontWeight="800">
           <text x="150" y="30" fontSize="24">z</text>
           <text x="168" y="16" fontSize="16">z</text>
         </g>

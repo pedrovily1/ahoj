@@ -73,7 +73,7 @@ export function StreakPanel({ progress, onClose }: StreakPanelProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="streak-panel-title"
-        className="max-h-[92dvh] w-full max-w-lg animate-sheet overflow-y-auto rounded-t-[2rem] bg-white sm:rounded-[2rem]"
+        className="max-h-[92dvh] w-full max-w-lg animate-sheet overflow-y-auto rounded-t-[2rem] bg-cream sm:rounded-[2rem]"
       >
         <div className="relative overflow-hidden bg-ember px-5 pb-6 pt-7 text-white">
           <span className="folk absolute inset-0 opacity-10" aria-hidden="true" />
@@ -88,7 +88,7 @@ export function StreakPanel({ progress, onClose }: StreakPanelProps) {
           </button>
           <div className="relative flex items-center justify-between gap-3 pr-8">
             <div>
-              <p aria-hidden="true" className="font-display text-7xl font-extrabold leading-[0.9]">{progress.streak}</p>
+              <p aria-hidden="true" className="font-folk text-7xl font-extrabold leading-[0.9]">{progress.streak}</p>
               <h2 id="streak-panel-title" className="text-3xl font-extrabold leading-tight">
                 <span className="sr-only">{progress.streak} </span>day streak
               </h2>
@@ -100,10 +100,10 @@ export function StreakPanel({ progress, onClose }: StreakPanelProps) {
 
         <div className="space-y-6 px-5 py-6">
           {progress.earnBack && (
-            <div className="flex items-center gap-3 rounded-2xl bg-[#ffdce6] p-4">
+            <div className="flex items-center gap-3 rounded-2xl bg-berry-pale p-4">
               <ShieldIcon className="h-12 w-12 shrink-0" />
               <div className="min-w-0">
-                <p className="font-display text-xl font-bold leading-tight">Earn your streak back</p>
+                <p className="text-xl font-bold leading-tight">Earn your streak back</p>
                 <p className="text-[15px] font-semibold leading-snug">
                   Finish {progress.earnBack.lessonsLeft} more{' '}
                   {progress.earnBack.lessonsLeft === 1 ? 'lesson' : 'lessons'}
@@ -115,7 +115,7 @@ export function StreakPanel({ progress, onClose }: StreakPanelProps) {
 
           {goal !== null && (
             <div>
-              <div className="mb-1.5 flex justify-between font-display text-xl font-bold">
+              <div className="mb-1.5 flex justify-between text-xl font-bold">
                 <h3>Streak goal</h3>
                 <span className="text-ember-deep">
                   {Math.min(progress.streak, goal)} of {goal} days
@@ -127,7 +127,7 @@ export function StreakPanel({ progress, onClose }: StreakPanelProps) {
             </div>
           )}
 
-          <div className="flex items-center gap-2 rounded-2xl bg-[#d6edff] p-4">
+          <div className="flex items-center gap-2 rounded-2xl bg-sky-pale p-4">
             <div className="min-w-0 flex-1">
               <h3 className="text-xl font-bold leading-tight">{progress.freezes} of 2 streak freezes</h3>
               <p className="text-[15px] font-semibold leading-snug">Used for you if you miss a day.</p>

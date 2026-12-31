@@ -62,10 +62,10 @@ export function ExerciseList({ unit }: { unit: Unit }) {
   const levels = unit.nodes.flatMap((n) => (n.kind === 'level' ? [n] : []))
   return (
     <section aria-labelledby="guidebook-exercises-heading" className="space-y-3">
-      <h3 id="guidebook-exercises-heading" className="text-2xl font-extrabold">All exercises</h3>
+      <h3 id="guidebook-exercises-heading" className="folk-type text-2xl">All exercises</h3>
       {levels.map((level, l) => (
         <details key={level.id} className="rounded-2xl border-2 border-line px-4 py-3">
-          <summary className="cursor-pointer font-display text-lg font-bold">
+          <summary className="cursor-pointer text-lg font-bold">
             Level {l + 1}: {level.title} ({level.pool.length})
           </summary>
           <ol className="mt-2 divide-y-2 divide-line text-[15px] font-semibold leading-snug">

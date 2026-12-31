@@ -67,21 +67,21 @@ export function ReviewScreen({ progress, sections, onStart }: { progress: Progre
         {words === 'failed' ? (
           <div role="status" className="text-center font-semibold">
             <p>Your words didn&apos;t load. Check your internet connection.</p>
-            <button type="button" className="px-3 py-2 font-display text-lg font-bold text-sky-deep"
+            <button type="button" className="px-3 py-2 text-lg font-bold text-wine"
               onClick={() => { setWords(null); setAttempt(attempt + 1) }}>Try again</button>
           </div>
         ) : waiting ? <p role="status" className="animate-late text-center font-semibold text-soft">Loading…</p>
         : learned.length === 0 ? (
-          <p className="rounded-3xl bg-[#d3f3e2] p-5 text-center text-lg font-bold leading-snug">
+          <p className="rounded-3xl bg-leaf-pale p-5 text-center text-lg font-bold leading-snug">
             No words yet. Finish your first lesson, and the words you learned will appear here.
           </p>
         ) : <>
-          <section aria-labelledby="due-heading" className="rounded-3xl bg-[#d3f3e2] p-5 text-center">
+          <section aria-labelledby="due-heading" className="rounded-3xl bg-leaf-pale p-5 text-center">
             <h2 id="due-heading" className="text-2xl font-extrabold leading-tight">
               {due.length ? `${countWords(due.length)} to review` : 'All done for today!'}
             </h2>
             {due.length ? (
-              <button type="button" onClick={onStart} className={`${bigKey} mt-4`} style={paint('leaf')}>Start review</button>
+              <button type="button" onClick={onStart} className={`${bigKey} mt-4`} style={paint('wine')}>Start review</button>
             ) : <p className="mt-1 text-base font-bold">Next: {nextReview(learned.map((w) => plans[w.key].due), today)}.</p>}
           </section>
 
@@ -103,7 +103,7 @@ export function ReviewScreen({ progress, sections, onStart }: { progress: Progre
                     </button>
                   )}
                   <span className="min-w-0 flex-1 wrap-anywhere">
-                    <span lang="sk" className="block font-display text-lg font-bold leading-tight">{w.sk}</span>
+                    <span lang="sk" className="block text-lg font-bold leading-tight">{w.sk}</span>
                     <span className="block text-[15px] font-semibold leading-snug text-soft">{w.en}</span>
                   </span>
                   <Strength step={plans[w.key].step} />

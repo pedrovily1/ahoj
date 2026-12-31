@@ -19,7 +19,7 @@ export function PostcardsPreview({ sections, completed, onOpen }: { sections: Se
     <section aria-labelledby="postcards-heading">
       <div className="mb-2 flex items-baseline justify-between">
         <h2 id="postcards-heading" className="text-2xl font-extrabold">Postcards</h2>
-        <button type="button" onClick={onOpen} className="font-display text-lg font-bold text-sky-deep">Open album</button>
+        <button type="button" onClick={onOpen} className="text-lg font-bold text-wine">Open album</button>
       </div>
       <button type="button" onClick={onOpen} aria-label="Open the postcard album" className="block w-full rounded-3xl border-2 border-line p-4 text-left">
         {collected.length > 0 && (
@@ -60,7 +60,7 @@ export function PostcardAlbum({ sections, completed, onBack }: { sections: Secti
                   <button type="button" onClick={() => setOpen({ id: u.id, index: i })} style={unitPaint(i, true)}
                     className={`${card} block h-full w-full transition-transform active:scale-95`}>
                     <span className="block rounded-xl bg-[color-mix(in_srgb,var(--c)_16%,white)] p-1"><LandmarkArt unitId={u.id} className="w-full" /></span>
-                    <span lang="sk" className="block px-1 py-1.5 font-display text-[15px] font-bold leading-tight">{landmarks[u.id].sk}</span>
+                    <span lang="sk" className="block px-1 py-1.5 text-[15px] font-bold leading-tight">{landmarks[u.id].sk}</span>
                   </button>
                 ) : (
                   <div className={`${card} h-full border-dashed`}>
@@ -80,7 +80,7 @@ export function PostcardAlbum({ sections, completed, onBack }: { sections: Secti
         <Modal label={landmarks[open.id].en} style={unitPaint(open.index, true)} onClose={() => setOpen(null)}>
           <LandmarkFigure unitId={open.id} />
           <Story unitId={open.id} />
-          <form method="dialog" className="sticky bottom-0 z-10 border-t-2 border-line bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"><button className={bigKey}>Close</button></form>
+          <form method="dialog" className="sticky bottom-0 z-10 border-t-2 border-line bg-cream p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"><button className={bigKey}>Close</button></form>
         </Modal>
       )}
     </div>

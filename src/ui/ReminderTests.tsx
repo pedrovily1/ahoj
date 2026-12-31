@@ -16,7 +16,7 @@ import { ReminderQuestion, StorkNote } from './StorkVisit'
 import { Choice, PageHeading } from './Toggle'
 
 const card = 'rounded-3xl border-2 border-line p-4'
-const small = 'rounded-xl border-2 border-line px-3 py-2 font-display text-[15px] font-bold leading-none text-sky-deep disabled:opacity-40'
+const small = 'rounded-xl border-2 border-line px-3 py-2 text-[15px] font-bold leading-none text-wine disabled:opacity-40'
 const categories = Object.keys(titles) as Category[]
 const names: Record<Category, string> = {
   friendly: 'Friendly', streak: 'Streak', guilt: 'Guilt', passive: 'Passive-aggressive', urgent: 'Urgent', dramatic: 'Dramatic',
@@ -141,7 +141,7 @@ export function ReminderTests({ progress, sections, onBack }: { progress: Progre
       <p className="font-semibold leading-snug text-soft">
         Nothing here changes your progress, streak or real reminders.{phone ? '' : ' In the browser you only see previews.'}
       </p>
-      {status && <p role="status" className="sticky top-2 z-10 rounded-2xl bg-[#fff0c2] p-3 font-semibold shadow">{status}</p>}
+      {status && <p role="status" className="sticky top-2 z-10 rounded-2xl bg-gold-pale p-3 font-semibold shadow">{status}</p>}
       {preview && (
         <div aria-label="Preview" className="flex items-center gap-3 rounded-3xl bg-mist p-3">
           <div className="min-w-0 flex-1"><p className="font-extrabold">{preview.title}</p><p className="font-semibold leading-snug">{preview.text}</p></div>
@@ -178,7 +178,7 @@ export function ReminderTests({ progress, sections, onBack }: { progress: Progre
         <ul className="space-y-3">
           {[...WIDGET, { time: 'Done', ...WIDGET_DONE }, { time: 'Night', ...WIDGET_NIGHT }].map((w) => (
             <li key={w.time}>
-              <div className="mb-1 flex items-center justify-between font-display text-lg font-bold">{w.time}
+              <div className="mb-1 flex items-center justify-between text-lg font-bold">{w.time}
                 <button type="button" className={small} aria-label={`Show ${w.time} on the widget`} onClick={() => showLook({ mood: w.mood, text: w.text, streak: 12, icon }, 'Look at the widget on your home screen.')}>Show on widget</button>
               </div>
               <WidgetPicture mood={w.mood} text={w.text} streak={12} />

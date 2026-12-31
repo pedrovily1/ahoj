@@ -17,7 +17,7 @@ type TextProps = { value: string; onChange(value: string): void; keyboard: boole
 
 const heading = 'text-[26px] font-extrabold leading-tight'
 const card = 'tile min-h-14 rounded-2xl px-4 py-3 text-lg font-bold leading-snug'
-const quiet = 'self-center rounded-xl px-3 py-1 font-display text-lg font-bold text-sky-deep'
+const quiet = 'self-center rounded-xl px-3 py-1 text-lg font-bold text-wine'
 
 /** A Slovak sentence that plays when it appears. */
 function SlovakPrompt({ sk, vocab }: { sk: string; vocab: Vocab }) {
@@ -27,7 +27,7 @@ function SlovakPrompt({ sk, vocab }: { sk: string; vocab: Vocab }) {
   }, [sk])
   return (
     <div className="flex items-start gap-2">
-      <button type="button" aria-label="Listen" onClick={() => speak(sk)} className="shrink-0 text-sky">
+      <button type="button" aria-label="Listen" onClick={() => speak(sk)} className="shrink-0 text-wine">
         <SpeakerIcon className="h-8 w-8" />
       </button>
       <p className="text-xl font-bold leading-relaxed"><Tappable parts={hints(sk, vocab)} /></p>
@@ -66,7 +66,7 @@ export function Choice({ exercise, vocab, selected, pick, checked }: {
   const spoken = isSlovak(exercise.choices, vocab)
   return <div className="mt-auto grid gap-3">
     {order.map(i => checked && spoken
-      ? <p key={i} className={`${card} text-center ${selected === i ? 'border-[#7cc2fb]! bg-[#e2f2ff]! text-[#0b5c9f]' : ''}`}>
+      ? <p key={i} className={`${card} text-center ${selected === i ? 'border-ochre! bg-gold-pale! text-wine' : ''}`}>
         <Tappable parts={hints(exercise.choices[i], vocab)} />
       </p>
       : <button key={i} type="button" lang={spoken ? 'sk' : undefined} className={card} aria-pressed={selected === i} disabled={checked}
@@ -180,7 +180,7 @@ export function Speak({ exercise, cannot, onDone }: {
           To check your speech, your browser listens through the microphone. It may send the recording to its maker,
           such as Google or Apple, to turn it into text. Ahoj doesn't keep it.
         </p>
-        <button type="button" className="key rounded-2xl px-6 py-3 font-display text-lg font-bold text-white" style={paint('sky')}
+        <button type="button" className="key rounded-2xl px-6 py-3 text-lg font-bold text-white" style={paint('sky')}
           onClick={() => {
             setSetting('micNote', true)
             setExplained(true)
@@ -241,7 +241,7 @@ export function Match({ pairs, onDone }: { pairs: Kind<'match'>['pairs']; onDone
           return <button type="button" key={missed ? `${i}-${wrong.id}` : i} lang={side ? 'en' : 'sk'} disabled={done}
             aria-label={done ? `${pairs[i][side]}, matched` : undefined}
             aria-pressed={picked?.side === side && picked.i === i} onClick={() => tap(side, i)}
-            className={`${card} ${done ? 'border-leaf! bg-[#d3f3e2]! opacity-35' : ''} ${missed ? 'animate-shake border-berry! bg-[#ffdce6]!' : ''}`}
+            className={`${card} ${done ? 'border-leaf! bg-leaf-pale! opacity-35' : ''} ${missed ? 'animate-shake border-berry! bg-berry-pale!' : ''}`}
           >{pairs[i][side]}</button>
         })}
       </div>)}

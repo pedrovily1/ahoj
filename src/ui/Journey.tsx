@@ -243,7 +243,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
     </div>
   )
   const sign = 'absolute bottom-10 h-28 -translate-x-1/2'
-  const board = 'relative block whitespace-nowrap border-2 border-night bg-ochre px-4 py-2 font-body text-[17px] font-bold text-night'
+  const board = 'relative block whitespace-nowrap border-2 border-ink bg-ochre px-4 py-2 text-[17px] font-bold text-ink'
 
   return (
     <div ref={box} className="relative min-h-0 flex-1 overflow-hidden">
@@ -301,7 +301,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
               </div>
             )}
             <div className={here < 0 ? 'hidden' : 'pointer-events-none absolute bottom-[35px] left-0'}>
-              <div ref={shadow} className="absolute bottom-0 -ml-9 h-2 w-18 rounded-[50%] bg-night/15" />
+              <div ref={shadow} className="absolute bottom-0 -ml-9 h-2 w-18 rounded-[50%] bg-ink/15" />
               {/* The feet of the drawing are at 98,219 of 200×230. */}
               <div ref={bird} className="absolute bottom-0 left-0 h-0 w-0">
                 <div className="absolute" style={{ left: -59, bottom: -6 }}><Traveller /></div>
@@ -316,7 +316,7 @@ function Scene({ way, section, next, done, start, focus, onFocus, before, after,
         <button
           type="button"
           onClick={() => (here < 0 ? onStork() : goTo(here))}
-          className="absolute right-4 top-18 z-10 h-11 animate-pop rounded-xl border-2 border-night bg-cream px-3 font-body text-[15px] font-bold text-night"
+          className="absolute right-4 top-18 z-10 h-11 animate-pop rounded-xl border-2 border-ink bg-cream px-3 text-[15px] font-bold text-ink"
         >
           {(here < 0 ? storkBehind : focus > here) ? '← To the stork' : 'To the stork →'}
         </button>
@@ -402,10 +402,10 @@ export function Home(props: {
   const state = stopState(stop.slot, unit, next, done)
   const { heading, title, action, note } = stopContent(stop, unit, state, done)
   const chest = stop.node.kind === 'chest'
-  const link = 'inline-flex h-11 items-center font-body text-[15px] font-bold text-wine underline decoration-2 underline-offset-4'
+  const link = 'inline-flex h-11 items-center text-[15px] font-bold text-wine underline decoration-2 underline-offset-4'
 
   return (
-    <div className="flex h-[calc(100dvh-5rem-env(safe-area-inset-bottom))] min-h-[30rem] flex-col bg-cream font-body text-night lg:h-dvh">
+    <div className="flex h-[calc(100dvh-5rem-env(safe-area-inset-bottom))] min-h-[30rem] flex-col bg-cream text-ink lg:h-dvh">
       <Scene
         key={section.id}
         way={way}
@@ -424,7 +424,7 @@ export function Home(props: {
         <header className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-3 px-5 pt-4 [&_button]:pointer-events-auto">
           <div className="min-w-0">
             <h1 className="folk-type text-balance text-[27px] leading-[1.1]">{landmarks[unit.id].place.split(',')[0]}</h1>
-            <p className="mt-1 font-mono text-[14px] leading-snug text-straw">Unit {stop.unitIndex + 1} · {unit.title}</p>
+            <p className="mt-1 font-mono text-[14px] leading-snug text-soft">Unit {stop.unitIndex + 1} · {unit.title}</p>
             <p className="flex gap-5">
               <button type="button" onClick={() => setMapOpen(true)} className={link}>Journey map</button>
               {unit.ready && (
@@ -438,7 +438,7 @@ export function Home(props: {
 
       <section aria-label="Your stop" className="shrink-0 px-6 pb-5 pt-4">
         <div className="flex items-center justify-between gap-3">
-          <p className="whitespace-nowrap font-mono text-[14px] text-straw">{heading}</p>
+          <p className="whitespace-nowrap font-mono text-[14px] text-soft">{heading}</p>
           <Signs stops={way.stretches[stop.unitIndex].stops} next={next} done={done} />
         </div>
         <h2 className={`folk-type mt-1 min-h-9 leading-[1.2] ${title.length > 20 ? 'text-[23px]' : 'text-[29px]'}`} aria-live="polite">
@@ -454,7 +454,7 @@ export function Home(props: {
           </button>
         ) : (
           <p className="mt-3 flex min-h-15 items-center gap-2 rounded-xl border-2 border-dashed border-[#d8c78e] px-4 text-[16px] font-semibold leading-snug">
-            {state === 'locked' && <LockIcon className="h-5 w-5 shrink-0 text-straw" />}
+            {state === 'locked' && <LockIcon className="h-5 w-5 shrink-0 text-soft" />}
             {note}
           </p>
         )}
@@ -462,7 +462,7 @@ export function Home(props: {
           <button
             type="button"
             onClick={() => (chest ? showChest(progress.gems, progress.gems + 30) : onStart(stop.node, unit, stop.slot, true))}
-            className="mt-2 h-11 w-full rounded-xl border-2 border-night font-body text-[15px] font-bold"
+            className="mt-2 h-11 w-full rounded-xl border-2 border-ink text-[15px] font-bold"
           >
             {chest ? 'Developer: test opening, nothing saved' : 'Developer: open this lesson, nothing saved'}
           </button>

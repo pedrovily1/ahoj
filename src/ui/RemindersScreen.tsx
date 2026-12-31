@@ -57,9 +57,9 @@ export function RemindersScreen({ onBack }: { onBack(): void }) {
           options={[{ value: 0, text: 'Off' }, { value: 1, text: 'Once a day' }, { value: 2, text: 'Up to twice' }] as const} />
         <p className="mt-2 text-[15px] font-semibold leading-snug text-soft">24 hours after your last lesson, never between 23:00 and 8:00, and only until your lesson is done.</p>
         {!!s.perDay && !allowed && (
-          <div className="mt-3 rounded-2xl bg-[#fff0c2] p-3 font-semibold">
+          <div className="mt-3 rounded-2xl bg-gold-pale p-3 font-semibold">
             <p>Android blocks notifications for Ahoj.</p>
-            <button type="button" className="mt-1 font-display text-lg font-bold text-sky-deep" onClick={() => phone?.notifySettings()}>Open settings</button>
+            <button type="button" className="mt-1 text-lg font-bold text-wine" onClick={() => phone?.notifySettings()}>Open settings</button>
           </div>
         )}
       </section>
@@ -91,9 +91,9 @@ export function RemindersScreen({ onBack }: { onBack(): void }) {
         <Toggle title="Changing app icon" detail="It follows your streak. Some phones move the icon when it changes."
           on={s.changingIcon} onChange={(changingIcon) => setReminders({ changingIcon })} />
         <div className="p-4">
-          <h2 className="font-display text-xl font-bold leading-tight">Home screen widget</h2>
+          <h2 className="text-xl font-bold leading-tight">Home screen widget</h2>
           <p className="mb-3 text-[15px] font-semibold leading-snug text-soft">Your stork and your streak, without opening the app.</p>
-          <button type="button" className={bigKey} style={paint('sky')} onClick={() => {
+          <button type="button" className={bigKey} style={paint('wine')} onClick={() => {
             if (!phone?.addWidget()) setMessage('Hold your home screen, choose Widgets and look for Ahoj.')
           }}>Add the widget</button>
         </div>
@@ -104,19 +104,19 @@ export function RemindersScreen({ onBack }: { onBack(): void }) {
           <h2 className="text-2xl font-extrabold">About you</h2>
           <p className="text-[15px] font-semibold leading-snug text-soft">Optional. It makes the messages personal and never leaves this phone.</p>
         </div>
-        <label className="block font-display text-lg font-bold">Your name
+        <label className="block text-lg font-bold">Your name
           <input value={s.name} maxLength={30} autoComplete="given-name" onChange={(e) => setReminders({ name: e.target.value })}
             className="mt-1 w-full rounded-2xl border-2 border-line px-4 py-3 text-lg font-semibold" />
         </label>
         <div>
-          <p className="mb-1 font-display text-lg font-bold">Why Slovak?</p>
+          <p className="mb-1 text-lg font-bold">Why Slovak?</p>
           <Choice label="Why Slovak?" options={REASONS} value={s.reason ?? ''} onPick={(r) => setReminders({ reason: r || null })} />
         </div>
         <div className="-mx-4 -mb-4 border-t-2 border-line">
           <Toggle title="Nearest town" detail={city ? `The stork may mention ${city}.` : 'Uses your rough location once, only on this phone.'} on={s.place} onChange={(on) => void findTown(on)} />
         </div>
       </section>
-      {message && <p role="status" className="rounded-2xl bg-[#fff0c2] p-4 font-semibold">{message}</p>}
+      {message && <p role="status" className="rounded-2xl bg-gold-pale p-4 font-semibold">{message}</p>}
     </div>
   )
 }

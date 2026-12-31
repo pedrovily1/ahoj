@@ -27,7 +27,7 @@ export function Cottage({ className = 'h-28' }: { className?: string }) {
       <path d="M20 54h100v58H20Z" fill="#7d4524" />
       <path d="M20 68h100M20 98h100" stroke="#69391c" strokeWidth="2" />
       <path d="m22 64 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6M22 108l6-6 6 6 6-6 6 6M94 108l6-6 6 6 6-6 6 6" fill="none" stroke="#fff" strokeWidth="2.500" />
-      <path d="M70 6 6 56h128Z" fill="#e23d6d" /><path d="M70 6 6 56h64Z" fill="#f2608a" />
+      <path d="M70 6 6 56h128Z" fill="#8c0000" /><path d="M70 6 6 56h64Z" fill="#c4161c" />
       <path d="m70 24 9 10-9 10-9-10Z" fill="#fff" />
       <path d="M59 112V86a11 11 0 0 1 22 0v26Z" fill="#ffbe0b" /><circle cx="76" cy="97" r="2" fill="#7d4524" />
       <path d="M30 74h18v18H30ZM92 74h18v18H92Z" fill="#c8eaff" stroke="#fff" strokeWidth="3" /><path d="M39 74v18M101 74v18" stroke="#fff" strokeWidth="2" />
@@ -35,7 +35,7 @@ export function Cottage({ className = 'h-28' }: { className?: string }) {
   )
 }
 
-const CONFETTI = ['#ffbe0b', '#e23d6d', '#1c8ee8', '#0a9f63', '#7c4fe0', '#f2701d']
+const CONFETTI = ['#ffc917', '#c4161c', '#2f5585', '#2f7d4b', '#8c0000', '#cd8417']
 
 export function Confetti() {
   return (

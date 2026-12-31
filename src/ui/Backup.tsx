@@ -58,14 +58,14 @@ export function RestoreButton({ progress, className, children }: { progress: Pro
                   <div><dt className="font-extrabold">On this device now</dt><dd>{facts(progress)}</dd></div>
                 </dl>
                 <p className="font-semibold text-soft">The backup replaces everything on this device. You can't undo this.</p>
-                <button type="button" className={bigKey} style={paint('leaf')} onClick={() => { progress.restore(picked.text); close() }}>Restore</button>
-                <button type="button" className="w-full py-2 font-display text-lg font-bold text-sky-deep" onClick={close}>Cancel</button>
+                <button type="button" className={bigKey} style={paint('wine')} onClick={() => { progress.restore(picked.text); close() }}>Restore</button>
+                <button type="button" className="w-full py-2 text-lg font-bold text-wine" onClick={close}>Cancel</button>
               </>
             ) : (
               <>
                 <h2 className="text-3xl font-extrabold leading-tight">That isn't an Ahoj backup</h2>
                 <p className="text-lg font-semibold leading-snug">Pick a file named like ahoj-progress-2026-12-23.json. Nothing has changed.</p>
-                <button type="button" className={bigKey} style={paint('leaf')} onClick={close}>OK</button>
+                <button type="button" className={bigKey} style={paint('wine')} onClick={close}>OK</button>
               </>
             )}
           </div>
@@ -81,9 +81,9 @@ export function DamagedSave({ progress }: { progress: Progress }) {
   const { original } = progress
   if (!original) return null
   return (
-    <div className="rounded-2xl bg-[#fff0c2] p-4 text-left text-[15px] font-semibold leading-snug">
+    <div className="rounded-2xl bg-gold-pale p-4 text-left text-[15px] font-semibold leading-snug">
       <p>Part of your saved progress was damaged. Ahoj kept everything it could read. The original is still here, in case something is missing.</p>
-      <div className="mt-1 flex flex-wrap gap-x-6 font-display font-bold text-sky-deep">
+      <div className="mt-1 flex flex-wrap gap-x-6 font-bold text-wine">
         <button type="button" className="py-1" onClick={() => void saveFile(original, 'original').then(setSaved)}>Save the original as a file</button>
         {saved && <button type="button" className="py-1" onClick={progress.deleteOriginal}>Delete it from this device</button>}
       </div>
@@ -91,7 +91,7 @@ export function DamagedSave({ progress }: { progress: Progress }) {
   )
 }
 
-const small = 'tile rounded-2xl px-4 py-2.5 font-display text-lg font-bold text-sky-deep'
+const small = 'tile rounded-2xl px-4 py-2.5 text-lg font-bold text-wine'
 
 export function BackupCard({ progress }: { progress: Progress }) {
   return (

@@ -44,11 +44,11 @@ export function Story({ unitId }: { unitId: string }) {
   // The same height for both, so the postcard doesn't jump when the story arrives.
   if (story === null || story === 'failed') {
     return (
-      <div role="status" className="min-h-96 bg-white p-5 text-center font-semibold">
+      <div role="status" className="min-h-96 bg-cream p-5 text-center font-semibold">
         {story ? (
           <>
             <p>The story didn't load. Check your internet connection.</p>
-            <button type="button" onClick={retry} className="px-3 py-2 font-display text-lg font-bold text-sky-deep">Try again</button>
+            <button type="button" onClick={retry} className="px-3 py-2 text-lg font-bold text-wine">Try again</button>
           </>
         ) : <p className="animate-late text-soft">Loading…</p>}
       </div>
@@ -58,20 +58,20 @@ export function Story({ unitId }: { unitId: string }) {
 
   const voice = !lacksSlovakVoice()
   return (
-    <section aria-labelledby="story-heading" className="bg-white px-4 pb-6 pt-4 wrap-anywhere">
+    <section aria-labelledby="story-heading" className="bg-cream px-4 pb-6 pt-4 wrap-anywhere">
       <div className="flex items-center gap-3">
         <Stork pose="read" className="h-20 shrink-0" />
-        <h3 id="story-heading" className="text-2xl font-extrabold leading-tight">A story from the stork</h3>
+        <h3 id="story-heading" className="folk-type text-2xl leading-tight">A story from the stork</h3>
       </div>
       {voice && (
-        <div className="sticky top-0 z-10 -mx-4 bg-white px-4 pb-4 pt-3">
+        <div className="sticky top-0 z-10 -mx-4 bg-cream px-4 pb-4 pt-3">
           <button
             type="button"
             onClick={() => {
               if (reading < 0) stop.current = readAloud(story.map((line) => line.sk), setReading)
               else hush()
             }}
-            className="key flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-2.5 font-display text-lg font-bold leading-6 text-white"
+            className="key flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-lg font-bold leading-6 text-white"
           >
             {reading < 0 ? <><SpeakerIcon />Read aloud</> : <><span aria-hidden="true" className="h-4 w-4 rounded-xs bg-current" />Stop</>}
           </button>
@@ -101,7 +101,7 @@ export function Story({ unitId }: { unitId: string }) {
                 </button>
               )}
               <div className="min-w-0">
-                <p className="font-display text-xl font-bold leading-tight"><Tappable parts={hints(sk)} /></p>
+                <p className="text-xl font-bold leading-tight"><Tappable parts={hints(sk)} /></p>
                 <details>
                   <summary className="w-fit cursor-pointer py-1.5 text-[15px] font-bold leading-5">English</summary>
                   <p className="text-base font-semibold leading-snug">{en}</p>

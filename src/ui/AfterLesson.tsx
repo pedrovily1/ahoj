@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Progress, Quest, StreakStatus } from '../types'
 import { Chest } from './Chest'
-import { bigKey, face, paint } from './colors'
+import { bigKey, paint, pale } from './colors'
 import { flyGems } from './gems'
 import { computeAfterLessonSteps, milestoneRewardGems } from './helpers'
 import { CheckIcon, FlameIcon, FreezeIcon, GemIcon } from './Icons'
@@ -66,7 +66,7 @@ export function AfterLesson(props: {
           <Confetti />
           <h1 className="text-4xl font-extrabold leading-tight">New postcard!</h1>
           <p className="mb-5 mt-1 text-lg font-bold">You finished the unit. Find it in your album on the Profile tab.</p>
-          <div className="mx-auto max-w-sm animate-pop overflow-clip rounded-3xl border-4 border-white text-left shadow-[0_6px_24px_rgb(35_54_74/0.25)]">
+          <div className="mx-auto max-w-sm animate-pop overflow-clip rounded-3xl border-4 border-white text-left shadow-[0_6px_24px_rgb(26_11_10/0.25)]">
             <LandmarkFigure unitId={before.postcard} />
             <Story unitId={before.postcard} />
           </div>
@@ -77,7 +77,7 @@ export function AfterLesson(props: {
         <div className="relative my-auto flex flex-col items-center text-center">
           <div className="relative animate-pop">
             <FlameIcon className="h-56 w-56" halo={progress.perfect} />
-            <span className="absolute inset-x-0 bottom-7 font-display text-7xl font-extrabold leading-none text-ember-deep">
+            <span className="absolute inset-x-0 bottom-7 font-folk text-7xl font-extrabold leading-none text-ember-deep">
               {progress.streak}
             </span>
           </div>
@@ -108,7 +108,7 @@ export function AfterLesson(props: {
           <Chest open className="h-48 w-48 animate-pop" />
           <h1 className="mt-4 text-4xl font-extrabold leading-tight">{progress.streak} days in a row!</h1>
           <p className="mt-1 text-lg font-bold">That earns you a present.</p>
-          <div className="mt-6 flex gap-3 font-display text-xl font-extrabold text-ink">
+          <div className="mt-6 flex gap-3 text-xl font-extrabold text-ink">
             <span ref={present} className="flex items-center gap-2 rounded-2xl bg-white px-4 py-3">
               <GemIcon className="h-9 w-9" />
               {milestoneRewardGems(progress.streak)} gems
@@ -133,14 +133,14 @@ export function AfterLesson(props: {
       )}
 
       {/* A postcard is longer than the screen, so there the button stays in view. */}
-      <div className={`z-20 mt-8 ${current === 'postcard' ? 'sticky bottom-0 -mx-4 -mb-8 border-t-2 border-line bg-white px-4 pb-8 pt-4' : 'relative'}`}>
+      <div className={`z-20 mt-8 ${current === 'postcard' ? 'sticky bottom-0 -mx-4 -mb-8 border-t-2 border-line bg-cream px-4 pb-8 pt-4' : 'relative'}`}>
         <button
           type="button"
           onClick={() => (index + 1 < steps.length ? setIndex(index + 1) : onDone())}
           className={bigKey}
           style={color
-            ? { ...face('#fff', `var(--color-${color}-deep)`), color: `var(--color-${color}-deep)` }
-            : paint('leaf')}
+            ? pale(color)
+            : paint('wine')}
         >
           Continue
         </button>

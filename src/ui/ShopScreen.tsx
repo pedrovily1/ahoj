@@ -22,14 +22,14 @@ function Item({ art, tint, title, text, note, price, unavailable, onBuy }: {
       <div className="min-w-0 flex-1">
         <h3 className="text-xl font-extrabold leading-tight">{title}</h3>
         <p className="mt-0.5 text-base font-semibold leading-snug">{text}</p>
-        {note && <p className="mt-1 text-[15px] font-extrabold text-sky-deep">{note}</p>}
+        {note && <p className="mt-1 text-[15px] font-extrabold text-wine">{note}</p>}
         <button
           type="button"
           disabled={unavailable !== null}
           onClick={onBuy}
           aria-label={unavailable ? `${title}: ${unavailable}` : `Buy ${title} for ${price} gems`}
-          className="key mt-3 inline-flex items-center gap-2 rounded-xl px-5 py-2 font-display text-lg font-bold leading-6 text-white"
-          style={paint('sky')}
+          className="key mt-3 inline-flex items-center gap-2 rounded-xl px-5 py-2 text-lg font-bold leading-6 text-white"
+          style={paint('wine')}
         >
           {!unavailable && <GemIcon className="h-6 w-6" />}
           {unavailable ?? price}
@@ -53,17 +53,17 @@ export function ShopScreen({ progress }: { progress: Progress }) {
 
   return (
     <>
-      <header className="overflow-hidden bg-[#ffd9bd]">
+      <header className="overflow-hidden bg-ember-pale">
         {/* Market stall awning */}
         <div aria-hidden="true" className="flex">
           {Array.from({ length: 9 }, (_, i) => (
-            <span key={i} className={`h-14 flex-1 rounded-b-full ${i % 2 ? 'bg-white' : 'bg-ember'}`} />
+            <span key={i} className={`h-14 flex-1 rounded-b-full ${i % 2 ? 'bg-white' : 'bg-wine'}`} />
           ))}
         </div>
         <div className="flex items-end justify-between px-4">
           <div className="pb-6">
             <h1 className="text-4xl font-extrabold leading-none">Shop</h1>
-            <p className="mt-3 inline-flex items-center gap-2 rounded-2xl bg-white px-4 py-2 font-display text-2xl font-extrabold leading-none text-berry-deep">
+            <p className="mt-3 inline-flex items-center gap-2 rounded-2xl bg-white px-4 py-2 font-folk text-2xl font-extrabold leading-none text-berry-deep">
               <GemIcon className="h-8 w-8" />
               {progress.gems}
               <span className="sr-only">gems</span>
@@ -80,7 +80,7 @@ export function ShopScreen({ progress }: { progress: Progress }) {
           <ul className="grid gap-4">
             <Item
               art={<FreezeIcon className="h-18 w-18" />}
-              tint="#d6edff"
+              tint="var(--color-sky-pale)"
               title="Streak freeze"
               text="Saves your streak on a day you miss."
               note={`You have ${progress.freezes} of 2`}
@@ -90,7 +90,7 @@ export function ShopScreen({ progress }: { progress: Progress }) {
             />
             <Item
               art={<LightningIcon className="h-18 w-18" />}
-              tint="#fff0c2"
+              tint="var(--color-gold-pale)"
               title="Double XP"
               text="Twice the XP on every lesson for 15 minutes."
               price={100}
@@ -111,7 +111,7 @@ export function ShopScreen({ progress }: { progress: Progress }) {
                 onClick={() => progress.setDailyGoal(g.xp)}
                 className="tile rounded-2xl px-4 py-3 text-left"
               >
-                <span className="block font-display text-xl font-bold leading-tight">{g.label}</span>
+                <span className="block text-xl font-bold leading-tight">{g.label}</span>
                 <span className="block text-base font-bold">{g.xp} XP</span>
                 <span className="block text-sm font-semibold text-soft">{g.detail}</span>
               </button>

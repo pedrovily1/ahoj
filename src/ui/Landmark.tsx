@@ -35,7 +35,7 @@ export function LandmarkFigure({ unitId }: { unitId: string }) {
             <SpeakerIcon />
           </button>
           <div className="min-w-0">
-            <h3 className="font-display text-2xl font-extrabold leading-tight"><Tappable parts={hints(sk)} /></h3>
+            <h3 className="text-2xl font-extrabold leading-tight"><Tappable parts={hints(sk)} /></h3>
             <p className="font-bold leading-snug">{en}</p>
           </div>
         </div>

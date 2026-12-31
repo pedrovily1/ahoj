@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { Progress } from '../types'
 import { DamagedSave, RestoreButton } from './Backup'
 import { Bar } from './Bar'
-import { bigKey, face, paint } from './colors'
+import { bigKey, hills, paint } from './colors'
 import { DAILY_GOALS, STREAK_GOALS } from './helpers'
 import { BackIcon } from './Icons'
 import { Cottage, Tatras } from './Scenery'
@@ -24,10 +24,10 @@ function Options({ options, value, onPick }: {
           className="tile flex items-center justify-between rounded-2xl px-5 py-3 text-left"
         >
           <span>
-            <span className="block font-display text-xl font-bold leading-tight">{o.title}</span>
+            <span className="block text-xl font-bold leading-tight">{o.title}</span>
             <span className="block text-[15px] font-semibold text-soft">{o.detail}</span>
           </span>
-          <span className="font-display text-lg font-bold">{o.side}</span>
+          <span className="text-lg font-bold">{o.side}</span>
         </button>
       ))}
     </div>
@@ -50,10 +50,10 @@ export function Onboarding(props: { progress: Progress; onDone(): void }) {
     return (
       <section
         aria-label="Welcome to Ahoj"
-        style={paint('leaf')}
-        className="relative flex min-h-dvh flex-col overflow-hidden bg-[linear-gradient(#1c8ee8,#8fd0ff_55%,#d9f1ff_75%)]"
+        style={hills}
+        className="relative flex min-h-dvh flex-col overflow-hidden bg-cream"
       >
-        <div className="px-6 pt-14 text-center text-white">
+        <div className="px-6 pt-14 text-center text-wine">
           <h1 className="animate-pop text-[5.5rem] font-extrabold leading-none">Ahoj!</h1>
           <p className="mx-auto mt-1 max-w-72 text-xl font-extrabold leading-snug">Learn Slovak in a few minutes a day.</p>
         </div>
@@ -67,11 +67,11 @@ export function Onboarding(props: { progress: Progress; onDone(): void }) {
             type="button"
             onClick={() => setStep(1)}
             className={bigKey}
-            style={{ ...face('#fff', 'var(--color-leaf-deep)'), color: 'var(--color-leaf-deep)' }}
+            style={paint('wine')}
           >
             Get started
           </button>
-          <RestoreButton progress={progress} className="mt-3 w-full py-2 font-display text-lg font-bold text-[#054d2f]">I have a backup</RestoreButton>
+          <RestoreButton progress={progress} className="mt-3 w-full py-2 text-lg font-bold text-wine">I have a backup</RestoreButton>
           <DamagedSave progress={progress} />
         </div>
       </section>
@@ -81,7 +81,7 @@ export function Onboarding(props: { progress: Progress; onDone(): void }) {
   return (
     <section aria-label="Set your goals" className="flex min-h-dvh flex-col px-4 pb-8 pt-5">
       <div className="flex items-center gap-3">
-        <button type="button" aria-label="Back" onClick={() => setStep(step === 1 ? 0 : 1)} className="p-1 text-[#8fa3b3]">
+        <button type="button" aria-label="Back" onClick={() => setStep(step === 1 ? 0 : 1)} className="p-1 text-soft">
           <BackIcon />
         </button>
         <Bar value={step} max={3} label="Setup progress" />
@@ -113,7 +113,7 @@ export function Onboarding(props: { progress: Progress; onDone(): void }) {
       )}
 
       <div className="mt-auto pt-8">
-        <button type="button" onClick={step === 1 ? () => setStep(2) : finish} className={bigKey} style={paint('leaf')}>
+        <button type="button" onClick={step === 1 ? () => setStep(2) : finish} className={bigKey} style={paint('wine')}>
           {step === 1 ? 'Continue' : 'Start my first lesson'}
         </button>
       </div>

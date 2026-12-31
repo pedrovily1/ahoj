@@ -1,6 +1,6 @@
 import { unitDone } from '../course'
 import { Bar } from './Bar'
-import { face, unitPaint } from './colors'
+import { pale, unitPaint } from './colors'
 import { LockIcon } from './Icons'
 import { JourneyMap } from './JourneyMap'
 import type { SectionSummary } from './path'
@@ -21,17 +21,17 @@ export function SectionPicker({ summaries, completed, selectedIndex, onClose, on
 
   return (
     <>
-      <div className="bg-[#cfeaff]">
+      <div className="bg-gold-pale">
         <div className="px-4 pt-4">
-          <h1 className="text-3xl font-extrabold leading-none text-[#0b3f6d]">Your journey</h1>
-          <p className="mt-1.5 text-[17px] font-bold leading-snug text-[#0b3f6d]">
+          <h1 className="text-3xl font-extrabold leading-none text-wine">Your journey</h1>
+          <p className="mt-1.5 text-[17px] font-bold leading-snug">
             {units.filter((u) => unitDone(u, completed)).length} of {units.length} places visited
           </p>
           <button
             type="button"
             onClick={onClose}
-            className="key mt-3 rounded-xl px-4 py-2 font-display text-base font-bold text-[#0b5c9f]"
-            style={face('#fff', '#8cc4ef')}
+            className="key mt-3 rounded-xl px-4 py-2 text-base font-bold "
+            style={pale('wine')}
           >
             Back to the stork
           </button>
@@ -52,7 +52,7 @@ export function SectionPicker({ summaries, completed, selectedIndex, onClose, on
             <span className="folk absolute inset-0 opacity-10" aria-hidden="true" />
             <span className="relative flex items-center gap-4">
               <span className="min-w-0 flex-1">
-                <span className="flex items-center gap-2 font-display text-2xl font-extrabold leading-tight">
+                <span className="flex items-center gap-2 folk-type text-2xl leading-tight">
                   {s.section.title}
                   {s.locked && <LockIcon className="h-5 w-5 shrink-0" />}
                 </span>

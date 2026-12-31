@@ -4,10 +4,10 @@ export function Toggle({ on, onChange, title, detail }: { on: boolean; onChange(
   return (
     <button type="button" role="switch" aria-checked={on} onClick={() => onChange(!on)} className="flex w-full items-center justify-between gap-4 p-4 text-left">
       <span>
-        <span className="block font-display text-xl font-bold leading-tight">{title}</span>
+        <span className="block text-xl font-bold leading-tight">{title}</span>
         <span className="block text-[15px] font-semibold leading-snug text-soft">{detail}</span>
       </span>
-      <span aria-hidden="true" className={`flex h-8 w-14 shrink-0 rounded-full p-1 transition-colors ${on ? 'bg-leaf' : 'bg-[#8fa3b3]'}`}>
+      <span aria-hidden="true" className={`flex h-8 w-14 shrink-0 rounded-full p-1 transition-colors ${on ? 'bg-leaf' : 'bg-[#a99a68]'}`}>
         <span className={`h-6 w-6 rounded-full bg-white transition-transform ${on ? 'translate-x-6' : ''}`} />
       </span>
     </button>
@@ -19,7 +19,7 @@ export function RowLink({ title, detail, onOpen }: { title: string; detail: stri
   return (
     <button type="button" onClick={onOpen} className="flex w-full items-center justify-between gap-4 p-4 text-left">
       <span>
-        <span className="block font-display text-xl font-bold leading-tight">{title}</span>
+        <span className="block text-xl font-bold leading-tight">{title}</span>
         <span className="block text-[15px] font-semibold leading-snug text-soft">{detail}</span>
       </span>
       <BackIcon className="h-6 w-6 shrink-0 rotate-180 text-soft" />
@@ -47,7 +47,7 @@ export function Choice<T extends string | number>({ label, options, value, onPic
     <div role="group" aria-label={label} className="flex flex-wrap gap-2">
       {options.map((o) => (
         <button key={o.value} type="button" aria-pressed={o.value === value} onClick={() => onPick(o.value)}
-          className="tile grow rounded-2xl px-3 py-2 font-display text-[17px] font-bold leading-tight">
+          className="tile grow rounded-2xl px-3 py-2 text-[17px] font-bold leading-tight">
           {o.text}
         </button>
       ))}

@@ -37,8 +37,8 @@ export function JourneyMap({ sections, completed }: { sections: Section[]; compl
     <div className="px-4 pb-5">
       <div role="img" aria-label={`Map of Slovakia. You have been to ${visited.length} of ${units.length} places.`} className="relative pt-10">
         <svg viewBox="0 0 382 198" className="w-full overflow-visible">
-          <path d={BORDER} transform="translate(0 5)" fill="#7cb8e8" />
-          <path d={BORDER} fill="#f3fbf2" stroke="#fff" strokeWidth="2.5" strokeLinejoin="round" />
+          <path d={BORDER} transform="translate(0 5)" fill="#cd8417" />
+          <path d={BORDER} fill="#fdf9ec" stroke="#8c0000" strokeWidth="2.5" strokeLinejoin="round" />
           <polyline points={route.join(' ')} fill="none" stroke="var(--color-gold)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           {sections.map((s, i) => (
             <g key={s.id} style={unitPaint(i, true)}>
@@ -50,14 +50,14 @@ export function JourneyMap({ sections, completed }: { sections: Section[]; compl
           <div className="absolute -translate-x-1/2 -translate-y-full" style={{ left: `${x / 3.82}%`, top: `${y / 1.98}%` }}><Stork className="h-14" /></div>
         </div>
       </div>
-      <p className="mt-2 text-[17px] font-bold leading-snug text-[#0b3f6d]">
+      <p className="mt-2 text-[17px] font-bold leading-snug">
         {next ? 'Next stop: ' : 'You have seen it all, up to '}<Tappable parts={[{ text: stop.sk, en: stop.en }]} />
       </p>
       <ul aria-label="Found along the way" className="mt-3 grid grid-cols-6 gap-2">
         {symbols.map((u) => {
           const found = visited.includes(u)
           return (
-            <li key={u.id} className={`rounded-2xl border-2 p-1 ${found ? 'border-white bg-white' : 'border-dashed border-[#9ccbf1]'}`}>
+            <li key={u.id} className={`rounded-2xl border-2 p-1 ${found ? 'border-white bg-white' : 'border-dashed border-[#cbb26a]'}`}>
               <LandmarkArt unitId={u.id} className={`w-full ${found ? '' : 'opacity-15 brightness-0'}`} />
               <span className="sr-only">{landmarks[u.id].en}{found ? '' : ', not found yet'}</span>
             </li>
@@ -71,5 +71,5 @@ export function JourneyMap({ sections, completed }: { sections: Section[]; compl
 function Dot({ spot: [x, y], visited }: { spot: Spot; visited: boolean }) {
   return visited
     ? <circle cx={x} cy={y} r="4" fill="var(--c)" stroke="#fff" strokeWidth="1.5" />
-    : <circle cx={x} cy={y} r="2.4" fill="#b7cbd9" />
+    : <circle cx={x} cy={y} r="2.4" fill="#cbb26a" />
 }

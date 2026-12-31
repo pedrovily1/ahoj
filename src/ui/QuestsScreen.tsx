@@ -9,9 +9,9 @@ import { formatRemainingTime } from './helpers'
 import { CheckIcon, GemIcon, TargetIcon } from './Icons'
 import { Stork } from './Stork'
 
-const claimKey = 'key shrink-0 rounded-xl px-4 py-2 font-display text-base font-extrabold text-[#5a3b00]'
+const claimKey = 'key shrink-0 rounded-xl px-4 py-2 text-base font-extrabold text-ink'
 
-const testKey = 'shrink-0 rounded-xl border-2 border-ink px-3 py-1.5 font-display text-base font-extrabold'
+const testKey = 'shrink-0 rounded-xl border-2 border-ink px-3 py-1.5 text-base font-extrabold'
 
 /** One quest: its bar runs into the chest that holds the reward. `testGems` (developer mode) adds a button that only plays the reward. */
 export function QuestRow({ quest: q, onClaim, testGems }: { quest: Quest; onClaim(): void; testGems?: number }) {
@@ -20,7 +20,7 @@ export function QuestRow({ quest: q, onClaim, testGems }: { quest: Quest; onClai
   return (
     <li className="flex items-center gap-3 p-4">
       <div className="min-w-0 flex-1">
-        <p className="font-display text-lg font-bold leading-tight">{q.label}</p>
+        <p className="text-lg font-bold leading-tight">{q.label}</p>
         <div className="mt-1 flex items-center">
           <div className="relative flex flex-1">
             <Bar value={q.progress} max={q.goal} label={q.label} className="h-6" />
@@ -45,7 +45,7 @@ export function QuestRow({ quest: q, onClaim, testGems }: { quest: Quest; onClai
           Claim {q.reward}
         </button>
       ) : (
-        <span className="flex w-14 items-center gap-1 font-display text-lg font-bold text-berry-deep">
+        <span className="flex w-14 items-center gap-1 text-lg font-bold text-berry-deep">
           <GemIcon className="h-6 w-6" />
           {q.reward}
           <span className="sr-only">gems</span>
@@ -71,7 +71,7 @@ export function QuestsScreen({ progress }: { progress: Progress }) {
 
   return (
     <>
-      <header className="relative overflow-hidden bg-plum text-white">
+      <header className="relative overflow-hidden bg-wine text-white">
         <span className="folk absolute inset-0 opacity-10" aria-hidden="true" />
         <div className="relative flex items-end justify-between gap-2 px-4 pt-5">
           <div className="pb-7">
@@ -86,10 +86,10 @@ export function QuestsScreen({ progress }: { progress: Progress }) {
       </header>
 
       <div className="space-y-7 px-4 py-6">
-        <section aria-labelledby="daily-goal-heading" className="flex items-center gap-3 rounded-3xl bg-[#d3f3e2] p-4">
+        <section aria-labelledby="daily-goal-heading" className="flex items-center gap-3 rounded-3xl bg-leaf-pale p-4">
           <TargetIcon className="h-13 w-13 shrink-0" />
           <div className="min-w-0 flex-1">
-            <div className="flex items-baseline justify-between font-display font-bold">
+            <div className="flex items-baseline justify-between font-bold">
               <h2 id="daily-goal-heading" className="text-xl">
                 {progress.todayXp >= progress.dailyGoal ? 'Daily goal done!' : 'Daily goal'}
               </h2>
@@ -115,11 +115,11 @@ export function QuestsScreen({ progress }: { progress: Progress }) {
 
         <section aria-labelledby="timed-chest-heading">
           <h2 id="timed-chest-heading" className="mb-2 text-2xl font-extrabold">Bonus chest</h2>
-          <div className="flex items-center gap-4 rounded-3xl bg-[#fff0c2] p-4">
+          <div className="flex items-center gap-4 rounded-3xl bg-gold-pale p-4">
             <Chest open={testing} dim={!chest && !testing} className={`h-20 w-20 shrink-0 ${chest ? 'animate-bob' : ''}`} />
             {chest ? (
               <div>
-                <p className="font-display text-xl font-bold leading-tight">
+                <p className="text-xl font-bold leading-tight">
                   {chest.kind === 'early-bird' ? 'Early bird chest' : 'Night owl chest'}
                 </p>
                 <p className="mb-2 text-[15px] font-bold">{chestRemaining ? `${chestRemaining} left` : 'Claim it before it goes'}</p>

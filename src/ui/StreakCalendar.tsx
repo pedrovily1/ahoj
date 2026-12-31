@@ -24,19 +24,19 @@ export function StreakCalendar({ calendar, perfect }: StreakCalendarProps) {
                 <div
                   key={cell.day}
                   className={`flex items-center justify-center py-0.5 ${
-                    cell.inPerfectBar ? `bg-[#ffd9bd] ${barRounding}` : ''
+                    cell.inPerfectBar ? `bg-ember-pale ${barRounding}` : ''
                   }`}
                 >
                   <div
                     title={`${cell.day}: ${cell.status}`}
-                    className={`flex h-9 w-9 items-center justify-center rounded-full font-display text-base font-bold ${
+                    className={`flex h-9 w-9 items-center justify-center rounded-full text-base font-bold ${
                       cell.status === 'done'
                         ? cell.inPerfectBar
                           ? 'bg-ember text-white'
                           : 'bg-gold text-ink'
                         : cell.status === 'frozen'
-                          ? 'bg-[#dff1ff]'
-                          : 'text-[#6b7c8c]'
+                          ? 'bg-sky-pale'
+                          : 'text-soft'
                     }`}
                   >
                     {cell.status === 'frozen' ? (
@@ -58,7 +58,7 @@ export function StreakCalendar({ calendar, perfect }: StreakCalendarProps) {
           Done
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded-sm bg-[#7cc9ff]" aria-hidden="true" />
+          <span className="h-3 w-3 rounded-sm bg-sky" aria-hidden="true" />
           Frozen
         </span>
         {perfect && (

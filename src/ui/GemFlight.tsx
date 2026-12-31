@@ -56,7 +56,7 @@ function Gems({ flight }: { flight: Flight }) {
 
   return (
     <div ref={box} className="absolute" style={{ left: flight.x, top: flight.y }}>
-      <span className="absolute z-10 whitespace-nowrap rounded-full bg-white px-3 py-1 font-display text-2xl font-extrabold leading-none text-berry-deep opacity-0 shadow-[0_2px_10px_rgb(35_54_74/0.3)]">
+      <span className="absolute z-10 whitespace-nowrap rounded-full bg-white px-3 py-1 font-folk text-2xl font-extrabold leading-none text-berry-deep opacity-0 shadow-[0_2px_10px_rgb(26_11_10/0.3)]">
         +{flight.amount}
       </span>
       {Array.from({ length: gemsToDraw(flight.amount, flight.big) }, (_, i) => (
@@ -76,7 +76,7 @@ export function GemFlights({ gems, counter }: { gems: number; counter: boolean }
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
         {counter && last && !chest && (
           <div className="absolute inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))] flex justify-center">
-            <span className="flex animate-pop items-center gap-2 rounded-full bg-white px-4 py-2 font-display text-2xl font-extrabold leading-none text-ink shadow-[0_3px_16px_rgb(35_54_74/0.35)]">
+            <span className="flex animate-pop items-center gap-2 rounded-full bg-white px-4 py-2 font-folk text-2xl font-extrabold leading-none text-ink shadow-[0_3px_16px_rgb(26_11_10/0.35)]">
               <GemCount gems={gems} />
             </span>
           </div>

@@ -5,7 +5,7 @@ import { hints } from '../engine/vocab'
 import type { Achievement, Progress, Section } from '../types'
 import { BackupCard } from './Backup'
 import { Bar } from './Bar'
-import { paint, type Color } from './colors'
+import { hills, paint, type Color } from './colors'
 import { computeWeeklyChart } from './helpers'
 import { CalendarIcon, CapIcon, CrownIcon, FlameIcon, LearnIcon, LightningIcon, MedalIcon, TargetIcon } from './Icons'
 import { InstallCard } from './InstallCard'
@@ -39,7 +39,7 @@ function AchievementRow({ item }: { item: Achievement }) {
       >
         <span className="folk absolute inset-0 opacity-15" aria-hidden="true" />
         <Icon className="relative h-11 w-11" />
-        <span className="relative font-display text-[15px] font-bold leading-5">{item.level > 0 ? `Level ${item.level}` : 'New'}</span>
+        <span className="relative text-[15px] font-bold leading-5">{item.level > 0 ? `Level ${item.level}` : 'New'}</span>
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline justify-between gap-2">
@@ -91,17 +91,17 @@ export function ProfileScreen({ progress, sections }: { progress: Progress; sect
   }
 
   const stats: { Icon: Icon; value: number; label: string; tint: string }[] = [
-    { Icon: FlameIcon, value: progress.streak, label: 'Day streak', tint: '#ffe0c9' },
-    { Icon: LightningIcon, value: progress.xp, label: 'Total XP', tint: '#fff0c2' },
-    { Icon: LearnIcon, value: progress.lessonsDone, label: 'Lessons', tint: '#ffdce6' },
-    { Icon: TargetIcon, value: progress.perfectLessons, label: 'Perfect lessons', tint: '#d3f3e2' },
+    { Icon: FlameIcon, value: progress.streak, label: 'Day streak', tint: 'var(--color-ember-pale)' },
+    { Icon: LightningIcon, value: progress.xp, label: 'Total XP', tint: 'var(--color-gold-pale)' },
+    { Icon: LearnIcon, value: progress.lessonsDone, label: 'Lessons', tint: 'var(--color-berry-pale)' },
+    { Icon: TargetIcon, value: progress.perfectLessons, label: 'Perfect lessons', tint: 'var(--color-leaf-pale)' },
   ]
 
   return (
     <>
-      <header className="relative h-60 overflow-hidden bg-[linear-gradient(#7c4fe0,#b79bf5)]" style={paint('plum')}>
+      <header className="relative h-60 overflow-hidden bg-gold-pale" style={hills}>
         <Tatras className="absolute inset-x-0 bottom-0 h-36" />
-        <h1 className="absolute left-4 top-5 text-4xl font-extrabold leading-none text-white">Profile</h1>
+        <h1 className="absolute left-4 top-5 text-4xl font-extrabold leading-none text-wine">Profile</h1>
         <Stork className="absolute bottom-2 left-1/2 h-48 -translate-x-1/2" />
       </header>
 
@@ -114,7 +114,7 @@ export function ProfileScreen({ progress, sections }: { progress: Progress; sect
                 <Icon className="h-11 w-11 shrink-0" />
                 <div className="flex min-w-0 flex-col-reverse">
                   <dt className="text-sm font-bold leading-tight">{label}</dt>
-                  <dd className="font-display text-2xl font-extrabold leading-none">{value}</dd>
+                  <dd className="font-folk text-2xl font-extrabold leading-none">{value}</dd>
                 </div>
               </div>
             ))}
@@ -126,7 +126,7 @@ export function ProfileScreen({ progress, sections }: { progress: Progress; sect
         <section aria-labelledby="weekly-xp-heading" className="rounded-3xl border-2 border-line p-4">
           <div className="mb-1 flex items-baseline justify-between">
             <h2 id="weekly-xp-heading" className="text-2xl font-extrabold">XP this week</h2>
-            <span className="font-display text-lg font-bold text-sky-deep">
+            <span className="text-lg font-bold text-wine">
               {chart.points.reduce((sum, p) => sum + p.xp, 0)} XP
             </span>
           </div>
@@ -171,7 +171,7 @@ export function ProfileScreen({ progress, sections }: { progress: Progress; sect
           <div className="mb-2 flex items-baseline justify-between">
             <h2 id="achievements-heading" className="text-2xl font-extrabold">Achievements</h2>
             {progress.achievements.length > 3 && (
-              <button type="button" onClick={() => show('achievements')} className="font-display text-lg font-bold text-sky-deep">
+              <button type="button" onClick={() => show('achievements')} className="text-lg font-bold text-wine">
                 View all
               </button>
             )}

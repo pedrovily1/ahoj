@@ -7,7 +7,7 @@ export function Loading({ failed, retry, onCancel }: { failed: boolean; retry():
     <div
       role={failed ? 'alertdialog' : 'status'}
       aria-label={failed ? 'The lesson did not load' : 'Loading'}
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-white px-6 text-center ${failed ? '' : 'animate-late'}`}
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-cream px-6 text-center ${failed ? '' : 'animate-late'}`}
     >
       <Stork pose={failed ? 'sad' : 'read'} className="h-48" />
       {failed ? (
@@ -16,14 +16,14 @@ export function Loading({ failed, retry, onCancel }: { failed: boolean; retry():
           <p className="max-w-80 text-lg font-semibold leading-snug">Check your internet connection. Your progress is safe.</p>
           <div className="mt-4 grid w-full max-w-sm gap-2">
             {/* Online, a reload also picks up a newer version of the app, whose files have new names. */}
-            <button type="button" autoFocus className={bigKey} style={paint('leaf')} onClick={() => (navigator.onLine ? location.reload() : retry())}>
+            <button type="button" autoFocus className={bigKey} style={paint('wine')} onClick={() => (navigator.onLine ? location.reload() : retry())}>
               Try again
             </button>
-            <button type="button" className="py-3 font-display text-lg font-bold text-sky-deep" onClick={onCancel}>Back to the path</button>
+            <button type="button" className="py-3 text-lg font-bold text-wine" onClick={onCancel}>Back to the journey</button>
           </div>
         </>
       ) : (
-        <p className="font-display text-xl font-bold">Loading…</p>
+        <p className="text-xl font-bold">Loading…</p>
       )}
     </div>
   )
