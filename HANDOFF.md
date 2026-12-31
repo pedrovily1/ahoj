@@ -23,7 +23,7 @@ State on 24 December 2026. Everything is in this folder and on GitHub (`main`). 
 | Screens | `src/ui/` (`index.tsx` holds the shell) |
 | The journey, where lessons are chosen | `src/ui/Journey.tsx` (screen and stork), `journey.ts` (where everything stands, how the stork walks), `journey-motion.ts` (swipes, layers), `journey-lands.ts` and `JourneyWorld.tsx` (the look of each region), `journey-life.ts` and `JourneyLife.tsx` (villagers, animals, train), `journey-path.tsx` (gates, thread, cloth), `JourneyArt.tsx` and `horizon.ts` (other drawings), `stitch.ts` (embroidery patterns) |
 | Shared scenes: progress band, stork with a cloth, page tops, screens after a lesson | `src/ui/LessonArt.tsx` |
-| Journey map | `src/ui/JourneyMap.tsx`, outline of Slovakia in `src/ui/slovakia.ts` |
+| Journey map | `src/ui/SectionPicker.tsx` (the screen), `src/ui/JourneyMap.tsx` (the map), outline of Slovakia in `src/ui/slovakia.ts` |
 | Text with tappable words | `src/ui/Tappable.tsx`, split into words by `hints()` and `mixedHints()` in `src/engine/vocab.ts` |
 | Stork, icons, landscapes | `src/ui/Stork.tsx`, `Icons.tsx`, `Scenery.tsx` |
 | Colours, fonts, 3D buttons, animations | `src/index.css`, `src/ui/colors.ts` |

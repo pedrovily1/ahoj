@@ -5,10 +5,10 @@ import { SpeakerIcon } from './Icons'
 import { Tappable } from './Tappable'
 
 /** Drawing for a unit. Static file, so 88 drawings never enter the bundle. */
-export function LandmarkArt({ unitId, className = '' }: { unitId: string; className?: string }) {
+export function LandmarkArt({ unitId, folk = false, className = '' }: { unitId: string; /** In the colours of the journey. */ folk?: boolean; className?: string }) {
   return (
     <img
-      src={`${import.meta.env.BASE_URL}landmarks/${unitId}.svg`}
+      src={`${import.meta.env.BASE_URL}landmarks/${folk ? 'folk/' : ''}${unitId}.svg`}
       alt=""
       width={240}
       height={200}
